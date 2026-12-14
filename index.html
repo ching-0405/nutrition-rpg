@@ -6,9 +6,9 @@
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
 <title>營養師養成物語｜膳食療養學篇</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" onload="this.onload=null;this.rel='stylesheet'"><noscript><link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet"></noscript>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
 <style>
@@ -354,17 +354,17 @@
   .next-row{display:flex;justify-content:flex-end;margin-top:16px}
 
   /* ---------- visual options: bottles & meal trays ---------- */
-  .opts.visual{grid-template-columns:1fr 1fr}
-  .opt.visual{flex-direction:column;align-items:stretch;padding:10px;gap:8px}
+  .opts.visual{grid-template-columns:1fr 1fr;align-items:stretch}
+  .opt.visual{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:10px;gap:8px;height:100%}
   .opt.visual .letter{position:absolute;top:16px;left:16px;z-index:3;min-width:44px;height:36px;
     box-shadow:0 4px 10px rgba(4,10,28,.45)}
-  .opt.visual .opt-text{flex:none;text-align:center;font-weight:900;font-size:calc(15px * var(--qfs,1))}
+  .opt.visual .opt-text{flex:1;text-align:left;font-weight:800;font-size:calc(15px * var(--qfs,1))}
   .opt-sub{display:block;font-size:calc(12.5px * var(--qfs,1));color:#a9bde0;font-weight:800;margin-top:2px}
-  .opt.visual .vote-badge{justify-content:center}
+  .opt.visual .vote-badge{justify-content:center;margin-top:auto}
   .opt.visual .opt-mark{position:absolute;top:14px;right:16px;z-index:3;font-size:26px;
     text-shadow:0 2px 8px rgba(4,10,28,.7)}
-  .img-wrap{position:relative;display:block;border-radius:12px;overflow:hidden}
-  .opt-img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+  .img-wrap{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#bcd9ea}
+  .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
     background:rgba(255,255,255,.75);filter:blur(7px);opacity:0;pointer-events:none;
     animation:steamUp 2.6s ease-in-out infinite}
@@ -719,20 +719,7 @@
   .activity-title{font-weight:900;font-size:calc(16.5px * var(--qfs,1));color:#fff}
   .activity-hint{margin:8px 0 0;color:#a9bde0;font-weight:700;font-size:calc(13.5px * var(--qfs,1));line-height:1.65}
   .activity-body{margin-top:13px}
-  .act-img-wrap{position:relative;border-radius:14px;overflow:hidden;border:2px solid rgba(255,255,255,.3);
-    background:#bcd9ea}
-  .act-img{display:block;width:100%;aspect-ratio:16/10.5;object-fit:cover;object-position:center 40%;
-    transition:transform .35s ease}
-  .act-img-wrap.zoomed .act-img{transform:scale(1.65)}
-  .hotspot{position:absolute;z-index:3;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;
-    border:3px solid #fff;background:rgba(232,58,58,.92);color:#fff;font-weight:900;font-size:17px;
-    box-shadow:0 4px 14px rgba(4,10,28,.55),0 0 0 6px rgba(232,58,58,.35)}
-  .hotspot.seen{background:var(--green);box-shadow:0 4px 14px rgba(4,10,28,.55),0 0 0 6px rgba(34,165,91,.35)}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
-  .act-info{display:none;margin-top:11px;background:rgba(94,200,242,.13);border:2px solid rgba(94,200,242,.6);
-    border-radius:14px;padding:12px 15px;color:#eaf6ff;font-weight:700;line-height:1.7;font-size:calc(14.5px * var(--qfs,1))}
-  .act-info.show{display:block}
-  .act-info b{color:#5ec8f2}
   .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   .diagram-card{min-height:64px;border-radius:14px;border:2.5px solid #3c4f7d;background:#16233f;
     color:#ffeec2;font-weight:900;font-size:calc(15px * var(--qfs,1));padding:12px 10px;line-height:1.5;text-align:center}
@@ -854,7 +841,6 @@
   .act-reveal.show{display:block}
   @media (max-width:760px){
     .food-grid{grid-template-columns:1fr 1fr}
-    .act-img{aspect-ratio:4/3.1}
     .video-dialogue{padding:24px 15px 14px;min-height:96px}
     .video-nameplate{left:12px}
     .activity{padding:13px 12px 14px}
@@ -883,6 +869,8 @@
     .node{width:27px;height:27px;font-size:12px;border-width:2.5px}
     .opts.visual{gap:9px}
     .opt.visual{padding:8px}
+    .opt.visual .vote-badge{margin-left:0}
+    .opt.visual .letter{min-width:40px}
     .opt.visual .opt-text{font-size:calc(13.5px * var(--qfs,1))}
     .opt-sub{font-size:calc(11.5px * var(--qfs,1))}
     .bottle-wrap{height:148px}
@@ -976,7 +964,7 @@
   <!-- ================= LOBBY ================= -->
   <section class="screen active" id="screen-lobby">
     <div class="hero">
-      <img class="bg" fetchpriority="high" data-eager="1" data-src="assets/img-71e36643bf.b64?v=20261214fast1" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
+      <img class="bg" fetchpriority="high" data-eager="1" data-src="assets/img-433c70792f.b64?v=20261214img1" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
       <div class="hero-text">
         <h1 class="game-title">營養師<span class="hl">養成</span>物語</h1>
         <div><span class="ribbon">膳食療養學篇 · 臨床大冒險</span></div>
@@ -1000,10 +988,10 @@
         <span class="gender-label">性別（生成你的實習營養師角色）</span>
         <div class="gender-opts">
           <button class="gender-opt" type="button" role="radio" aria-checked="true" data-gender="0">
-            <img data-src="assets/img-a4f102a85c.b64?v=20261214fast1" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
+            <img data-src="assets/img-872a07b319.b64?v=20261214img1" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
           </button>
           <button class="gender-opt" type="button" role="radio" aria-checked="false" data-gender="1">
-            <img data-src="assets/img-95fc36122c.b64?v=20261214fast1" alt="男性實習營養師角色，端著均衡餐盤，夾著營養評估板">男
+            <img data-src="assets/img-b4609b6799.b64?v=20261214img1" alt="男性實習營養師角色，端著均衡餐盤，夾著營養評估板">男
           </button>
         </div>
         <p class="gender-note" id="genderNote">你的角色：實習營養師（女），答題對話時會出現在場景中。</p>
@@ -1034,7 +1022,7 @@
   <!-- ================= WAITING (teacher-paced) ================= -->
   <section class="screen" id="screen-waiting">
     <div class="card waiting-card">
-      <img class="wait-avatar" id="waitAvatar" data-src="assets/img-a4f102a85c.b64?v=20261214fast1" alt="你的實習營養師角色">
+      <img class="wait-avatar" id="waitAvatar" data-src="assets/img-872a07b319.b64?v=20261214img1" alt="你的實習營養師角色">
       <h2 id="waitTitle">等待教師出題</h2>
       <div><span class="wait-chapter" id="waitChapter">課堂準備中</span></div>
       <p class="wait-msg" id="waitMsg">你已加入課堂，請先專心聽教師講解簡報。教師講到對應主題、開放題目時，題目會自動出現在這裡，不需要重新整理。</p>
@@ -1071,9 +1059,9 @@
       </div>
 
       <div class="scene" id="scene">
-        <img class="ward" id="wardImg" data-src="assets/img-10ba4f9d92.b64?v=20261214fast1" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
-        <img class="staff" id="staffImg" data-src="assets/img-2152bea037.b64?v=20261214fast1" alt="營養師林小葵拿著紀錄板站在前景">
-        <img class="student-portrait" id="studentImg" data-src="assets/img-0d39d80b6d.b64?v=20261214fast1" alt="你的實習營養師角色">
+        <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261214img1" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
+        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261214img1" alt="營養師林小葵拿著紀錄板站在前景">
+        <img class="student-portrait" id="studentImg" data-src="assets/img-96f900bb74.b64?v=20261214img1" alt="你的實習營養師角色">
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
@@ -1142,7 +1130,7 @@
   <section class="screen" id="screen-result">
     <div class="card result-card">
       <div class="result-hero">
-      <img class="result-avatar" id="resultAvatar" data-src="assets/img-a4f102a85c.b64?v=20261214fast1" alt="你的實習營養師角色">
+      <img class="result-avatar" id="resultAvatar" data-src="assets/img-872a07b319.b64?v=20261214img1" alt="你的實習營養師角色">
       <div class="trophy" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#fff8e6" stroke="#8a5a12" stroke-width="1.4"/><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4.4M17 5h2.5a2.5 2.5 0 0 1-2.6 4.4" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round"/><path d="M12 14v3M8.5 20h7M10 17h4l.6 3H9.4L10 17z" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 10.9l-1.85 1.1.35-2.1L9 8.4l2.1-.3L12 6.2z" fill="#f6c453"/></svg>
       </div>
@@ -1365,15 +1353,15 @@ var CLASSROOM_ROOM = "CLASSROOM"; /* single fixed classroom; students never ente
    同步到課堂時存進既有 hero 欄位（0/1），不新增欄位、不改資料庫規則；
    排行榜只顯示頭像，CSV 不加性別欄。路徑逐一寫死供匯出內嵌。 */
 var INTERN_IMGS = [
-  "assets/img-a4f102a85c.b64?v=20261214fast1",
-  "assets/img-95fc36122c.b64?v=20261214fast1"
+  "assets/img-872a07b319.b64?v=20261214img1",
+  "assets/img-b4609b6799.b64?v=20261214img1"
 ];
 function internImg(g){ return INTERN_IMGS[g === 1 ? 1 : 0]; }
 /* 去背立繪（透明背景）：只用在答題場景前景，與左側營養師立繪相對站立，
    不再是整塊方卡，避免兩位人物互相遮擋。頭像／性別卡仍用上方原圖。 */
 var INTERN_CUT_IMGS = [
-  "assets/img-0d39d80b6d.b64?v=20261214fast1",
-  "assets/img-e97867e771.b64?v=20261214fast1"
+  "assets/img-96f900bb74.b64?v=20261214img1",
+  "assets/img-5f9e1b5c41.b64?v=20261214img1"
 ];
 function internCutImg(g){ return INTERN_CUT_IMGS[g === 1 ? 1 : 0]; }
 function internAlt(g){
@@ -1381,36 +1369,36 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"營養師", name:"林小葵", img:"assets/img-2152bea037.b64?v=20261214fast1", alt:"營養師林小葵拿著紀錄板站在前景" },
-  { role:"營養師", name:"周子衡", img:"assets/img-712e5eb38f.b64?v=20261214fast1", alt:"營養師周子衡拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"吳佳蓉", img:"assets/img-891ba1c810.b64?v=20261214fast1", alt:"腸胃科醫師吳佳蓉掛著聽診器站在前景" },
-  { role:"營養師", name:"蘇蔓蔓", img:"assets/img-4d094e12d0.b64?v=20261214fast1", alt:"營養師蘇蔓蔓拿著蘋果站在前景" },
-  { role:"護理師", name:"陳語晴", img:"assets/img-3f5b5ec530.b64?v=20261214fast1", alt:"護理師陳語晴拿著病歷站在前景" },
-  { role:"護理師", name:"張家豪", img:"assets/img-cd3938cdcf.b64?v=20261214fast1", alt:"護理師張家豪拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"黃心怡", img:"assets/img-447e4eaf38.b64?v=20261214fast1", alt:"糖尿病衛教師黃心怡拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"高志明", img:"assets/img-c744beeffb.b64?v=20261214fast1", alt:"腎臟科醫師高志明拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"劉芷涵", img:"assets/img-8e554e3e27.b64?v=20261214fast1", alt:"腹膜透析護理師劉芷涵拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"鄭天宇", img:"assets/img-939e518a8b.b64?v=20261214fast1", alt:"心臟科醫師鄭天宇拿著心臟模型站在前景" },
-  { role:"營養師主廚", name:"白雪兒", img:"assets/img-e0fefd10fb.b64?v=20261214fast1", alt:"營養師主廚白雪兒端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"林哲宇", img:"assets/img-595b39b3db.b64?v=20261214fast1", alt:"呼吸治療師林哲宇拿著霧化面罩站在前景" }
+  { role:"營養師", name:"林小葵", img:"assets/img-c33f187b97.b64?v=20261214img1", alt:"營養師林小葵拿著紀錄板站在前景" },
+  { role:"營養師", name:"周子衡", img:"assets/img-e70b5de93d.b64?v=20261214img1", alt:"營養師周子衡拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"吳佳蓉", img:"assets/img-ac95cd2874.b64?v=20261214img1", alt:"腸胃科醫師吳佳蓉掛著聽診器站在前景" },
+  { role:"營養師", name:"蘇蔓蔓", img:"assets/img-b76c658c70.b64?v=20261214img1", alt:"營養師蘇蔓蔓拿著蘋果站在前景" },
+  { role:"護理師", name:"陳語晴", img:"assets/img-dbbf64d8fb.b64?v=20261214img1", alt:"護理師陳語晴拿著病歷站在前景" },
+  { role:"護理師", name:"張家豪", img:"assets/img-f36ad622e6.b64?v=20261214img1", alt:"護理師張家豪拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"黃心怡", img:"assets/img-37a9b716ee.b64?v=20261214img1", alt:"糖尿病衛教師黃心怡拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"高志明", img:"assets/img-29d8178624.b64?v=20261214img1", alt:"腎臟科醫師高志明拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"劉芷涵", img:"assets/img-87cd2843d6.b64?v=20261214img1", alt:"腹膜透析護理師劉芷涵拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"鄭天宇", img:"assets/img-57841300b9.b64?v=20261214img1", alt:"心臟科醫師鄭天宇拿著心臟模型站在前景" },
+  { role:"營養師主廚", name:"白雪兒", img:"assets/img-a2a5fa3f87.b64?v=20261214img1", alt:"營養師主廚白雪兒端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"林哲宇", img:"assets/img-9d60687041.b64?v=20261214img1", alt:"呼吸治療師林哲宇拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
    這樣匯出成單一 HTML 時，每張場景圖都會被內嵌成 data URI，
    單檔放到 GitHub Pages 也能顯示章節縮圖與題目背景。 */
 var SCENE_IMGS = [
-  "assets/img-46c57c5905.b64?v=20261214fast1",
-  "assets/img-73ed90f2c4.b64?v=20261214fast1",
-  "assets/img-17be33181c.b64?v=20261214fast1",
-  "assets/img-76488f95be.b64?v=20261214fast1",
-  "assets/img-17be33181c.b64?v=20261214fast1",
-  "assets/img-cd55c77379.b64?v=20261214fast1",
-  "assets/img-5994ec5c7e.b64?v=20261214fast1",
-  "assets/img-0fa75d4338.b64?v=20261214fast1",
-  "assets/img-0fa75d4338.b64?v=20261214fast1",
-  "assets/img-6f49ac4927.b64?v=20261214fast1",
-  "assets/img-1321cfe5ad.b64?v=20261214fast1",
-  "assets/img-8c0b853eb5.b64?v=20261214fast1"
+  "assets/img-380c9e694d.b64?v=20261214img1",
+  "assets/img-b9cd62e7d2.b64?v=20261214img1",
+  "assets/img-aa7a92b808.b64?v=20261214img1",
+  "assets/img-fed9be6818.b64?v=20261214img1",
+  "assets/img-aa7a92b808.b64?v=20261214img1",
+  "assets/img-fc482ee2c4.b64?v=20261214img1",
+  "assets/img-73691e1b95.b64?v=20261214img1",
+  "assets/img-fb846834e3.b64?v=20261214img1",
+  "assets/img-fb846834e3.b64?v=20261214img1",
+  "assets/img-0f44cde924.b64?v=20261214img1",
+  "assets/img-b41818a943.b64?v=20261214img1",
+  "assets/img-b0daf882bc.b64?v=20261214img1"
 ];
 var SCENES = [
   { tag:"營養門診 · 營養照護流程", alt:"營養門診：病人站在身高體重測量儀旁，牆上有食物圖表" },
@@ -1429,23 +1417,23 @@ var SCENES = [
 /* 14 章專屬場景圖：依章節名稱設定，章節地圖縮圖與題目背景共用。
    路徑逐一寫死，匯出單檔時才會被內嵌（同 SCENE_IMGS 的理由）。 */
 var CHAPTER_IMGS = [
-  "assets/img-10ba4f9d92.b64?v=20261214fast1",
-  "assets/img-cd55c77379.b64?v=20261214fast1",
-  "assets/img-0ebb0df01a.b64?v=20261214fast1",
-  "assets/img-88fab22031.b64?v=20261214fast1",
-  "assets/img-a13a5a4664.b64?v=20261214fast1",
-  "assets/img-ee10b05060.b64?v=20261214fast1",
-  "assets/img-0fa75d4338.b64?v=20261214fast1",
-  "assets/img-72a03fa658.b64?v=20261214fast1",
-  "assets/img-cb4399da3d.b64?v=20261214fast1",
-  "assets/img-7229841a77.b64?v=20261214fast1",
-  "assets/img-e9c9a0a679.b64?v=20261214fast1",
-  "assets/img-a7bb1c6cbf.b64?v=20261214fast1",
-  "assets/img-3413b74da6.b64?v=20261214fast1",
-  "assets/img-788dc61845.b64?v=20261214fast1"
+  "assets/img-e871c45273.b64?v=20261214img1",
+  "assets/img-fc482ee2c4.b64?v=20261214img1",
+  "assets/img-c28608e433.b64?v=20261214img1",
+  "assets/img-3f1e36930d.b64?v=20261214img1",
+  "assets/img-a2bf76696d.b64?v=20261214img1",
+  "assets/img-6163444a57.b64?v=20261214img1",
+  "assets/img-fb846834e3.b64?v=20261214img1",
+  "assets/img-33a7f09e56.b64?v=20261214img1",
+  "assets/img-3ae0f2d0c0.b64?v=20261214img1",
+  "assets/img-934cc8510d.b64?v=20261214img1",
+  "assets/img-ba85944d73.b64?v=20261214img1",
+  "assets/img-544ae9b6b8.b64?v=20261214img1",
+  "assets/img-af3cc34096.b64?v=20261214img1",
+  "assets/img-89596b448f.b64?v=20261214img1"
 ];
-var CHAPTER_IMG_3B = "assets/img-6681dde38c.b64?v=20261214fast1";
-var CHAPTER_IMG_14B = "assets/img-51a5bbcafe.b64?v=20261214fast1";
+var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261214img1";
+var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261214img1";
 var CHAPTER_ALTS = [
   "營養照護門診：營養師為病人測量身高體重，牆上有食物圖表",
   "營養支持病房：病人接受管灌飲食，床邊有灌食幫浦、管灌配方瓶與靜脈營養袋",
@@ -2346,7 +2334,7 @@ function renderChapterMap(){
   CHAPTERS.forEach(function(ch){
     html += '<button class="chapter-card" type="button" role="radio" data-ch="' + ch.n + '" ' +
       'aria-checked="' + (state.chapter === ch.n ? "true" : "false") + '" style="--ch:' + ch.color + '">' +
-      '<span class="ch-media"><img class="ch-thumb" data-src="' + CHAPTER_IMGS[ch.n - 1] + '" alt="" aria-hidden="true">' +
+      '<span class="ch-media"><img class="ch-thumb" src="' + CHAPTER_IMGS[ch.n - 1] + '" alt="" aria-hidden="true">' +
       '<span class="ch-badge num">' + ch.n + '</span></span>' +
       '<span class="ch-body"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
       '<span class="ch-meta">共 ' + CHAPTER_QUESTIONS[ch.n - 1].length + ' 題</span></span></button>';
@@ -2469,8 +2457,10 @@ function buildPath(){
         cls += ok2 ? " done" : " miss"; label = ok2 ? "✓" : "✕";
       } else if (i === state.qIndex) cls += " now";
     }
+    /* Neutral topic label where the subtopic would name the answer. */
+    var nodeTopic = activityFor(state.chapter, i).topicLabel || QUESTIONS[i].topic;
     html += '<span class="' + cls + '"><span class="n num">' + label + '</span>' +
-      '<span class="t">' + esc(QUESTIONS[i].topic) + "</span></span>";
+      '<span class="t">' + esc(nodeTopic) + "</span></span>";
   }
   $("path").innerHTML = html;
 }
@@ -2641,31 +2631,35 @@ $("fontDown").addEventListener("click", function(){ setQFont(-0.15); });
    full so single-file export can inline it. Tray images must match the
    diet texture/teaching point of their question (audited 2026-12-12):
    tray-soft = porridge/steamed egg/tofu/yogurt/pudding/supplement only;
-   plate-cancer-prevention = vegetables/whole grains/legumes/fruit;
-   plate-vitamin-k = deep green leafy vegetables;
    tray-small-meal = one small portion, no soup/drink/fried food.
    The older tray-0..3 images (fried cutlet, toast/ham/sausage,
    instant noodles/soda) contradicted their subtitles and are no
    longer used by any activity. */
-var SOFT_TRAY_IMG = "assets/img-0e5adf6152.b64?v=20261214fast1";
-var CANCER_PLATE_IMG = "assets/img-87cbd416fc.b64?v=20261214fast1";
-var VITK_PLATE_IMG = "assets/img-2a3efd0deb.b64?v=20261214fast1";
-var SMALL_MEAL_IMG = "assets/img-69f50e849e.b64?v=20261214fast1";
+var SOFT_TRAY_IMG = "assets/img-b047112b60.b64?v=20261214img1";
+var SMALL_MEAL_IMG = "assets/img-78551e4190.b64?v=20261214img1";
 /* 情境影片專屬場景（2026-12-13 重畫）：每支影片的畫面直接演題目的
    病人與處置情境，寬幅 16:9、人物完整入鏡，不再用人物立繪特寫。 */
-var VIDEO_ORAL_IMG = "assets/img-c694542a9c.b64?v=20261214fast1";
-var VIDEO_HYPO_IMG = "assets/img-511fe11f7f.b64?v=20261214fast1";
-var VIDEO_DIALYSIS_IMG = "assets/img-ce66860cf2.b64?v=20261214fast1";
-var VIDEO_COPD_IMG = "assets/img-74e12ebf93.b64?v=20261214fast1";
+var VIDEO_ORAL_IMG = "assets/img-90c9a1d607.b64?v=20261214img1";
+var VIDEO_HYPO_IMG = "assets/img-6daf952a54.b64?v=20261214img1";
+var VIDEO_DIALYSIS_IMG = "assets/img-6da0a9c4d2.b64?v=20261214img1";
+var VIDEO_COPD_IMG = "assets/img-6501717f88.b64?v=20261214img1";
 var OUTCOME_IMGS = [
-  "assets/img-d6192a8e50.b64?v=20261214fast1",
-  "assets/img-a362065a2f.b64?v=20261214fast1",
-  "assets/img-953c422f49.b64?v=20261214fast1",
-  "assets/img-b2cac4ea66.b64?v=20261214fast1"
+  "assets/img-b61231ddcd.b64?v=20261214img1",
+  "assets/img-f7b44fe3d5.b64?v=20261214img1",
+  "assets/img-e66eadca70.b64?v=20261214img1",
+  "assets/img-a150148099.b64?v=20261214img1"
 ];
-function imgAct(title, hint, img, alt, caption, hotspots, reveal){
-  return { type:"image", label:"圖片作答", title:title, hint:hint, img:img, alt:alt,
-    caption:caption, hotspots:hotspots, reveal:reveal };
+function imgOptAct(images, alts, reveal, topicLabel){
+  /* 圖片選項 (2026-12-14 redesign): the four options THEMSELVES are
+     image answer cards in a 2x2 grid — tap the image to answer. There
+     is NO auxiliary hint image, hotspot or explanatory caption before
+     answering (the old design leaked the answer). Each image depicts
+     only its own option, in the same style, size and composition as
+     the other three, with no checkmark/highlight cue favouring the
+     correct option. Stem, option text and answer are unchanged. */
+  return { type:"image-options", label:"圖片選項", title:"點圖片作答",
+    hint:"四張圖片分別是 A、B、C、D 四個選項，點圖片（或選項文字）作答。",
+    images:images, alts:alts, reveal:reveal, topicLabel:topicLabel || "" };
 }
 function diagramAct(title, hint, caption, cards, reveal){
   /* Concept-card diagram: used where a stock scene photo would not
@@ -2817,14 +2811,13 @@ var ACTIVITY_RULES = [
                ["鉀","毫克",700,"腹膜透析經透析液流失鉀，是否限鉀依血鉀個別調整，此處僅供參考","info"] ] },
     "腹膜透析病人鉀流失較多，未必人人需要限制鉀，應依血鉀個別調整；磷與鈉則通常需留意。") },
   /* 第8章 腫瘤與癌症 */
-  { ch:8, match:/^癌症預防建議$/, act:imgAct("癌症預防飲食型態",
-    "點圖片上的紅色熱點，查看餐盤各部分與癌症預防建議的關係；份量與上限仍須依建議內容判讀。",
-    CANCER_PLATE_IMG, "以蔬菜、全穀、豆腐豆類與水果為主的餐盤",
-    "預防癌症的飲食型態以植物性食物為主，並配合健康體位、規律活動、限制加工肉與酒精。",
-    [ {x:26,y:44,t:"多樣蔬菜",d:"加強植物性來源，每日攝取多樣蔬菜。"},
-      {x:68,y:38,t:"豆腐與豆類",d:"植物性蛋白來源，取代部分紅肉與加工肉。"},
-      {x:60,y:76,t:"全穀類",d:"糙米、全麥等全穀類提供膳食纖維。"},
-      {x:84,y:20,t:"水果",d:"適量水果，種類多樣。"} ],
+  { ch:8, match:/^癌症預防建議$/, act:imgOptAct(
+    [ "assets/img-56e9147569.b64?v=20261214img1", "assets/img-5fd64a407a.b64?v=20261214img1",
+      "assets/img-17fc4bdbc3.b64?v=20261214img1", "assets/img-356fafe809.b64?v=20261214img1" ],
+    [ "餐桌上有蔬菜、豆腐、全穀與水果等植物性食物",
+      "一位成人在公園步道上慢跑",
+      "一位成人站在家中的體重計上量體重",
+      "一男一女坐在餐廳桌邊，桌上有葡萄酒杯與酒瓶" ],
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
@@ -2903,23 +2896,24 @@ var ACTIVITY_RULES = [
       {t:"鈣與維生素 D",d:"攝取足夠鈣質，必要時補充維生素 D 達建議量。"},
       {t:"高鈉飲食",d:"避免高鈉飲食，減少尿鈣流失。"} ],
     "預防骨質疏鬆靠負重運動、足夠鈣與維生素 D；游泳是非負重運動，對骨密度幫助有限。") },
-  { ch:12, match:/^骨質疏鬆檢查$/, act:imgAct("骨密度測量現場",
-    "點圖片上的紅色熱點，查看這項檢查如何測量骨密度。",
-    SCENE_IMGS[1], "病人躺在雙能量 X 光吸收儀掃描床上",
-    "雙能量 X 光吸收儀（DXA/DEXA）以兩種能量 X 光測量骨礦物質密度。",
-    [ {x:42,y:28,t:"掃描臂",d:"發射兩種能量的 X 光，掃描腰椎或髖部。"},
-      {x:46,y:56,t:"掃描床",d:"病人平躺不動，測量骨礦物質密度。"},
-      {x:16,y:44,t:"判讀電腦",d:"輸出骨密度與 T 值，評估骨質疏鬆程度。"} ],
+  { ch:12, match:/^骨質疏鬆檢查$/, act:imgOptAct(
+    [ "assets/img-3099b52fa7.b64?v=20261214img1", "assets/img-c319e988df.b64?v=20261214img1",
+      "assets/img-5a2ac154ed.b64?v=20261214img1", "assets/img-206744ea4e.b64?v=20261214img1" ],
+    [ "病人躺在檢查床上，床邊是長筒隧道型的掃描儀",
+      "病人躺在檢查床上，床邊是短寬圓環型的掃描儀",
+      "病人坐在一個密閉的蛋形艙體裡，透過圓窗看得見",
+      "病人平躺在平坦的掃描床上，床上方有一支掃描臂" ],
     "雙能量 X 光吸收儀（DEXA）測量骨密度是評估骨質疏鬆症的標準檢查。") },
   /* 第14章 藥物交互作用 */
-  { ch:14, match:/^warfarin與維生素K$/, act:imgAct("維生素 K 食物餐盤",
-    "點圖片上的紅色熱點，查看餐盤中維生素 K 的主要來源。",
-    VITK_PLATE_IMG, "以菠菜、羽衣甘藍、花椰菜與芥藍等深綠色蔬菜為主的餐盤",
-    "深綠色蔬菜是維生素 K 的主要來源；使用 warfarin 時攝取量應保持穩定一致。",
-    [ {x:25,y:44,t:"菠菜",d:"深綠色葉菜，維生素 K 含量高。"},
-      {x:64,y:28,t:"羽衣甘藍與花椰菜",d:"同屬維生素 K 含量高的深綠色蔬菜。"},
-      {x:72,y:62,t:"芥藍",d:"攝取量大幅波動會影響 warfarin 的抗凝血作用，需監測 INR。"} ],
-    "維生素 K 會拮抗 warfarin 的抗凝血作用；深綠色蔬菜攝取應保持穩定一致，並監測 INR。") }
+  { ch:14, match:/^warfarin與維生素K$/, act:imgOptAct(
+    [ "assets/img-2cb2355e37.b64?v=20261214img1", "assets/img-006880b7f9.b64?v=20261214img1",
+      "assets/img-078a50fced.b64?v=20261214img1", "assets/img-e55d795d27.b64?v=20261214img1" ],
+    [ "一盤胡蘿蔔、南瓜與地瓜",
+      "一盤鮭魚與水煮蛋，旁邊有一杯牛奶",
+      "一盤杏仁、葵花子與酪梨切片",
+      "一盤菠菜、花椰菜與羽衣甘藍" ],
+    "維生素 K 會拮抗 warfarin 的抗凝血作用；深綠色蔬菜攝取應保持穩定一致，並監測 INR。",
+    "warfarin與營養素") }
 ];
 function activityFor(ch, qi){
   var q = CHAPTER_QUESTIONS[ch - 1][qi];
@@ -2957,6 +2951,17 @@ function renderActivity(){
   $("activityReveal").className = "act-reveal";
   $("activityReveal").textContent = "";
   if (act.type === "dialogue") { panel.className = "activity"; return; }
+  if (act.type === "image-options") {
+    /* No auxiliary panel before answering: the options below ARE the
+       images. The panel only appears after answering, for the review. */
+    panel.className = "activity";
+    $("activityType").textContent = act.label;
+    $("activityType").className = "activity-type image";
+    $("activityTitle").textContent = act.title;
+    $("activityHint").textContent = act.hint;
+    $("activityBody").innerHTML = "";
+    return;
+  }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
   var typeEl = $("activityType");
   typeEl.textContent = act.label;
@@ -2971,50 +2976,35 @@ function renderActivity(){
 function showActivityReveal(){
   var act = state.activity;
   if (!act || act.type === "dialogue" || !act.reveal) return;
+  if (act.type === "image-options") {
+    /* Review text appears only AFTER answering/reveal, never before. */
+    $("activityPanel").className = "activity show";
+    $("activityType").textContent = "活動回顧";
+    $("activityTitle").textContent = "";
+    $("activityHint").textContent = "";
+    $("activityBody").innerHTML = "";
+  }
   var el = $("activityReveal");
   el.textContent = "活動回顧：" + act.reveal;
   el.className = "act-reveal show";
 }
 function renderImageActivity(act, body){
-  if (act.diagram) {
-    var dhtml = '<div class="diagram-grid">';
-    act.cards.forEach(function(c, i){
-      dhtml += '<button class="diagram-card" type="button" aria-expanded="false" data-card="' + i + '">' +
-        esc(c.t) + "<small>" + esc(c.d) + "</small></button>";
-    });
-    dhtml += '</div><p class="act-caption">' + esc(act.caption) + "</p>";
-    body.innerHTML = dhtml;
-    body.querySelectorAll("[data-card]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        btn.setAttribute("aria-expanded",
-          btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
-      });
-    });
-    return;
-  }
-  var html = '<div class="act-img-wrap" id="actImgWrap">' +
-    '<img class="act-img" data-src="' + act.img + '" alt="' + esc(act.alt) + '">';
-  act.hotspots.forEach(function(h, i){
-    html += '<button class="hotspot" type="button" data-hot="' + i + '" style="left:' +
-      h.x + '%;top:' + h.y + '%" aria-label="' + esc(h.t) + '">' + (i + 1) + "</button>";
+  /* 圖表判讀 concept cards only. The former auxiliary-image mode
+     (hint image + hotspots + caption) was removed 2026-12-14: it
+     leaked the answer. Those questions are now 圖片選項 — the four
+     options themselves are image cards (see imgOptAct). */
+  var dhtml = '<div class="diagram-grid">';
+  act.cards.forEach(function(c, i){
+    dhtml += '<button class="diagram-card" type="button" aria-expanded="false" data-card="' + i + '">' +
+      esc(c.t) + "<small>" + esc(c.d) + "</small></button>";
   });
-  html += '</div><p class="act-caption">' + esc(act.caption) + "</p>" +
-    '<div class="act-info" id="actInfo"></div>' +
-    '<div class="act-tools"><button class="act-btn" type="button" id="actZoomBtn">放大圖片</button></div>';
-  body.innerHTML = html;
-  body.querySelectorAll("[data-hot]").forEach(function(btn){
+  dhtml += '</div><p class="act-caption">' + esc(act.caption) + "</p>";
+  body.innerHTML = dhtml;
+  body.querySelectorAll("[data-card]").forEach(function(btn){
     btn.addEventListener("click", function(){
-      var h = act.hotspots[parseInt(btn.getAttribute("data-hot"), 10)];
-      btn.classList.add("seen");
-      var info = $("actInfo");
-      info.innerHTML = "<b>" + esc(h.t) + "</b>：" + esc(h.d);
-      info.className = "act-info show";
+      btn.setAttribute("aria-expanded",
+        btn.getAttribute("aria-expanded") === "true" ? "false" : "true");
     });
-  });
-  $("actZoomBtn").addEventListener("click", function(){
-    var wrap = $("actImgWrap");
-    var zoomed = wrap.classList.toggle("zoomed");
-    this.textContent = zoomed ? "縮小圖片" : "放大圖片";
   });
 }
 function renderVideoActivity(act, body){
@@ -3026,8 +3016,8 @@ function renderVideoActivity(act, body){
   act.scenes.forEach(function(){ dots += "<span></span>"; });
   body.innerHTML =
     '<div class="video-stage" id="videoStage">' +
-    '<img id="videoImgA" class="on" data-src="' + act.scenes[0][0] + '" alt="' + esc(act.scenes[0][5] || "情境影片畫面") + '">' +
-    '<img id="videoImgB" data-src="' + act.scenes[0][0] + '" alt="" aria-hidden="true">' +
+    '<img id="videoImgA" class="on" src="' + act.scenes[0][0] + '" alt="' + esc(act.scenes[0][5] || "情境影片畫面") + '">' +
+    '<img id="videoImgB" src="' + act.scenes[0][0] + '" alt="" aria-hidden="true">' +
     '<div class="video-fx" id="videoFx" aria-hidden="true"></div>' +
     "</div>" +
     '<div class="video-meta"><span class="video-badge" id="videoBadge">情境影片</span>' +
@@ -3556,6 +3546,10 @@ function renderQuestion(){
   $("dialogue").classList.remove("talking");
   var q = QUESTIONS[state.qIndex];
   var chapter = CHAPTERS[state.chapter - 1];
+  var act = activityFor(state.chapter, state.qIndex);
+  /* Neutral display topic where the real subtopic would name the
+     answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
+  var displayTopic = act.topicLabel || q.topic;
   var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + state.qIndex) % STAFF.length];
   var cls = isClassroom();
   $("vnBox").classList.toggle("practice", !cls);
@@ -3569,7 +3563,7 @@ function renderQuestion(){
   $("hudScore").textContent = state.score;
   $("hudCombo").style.display = state.combo >= 2 ? "" : "none";
   $("comboVal").textContent = state.combo;
-  $("alertTopic").textContent = q.topic;
+  $("alertTopic").textContent = displayTopic;
   $("alertText").textContent = cls
     ? (phase === "open" ? "教師已開放這一題，請在時間內作答！"
       : phase === "revealed" ? "教師已公布答案，看看解析與全班作答分布！"
@@ -3582,7 +3576,7 @@ function renderQuestion(){
         ? "第 " + state.chapter + " 章最後一題，醫療團隊全員為你加油！"
         : "醫療團隊正在查房，請協助完成評估！";
   var bgScene = chapterScene(chapter, state.qIndex);
-  $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + q.topic;
+  $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + displayTopic;
   var ward = $("wardImg");
   ward.src = bgScene.src;
   ward.alt = bgScene.alt;
@@ -3622,9 +3616,9 @@ function renderQuestion(){
   if (talk) {
     var me = state.name || "見習營養師";
     var npcLines = [
-      me + "，這位病人的「" + q.topic + "」交給你判斷，先想想營養治療的重點！",
-      me + "，查房到這裡了。「" + q.topic + "」這個情境，你會怎麼處置？",
-      me + "，實習營養師的功課來了：「" + q.topic + "」，仔細看題目再作答！"
+      me + "，這位病人的「" + displayTopic + "」交給你判斷，先想想營養治療的重點！",
+      me + "，查房到這裡了。「" + displayTopic + "」這個情境，你會怎麼處置？",
+      me + "，實習營養師的功課來了：「" + displayTopic + "」，仔細看題目再作答！"
     ];
     var meLines = [
       "交給我！我先確認病人的狀況與營養需求，再選最合適的答案。",
@@ -3638,23 +3632,27 @@ function renderQuestion(){
     ];
     dlgStep = 0;
   }
-  $("qSrc").textContent = q.src + "｜第 " + state.chapter + " 章 " + chapter.short + "・" + q.topic;
+  $("qSrc").textContent = q.src + "｜第 " + state.chapter + " 章 " + chapter.short + "・" + displayTopic;
   $("speakLine").textContent = ((q.line || "見習營養師，仔細想想再作答喔！")
       .split("投票").join(cls ? "投票" : "作答")) +
     (cls && phase !== "open" ? "" : "（答得越快，速度獎勵越高）");
   $("feedback").className = "feedback";
   $("classBanner").className = "class-banner";
-  var act = activityFor(state.chapter, state.qIndex);
   state.answerSliderMode = !!(act && act.answerSlider);
+  var imgOpts = act.type === "image-options" ? act : null;
   $("voteAsk").textContent = revealed
     ? "全班作答分布（教師已公布）："
     : state.answerSliderMode
       ? (cls ? "拉動拉條選擇你的答案，再按「送出答案」（公布前看不到全班百分比）："
              : "拉動拉條選擇你的答案，再按「送出答案」：")
-      : cls ? "請點選你的答案（公布前看不到全班百分比）："
-            : "請點選你的答案：";
+      : imgOpts
+        ? (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
+               : "請點圖片選項作答：")
+        : cls ? "請點選你的答案（公布前看不到全班百分比）："
+              : "請點選你的答案：";
   /* Percentages stay hidden in class until the teacher reveals. */
-  $("opts").className = "opts" + (cls && !revealed ? " hide-votes" : "");
+  $("opts").className = "opts" + (imgOpts ? " visual" : "") +
+    (cls && !revealed ? " hide-votes" : "");
   $("opts").dataset.qkey = state.chapter + "-" + state.qIndex;
   if (state.answerSliderMode) {
     /* The four options are the slider stops; no separate option list below. */
@@ -3667,13 +3665,29 @@ function renderQuestion(){
     $("ansSlider").innerHTML = "";
     var optsHtml = "";
     q.opts.forEach(function(text, i){
-      optsHtml += '<button class="opt" type="button" data-i="' + i + '">' +
-        '<span class="opt-fill"></span>' +
-        '<span class="letter">' + LETTERS[i] + "</span>" +
-        '<span class="opt-text">' + esc(text) + "</span>" +
-        '<span class="opt-mark" aria-hidden="true"></span>' +
-        '<span class="vote-badge"><span class="vote-pct num">0.0%</span>' +
-        '<span class="vote-count">(0票)</span></span></button>';
+      if (imgOpts) {
+        /* The option itself is an image card: image + letter + the
+           authentic option text. Tapping anywhere on the card answers.
+           Images load lazily, only when this question is shown. */
+        optsHtml += '<button class="opt visual" type="button" data-i="' + i + '">' +
+          '<span class="opt-fill"></span>' +
+          '<span class="letter">' + LETTERS[i] + "</span>" +
+          '<span class="img-wrap"><img class="opt-img" src="' + imgOpts.images[i] +
+          '" alt="' + esc(imgOpts.alts[i]) + '" loading="lazy" decoding="async" ' +
+          'width="560" height="560"></span>' +
+          '<span class="opt-text">' + esc(text) + "</span>" +
+          '<span class="opt-mark" aria-hidden="true"></span>' +
+          '<span class="vote-badge"><span class="vote-pct num">0.0%</span>' +
+          '<span class="vote-count">(0票)</span></span></button>';
+      } else {
+        optsHtml += '<button class="opt" type="button" data-i="' + i + '">' +
+          '<span class="opt-fill"></span>' +
+          '<span class="letter">' + LETTERS[i] + "</span>" +
+          '<span class="opt-text">' + esc(text) + "</span>" +
+          '<span class="opt-mark" aria-hidden="true"></span>' +
+          '<span class="vote-badge"><span class="vote-pct num">0.0%</span>' +
+          '<span class="vote-count">(0票)</span></span></button>';
+      }
     });
     $("opts").innerHTML = optsHtml;
     document.querySelectorAll(".opt").forEach(function(btn){
@@ -3764,11 +3778,11 @@ function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
   var out = flat
-    ? { img:"assets/img-953c422f49.b64?v=20261214fast1", title:q.flat.title, line:q.flat.line }
+    ? { img:"assets/img-e66eadca70.b64?v=20261214img1", title:q.flat.title, line:q.flat.line }
     : isCorrect
-      ? { img:"assets/img-d6192a8e50.b64?v=20261214fast1", title:"灌食順利，病人安穩休息",
+      ? { img:"assets/img-b61231ddcd.b64?v=20261214img1", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
-      : { img:"assets/img-a362065a2f.b64?v=20261214fast1", title:"病人腹脹不適了！",
+      : { img:"assets/img-f7b44fe3d5.b64?v=20261214img1", title:"病人腹脹不適了！",
           line:"這個判斷可能讓灌食出狀況，病人腹脹冒冷汗，醫療團隊先暫停灌食、重新確認處置。" };
   var overlay = $("feedOverlay"), scene = $("scene");
   scene.classList.add("feeding");
@@ -3999,7 +4013,8 @@ function showClassReveal(){
     else if (i === choice) { btn.classList.add("wrong"); btn.querySelector(".opt-mark").textContent = "✕"; }
     else btn.classList.add("dim");
   });
-  $("opts").className = "opts";
+  $("opts").className = "opts" +
+    (activityFor(state.chapter, qi).type === "image-options" ? " visual" : "");
   $("voteAsk").textContent = "全班作答分布（教師已公布）：";
   setClassBanner("");
   buildPath();
@@ -4222,7 +4237,7 @@ function renderResultLb(){
   rows.slice(0, 10).forEach(function(p, i){
     html += '<div class="lb-row' + (i < 3 ? " top" + (i + 1) : "") + (p.id === state.playerId ? " me" : "") + '">' +
       '<span class="lb-rank num">' + (i + 1) + "</span>" +
-      '<img class="lb-avatar" data-src="' + internImg(p.hero) + '" alt="">' +
+      '<img class="lb-avatar" src="' + internImg(p.hero) + '" alt="">' +
       '<span class="lb-name">' + esc(p.name) + " <small>答對 " + p.correct + " 題" + (p.finished ? "" : " · 挑戰中") + "</small></span>" +
       '<span class="lb-score num">' + p.score + " 分</span></div>";
   });
@@ -4557,7 +4572,7 @@ function renderStudentPreview(control){
       '<span class="pm-meta"><span>第 ' + chapterNo + ' 章 ' + esc(chapter.short) + ' · ' + esc(q.topic) + '</span>' +
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
-      '<div class="pm-scene"><img data-src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
+      '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
       '<p class="pm-staff">' + esc(staff.role) + ' ' + esc(staff.name) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
@@ -4574,6 +4589,8 @@ function renderStudentPreview(control){
       ? '全班作答分布（教師已公布）：'
       : act.answerSlider
         ? '拉動拉條選擇你的答案，再按「送出答案」（公布前看不到全班百分比）：'
+        : act.type === "image-options"
+        ? '請點圖片選項作答（四張圖片分別是 A–D 選項，公布前看不到全班百分比）：'
         : '請點選你的答案（公布前看不到全班百分比）：') + '</p>' +
       (act.answerSlider
         ? '<input class="pm-ans-range" type="range" min="0" max="3" step="any" value="1.5" disabled aria-hidden="true">' +
