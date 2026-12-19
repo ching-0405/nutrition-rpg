@@ -986,18 +986,79 @@
   function decode(t,type){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([arr],{type:type}));}
+  var partCache={};
+  function fetchPart(u){
+    if(!partCache[u])partCache[u]=fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+      .then(function(t){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
+        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});
+    return partCache[u];
+  }
+  function videoParts(url){
+    var pm=url.match(/\.mp4\.b64\?parts=(\d+)/); if(!pm)return null;
+    var base=url.split('?')[0].replace(/\.b64$/,''),v=(url.match(/v=([^&]+)/)||[])[1]||'';
+    var urls=[]; for(var i=0;i<+pm[1];i++)urls.push(base+'.part'+i+'.b64'+(v?'?v='+v:''));
+    return urls;
+  }
+  function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3');};
   function blobUrl(url){
     if(!cache[url]){
-      var pm=url.match(/\.mp4\.b64\?parts=(\d+)/);
-      if(pm){var base=url.split('?')[0].replace(/\.b64$/,''),n=+pm[1],ps=[];
-        for(var i=0;i<n;i++)(function(i){ps[i]=fetch(base+'.part'+i+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})(i);
-        cache[url]=Promise.all(ps).then(function(ts){return decode(ts.join(''),'video/mp4');});
+      var us=videoParts(url);
+      if(us){cache[url]=Promise.all(us.map(fetchPart)).then(function(arrs){
+        return URL.createObjectURL(new Blob(arrs,{type:'video/mp4'}));});
       }else{
         cache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
           .then(function(t){return decode(t,mime(url));});
       }
     }
     return cache[url];
+  }
+  function tryPlay(el){
+    el.muted=false;
+    var p=el.play();
+    var btn=document.getElementById('videoUnmuteBtn');
+    if(p&&p.catch)p.catch(function(){
+      el.muted=true; var p2=el.play(); if(p2&&p2.catch)p2.catch(function(){});
+      if(btn)btn.hidden=false;
+    }); else if(btn)btn.hidden=true;
+  }
+  document.addEventListener('click',function(e){
+    if(e.target&&e.target.id==='videoUnmuteBtn'){
+      var el=document.getElementById('videoPlayer');
+      if(el){el.muted=false;var p=el.play();if(p&&p.catch)p.catch(function(){});}
+      e.target.hidden=true; return;
+    }
+    if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#waitVideoBtn'))
+      window.__prefetchChapterVideo();
+  },true);
+  function streamVideo(el,url){
+    var us=videoParts(url); if(!us)return false;
+    var MS=window.ManagedMediaSource||window.MediaSource;
+    var type='video/mp4; codecs="avc1.640028,mp4a.40.2"';
+    if(!MS||!MS.isTypeSupported||!MS.isTypeSupported(type))return false;
+    try{
+      var ms=new MS(); el.disableRemotePlayback=true;
+      vdesc.set.call(el,URL.createObjectURL(ms));
+      ms.addEventListener('sourceopen',function(){
+        var sb; try{sb=ms.addSourceBuffer(type);}catch(e){fallback();return;}
+        var idx=0,started=false;
+        function fallback(){ if(el.dataset.pendingVideo===url)
+          blobUrl(url).then(function(b){if(el.dataset.pendingVideo===url){vdesc.set.call(el,b);tryPlay(el);}}); }
+        function next(){
+          if(el.dataset.pendingVideo!==url)return;
+          if(idx>=us.length){try{if(ms.readyState==='open')ms.endOfStream();}catch(e){} return;}
+          fetchPart(us[idx]).then(function(arr){
+            if(el.dataset.pendingVideo!==url)return;
+            var done=function(){sb.removeEventListener('updateend',done);
+              if(!started){started=true;tryPlay(el);} idx++; next();};
+            sb.addEventListener('updateend',done);
+            try{sb.appendBuffer(arr);}catch(e){sb.removeEventListener('updateend',done);fallback();}
+          }).catch(fallback);
+        }
+        next();
+      },{once:true});
+      return true;
+    }catch(e){return false;}
   }
   function load(img){
     var u=img.getAttribute('data-src');
@@ -1046,10 +1107,10 @@
     get:function(){return vdesc.get.call(this);},
     set:function(v){
       if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;self.dataset.pendingVideo=v;
-        blobUrl(v).then(function(b){
+        if(!streamVideo(self,v))blobUrl(v).then(function(b){
           var ov=document.getElementById('videoOverlay');
           if(self.dataset.pendingVideo===v&&(!ov||ov.classList.contains('show'))){
-            vdesc.set.call(self,b); var p=self.play(); if(p&&p.catch)p.catch(function(){});
+            vdesc.set.call(self,b); tryPlay(self);
           }}).catch(function(){});
       }else{this.dataset.pendingVideo='';vdesc.set.call(this,v);}
     },configurable:true,enumerable:true});
@@ -1485,7 +1546,7 @@
       </div>
       <button class="video-close" id="videoCloseBtn" type="button" aria-label="關閉影片">✕</button>
     </div>
-    <video class="video-player" id="videoPlayer" controls playsinline preload="none"></video>
+    <div style="position:relative"><video class="video-player" id="videoPlayer" controls playsinline preload="metadata"></video><button id="videoUnmuteBtn" type="button" hidden style="position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:3;border:2px solid #f6c453;background:rgba(13,24,48,.92);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:10px 20px;cursor:pointer">🔊 點我開啟聲音</button></div>
     <p class="video-modal-desc" id="videoModalDesc"></p>
     <div class="video-playlist" id="videoPlaylist"></div>
   </div>
@@ -1649,7 +1710,7 @@ var VIDEO_ASSETS = {
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
       duration: "約 30 秒",
-      src: "assets/aspiration-pneumonia.mp4.b64?parts=5&v=20261219vid2",
+      src: "assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3",
       poster: "assets/aspiration-poster.jpg.b64?v=20261219vid2" }
   ]
 };
