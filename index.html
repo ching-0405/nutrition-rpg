@@ -1035,7 +1035,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219hq1');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1739,9 +1739,9 @@ var VIDEO_ASSETS = {
   6: [
     { title: "胰島素分泌介紹",
       desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
-      duration: "約 30 秒",
-      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219hq1",
-      poster: "assets/insulin-poster.jpg.b64?v=20261219hq1" }
+      duration: "約 24 秒",
+      src: "assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4",
+      poster: "assets/insulin-poster-v4.jpg.b64?v=20261219anim4" }
   ],
   10: [
     { title: "吸入性肺炎介紹",
