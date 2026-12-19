@@ -1028,7 +1028,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=14&v=20261219ins1');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1732,6 +1732,13 @@ var CHAPTERS = [
    影片檔放在 assets/ 以外部檔案載入（點開才下載），不內嵌，
    維持首屏快速載入。 */
 var VIDEO_ASSETS = {
+  6: [
+    { title: "胰島素分泌介紹",
+      desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
+      duration: "約 30 秒",
+      src: "assets/insulin-secretion.mp4.b64?parts=14&v=20261219ins1",
+      poster: "assets/insulin-poster.jpg.b64?v=20261219ins1" }
+  ],
   10: [
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
@@ -3143,7 +3150,7 @@ var ACTIVITY_RULES = [
       {t:"好發族群",d:"Android 型較常見於男性與停經後女性；Gynoid 型較常見於停經前女性。"} ],
     "Android 型在腹部、與胰島素阻抗相關，常見於男性及停經後女性；Gynoid 型在臀腿。") },
   { ch:3, match:/^限制熱量均衡飲食$/, act:simAct("減重餐盤組裝",
-    "點選食物組裝一餐，觀察熱量是否受控、蛋白質是否足夠。",
+    "點選食物組裝一餐，想一想這樣的組合是否合適。",
     "plate", { foods:[
       ["糙米飯 1 碗",280,6],["雞胸肉 100g",165,31],["清蒸魚 100g",130,22],
       ["燙青菜 1 盤",45,3],["豆腐半盒",90,8],["水煮蛋 1 顆",78,6],
@@ -3153,7 +3160,7 @@ var ACTIVITY_RULES = [
     "限制熱量均衡飲食要在控制總熱量的同時保留足夠蛋白質與纖維，並配合活動量與飲食型態教育；代糖並無確切證據能強化減重效果。") },
   /* 第4章 心血管 */
   { ch:4, match:/^高血壓飲食衛教$/, act:simAct("低鈉外食餐盤組裝",
-    "點選外食食物組裝一餐，觀察鈉含量如何快速累積，想想衛教時該優先教什麼。",
+    "點選外食食物組裝一餐，想一想衛教時該優先教什麼。",
     "plate", { foods:[
       ["白飯 1 碗",5,2],["清蒸魚",180,320],["燙青菜（少鹽）",90,380],
       ["滷肉飯",950,180],["味噌湯 1 碗",820,120],["泡菜小菜",680,90],
@@ -3201,7 +3208,7 @@ var ACTIVITY_RULES = [
       [SCENE_IMGS[8], "營養師", "周子衡", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
   { ch:7, match:/^慢性腎臟病副甲狀腺亢進$/, act:simAct("腎臟病餐盤：鈣與磷",
-    "點選食物，特別留意乳製品同時帶來的鈣與磷，觀察磷如何累積。",
+    "點選食物組裝一餐，想一想哪些食物需要特別留意。",
     "plate", { foods:[
       ["白飯 1 碗",40,5,90],["雞胸肉 100g",210,74,330],["燙高麗菜",35,60,170],
       ["香蕉 1 根",22,1,420],["牛奶 240ml",230,105,370],["堅果 1 把",160,2,210],
@@ -3211,7 +3218,7 @@ var ACTIVITY_RULES = [
                ["鉀","毫克",700,"鉀是否限制依血鉀與病程個別調整，此處僅供參考","info"] ] },
     "乳類與乳製品同時含較高磷，多攝取補鈣反而加重高血磷與副甲狀腺亢進；補鈣應選擇不增加磷負擔的方式。") },
   { ch:7, match:/^腹膜透析飲食$/, act:simAct("腹膜透析餐盤組裝",
-    "點選食物組裝一餐，觀察磷、鈉與鉀的累積，想想哪些限制適用於所有腹膜透析病人。",
+    "點選食物組裝一餐，想一想哪些限制適用於所有腹膜透析病人。",
     "plate", { foods:[
       ["白飯 1 碗",40,5,90],["雞胸肉 100g",210,74,330],["燙高麗菜",35,60,170],
       ["香蕉 1 根",22,1,420],["牛奶 240ml",230,105,370],["堅果 1 把",160,2,210],
@@ -3289,7 +3296,7 @@ var ACTIVITY_RULES = [
     "MMA 是評估維生素 B12 營養狀態的功能性指標。") },
   /* 第12章 內分泌與新陳代謝 */
   { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("痛風誘因餐盤",
-    "點選食物，觀察動物性高普林、酒精與含糖飲料三種誘因如何累積；香菇、豆腐等植物性食物不計入動物性高普林儀表。",
+    "點選食物組裝一餐，想一想哪些是常見誘因。",
     "plate", { foods:[
       ["白飯 1 碗",0,0,0],["豆腐半盒",0,0,0],["香菇 1 盤",0,0,0],
       ["啤酒 1 罐",15,14,0],["含糖飲料 500ml",0,0,1],["內臟類 100g",320,0,0],
@@ -3346,7 +3353,19 @@ function activityFor(ch, qi){
   if (qi < 10) {
     for (var i = 0; i < ACTIVITY_RULES.length; i++) {
       var r = ACTIVITY_RULES[i];
-      if (r.ch === ch && r.match.test(q.topic)) return r.act;
+      if (r.ch === ch && r.match.test(q.topic)) {
+        /* Answer-leak audit 2026-12-19: diagram concept cards and
+           calculator-style sims (Hb range, carb units, refeeding
+           kcal, burn pathway) displayed answer-determining values
+           before answering, so they revert to dialogue; the teaching
+           points remain in the post-answer explanation. Plate
+           assembly stays as neutral exploration (no values/targets
+           shown, see renderSimActivity). Image-options and scenario
+           videos present only the case/options and are kept. */
+        if (r.act.type === "image") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate") break;
+        return r.act;
+      }
     }
   }
   return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"",
@@ -3359,7 +3378,19 @@ function activityFor(ch, qi){
   if (qi < 10) {
     for (var i = 0; i < ACTIVITY_RULES.length; i++) {
       var r = ACTIVITY_RULES[i];
-      if (r.ch === ch && r.match.test(q.topic)) return r.act;
+      if (r.ch === ch && r.match.test(q.topic)) {
+        /* Answer-leak audit 2026-12-19: diagram concept cards and
+           calculator-style sims (Hb range, carb units, refeeding
+           kcal, burn pathway) displayed answer-determining values
+           before answering, so they revert to dialogue; the teaching
+           points remain in the post-answer explanation. Plate
+           assembly stays as neutral exploration (no values/targets
+           shown, see renderSimActivity). Image-options and scenario
+           videos present only the case/options and are kept. */
+        if (r.act.type === "image") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate") break;
+        return r.act;
+      }
     }
   }
   return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"",
@@ -3677,45 +3708,26 @@ function bindSlider(id, fn){
 }
 function renderSimActivity(act, body){
   if (act.kind === "plate") {
+    /* Neutral exploration only: food names, no nutrient values,
+       no meter targets/notes before answering (leak audit). */
     var html = '<div class="food-grid">';
     act.foods.forEach(function(f, i){
-      var sub = act.meters.map(function(m, mi){ return m[0] + " " + f[mi + 1]; }).join(" · ");
       html += '<button class="food-chip" type="button" aria-pressed="false" data-food="' + i + '">' +
-        esc(f[0]) + "<small>" + esc(sub) + "</small></button>";
+        esc(f[0]) + "</button>";
     });
-    html += "</div>";
-    act.meters.forEach(function(m, mi){
-      var targetLabel = m[4] === "min" ? "至少 " + m[2]
-        : m[4] === "info" ? "參考 " + m[2] : "上限 " + m[2];
-      html += '<div class="meter-row"><div class="meter-head"><span>' + esc(m[0]) +
-        '</span><span class="val"><span class="num" id="meterVal' + mi + '">0</span> / ' +
-        targetLabel + " " + esc(m[1]) + '</span></div><div class="meter-track">' +
-        '<div class="meter-fill" id="meterFill' + mi + '"></div></div>' +
-        '<div class="meter-note">' + esc(m[3]) + "</div></div>";
-    });
+    html += '</div><div class="act-readout" id="plateOut">點選食物組裝餐盤，想一想你的選擇，再作答。</div>';
     body.innerHTML = html;
     var chosen = {};
-    function paintPlate(){
-      act.meters.forEach(function(m, mi){
-        var total = 0;
-        Object.keys(chosen).forEach(function(k){ total += act.foods[k][mi + 1]; });
-        $("meterVal" + mi).textContent = total;
-        var fill = $("meterFill" + mi);
-        fill.style.width = (m[2] > 0 ? Math.min(100, total / m[2] * 100)
-          : (total > 0 ? 100 : 0)) + "%";
-        fill.classList.toggle("over", m[4] !== "min" && m[4] !== "info" && total > m[2]);
-        fill.classList.toggle("reached", m[4] === "min" && total >= m[2]);
-      });
-    }
     body.querySelectorAll("[data-food]").forEach(function(btn){
       btn.addEventListener("click", function(){
         var i = btn.getAttribute("data-food");
         if (chosen[i]) { delete chosen[i]; btn.setAttribute("aria-pressed", "false"); }
         else { chosen[i] = true; btn.setAttribute("aria-pressed", "true"); }
-        paintPlate();
+        var n = Object.keys(chosen).length;
+        $("plateOut").textContent = n ? ("已選 " + n + " 樣食物。想一想這樣的組合是否合適，再作答。")
+          : "點選食物組裝餐盤，想一想你的選擇，再作答。";
       });
     });
-    paintPlate();
     return;
   }
   if (act.kind === "carb") {
