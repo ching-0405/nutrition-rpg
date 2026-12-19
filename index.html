@@ -351,7 +351,10 @@
   .fb-explain{margin:8px 0 0;font-weight:700;line-height:1.75;font-size:calc(15px * var(--qfs,1));color:#dbe7ff;overflow-wrap:anywhere}
   .fb-src{margin:9px 0 0;font-size:calc(13px * var(--qfs,1));font-weight:800}
   .fb-src a{color:#5ec8f2}
-  .next-row{display:flex;justify-content:flex-end;margin-top:16px}
+  .next-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
+  .next-row .fb-video-btn{margin-right:auto}
+  /* 自己練習：題目下方返回章節選擇（課堂模式由 JS 隱藏） */
+  .practice-back-btn{width:100%;margin-top:16px;min-height:56px;font-size:16.5px;letter-spacing:.04em}
 
   /* ---------- visual options: bottles & meal trays ---------- */
   .opts.visual{grid-template-columns:1fr 1fr;align-items:stretch}
@@ -525,14 +528,16 @@
   .chapter-card[aria-checked="true"]{border-color:var(--ch,#f59e0b);
     box-shadow:0 0 0 3px color-mix(in srgb,var(--ch,#f59e0b) 35%,transparent),0 8px 16px rgba(120,70,0,.16);background:#fffaf0}
   .chapter-card .ch-media{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#eaf4fb}
-  .chapter-card .ch-badge{position:absolute;left:10px;top:10px;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
-    background:var(--ch,#f59e0b);color:#fff;font-weight:900;font-size:14px;border:2px solid #fff;
-    box-shadow:0 3px 8px rgba(60,35,5,.3)}
+  /* 章節數字徽章放在文字區標題旁，不疊在圖片上，避免擋住人物臉部 */
+  .chapter-card .ch-badge{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ch,#f59e0b);color:#fff;font-weight:900;font-size:13px;margin-top:1px;
+    box-shadow:0 2px 5px rgba(60,35,5,.25)}
   .chapter-card .ch-thumb{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-  .chapter-card .ch-body{display:block;padding:10px 12px 11px}
+  .chapter-card .ch-body{display:flex;align-items:flex-start;gap:9px;padding:10px 12px 11px}
+  .chapter-card .ch-text{flex:1;min-width:0}
   .chapter-card .ch-title{display:block;font-weight:900;font-size:14.5px;line-height:1.4;color:var(--brown-d)}
   .chapter-card .ch-meta{display:block;font-size:12px;color:var(--muted);font-weight:800;margin-top:2px}
-  .chapter-head{margin:20px 0 0;font-size:17px;font-weight:900;color:var(--brown-d)}
+  .chapter-head{margin:20px 0 0;font-size:17px;font-weight:900;color:var(--brown-d);scroll-margin-top:132px}
   .chapter-hint{font-size:13px;color:var(--muted);font-weight:800;margin:6px 0 0;line-height:1.6}
   .chapter-hint b{color:var(--red-d)}
   .lab-panel{display:block;background:#0b1526;border:2px solid rgba(94,200,242,.55);border-radius:12px;
@@ -551,8 +556,10 @@
   .mode-toggle button small{display:block;font-size:12px;font-weight:800;margin-top:1px}
   .mode-toggle button[aria-checked="true"]{background:#fff;border-color:var(--orange);color:var(--brown-d);
     box-shadow:0 4px 12px rgba(120,70,0,.16)}
+  /* 影片專區入口跟著章節地圖走：一開始的畫面（加入課堂）不顯示，
+     切到自己練習、章節地圖出現時才在地圖上方顯示 */
   .lobby-card.mode-class .chapter-head,.lobby-card.mode-class .chapter-hint,
-  .lobby-card.mode-class .chapter-map{display:none}
+  .lobby-card.mode-class .chapter-map,.lobby-card.mode-class .video-entry{display:none}
   /* 自己練習不需要掃描加入：隱藏大廳 QR／固定網址／複製連結卡片 */
   .lobby-card.mode-practice .join-qr.lobby{display:none}
   .waiting-card{margin:18px auto 0;max-width:760px;padding:30px 24px 28px;text-align:center}
@@ -633,6 +640,84 @@
   .clear-hint{max-width:520px}
   .q-stat.current{outline:2.5px solid var(--orange);border-radius:14px;padding-left:10px;padding-right:10px;background:#fffaf0}
 
+
+  /* ---------- 影片專區 ---------- */
+  [hidden]{display:none!important}
+  .video-entry{display:flex;align-items:center;gap:13px;width:100%;text-align:left;margin:14px 0 2px;
+    padding:13px 16px;border-radius:18px;border:3px solid #12567f;color:#fff;
+    background:linear-gradient(180deg,#1f3157,#16233f);box-shadow:0 5px 0 #0d1830,0 12px 24px rgba(13,24,48,.3);
+    transition:transform .12s,filter .12s}
+  .video-entry:hover{filter:brightness(1.12)}
+  .video-entry:active{transform:translateY(3px)}
+  .video-entry-icon{flex:none;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,#ff7a45,#e83a3a);border:2.5px solid #ffd94d;box-shadow:0 3px 0 #8f1212}
+  .video-entry-icon svg{width:20px;height:20px;margin-left:3px}
+  .video-entry-text{flex:1;min-width:0}
+  .video-entry-text b{display:block;font-size:19px;font-weight:900;letter-spacing:.06em}
+  .video-entry-text small{display:block;font-size:13px;font-weight:800;color:#bcd6ff;margin-top:1px;line-height:1.45}
+  .video-entry-count{flex:none;background:rgba(255,255,255,.14);border:1.5px solid rgba(255,255,255,.4);
+    border-radius:999px;padding:5px 12px;font-size:12.5px;font-weight:900;color:#ffeec2;white-space:nowrap}
+  .video-entry-arrow{flex:none;font-size:26px;font-weight:900;color:#ffd94d;line-height:1}
+  .videos-card{margin:16px 0 0;padding:22px 22px 24px}
+  .videos-head{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .videos-head h2{flex:1;min-width:160px}
+  .video-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:6px}
+  .video-card{border:3px solid var(--line);background:#fff;border-radius:16px;overflow:hidden;
+    display:flex;flex-direction:column}
+  .video-card.has-video{border-color:var(--ch,#f59e0b);
+    box-shadow:0 0 0 3px color-mix(in srgb,var(--ch,#f59e0b) 28%,transparent),0 8px 16px rgba(120,70,0,.14)}
+  .video-card .ch-media{position:relative;display:block;width:100%;aspect-ratio:16/9;background:#eaf4fb}
+  .video-card .ch-thumb{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+  .video-card .ch-body{display:flex;align-items:flex-start;gap:9px;padding:10px 12px 4px}
+  .video-card .ch-badge{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ch,#f59e0b);color:#fff;font-weight:900;font-size:13px;margin-top:1px;
+    box-shadow:0 2px 5px rgba(60,35,5,.25)}
+  .video-card .ch-text{flex:1;min-width:0}
+  .video-card .ch-title{display:block;font-weight:900;font-size:14.5px;line-height:1.4;color:var(--brown-d)}
+  .video-card .ch-meta{display:block;font-size:12px;color:var(--muted);font-weight:800;margin-top:2px}
+  .video-list{padding:8px 10px 11px;display:grid;gap:8px;margin-top:auto}
+  .video-item{display:flex;align-items:center;gap:10px;width:100%;text-align:left;min-height:52px;
+    border-radius:13px;border:2.5px solid #12567f;background:linear-gradient(180deg,#1f3157,#16233f);
+    color:#fff;padding:8px 12px;font-weight:900;box-shadow:0 3px 0 #0d1830;transition:filter .12s,transform .12s}
+  .video-item:hover{filter:brightness(1.15)}
+  .video-item:active{transform:translateY(2px)}
+  .video-item .play-dot{flex:none;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;
+    background:linear-gradient(180deg,#ff7a45,#e83a3a);border:2px solid #ffd94d}
+  .video-item .play-dot svg{width:14px;height:14px;margin-left:2px}
+  .video-item .vi-text{flex:1;min-width:0}
+  .video-item .vi-title{display:block;font-size:14.5px;line-height:1.35}
+  .video-item .vi-meta{display:block;font-size:12px;color:#bcd6ff;font-weight:800;margin-top:1px}
+  .video-soon{display:flex;align-items:center;justify-content:center;min-height:52px;border-radius:13px;
+    border:2.5px dashed var(--line);background:#fffaf0;color:var(--muted);font-weight:900;font-size:13.5px;
+    letter-spacing:.14em}
+  .chapter-video-btn{min-height:40px;border-radius:12px;border:1.5px solid #5ec8f2;
+    background:rgba(58,167,232,.2);color:#bfe6ff;font-weight:900;font-size:13.5px;padding:5px 14px}
+  .chapter-video-btn:hover{background:rgba(58,167,232,.38)}
+  .video-overlay{display:none;position:fixed;inset:0;z-index:90;background:rgba(8,18,38,.82);
+    align-items:center;justify-content:center;padding:16px;
+    padding-bottom:max(16px,env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+  .video-overlay.show{display:flex}
+  .video-modal{background:linear-gradient(180deg,#16294d,#0d1830);border:3px solid #3c4f7d;border-radius:22px;
+    max-width:860px;width:100%;padding:16px 16px 18px;color:#eef4ff;max-height:94vh;overflow-y:auto;
+    box-shadow:0 24px 60px rgba(0,0,0,.5)}
+  .video-modal-head{display:flex;align-items:flex-start;gap:12px}
+  .video-modal-head .vm-text{flex:1;min-width:0}
+  .video-modal-chapter{display:inline-block;background:rgba(246,196,83,.16);border:1.5px solid #f6c453;
+    color:#ffeec2;border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900}
+  .video-modal h2{margin:7px 0 0;font-size:clamp(20px,4.5vw,27px);font-weight:900;color:#fff;line-height:1.3}
+  .video-close{flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.45);
+    background:rgba(255,255,255,.1);color:#fff;font-size:20px;font-weight:900;line-height:1}
+  .video-close:hover{background:rgba(255,255,255,.24)}
+  .video-player{display:block;width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;margin-top:13px}
+  .video-modal-desc{margin:12px 2px 0;font-weight:700;line-height:1.75;font-size:14.5px;color:#dbe7ff}
+  .video-playlist{display:grid;gap:8px;margin-top:14px}
+  .video-playlist .video-item[aria-current="true"]{border-color:#f6c453;box-shadow:0 0 0 2px rgba(246,196,83,.45)}
+  @media (max-width:640px){
+    .video-grid{grid-template-columns:1fr 1fr}
+    .video-card .ch-title{font-size:13px}
+    .videos-card{padding:18px 16px}
+    .video-entry-count{display:none}
+  }
 
   /* ---------- teacher password gate + student preview ---------- */
   .gate-overlay{display:none;position:fixed;inset:0;z-index:80;background:rgba(8,18,38,.72);
@@ -892,16 +977,26 @@
   }
 </style>
 <script>
-/* Fast-load: images externalized as cached .b64 files, fetched only when
-   needed (hero/gender eager, everything else lazy via IntersectionObserver),
-   decoded to blob URLs. Keeps first paint small instead of a 9MB inline page. */
+/* Fast-load: images/video externalized as cached .b64 text files (GitHub
+   connector is text-only), fetched only when needed (hero eager, images
+   lazy via IntersectionObserver, video on click), decoded to blob URLs. */
 (function(){
   var cache={};
+  function mime(url){return url.indexOf('.jpg.')>-1?'image/jpeg':url.indexOf('.mp4.')>-1?'video/mp4':'image/webp';}
+  function decode(t,type){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
+    for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
+    return URL.createObjectURL(new Blob([arr],{type:type}));}
   function blobUrl(url){
-    if(!cache[url]) cache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
-      .then(function(t){var bin=atob(t.trim()),arr=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
-        return URL.createObjectURL(new Blob([arr],{type:'image/webp'}));});
+    if(!cache[url]){
+      var pm=url.match(/\.mp4\.b64\?parts=(\d+)/);
+      if(pm){var base=url.split('?')[0].replace(/\.b64$/,''),n=+pm[1],ps=[];
+        for(var i=0;i<n;i++)(function(i){ps[i]=fetch(base+'.part'+i+'.b64').then(function(r){if(!r.ok)throw new Error(r.status);return r.text();});})(i);
+        cache[url]=Promise.all(ps).then(function(ts){return decode(ts.join(''),'video/mp4');});
+      }else{
+        cache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+          .then(function(t){return decode(t,mime(url));});
+      }
+    }
     return cache[url];
   }
   function load(img){
@@ -920,8 +1015,6 @@
     var u=img.getAttribute('data-src');
     if(!u){var s=img.getAttribute('src'); if(s&&s.indexOf('.b64')>-1)u=s;}
     if(!u)return;
-    /* innerHTML-inserted imgs carry src="*.b64" directly (parser bypasses the
-       src setter): convert eagerly so the browser never shows a broken icon. */
     if(img.getAttribute('src')&&img.getAttribute('src').indexOf('.b64')>-1){load(img);return;}
     if(img.dataset.watched===u)return;
     img.dataset.watched=u;
@@ -940,13 +1033,34 @@
     get:function(){return desc.get.call(this);},
     set:function(v){
       if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;self.dataset.pendingSrc=v;
-        blobUrl(v).then(function(b){desc.set.call(self,b);}).catch(function(){desc.set.call(self,v);});
+        blobUrl(v).then(function(b){if(self.dataset.pendingSrc===v)desc.set.call(self,b);}).catch(function(){desc.set.call(self,v);});
       }else desc.set.call(this,v);
     },configurable:true,enumerable:true});
   var ga=Element.prototype.getAttribute;
   Element.prototype.getAttribute=function(n){
     if(n==='src'&&this.tagName==='IMG'&&this.dataset&&this.dataset.pendingSrc)return this.dataset.pendingSrc;
     return ga.call(this,n);};
+  /* video: src/poster pointing at .b64 are fetched on open, then blobbed */
+  var vdesc=Object.getOwnPropertyDescriptor(HTMLMediaElement.prototype,'src');
+  Object.defineProperty(HTMLMediaElement.prototype,'src',{
+    get:function(){return vdesc.get.call(this);},
+    set:function(v){
+      if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;self.dataset.pendingVideo=v;
+        blobUrl(v).then(function(b){
+          var ov=document.getElementById('videoOverlay');
+          if(self.dataset.pendingVideo===v&&(!ov||ov.classList.contains('show'))){
+            vdesc.set.call(self,b); var p=self.play(); if(p&&p.catch)p.catch(function(){});
+          }}).catch(function(){});
+      }else{this.dataset.pendingVideo='';vdesc.set.call(this,v);}
+    },configurable:true,enumerable:true});
+  var pdesc=Object.getOwnPropertyDescriptor(HTMLVideoElement.prototype,'poster');
+  if(pdesc&&pdesc.set)Object.defineProperty(HTMLVideoElement.prototype,'poster',{
+    get:function(){return pdesc.get.call(this);},
+    set:function(v){
+      if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;
+        blobUrl(v).then(function(b){pdesc.set.call(self,b);}).catch(function(){});
+      }else pdesc.set.call(this,v);
+    },configurable:true,enumerable:true});
   document.addEventListener('DOMContentLoaded',function(){scan(document);});
 })();
 </script>
@@ -975,7 +1089,7 @@
   <!-- ================= LOBBY ================= -->
   <section class="screen active" id="screen-lobby">
     <div class="hero">
-      <img class="bg" fetchpriority="high" data-eager="1" data-src="assets/img-433c70792f.b64?v=20261214img1" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
+      <img data-eager="1" class="bg" data-src="assets/img-433c70792f.b64?v=20261219vid2" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
       <div class="hero-text">
         <h1 class="game-title">營養師<span class="hl">養成</span>物語</h1>
         <div><span class="ribbon">膳食療養學篇 · 臨床大冒險</span></div>
@@ -999,10 +1113,10 @@
         <span class="gender-label">性別（生成你的實習營養師角色）</span>
         <div class="gender-opts">
           <button class="gender-opt" type="button" role="radio" aria-checked="true" data-gender="0">
-            <img data-src="assets/img-872a07b319.b64?v=20261214img1" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
+            <img data-src="assets/img-872a07b319.b64?v=20261219vid2" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
           </button>
           <button class="gender-opt" type="button" role="radio" aria-checked="false" data-gender="1">
-            <img data-src="assets/img-b4609b6799.b64?v=20261214img1" alt="男性實習營養師角色，端著均衡餐盤，夾著營養評估板">男
+            <img data-src="assets/img-b4609b6799.b64?v=20261219vid2" alt="男性實習營養師角色，端著均衡餐盤，夾著營養評估板">男
           </button>
         </div>
         <p class="gender-note" id="genderNote">你的角色：實習營養師（女），答題對話時會出現在場景中。</p>
@@ -1020,6 +1134,12 @@
 
       <h3 class="chapter-head">章節地圖</h3>
       <p class="chapter-hint" id="chapterHint">自己練習時點選一章，依自己的進度作答。</p>
+      <button class="video-entry" id="videoZoneBtn" type="button">
+        <span class="video-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5-13-7.5z" fill="#fff8e6"/></svg></span>
+        <span class="video-entry-text"><b>影片專區</b><small>依章節觀看短影片，複習重點概念</small></span>
+        <span class="video-entry-count" id="videoEntryCount"></span>
+        <span class="video-entry-arrow" aria-hidden="true">›</span>
+      </button>
       <div class="chapter-map" id="chapterMap" role="radiogroup" aria-label="選擇章節"></div>
 
 
@@ -1030,10 +1150,22 @@
     </div>
   </section>
 
+  <!-- ================= VIDEO ZONE ================= -->
+  <section class="screen" id="screen-videos">
+    <div class="card videos-card">
+      <div class="videos-head">
+        <h2>影片專區</h2>
+        <button class="btn btn-sub" id="videosBackBtn" type="button" style="min-height:46px;padding:9px 20px">回大廳</button>
+      </div>
+      <p class="lead">依章節整理膳食療養學短影片，點影片即可播放。作答時，本章有影片的題目也會出現「觀看本章影片」按鈕。</p>
+      <div class="video-grid" id="videoGrid"></div>
+    </div>
+  </section>
+
   <!-- ================= WAITING (teacher-paced) ================= -->
   <section class="screen" id="screen-waiting">
     <div class="card waiting-card">
-      <img class="wait-avatar" id="waitAvatar" data-src="assets/img-872a07b319.b64?v=20261214img1" alt="你的實習營養師角色">
+      <img class="wait-avatar" id="waitAvatar" data-src="assets/img-872a07b319.b64?v=20261219vid2" alt="你的實習營養師角色">
       <h2 id="waitTitle">等待教師出題</h2>
       <div><span class="wait-chapter" id="waitChapter">課堂準備中</span></div>
       <p class="wait-msg" id="waitMsg">你已加入課堂，請先專心聽教師講解簡報。教師講到對應主題、開放題目時，題目會自動出現在這裡，不需要重新整理。</p>
@@ -1043,6 +1175,7 @@
       </div>
       <div class="wait-dots" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>
       <div class="result-actions">
+        <button class="btn btn-blue" id="waitVideoBtn" type="button" hidden>▶ 觀看本章影片</button>
         <button class="btn btn-sub" id="waitLeaveBtn" type="button">離開課堂，回大廳</button>
       </div>
     </div>
@@ -1058,6 +1191,7 @@
         <span class="stat">分數 <span class="v num" id="hudScore">0</span></span>
         <span class="stat"><span class="hearts" id="hudHearts" aria-label="生命值"></span></span>
         <span class="stat" id="hudCombo" style="display:none">連對 <span class="v num" id="comboVal">0</span></span>
+        <button class="chapter-video-btn" id="chapterVideoBtn" type="button" hidden>▶ 觀看本章影片</button>
         <div class="timer-wrap">
           <div class="timer-bar"><div class="timer-fill" id="timerFill"></div></div>
           <div class="timer-txt">剩餘 <span class="num" id="timerText">60</span> 秒</div>
@@ -1070,9 +1204,9 @@
       </div>
 
       <div class="scene" id="scene">
-        <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261214img1" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
-        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261214img1" alt="營養師林小葵拿著紀錄板站在前景">
-        <img class="student-portrait" id="studentImg" data-src="assets/img-96f900bb74.b64?v=20261214img1" alt="你的實習營養師角色">
+        <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261219vid2" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
+        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261219vid2" alt="營養師林小葵拿著紀錄板站在前景">
+        <img class="student-portrait" id="studentImg" data-src="assets/img-96f900bb74.b64?v=20261219vid2" alt="你的實習營養師角色">
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
@@ -1131,9 +1265,11 @@
         <p class="fb-explain" id="fbExplain"></p>
         <p class="fb-src"><a id="fbSrcLink" href="#" target="_blank" rel="noopener"></a></p>
         <div class="next-row">
+          <button class="btn btn-blue fb-video-btn" id="fbVideoBtn" type="button" hidden>▶ 觀看本章影片</button>
           <button class="btn btn-main" id="nextBtn" type="button">下一關</button>
         </div>
       </div>
+      <button class="btn btn-blue practice-back-btn" id="practiceBackBtn" type="button" hidden>返回章節選擇</button>
     </div>
   </section>
 
@@ -1141,7 +1277,7 @@
   <section class="screen" id="screen-result">
     <div class="card result-card">
       <div class="result-hero">
-      <img class="result-avatar" id="resultAvatar" data-src="assets/img-872a07b319.b64?v=20261214img1" alt="你的實習營養師角色">
+      <img class="result-avatar" id="resultAvatar" data-src="assets/img-872a07b319.b64?v=20261219vid2" alt="你的實習營養師角色">
       <div class="trophy" aria-hidden="true">
         <svg viewBox="0 0 24 24" fill="none"><path d="M7 4h10v5a5 5 0 0 1-10 0V4z" fill="#fff8e6" stroke="#8a5a12" stroke-width="1.4"/><path d="M7 5H4.5a2.5 2.5 0 0 0 2.6 4.4M17 5h2.5a2.5 2.5 0 0 1-2.6 4.4" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round"/><path d="M12 14v3M8.5 20h7M10 17h4l.6 3H9.4L10 17z" stroke="#8a5a12" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 6.2l.9 1.9 2.1.3-1.5 1.5.35 2.1L12 10.9l-1.85 1.1.35-2.1L9 8.4l2.1-.3L12 6.2z" fill="#f6c453"/></svg>
       </div>
@@ -1340,6 +1476,20 @@
   </div>
 </div>
 
+<div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+  <div class="video-modal">
+    <div class="video-modal-head">
+      <div class="vm-text">
+        <span class="video-modal-chapter" id="videoModalChapter"></span>
+        <h2 id="videoModalTitle"></h2>
+      </div>
+      <button class="video-close" id="videoCloseBtn" type="button" aria-label="關閉影片">✕</button>
+    </div>
+    <video class="video-player" id="videoPlayer" controls playsinline preload="none"></video>
+    <p class="video-modal-desc" id="videoModalDesc"></p>
+    <div class="video-playlist" id="videoPlaylist"></div>
+  </div>
+</div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -1364,15 +1514,15 @@ var CLASSROOM_ROOM = "CLASSROOM"; /* single fixed classroom; students never ente
    同步到課堂時存進既有 hero 欄位（0/1），不新增欄位、不改資料庫規則；
    排行榜只顯示頭像，CSV 不加性別欄。路徑逐一寫死供匯出內嵌。 */
 var INTERN_IMGS = [
-  "assets/img-872a07b319.b64?v=20261214img1",
-  "assets/img-b4609b6799.b64?v=20261214img1"
+  "assets/img-872a07b319.b64?v=20261219vid2",
+  "assets/img-b4609b6799.b64?v=20261219vid2"
 ];
 function internImg(g){ return INTERN_IMGS[g === 1 ? 1 : 0]; }
 /* 去背立繪（透明背景）：只用在答題場景前景，與左側營養師立繪相對站立，
    不再是整塊方卡，避免兩位人物互相遮擋。頭像／性別卡仍用上方原圖。 */
 var INTERN_CUT_IMGS = [
-  "assets/img-96f900bb74.b64?v=20261214img1",
-  "assets/img-5f9e1b5c41.b64?v=20261214img1"
+  "assets/img-96f900bb74.b64?v=20261219vid2",
+  "assets/img-5f9e1b5c41.b64?v=20261219vid2"
 ];
 function internCutImg(g){ return INTERN_CUT_IMGS[g === 1 ? 1 : 0]; }
 function internAlt(g){
@@ -1380,36 +1530,36 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"營養師", name:"林小葵", img:"assets/img-c33f187b97.b64?v=20261214img1", alt:"營養師林小葵拿著紀錄板站在前景" },
-  { role:"營養師", name:"周子衡", img:"assets/img-e70b5de93d.b64?v=20261214img1", alt:"營養師周子衡拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"吳佳蓉", img:"assets/img-ac95cd2874.b64?v=20261214img1", alt:"腸胃科醫師吳佳蓉掛著聽診器站在前景" },
-  { role:"營養師", name:"蘇蔓蔓", img:"assets/img-b76c658c70.b64?v=20261214img1", alt:"營養師蘇蔓蔓拿著蘋果站在前景" },
-  { role:"護理師", name:"陳語晴", img:"assets/img-dbbf64d8fb.b64?v=20261214img1", alt:"護理師陳語晴拿著病歷站在前景" },
-  { role:"護理師", name:"張家豪", img:"assets/img-f36ad622e6.b64?v=20261214img1", alt:"護理師張家豪拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"黃心怡", img:"assets/img-37a9b716ee.b64?v=20261214img1", alt:"糖尿病衛教師黃心怡拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"高志明", img:"assets/img-29d8178624.b64?v=20261214img1", alt:"腎臟科醫師高志明拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"劉芷涵", img:"assets/img-87cd2843d6.b64?v=20261214img1", alt:"腹膜透析護理師劉芷涵拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"鄭天宇", img:"assets/img-57841300b9.b64?v=20261214img1", alt:"心臟科醫師鄭天宇拿著心臟模型站在前景" },
-  { role:"營養師主廚", name:"白雪兒", img:"assets/img-a2a5fa3f87.b64?v=20261214img1", alt:"營養師主廚白雪兒端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"林哲宇", img:"assets/img-9d60687041.b64?v=20261214img1", alt:"呼吸治療師林哲宇拿著霧化面罩站在前景" }
+  { role:"營養師", name:"林小葵", img:"assets/img-c33f187b97.b64?v=20261219vid2", alt:"營養師林小葵拿著紀錄板站在前景" },
+  { role:"營養師", name:"周子衡", img:"assets/img-e70b5de93d.b64?v=20261219vid2", alt:"營養師周子衡拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"吳佳蓉", img:"assets/img-ac95cd2874.b64?v=20261219vid2", alt:"腸胃科醫師吳佳蓉掛著聽診器站在前景" },
+  { role:"營養師", name:"蘇蔓蔓", img:"assets/img-b76c658c70.b64?v=20261219vid2", alt:"營養師蘇蔓蔓拿著蘋果站在前景" },
+  { role:"護理師", name:"陳語晴", img:"assets/img-dbbf64d8fb.b64?v=20261219vid2", alt:"護理師陳語晴拿著病歷站在前景" },
+  { role:"護理師", name:"張家豪", img:"assets/img-f36ad622e6.b64?v=20261219vid2", alt:"護理師張家豪拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"黃心怡", img:"assets/img-37a9b716ee.b64?v=20261219vid2", alt:"糖尿病衛教師黃心怡拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"高志明", img:"assets/img-29d8178624.b64?v=20261219vid2", alt:"腎臟科醫師高志明拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"劉芷涵", img:"assets/img-87cd2843d6.b64?v=20261219vid2", alt:"腹膜透析護理師劉芷涵拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"鄭天宇", img:"assets/img-57841300b9.b64?v=20261219vid2", alt:"心臟科醫師鄭天宇拿著心臟模型站在前景" },
+  { role:"營養師主廚", name:"白雪兒", img:"assets/img-a2a5fa3f87.b64?v=20261219vid2", alt:"營養師主廚白雪兒端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"林哲宇", img:"assets/img-9d60687041.b64?v=20261219vid2", alt:"呼吸治療師林哲宇拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
    這樣匯出成單一 HTML 時，每張場景圖都會被內嵌成 data URI，
    單檔放到 GitHub Pages 也能顯示章節縮圖與題目背景。 */
 var SCENE_IMGS = [
-  "assets/img-380c9e694d.b64?v=20261214img1",
-  "assets/img-b9cd62e7d2.b64?v=20261214img1",
-  "assets/img-aa7a92b808.b64?v=20261214img1",
-  "assets/img-fed9be6818.b64?v=20261214img1",
-  "assets/img-aa7a92b808.b64?v=20261214img1",
-  "assets/img-fc482ee2c4.b64?v=20261214img1",
-  "assets/img-73691e1b95.b64?v=20261214img1",
-  "assets/img-fb846834e3.b64?v=20261214img1",
-  "assets/img-fb846834e3.b64?v=20261214img1",
-  "assets/img-0f44cde924.b64?v=20261214img1",
-  "assets/img-b41818a943.b64?v=20261214img1",
-  "assets/img-b0daf882bc.b64?v=20261214img1"
+  "assets/img-380c9e694d.b64?v=20261219vid2",
+  "assets/img-b9cd62e7d2.b64?v=20261219vid2",
+  "assets/img-aa7a92b808.b64?v=20261219vid2",
+  "assets/img-fed9be6818.b64?v=20261219vid2",
+  "assets/img-aa7a92b808.b64?v=20261219vid2",
+  "assets/img-fc482ee2c4.b64?v=20261219vid2",
+  "assets/img-73691e1b95.b64?v=20261219vid2",
+  "assets/img-fb846834e3.b64?v=20261219vid2",
+  "assets/img-fb846834e3.b64?v=20261219vid2",
+  "assets/img-0f44cde924.b64?v=20261219vid2",
+  "assets/img-b41818a943.b64?v=20261219vid2",
+  "assets/img-b0daf882bc.b64?v=20261219vid2"
 ];
 var SCENES = [
   { tag:"營養門診 · 營養照護流程", alt:"營養門診：病人站在身高體重測量儀旁，牆上有食物圖表" },
@@ -1428,23 +1578,23 @@ var SCENES = [
 /* 14 章專屬場景圖：依章節名稱設定，章節地圖縮圖與題目背景共用。
    路徑逐一寫死，匯出單檔時才會被內嵌（同 SCENE_IMGS 的理由）。 */
 var CHAPTER_IMGS = [
-  "assets/img-e871c45273.b64?v=20261214img1",
-  "assets/img-fc482ee2c4.b64?v=20261214img1",
-  "assets/img-c28608e433.b64?v=20261214img1",
-  "assets/img-3f1e36930d.b64?v=20261214img1",
-  "assets/img-a2bf76696d.b64?v=20261214img1",
-  "assets/img-6163444a57.b64?v=20261214img1",
-  "assets/img-fb846834e3.b64?v=20261214img1",
-  "assets/img-33a7f09e56.b64?v=20261214img1",
-  "assets/img-3ae0f2d0c0.b64?v=20261214img1",
-  "assets/img-934cc8510d.b64?v=20261214img1",
-  "assets/img-ba85944d73.b64?v=20261214img1",
-  "assets/img-544ae9b6b8.b64?v=20261214img1",
-  "assets/img-af3cc34096.b64?v=20261214img1",
-  "assets/img-89596b448f.b64?v=20261214img1"
+  "assets/img-e871c45273.b64?v=20261219vid2",
+  "assets/img-fc482ee2c4.b64?v=20261219vid2",
+  "assets/img-c28608e433.b64?v=20261219vid2",
+  "assets/img-3f1e36930d.b64?v=20261219vid2",
+  "assets/img-a2bf76696d.b64?v=20261219vid2",
+  "assets/img-6163444a57.b64?v=20261219vid2",
+  "assets/img-fb846834e3.b64?v=20261219vid2",
+  "assets/img-33a7f09e56.b64?v=20261219vid2",
+  "assets/img-3ae0f2d0c0.b64?v=20261219vid2",
+  "assets/img-934cc8510d.b64?v=20261219vid2",
+  "assets/img-ba85944d73.b64?v=20261219vid2",
+  "assets/img-544ae9b6b8.b64?v=20261219vid2",
+  "assets/img-af3cc34096.b64?v=20261219vid2",
+  "assets/img-89596b448f.b64?v=20261219vid2"
 ];
-var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261214img1";
-var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261214img1";
+var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
+var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
   "營養照護門診：營養師為病人測量身高體重，牆上有食物圖表",
   "營養支持病房：病人接受管灌飲食，床邊有灌食幫浦、管灌配方瓶與靜脈營養袋",
@@ -1489,6 +1639,26 @@ var CHAPTERS = [
   { n:13, title:"小兒科之營養照護", short:"小兒科", color:"#f472b6", scenes:[3,0], staffs:[3,0] },
   { n:14, title:"飲食、營養與藥物的交互作用", short:"藥物交互作用", color:"#6366f1", scenes:[3,6], staffs:[3,1] }
 ];
+/* 影片專區：章節編號 -> 短影片清單。之後新增影片只要在對應章節
+   加一筆 { title, desc, duration, src, poster }，專區與題目頁的
+   「觀看本章影片」按鈕會自動出現；沒有影片的章節顯示「敬請期待」。
+   影片檔放在 assets/ 以外部檔案載入（點開才下載），不內嵌，
+   維持首屏快速載入。 */
+var VIDEO_ASSETS = {
+  10: [
+    { title: "吸入性肺炎介紹",
+      desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
+      duration: "約 30 秒",
+      src: "assets/aspiration-pneumonia.mp4.b64?parts=5&v=20261219vid2",
+      poster: "assets/aspiration-poster.jpg.b64?v=20261219vid2" }
+  ]
+};
+function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
+function totalVideoCount(){
+  var total = 0;
+  CHAPTERS.forEach(function(ch){ total += chapterVideos(ch.n).length; });
+  return total;
+}
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
 function chapterScene(chapter, qIndex){
@@ -1847,8 +2017,10 @@ document.addEventListener("visibilitychange", function(){
 function showScreen(name){
   stopFlatlineSound();
   if (name !== "game" && typeof stopVideo === "function") stopVideo();
+  /* 教師開放題目時自動關閉短影片視窗，不擋住作答 */
+  if (name === "game" && typeof closeVideoModal === "function") closeVideoModal(true);
   state.screen = name;
-  ["lobby","waiting","game","result","teacher"].forEach(function(n){
+  ["lobby","videos","waiting","game","result","teacher"].forEach(function(n){
     $("screen-" + n).classList.toggle("active", n === name);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -2345,10 +2517,10 @@ function renderChapterMap(){
   CHAPTERS.forEach(function(ch){
     html += '<button class="chapter-card" type="button" role="radio" data-ch="' + ch.n + '" ' +
       'aria-checked="' + (state.chapter === ch.n ? "true" : "false") + '" style="--ch:' + ch.color + '">' +
-      '<span class="ch-media"><img class="ch-thumb" src="' + CHAPTER_IMGS[ch.n - 1] + '" alt="" aria-hidden="true">' +
-      '<span class="ch-badge num">' + ch.n + '</span></span>' +
-      '<span class="ch-body"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
-      '<span class="ch-meta">共 ' + CHAPTER_QUESTIONS[ch.n - 1].length + ' 題</span></span></button>';
+      '<span class="ch-media"><img class="ch-thumb" src="' + CHAPTER_IMGS[ch.n - 1] + '" alt="" aria-hidden="true"></span>' +
+      '<span class="ch-body"><span class="ch-badge num" aria-hidden="true">' + ch.n + '</span>' +
+      '<span class="ch-text"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
+      '<span class="ch-meta">共 ' + CHAPTER_QUESTIONS[ch.n - 1].length + ' 題</span></span></span></button>';
   });
   $("chapterMap").innerHTML = html;
   document.querySelectorAll(".chapter-card").forEach(function(btn){
@@ -2646,19 +2818,19 @@ $("fontDown").addEventListener("click", function(){ setQFont(-0.15); });
    The older tray-0..3 images (fried cutlet, toast/ham/sausage,
    instant noodles/soda) contradicted their subtitles and are no
    longer used by any activity. */
-var SOFT_TRAY_IMG = "assets/img-b047112b60.b64?v=20261214img1";
-var SMALL_MEAL_IMG = "assets/img-78551e4190.b64?v=20261214img1";
+var SOFT_TRAY_IMG = "assets/img-b047112b60.b64?v=20261219vid2";
+var SMALL_MEAL_IMG = "assets/img-78551e4190.b64?v=20261219vid2";
 /* 情境影片專屬場景（2026-12-13 重畫）：每支影片的畫面直接演題目的
    病人與處置情境，寬幅 16:9、人物完整入鏡，不再用人物立繪特寫。 */
-var VIDEO_ORAL_IMG = "assets/img-90c9a1d607.b64?v=20261214img1";
-var VIDEO_HYPO_IMG = "assets/img-6daf952a54.b64?v=20261214img1";
-var VIDEO_DIALYSIS_IMG = "assets/img-6da0a9c4d2.b64?v=20261214img1";
-var VIDEO_COPD_IMG = "assets/img-6501717f88.b64?v=20261214img1";
+var VIDEO_ORAL_IMG = "assets/img-90c9a1d607.b64?v=20261219vid2";
+var VIDEO_HYPO_IMG = "assets/img-6daf952a54.b64?v=20261219vid2";
+var VIDEO_DIALYSIS_IMG = "assets/img-6da0a9c4d2.b64?v=20261219vid2";
+var VIDEO_COPD_IMG = "assets/img-6501717f88.b64?v=20261219vid2";
 var OUTCOME_IMGS = [
-  "assets/img-b61231ddcd.b64?v=20261214img1",
-  "assets/img-f7b44fe3d5.b64?v=20261214img1",
-  "assets/img-e66eadca70.b64?v=20261214img1",
-  "assets/img-a150148099.b64?v=20261214img1"
+  "assets/img-b61231ddcd.b64?v=20261219vid2",
+  "assets/img-f7b44fe3d5.b64?v=20261219vid2",
+  "assets/img-e66eadca70.b64?v=20261219vid2",
+  "assets/img-a150148099.b64?v=20261219vid2"
 ];
 function imgOptAct(images, alts, reveal, topicLabel){
   /* 圖片選項 (2026-12-14 redesign): the four options THEMSELVES are
@@ -2823,8 +2995,8 @@ var ACTIVITY_RULES = [
     "腹膜透析病人鉀流失較多，未必人人需要限制鉀，應依血鉀個別調整；磷與鈉則通常需留意。") },
   /* 第8章 腫瘤與癌症 */
   { ch:8, match:/^癌症預防建議$/, act:imgOptAct(
-    [ "assets/img-56e9147569.b64?v=20261214img1", "assets/img-5fd64a407a.b64?v=20261214img1",
-      "assets/img-17fc4bdbc3.b64?v=20261214img1", "assets/img-356fafe809.b64?v=20261214img1" ],
+    [ "assets/img-56e9147569.b64?v=20261219vid2", "assets/img-5fd64a407a.b64?v=20261219vid2",
+      "assets/img-17fc4bdbc3.b64?v=20261219vid2", "assets/img-356fafe809.b64?v=20261219vid2" ],
     [ "餐桌上有蔬菜、豆腐、全穀與水果等植物性食物",
       "一位成人在公園步道上慢跑",
       "一位成人站在家中的體重計上量體重",
@@ -2908,8 +3080,8 @@ var ACTIVITY_RULES = [
       {t:"高鈉飲食",d:"避免高鈉飲食，減少尿鈣流失。"} ],
     "預防骨質疏鬆靠負重運動、足夠鈣與維生素 D；游泳是非負重運動，對骨密度幫助有限。") },
   { ch:12, match:/^骨質疏鬆檢查$/, act:imgOptAct(
-    [ "assets/img-3099b52fa7.b64?v=20261214img1", "assets/img-c319e988df.b64?v=20261214img1",
-      "assets/img-5a2ac154ed.b64?v=20261214img1", "assets/img-206744ea4e.b64?v=20261214img1" ],
+    [ "assets/img-3099b52fa7.b64?v=20261219vid2", "assets/img-c319e988df.b64?v=20261219vid2",
+      "assets/img-5a2ac154ed.b64?v=20261219vid2", "assets/img-206744ea4e.b64?v=20261219vid2" ],
     [ "病人躺在檢查床上，床邊是長筒隧道型的掃描儀",
       "病人躺在檢查床上，床邊是短寬圓環型的掃描儀",
       "病人坐在一個密閉的蛋形艙體裡，透過圓窗看得見",
@@ -2917,8 +3089,8 @@ var ACTIVITY_RULES = [
     "雙能量 X 光吸收儀（DEXA）測量骨密度是評估骨質疏鬆症的標準檢查。") },
   /* 第14章 藥物交互作用 */
   { ch:14, match:/^warfarin與維生素K$/, act:imgOptAct(
-    [ "assets/img-2cb2355e37.b64?v=20261214img1", "assets/img-006880b7f9.b64?v=20261214img1",
-      "assets/img-078a50fced.b64?v=20261214img1", "assets/img-e55d795d27.b64?v=20261214img1" ],
+    [ "assets/img-2cb2355e37.b64?v=20261219vid2", "assets/img-006880b7f9.b64?v=20261219vid2",
+      "assets/img-078a50fced.b64?v=20261219vid2", "assets/img-e55d795d27.b64?v=20261219vid2" ],
     [ "一盤胡蘿蔔、南瓜與地瓜",
       "一盤鮭魚與水煮蛋，旁邊有一杯牛奶",
       "一盤杏仁、葵花子與酪梨切片",
@@ -3564,6 +3736,8 @@ function renderQuestion(){
   var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + state.qIndex) % STAFF.length];
   var cls = isClassroom();
   $("vnBox").classList.toggle("practice", !cls);
+  /* 返回章節選擇只給自己練習；課堂模式由教師控場，不顯示 */
+  $("practiceBackBtn").hidden = cls || state.mode !== "practice";
   var phase = cls && state.control ? state.control.phase : null;
   var already = state.myAnswers[state.qIndex] !== undefined;
   var revealed = cls && (phase === "revealed" || !!state.revealedQs[state.qIndex]);
@@ -3649,6 +3823,7 @@ function renderQuestion(){
     (cls && phase !== "open" ? "" : "（答得越快，速度獎勵越高）");
   $("feedback").className = "feedback";
   $("classBanner").className = "class-banner";
+  updateChapterVideoBtns();
   state.answerSliderMode = !!(act && act.answerSlider);
   var imgOpts = act.type === "image-options" ? act : null;
   $("voteAsk").textContent = revealed
@@ -3789,11 +3964,11 @@ function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
   var out = flat
-    ? { img:"assets/img-e66eadca70.b64?v=20261214img1", title:q.flat.title, line:q.flat.line }
+    ? { img:"assets/img-e66eadca70.b64?v=20261219vid2", title:q.flat.title, line:q.flat.line }
     : isCorrect
-      ? { img:"assets/img-b61231ddcd.b64?v=20261214img1", title:"灌食順利，病人安穩休息",
+      ? { img:"assets/img-b61231ddcd.b64?v=20261219vid2", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
-      : { img:"assets/img-f7b44fe3d5.b64?v=20261214img1", title:"病人腹脹不適了！",
+      : { img:"assets/img-f7b44fe3d5.b64?v=20261219vid2", title:"病人腹脹不適了！",
           line:"這個判斷可能讓灌食出狀況，病人腹脹冒冷汗，醫療團隊先暫停灌食、重新確認處置。" };
   var overlay = $("feedOverlay"), scene = $("scene");
   scene.classList.add("feeding");
@@ -3924,12 +4099,14 @@ function renderWaiting(){
   $("waitName").textContent = state.name + " · 實習營養師";
   $("waitJoined").textContent = "已加入 " + joinedCount() + " 位同學";
   if (!control) {
+    $("waitVideoBtn").hidden = true;
     $("waitTitle").textContent = "等待教師開始課堂";
     $("waitChapter").textContent = "課堂尚未開始";
     $("waitMsg").textContent = "你已加入，正在等待教師開始課堂。教師開始後這裡會自動顯示章節，請先專心聽教師講解，不需要重新整理。";
     return;
   }
   var ch = CHAPTERS[state.chapter - 1];
+  $("waitVideoBtn").hidden = chapterVideos(state.chapter).length === 0;
   $("waitChapter").textContent = "第 " + state.chapter + " 章 · " + ch.title;
   if (control.phase === "waiting" && control.question >= 0) {
     $("waitTitle").textContent = "作答已截止，等待教師公布";
@@ -4187,6 +4364,24 @@ $("nextBtn").addEventListener("click", function(){
   } else {
     finishGame();
   }
+});
+/* 自己練習：作答中或看完解析都能返回章節選擇。
+   停掉計時／打字／灌食動畫，姓名、性別、模式與已選章節都保留，
+   回到大廳直接捲到章節地圖，選好章節按「開始自己練習」即可重來。 */
+$("practiceBackBtn").addEventListener("click", function(){
+  if (isClassroom() || state.mode !== "practice") return;
+  clearInterval(state.timer);
+  clearInterval(typeTimer);
+  clearTimeout(feedTimer);
+  clearTimeout(feedSlowTimer);
+  dlgSeq = null; dlgCtx = null;
+  state.playing = false;
+  state.joined = false;
+  showScreen("lobby");
+  var head = document.querySelector(".chapter-head");
+  if (head) setTimeout(function(){
+    head.scrollIntoView({ behavior:"smooth", block:"start" });
+  }, 80);
 });
 </script>
 
@@ -5134,6 +5329,146 @@ function copyStudentJoinUrl(){
 document.querySelectorAll("[data-copy-join]").forEach(function(btn){
   btn.addEventListener("click", copyStudentJoinUrl);
 });
+
+/* ---------------- 影片專區 / 本章影片 ----------------
+   專區依 14 章列出短影片（無影片的章節顯示「敬請期待」）；
+   題目頁連到對應章節影片：自己練習作答中可看（倒數暫停），
+   課堂模式只在等待畫面與教師公布答案後的解析區出現，
+   不干擾教師控場與計時。 */
+var videoZoneRendered = false;
+var videoModalChapter = 0;
+var videoPauseCtx = null;
+var videoLastFocus = null;
+function playIconSvg(){
+  return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
+    '<path d="M7 4.5v15l13-7.5-13-7.5z" fill="#fff8e6"/></svg>';
+}
+function renderVideoZone(){
+  if (videoZoneRendered) return;
+  videoZoneRendered = true;
+  var html = "";
+  CHAPTERS.forEach(function(ch){
+    var vids = chapterVideos(ch.n);
+    var cover = vids.length && vids[0].poster ? vids[0].poster : CHAPTER_IMGS[ch.n - 1];
+    var coverAlt = vids.length ? "短影片「" + vids[0].title + "」封面" : CHAPTER_ALTS[ch.n - 1];
+    html += '<div class="video-card' + (vids.length ? " has-video" : "") +
+      '" style="--ch:' + ch.color + '">' +
+      '<span class="ch-media"><img class="ch-thumb" loading="lazy" src="' + cover +
+      '" alt="' + esc(coverAlt) + '"></span>' +
+      '<div class="ch-body"><span class="ch-badge num" aria-hidden="true">' + ch.n + '</span>' +
+      '<span class="ch-text"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
+      '<span class="ch-meta">' + (vids.length ? "共 " + vids.length + " 支短影片" : "尚無影片") +
+      '</span></span></div><div class="video-list">';
+    if (vids.length) {
+      vids.forEach(function(v, i){
+        html += '<button class="video-item" type="button" data-video-ch="' + ch.n +
+          '" data-video-idx="' + i + '"><span class="play-dot">' + playIconSvg() + '</span>' +
+          '<span class="vi-text"><span class="vi-title">' + esc(v.title) + '</span>' +
+          '<span class="vi-meta">' + esc(v.duration || "") + '</span></span></button>';
+      });
+    } else {
+      html += '<div class="video-soon">敬請期待</div>';
+    }
+    html += "</div></div>";
+  });
+  $("videoGrid").innerHTML = html;
+  document.querySelectorAll("[data-video-ch]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      openVideoModal(parseInt(btn.getAttribute("data-video-ch"), 10),
+                     parseInt(btn.getAttribute("data-video-idx"), 10));
+    });
+  });
+}
+function updateChapterVideoBtns(){
+  var has = chapterVideos(state.chapter).length > 0;
+  /* 課堂作答中不顯示，避免干擾教師控場；公布後解析區才出現 */
+  $("chapterVideoBtn").hidden = !has || isClassroom();
+  $("fbVideoBtn").hidden = !has;
+}
+function openVideoModal(chapter, idx){
+  var vids = chapterVideos(chapter);
+  if (!vids.length) return;
+  idx = Math.min(Math.max(idx || 0, 0), vids.length - 1);
+  var v = vids[idx];
+  var ch = CHAPTERS[chapter - 1];
+  if (!$("videoOverlay").classList.contains("show")) {
+    videoLastFocus = document.activeElement;
+    /* 自己練習倒數進行中：暫停計時，看完關閉後接續 */
+    var counting = state.screen === "game" && !isClassroom() && !state.answered &&
+      !state.answerLocked && !dlgSeq && /^\d+$/.test($("timerText").textContent);
+    videoPauseCtx = counting
+      ? { chapter: state.chapter, qIndex: state.qIndex } : null;
+    if (counting) clearInterval(state.timer);
+  }
+  videoModalChapter = chapter;
+  $("videoModalChapter").textContent = "第 " + chapter + " 章 · " + ch.short;
+  $("videoModalTitle").textContent = v.title;
+  $("videoModalDesc").textContent = v.desc || "";
+  var player = $("videoPlayer");
+  if (v.poster) player.poster = v.poster; else player.removeAttribute("poster");
+  player.src = v.src;
+  var list = $("videoPlaylist");
+  if (vids.length > 1) {
+    list.innerHTML = vids.map(function(item, i){
+      return '<button class="video-item" type="button" data-playlist-idx="' + i + '"' +
+        (i === idx ? ' aria-current="true"' : "") + '><span class="play-dot">' +
+        playIconSvg() + '</span><span class="vi-text"><span class="vi-title">' +
+        esc(item.title) + '</span><span class="vi-meta">' + esc(item.duration || "") +
+        "</span></span></button>";
+    }).join("");
+    list.querySelectorAll("[data-playlist-idx]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        openVideoModal(chapter, parseInt(btn.getAttribute("data-playlist-idx"), 10));
+      });
+    });
+  } else {
+    list.innerHTML = "";
+  }
+  $("videoOverlay").classList.add("show");
+  var playPromise = player.play();
+  if (playPromise && playPromise.catch) playPromise.catch(function(){});
+  $("videoCloseBtn").focus();
+}
+function closeVideoModal(skipResume){
+  var overlay = $("videoOverlay");
+  if (!overlay.classList.contains("show")) return;
+  overlay.classList.remove("show");
+  var player = $("videoPlayer");
+  player.pause();
+  player.removeAttribute("src");
+  player.load();
+  var ctx = videoPauseCtx;
+  videoPauseCtx = null;
+  if (!skipResume && ctx && state.screen === "game" && !isClassroom() &&
+      ctx.chapter === state.chapter && ctx.qIndex === state.qIndex &&
+      !state.answered && !state.answerLocked && !dlgSeq && state.timeLeft > 0) {
+    startAnswerTimer();
+  }
+  if (videoLastFocus && videoLastFocus.focus) videoLastFocus.focus();
+  videoLastFocus = null;
+}
+$("videoZoneBtn").addEventListener("click", function(){
+  renderVideoZone();
+  showScreen("videos");
+});
+$("videosBackBtn").addEventListener("click", function(){ showScreen("lobby"); });
+$("chapterVideoBtn").addEventListener("click", function(){
+  openVideoModal(state.chapter, 0);
+});
+$("fbVideoBtn").addEventListener("click", function(){
+  openVideoModal(state.chapter, 0);
+});
+$("waitVideoBtn").addEventListener("click", function(){
+  openVideoModal(state.chapter, 0);
+});
+$("videoCloseBtn").addEventListener("click", function(){ closeVideoModal(false); });
+$("videoOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeVideoModal(false);
+});
+document.addEventListener("keydown", function(e){
+  if (e.key === "Escape") closeVideoModal(false);
+});
+$("videoEntryCount").textContent = "目前 " + totalVideoCount() + " 支";
 
 /* ---------------- init ---------------- */
 renderChapterMap();
