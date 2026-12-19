@@ -1062,36 +1062,98 @@
   window.__unlockAudio=function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!window.__ac)window.__ac=new AC();if(window.__ac.state==='suspended')window.__ac.resume();}}catch(e){}};
   function streamVideo(el,url){
     var us=videoParts(url); if(!us)return false;
+    if(el.dataset.blobFallback===url)return false; /* already fell back once */
     var MS=window.ManagedMediaSource||window.MediaSource;
     var types=['video/mp4; codecs="avc1.4D4028,mp4a.40.2"','video/mp4; codecs="avc1.64001F,mp4a.40.2"','video/mp4'];
     var type=null;
     if(MS&&MS.isTypeSupported)for(var ti=0;ti<types.length;ti++)if(MS.isTypeSupported(types[ti])){type=types[ti];break;}
     if(!MS||!type)return false;
     us.forEach(function(u){fetchPart(u).catch(function(){});}); /* parallel prefetch all segments */
-    setTimeout(function(){ /* MSE stall watchdog: no frame in 3s -> blob fallback */
-      if(el.dataset.pendingVideo===url&&el.readyState<2&&el.currentTime===0){
-        blobUrl(url).then(function(b){if(el.dataset.pendingVideo===url&&el.readyState<2){vdesc.set.call(el,b);tryPlay(el);}});
-      }},3000);
+    var dead=false, fellBack=false;
+    function fallback(){
+      if(dead||fellBack||el.dataset.pendingVideo!==url)return;
+      fellBack=true; dead=true; el.dataset.blobFallback=url;
+      var at=el.currentTime||0;
+      blobUrl(url).then(function(b){
+        if(el.dataset.pendingVideo!==url)return;
+        var seek=function(){el.removeEventListener('loadedmetadata',seek);
+          try{if(at>0.3&&isFinite(el.duration)&&at<el.duration-0.5)el.currentTime=at;}catch(e){}
+          tryPlay(el);};
+        el.addEventListener('loadedmetadata',seek);
+        try{el.srcObject=null;}catch(e){}
+        vdesc.set.call(el,b); tryPlay(el);
+      }).catch(function(){});
+    }
+    /* Stall watchdog: covers BOTH never-starts and stalls mid-playback
+       (e.g. plays 1-2s then freezes on iOS ManagedMediaSource).
+       If currentTime stops advancing for >2s while not user-paused,
+       switch to whole-file blob playback at the same position. */
+    var lastT=-1,lastAdvance=Date.now(),born=Date.now();
+    var watchdog=setInterval(function(){
+      if(dead||el.dataset.pendingVideo!==url){clearInterval(watchdog);return;}
+      var ov=document.getElementById('videoOverlay');
+      if(ov&&!ov.classList.contains('show')){lastAdvance=Date.now();return;}
+      if(el.ended){clearInterval(watchdog);return;}
+      var t=el.currentTime||0;
+      if(Math.abs(t-lastT)>0.05){lastT=t;lastAdvance=Date.now();return;}
+      if(el.paused&&t>0){lastAdvance=Date.now();return;} /* user paused / inactive slide */
+      var limit=(t===0&&el.readyState<2)?4000:2200;
+      if(Date.now()-lastAdvance>limit&&Date.now()-born>limit){
+        clearInterval(watchdog); fallback();
+      }
+    },500);
     try{
       var ms=new MS(); el.disableRemotePlayback=true;
-      vdesc.set.call(el,URL.createObjectURL(ms));
+      if(window.ManagedMediaSource&&'srcObject' in el){try{el.srcObject=ms;}catch(e){vdesc.set.call(el,URL.createObjectURL(ms));}}
+      else vdesc.set.call(el,URL.createObjectURL(ms));
       ms.addEventListener('sourceopen',function(){
         var sb; try{sb=ms.addSourceBuffer(type);}catch(e){fallback();return;}
-        var idx=0,started=false;
-        function fallback(){ if(el.dataset.pendingVideo===url)
-          blobUrl(url).then(function(b){if(el.dataset.pendingVideo===url){vdesc.set.call(el,b);tryPlay(el);}}); }
-        function next(){
-          if(el.dataset.pendingVideo!==url)return;
-          if(idx>=us.length){try{if(ms.readyState==='open')ms.endOfStream();}catch(e){} return;}
-          fetchPart(us[idx]).then(function(arr){
-            if(el.dataset.pendingVideo!==url)return;
-            var done=function(){sb.removeEventListener('updateend',done);
-              if(!started){started=true;tryPlay(el);} idx++; next();};
-            sb.addEventListener('updateend',done);
-            try{sb.appendBuffer(arr);}catch(e){sb.removeEventListener('updateend',done);fallback();}
-          }).catch(fallback);
+        try{sb.mode='segments';}catch(e){}
+        var idx=0,started=false,busy=false;
+        sb.addEventListener('error',function(){fallback();});
+        el.addEventListener('error',function(){if(el.dataset.pendingVideo===url&&!fellBack)fallback();},{once:true});
+        function bufferedEnd(){
+          try{var b=sb.buffered;return b.length?b.end(b.length-1):0;}catch(e){return 0;}
         }
-        next();
+        function pump(){
+          if(dead||busy||el.dataset.pendingVideo!==url)return;
+          if(idx>=us.length){
+            if(!sb.updating){try{if(ms.readyState==='open')ms.endOfStream();}catch(e){}}
+            return;
+          }
+          /* Append only a limited window ahead of the playhead.
+             Appending the whole file at once can exceed the iOS
+             ManagedMediaSource buffer quota and freeze playback. */
+          var ahead=bufferedEnd()-(el.currentTime||0);
+          if(idx>2&&ahead>8)return; /* timer below re-checks */
+          busy=true;
+          fetchPart(us[idx]).then(function(arr){
+            if(dead||el.dataset.pendingVideo!==url){busy=false;return;}
+            var done=function(){
+              sb.removeEventListener('updateend',done); busy=false;
+              if(!started){started=true;tryPlay(el);}
+              idx++; pump();
+            };
+            sb.addEventListener('updateend',done);
+            try{sb.appendBuffer(arr);}
+            catch(e){sb.removeEventListener('updateend',done);busy=false;fallback();}
+          }).catch(function(){busy=false;fallback();});
+        }
+        var pumpTimer=setInterval(function(){
+          if(dead||el.dataset.pendingVideo!==url){clearInterval(pumpTimer);return;}
+          /* Evict already-played media to stay under quota */
+          try{
+            if(sb&&!sb.updating&&el.currentTime>10&&sb.buffered.length&&sb.buffered.start(0)<el.currentTime-6){
+              busy=true;
+              var rmDone=function(){sb.removeEventListener('updateend',rmDone);busy=false;pump();};
+              sb.addEventListener('updateend',rmDone);
+              sb.remove(0,el.currentTime-6);
+              return;
+            }
+          }catch(e){busy=false;}
+          pump();
+        },700);
+        pump();
       },{once:true});
       return true;
     }catch(e){return false;}
