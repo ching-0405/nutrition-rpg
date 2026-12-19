@@ -905,25 +905,36 @@
     return cache[url];
   }
   function load(img){
-    var u=img.getAttribute('data-src'); if(!u||img.dataset.done)return;
-    img.dataset.done='1'; blobUrl(u).then(function(b){img.src=b;}).catch(function(){img.dataset.done='';});
+    var u=img.getAttribute('data-src');
+    if(!u){var s=img.getAttribute('src'); if(s&&s.indexOf('.b64')>-1)u=s;}
+    if(!u||img.dataset.done===u)return;
+    img.dataset.done=u; img.dataset.pendingSrc=u;
+    blobUrl(u).then(function(b){if(img.dataset.pendingSrc===u)desc.set.call(img,b);})
+      .catch(function(){img.dataset.done='';});
   }
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){
     es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);load(e.target);}});
   },{rootMargin:'600px'}):null;
   function watch(img){
-    if(!img.getAttribute||!img.getAttribute('data-src')||img.dataset.watched)return;
-    img.dataset.watched='1';
+    if(!img.getAttribute)return;
+    var u=img.getAttribute('data-src');
+    if(!u){var s=img.getAttribute('src'); if(s&&s.indexOf('.b64')>-1)u=s;}
+    if(!u)return;
+    /* innerHTML-inserted imgs carry src="*.b64" directly (parser bypasses the
+       src setter): convert eagerly so the browser never shows a broken icon. */
+    if(img.getAttribute('src')&&img.getAttribute('src').indexOf('.b64')>-1){load(img);return;}
+    if(img.dataset.watched===u)return;
+    img.dataset.watched=u;
     if(img.dataset.eager||!io)load(img); else io.observe(img);
   }
   function scan(root){
     if(root.tagName==='IMG')watch(root);
-    if(root.querySelectorAll)root.querySelectorAll('img[data-src]').forEach(watch);
+    if(root.querySelectorAll)root.querySelectorAll('img').forEach(watch);
   }
   new MutationObserver(function(ms){ms.forEach(function(m){
     m.addedNodes.forEach(function(n){if(n.nodeType===1)scan(n);});
     if(m.type==='attributes')watch(m.target);
-  });}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-src']});
+  });}).observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['data-src','src']});
   var desc=Object.getOwnPropertyDescriptor(HTMLImageElement.prototype,'src');
   Object.defineProperty(HTMLImageElement.prototype,'src',{
     get:function(){return desc.get.call(this);},
@@ -977,7 +988,7 @@
       <p class="lead" id="lobbyLead">上課時選「加入課堂」：只要填好姓名，就會自動加入教師目前的課堂並進入等待畫面，跟著教師簡報進度作答；教師開放哪一題，你才能答哪一題。</p>
       <div class="mode-toggle" role="radiogroup" aria-label="選擇模式">
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>教師主控進度，配合簡報作答</small></button>
-        <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，自己掌握進度</small></button>
+        <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
       <div class="form-grid">
         <label class="f"><span>姓名</span>
