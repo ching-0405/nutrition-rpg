@@ -726,7 +726,9 @@
   .feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .feed::-webkit-scrollbar{display:none}
   .feed-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
-  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .feed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none;transition:opacity .25s}
+  .feed-slide.playing .feed-poster{opacity:0}
   .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;
     background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));pointer-events:none}
   .feed-chapter{display:inline-block;background:rgba(246,196,83,.2);border:1.5px solid #f6c453;color:#ffeec2;
@@ -1015,7 +1017,12 @@
     return URL.createObjectURL(new Blob([arr],{type:type}));}
   var partCache={};
   function fetchPart(u){
-    if(!partCache[u])partCache[u]=fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
+    if(!partCache[u])partCache[u]=(window.caches?caches.open('nrpg-video-v2').then(function(c){
+        return c.match(u).then(function(hit){ if(hit)return hit.text();
+          return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);
+            c.put(u,r.clone()).catch(function(){}); return r.text();});});
+      }).catch(function(){return fetch(u).then(function(r){return r.text();});})
+      :fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}))
       .then(function(t){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
         for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});
     return partCache[u];
@@ -1028,7 +1035,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=14&v=20261219ins1');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1059,14 +1066,21 @@
       if(el){el.muted=false;var p=el.play();if(p&&p.catch)p.catch(function(){});}
       e.target.hidden=true; return;
     }
-    if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#waitVideoBtn'))
+    if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#waitVideoBtn,#modePracticeBtn'))
       window.__prefetchChapterVideo();
   },true);
   function streamVideo(el,url){
     var us=videoParts(url); if(!us)return false;
     var MS=window.ManagedMediaSource||window.MediaSource;
-    var type='video/mp4; codecs="avc1.640028,mp4a.40.2"';
-    if(!MS||!MS.isTypeSupported||!MS.isTypeSupported(type))return false;
+    var types=['video/mp4; codecs="avc1.4D401F,mp4a.40.2"','video/mp4; codecs="avc1.64001F,mp4a.40.2"','video/mp4'];
+    var type=null;
+    if(MS&&MS.isTypeSupported)for(var ti=0;ti<types.length;ti++)if(MS.isTypeSupported(types[ti])){type=types[ti];break;}
+    if(!MS||!type)return false;
+    us.forEach(function(u){fetchPart(u).catch(function(){});}); /* parallel prefetch all segments */
+    setTimeout(function(){ /* MSE stall watchdog: no frame in 3s -> blob fallback */
+      if(el.dataset.pendingVideo===url&&el.readyState<2&&el.currentTime===0){
+        blobUrl(url).then(function(b){if(el.dataset.pendingVideo===url&&el.readyState<2){vdesc.set.call(el,b);tryPlay(el);}});
+      }},3000);
     try{
       var ms=new MS(); el.disableRemotePlayback=true;
       vdesc.set.call(el,URL.createObjectURL(ms));
@@ -1736,15 +1750,15 @@ var VIDEO_ASSETS = {
     { title: "胰島素分泌介紹",
       desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
       duration: "約 30 秒",
-      src: "assets/insulin-secretion.mp4.b64?parts=14&v=20261219ins1",
-      poster: "assets/insulin-poster.jpg.b64?v=20261219ins1" }
+      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1",
+      poster: "assets/insulin-poster.jpg.b64?v=20261219vert1" }
   ],
   10: [
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
       duration: "約 30 秒",
-      src: "assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3",
-      poster: "assets/aspiration-poster.jpg.b64?v=20261219vid2" }
+      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1",
+      poster: "assets/aspiration-poster.jpg.b64?v=20261219vert1" }
   ]
 };
 function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
@@ -5628,10 +5642,10 @@ function buildFeed(){
     var ch = CHAPTERS[sl.chapter - 1];
     return '<div class="feed-slide" data-feed-idx="' + i + '">' +
       '<video class="feed-video" playsinline loop preload="metadata" data-src="' + esc(sl.v.src) + '"' +
-      (sl.v.poster ? ' poster="' + esc(sl.v.poster) + '"' : "") + '></video>' +
+      '></video>' + (sl.v.poster ? '<img class="feed-poster" data-src="' + esc(sl.v.poster) + '" alt="">' : "") +
       '<div class="feed-info"><span class="feed-chapter">第 ' + sl.chapter + ' 章 · ' + esc(ch.short) + '</span>' +
       '<h2>' + esc(sl.v.title) + '</h2><p>' + esc(sl.v.desc || "") + '</p></div>' +
-      (i < feedSlides.length - 1 ? '<div class="feed-hint">↑<br>上滑下一支</div>' : "") + '</div>';
+      '</div>';
   }).join("");
   html += '<div class="feed-slide" data-feed-idx="' + feedSlides.length + '"><div class="feed-end">' +
     '<h2>🎬 更多短影片敬請期待</h2><p>' + esc(soon) + '<br>之後會逐章補上，先回大廳繼續作答吧！</p>' +
@@ -5639,6 +5653,8 @@ function buildFeed(){
   $("videoFeed").innerHTML = html;
   $("feedEndBackBtn").addEventListener("click", function(){ closeVideoModal(false); });
   document.querySelectorAll(".feed-video").forEach(function(el){
+    el.addEventListener("playing", function(){ var sl=el.closest(".feed-slide"); if(sl)sl.classList.add("playing"); });
+    el.addEventListener("waiting", function(){ var sl=el.closest(".feed-slide"); if(sl&&el.currentTime===0)sl.classList.remove("playing"); });
     el.addEventListener("click", function(){
       window.__videoSoundOn = true; syncFeedSoundBtn();
       document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = false; });
