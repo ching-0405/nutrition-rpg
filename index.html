@@ -729,12 +729,12 @@
   .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
   .feed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none;transition:opacity .25s}
   .feed-slide.playing .feed-poster{opacity:0}
-  .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;
-    background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));pointer-events:none}
+  .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));color:#fff;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.45));pointer-events:none;transition:opacity .6s}
+  .feed-info.faded{opacity:0}
   .feed-chapter{display:inline-block;background:rgba(246,196,83,.2);border:1.5px solid #f6c453;color:#ffeec2;
-    border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900}
-  .feed-info h2{margin:8px 0 4px;font-size:24px;font-weight:900;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.6)}
-  .feed-info p{margin:0;font-size:14px;font-weight:700;line-height:1.65;color:#e6efff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+    border-radius:999px;padding:2px 10px;font-size:11.5px;font-weight:900}
+  .feed-info h2{margin:5px 0 0;font-size:17px;font-weight:900;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.6)}
   .feed-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
     padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;color:#fff;font-weight:900;font-size:17px;
     background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
@@ -1035,7 +1035,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219hq1');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1051,28 +1051,19 @@
   function tryPlay(el){
     el.muted=!window.__videoSoundOn;
     var p=el.play();
-    if(p&&!window.__videoSoundOn){var b0=document.getElementById('videoUnmuteBtn');if(b0)b0.hidden=false;}
-    var btn=document.getElementById('videoUnmuteBtn');
     if(p&&p.catch)p.catch(function(){
       el.muted=true; var p2=el.play(); if(p2&&p2.catch)p2.catch(function(){});
-      if(btn)btn.hidden=false;
-    }); else if(btn)btn.hidden=true;
+    });
   }
   document.addEventListener('click',function(e){
-    if(e.target&&e.target.id==='videoUnmuteBtn'){
-      var el=document.getElementById('videoPlayer');
-      window.__videoSoundOn=true;
-      document.querySelectorAll('.feed-video').forEach(function(v){v.muted=false;});
-      if(el){el.muted=false;var p=el.play();if(p&&p.catch)p.catch(function(){});}
-      e.target.hidden=true; return;
-    }
     if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#waitVideoBtn,#modePracticeBtn'))
       window.__prefetchChapterVideo();
   },true);
+  window.__unlockAudio=function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!window.__ac)window.__ac=new AC();if(window.__ac.state==='suspended')window.__ac.resume();}}catch(e){}};
   function streamVideo(el,url){
     var us=videoParts(url); if(!us)return false;
     var MS=window.ManagedMediaSource||window.MediaSource;
-    var types=['video/mp4; codecs="avc1.4D401F,mp4a.40.2"','video/mp4; codecs="avc1.64001F,mp4a.40.2"','video/mp4'];
+    var types=['video/mp4; codecs="avc1.4D4028,mp4a.40.2"','video/mp4; codecs="avc1.64001F,mp4a.40.2"','video/mp4'];
     var type=null;
     if(MS&&MS.isTypeSupported)for(var ti=0;ti<types.length;ti++)if(MS.isTypeSupported(types[ti])){type=types[ti];break;}
     if(!MS||!type)return false;
@@ -1588,7 +1579,6 @@
     <div class="feed-top"><span>影片專區</span><span class="feed-count num" id="feedCount"></span><span class="sp"></span>
       <button class="feed-btn" id="feedSoundBtn" type="button" aria-label="開啟或關閉聲音">🔇</button>
       <button class="feed-btn" id="videoCloseBtn" type="button" aria-label="關閉影片專區">✕</button></div>
-    <button id="videoUnmuteBtn" type="button" hidden style="position:absolute;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;border:2px solid #f6c453;background:rgba(13,24,48,.92);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:10px 20px;cursor:pointer">🔊 點我開啟聲音</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -1750,15 +1740,15 @@ var VIDEO_ASSETS = {
     { title: "胰島素分泌介紹",
       desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
       duration: "約 30 秒",
-      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1",
-      poster: "assets/insulin-poster.jpg.b64?v=20261219vert1" }
+      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219hq1",
+      poster: "assets/insulin-poster.jpg.b64?v=20261219hq1" }
   ],
   10: [
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
       duration: "約 30 秒",
-      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1",
-      poster: "assets/aspiration-poster.jpg.b64?v=20261219vert1" }
+      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1",
+      poster: "assets/aspiration-poster.jpg.b64?v=20261219hq1" }
   ]
 };
 function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
@@ -5644,7 +5634,7 @@ function buildFeed(){
       '<video class="feed-video" playsinline loop preload="metadata" data-src="' + esc(sl.v.src) + '"' +
       '></video>' + (sl.v.poster ? '<img class="feed-poster" data-src="' + esc(sl.v.poster) + '" alt="">' : "") +
       '<div class="feed-info"><span class="feed-chapter">第 ' + sl.chapter + ' 章 · ' + esc(ch.short) + '</span>' +
-      '<h2>' + esc(sl.v.title) + '</h2><p>' + esc(sl.v.desc || "") + '</p></div>' +
+      '<h2>' + esc(sl.v.title) + '</h2></div>' +
       '</div>';
   }).join("");
   html += '<div class="feed-slide" data-feed-idx="' + feedSlides.length + '"><div class="feed-end">' +
@@ -5658,7 +5648,7 @@ function buildFeed(){
     el.addEventListener("click", function(){
       window.__videoSoundOn = true; syncFeedSoundBtn();
       document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = false; });
-      var b = $("videoUnmuteBtn"); if (b) b.hidden = true;
+if (b) b.hidden = true;
       if (el.paused) { var p = el.play(); if (p && p.catch) p.catch(function(){}); } else el.pause();
     });
   });
@@ -5678,6 +5668,13 @@ function activateFeedSlide(i){
   feedActive = i;
   $("feedCount").textContent = (Math.min(i + 1, feedSlides.length)) + " / " + feedSlides.length;
   document.querySelectorAll(".feed-slide").forEach(function(sl){
+    var info = sl.querySelector(".feed-info");
+    if (info) {
+      var isActive = parseInt(sl.getAttribute("data-feed-idx"), 10) === i;
+      info.classList.remove("faded");
+      if (info.__fadeTimer) clearTimeout(info.__fadeTimer);
+      if (isActive) info.__fadeTimer = setTimeout(function(){ info.classList.add("faded"); }, 2500);
+    }
     var v = sl.querySelector(".feed-video"); if (!v) return;
     var n = parseInt(sl.getAttribute("data-feed-idx"), 10);
     if (n === i) {
@@ -5686,9 +5683,7 @@ function activateFeedSlide(i){
       var p = v.play();
       if (p && p.catch) p.catch(function(){
         v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
-        var b = $("videoUnmuteBtn"); if (b && !window.__videoSoundOn) b.hidden = false;
       });
-      if (!window.__videoSoundOn) { var b2 = $("videoUnmuteBtn"); if (b2) b2.hidden = false; }
     } else v.pause();
   });
   /* 預載下一支（只抓分段進快取，不播放） */
@@ -5741,24 +5736,23 @@ function closeVideoModal(skipResume){
   videoLastFocus = null;
 }
 $("videoZoneBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; /* 點入口即手勢，之後自動播放有聲 */
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); /* 點入口即手勢，之後自動播放有聲 */
   openVideoModal(0, 0);
 });
 $("feedSoundBtn").addEventListener("click", function(){
   window.__videoSoundOn = !window.__videoSoundOn;
   syncFeedSoundBtn();
   document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = !window.__videoSoundOn; });
-  var b = $("videoUnmuteBtn"); if (b) b.hidden = !!window.__videoSoundOn;
 });
 $("videosBackBtn").addEventListener("click", function(){ showScreen("lobby"); });
 $("chapterVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
 });
 $("fbVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
 });
 $("waitVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
 });
 $("videoCloseBtn").addEventListener("click", function(){ closeVideoModal(false); });
 document.addEventListener("keydown", function(e){
