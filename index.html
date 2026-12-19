@@ -726,8 +726,8 @@
   .feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .feed::-webkit-scrollbar{display:none}
   .feed-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
-  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
-  .feed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000;pointer-events:none;transition:opacity .25s}
+  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
+  .feed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none;transition:opacity .25s}
   .feed-slide.playing .feed-poster{opacity:0}
   .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;
     background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));pointer-events:none}
@@ -1035,7 +1035,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219fast2');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219fast2');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1');prefetchVideo('assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1750,15 +1750,15 @@ var VIDEO_ASSETS = {
     { title: "胰島素分泌介紹",
       desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
       duration: "約 30 秒",
-      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219fast2",
-      poster: "assets/insulin-poster.jpg.b64?v=20261219fast2" }
+      src: "assets/insulin-secretion.mp4.b64?parts=28&v=20261219vert1",
+      poster: "assets/insulin-poster.jpg.b64?v=20261219vert1" }
   ],
   10: [
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
       duration: "約 30 秒",
-      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219fast2",
-      poster: "assets/aspiration-poster.jpg.b64?v=20261219fast2" }
+      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219vert1",
+      poster: "assets/aspiration-poster.jpg.b64?v=20261219vert1" }
   ]
 };
 function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
