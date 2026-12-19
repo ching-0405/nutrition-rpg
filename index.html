@@ -1035,7 +1035,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4');};
+  window.__prefetchChapterVideo=function(){prefetchVideo('assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1');prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4');};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1798,6 +1798,13 @@ var CHAPTERS = [
    影片檔放在 assets/ 以外部檔案載入（點開才下載），不內嵌，
    維持首屏快速載入。 */
 var VIDEO_ASSETS = {
+  2: [
+    { title: "再餵食症候群介紹",
+      desc: "長期營養不良後恢復餵食太快，磷、鉀、鎂等電解質大量移入細胞，血中濃度下降，可能影響心臟、呼吸與神經功能；熱量應緩慢增加並監測電解質、補充硫胺素。",
+      duration: "約 26 秒",
+      src: "assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1",
+      poster: "assets/refeeding-poster.jpg.b64?v=20261219refeed1" }
+  ],
   6: [
     { title: "胰島素分泌介紹",
       desc: "吃下飯後血糖上升，胰臟β細胞分泌胰島素，像鑰匙幫細胞開門讓葡萄糖進入產能，多餘的存成肝醣，血糖降回穩定；分泌不足或細胞反應變差，血糖就容易太高。",
