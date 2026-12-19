@@ -719,6 +719,33 @@
     .video-entry-count{display:none}
   }
 
+
+  /* ---------- 影片 feed（抖音/Shorts 上下滑） ---------- */
+  .video-overlay{padding:0;background:#000}
+  .feed-wrap{position:relative;width:100%;height:100dvh;max-width:560px;margin:0 auto;background:#000}
+  .feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .feed::-webkit-scrollbar{display:none}
+  .feed-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
+  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000}
+  .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:18px 16px calc(20px + env(safe-area-inset-bottom,0px));color:#fff;
+    background:linear-gradient(180deg,transparent,rgba(0,0,0,.72));pointer-events:none}
+  .feed-chapter{display:inline-block;background:rgba(246,196,83,.2);border:1.5px solid #f6c453;color:#ffeec2;
+    border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:900}
+  .feed-info h2{margin:8px 0 4px;font-size:24px;font-weight:900;line-height:1.3;text-shadow:0 2px 8px rgba(0,0,0,.6)}
+  .feed-info p{margin:0;font-size:14px;font-weight:700;line-height:1.65;color:#e6efff;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .feed-top{position:absolute;top:0;left:0;right:0;z-index:5;display:flex;align-items:center;gap:10px;
+    padding:calc(12px + env(safe-area-inset-top,0px)) 14px 12px;color:#fff;font-weight:900;font-size:17px;
+    background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+  .feed-top .sp{flex:1}
+  .feed-btn{pointer-events:auto;flex:none;width:44px;height:44px;border-radius:50%;border:2px solid rgba(255,255,255,.5);
+    background:rgba(0,0,0,.45);color:#fff;font-size:19px;font-weight:900;line-height:1;cursor:pointer}
+  .feed-count{font-size:13px;background:rgba(0,0,0,.45);border-radius:999px;padding:5px 12px}
+  .feed-hint{position:absolute;right:14px;bottom:calc(96px + env(safe-area-inset-bottom,0px));z-index:4;color:#fff;
+    font-size:12px;font-weight:900;text-align:center;opacity:.9;pointer-events:none;text-shadow:0 1px 6px #000}
+  .feed-end{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;height:100%;
+    padding:28px;color:#fff;text-align:center;background:linear-gradient(180deg,#16294d,#0d1830)}
+  .feed-end h2{margin:0;font-size:26px}
+  .feed-end p{margin:0;color:#bcd6ff;font-weight:700;line-height:1.8;font-size:14.5px;max-width:420px}
   /* ---------- teacher password gate + student preview ---------- */
   .gate-overlay{display:none;position:fixed;inset:0;z-index:80;background:rgba(8,18,38,.72);
     align-items:center;justify-content:center;padding:18px}
@@ -1000,6 +1027,7 @@
     return urls;
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
+  window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
   window.__prefetchChapterVideo=function(){prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=16&v=20261219vid3');};
   function blobUrl(url){
     if(!cache[url]){
@@ -1014,8 +1042,9 @@
     return cache[url];
   }
   function tryPlay(el){
-    el.muted=false;
+    el.muted=!window.__videoSoundOn;
     var p=el.play();
+    if(p&&!window.__videoSoundOn){var b0=document.getElementById('videoUnmuteBtn');if(b0)b0.hidden=false;}
     var btn=document.getElementById('videoUnmuteBtn');
     if(p&&p.catch)p.catch(function(){
       el.muted=true; var p2=el.play(); if(p2&&p2.catch)p2.catch(function(){});
@@ -1025,6 +1054,8 @@
   document.addEventListener('click',function(e){
     if(e.target&&e.target.id==='videoUnmuteBtn'){
       var el=document.getElementById('videoPlayer');
+      window.__videoSoundOn=true;
+      document.querySelectorAll('.feed-video').forEach(function(v){v.muted=false;});
       if(el){el.muted=false;var p=el.play();if(p&&p.catch)p.catch(function(){});}
       e.target.hidden=true; return;
     }
@@ -1197,7 +1228,7 @@
       <p class="chapter-hint" id="chapterHint">自己練習時點選一章，依自己的進度作答。</p>
       <button class="video-entry" id="videoZoneBtn" type="button">
         <span class="video-entry-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M7 4.5v15l13-7.5-13-7.5z" fill="#fff8e6"/></svg></span>
-        <span class="video-entry-text"><b>影片專區</b><small>依章節觀看短影片，複習重點概念</small></span>
+        <span class="video-entry-text"><b>影片專區</b><small>上下滑動觀看短影片，複習重點概念</small></span>
         <span class="video-entry-count" id="videoEntryCount"></span>
         <span class="video-entry-arrow" aria-hidden="true">›</span>
       </button>
@@ -1537,18 +1568,13 @@
   </div>
 </div>
 
-<div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
-  <div class="video-modal">
-    <div class="video-modal-head">
-      <div class="vm-text">
-        <span class="video-modal-chapter" id="videoModalChapter"></span>
-        <h2 id="videoModalTitle"></h2>
-      </div>
-      <button class="video-close" id="videoCloseBtn" type="button" aria-label="關閉影片">✕</button>
-    </div>
-    <div style="position:relative"><video class="video-player" id="videoPlayer" controls playsinline preload="metadata"></video><button id="videoUnmuteBtn" type="button" hidden style="position:absolute;left:50%;bottom:52px;transform:translateX(-50%);z-index:3;border:2px solid #f6c453;background:rgba(13,24,48,.92);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:10px 20px;cursor:pointer">🔊 點我開啟聲音</button></div>
-    <p class="video-modal-desc" id="videoModalDesc"></p>
-    <div class="video-playlist" id="videoPlaylist"></div>
+<div class="video-overlay" id="videoOverlay" role="dialog" aria-modal="true" aria-label="影片專區">
+  <div class="feed-wrap">
+    <div class="feed" id="videoFeed"></div>
+    <div class="feed-top"><span>影片專區</span><span class="feed-count num" id="feedCount"></span><span class="sp"></span>
+      <button class="feed-btn" id="feedSoundBtn" type="button" aria-label="開啟或關閉聲音">🔇</button>
+      <button class="feed-btn" id="videoCloseBtn" type="button" aria-label="關閉影片專區">✕</button></div>
+    <button id="videoUnmuteBtn" type="button" hidden style="position:absolute;left:50%;bottom:calc(120px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:6;border:2px solid #f6c453;background:rgba(13,24,48,.92);color:#fff;font-weight:900;font-size:16px;border-radius:999px;padding:10px 20px;cursor:pointer">🔊 點我開啟聲音</button>
   </div>
 </div>
 <div class="toast" id="toast" role="status"></div>
@@ -5404,100 +5430,106 @@ function playIconSvg(){
   return '<svg viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
     '<path d="M7 4.5v15l13-7.5-13-7.5z" fill="#fff8e6"/></svg>';
 }
-function renderVideoZone(){
-  if (videoZoneRendered) return;
-  videoZoneRendered = true;
-  var html = "";
+var feedSlides = []; /* [{chapter, idx, v}] + end card */
+var feedObserver = null;
+var feedActive = -1;
+function buildFeed(){
+  if (feedSlides.length) return;
   CHAPTERS.forEach(function(ch){
-    var vids = chapterVideos(ch.n);
-    var cover = vids.length && vids[0].poster ? vids[0].poster : CHAPTER_IMGS[ch.n - 1];
-    var coverAlt = vids.length ? "短影片「" + vids[0].title + "」封面" : CHAPTER_ALTS[ch.n - 1];
-    html += '<div class="video-card' + (vids.length ? " has-video" : "") +
-      '" style="--ch:' + ch.color + '">' +
-      '<span class="ch-media"><img class="ch-thumb" loading="lazy" src="' + cover +
-      '" alt="' + esc(coverAlt) + '"></span>' +
-      '<div class="ch-body"><span class="ch-badge num" aria-hidden="true">' + ch.n + '</span>' +
-      '<span class="ch-text"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
-      '<span class="ch-meta">' + (vids.length ? "共 " + vids.length + " 支短影片" : "尚無影片") +
-      '</span></span></div><div class="video-list">';
-    if (vids.length) {
-      vids.forEach(function(v, i){
-        html += '<button class="video-item" type="button" data-video-ch="' + ch.n +
-          '" data-video-idx="' + i + '"><span class="play-dot">' + playIconSvg() + '</span>' +
-          '<span class="vi-text"><span class="vi-title">' + esc(v.title) + '</span>' +
-          '<span class="vi-meta">' + esc(v.duration || "") + '</span></span></button>';
-      });
-    } else {
-      html += '<div class="video-soon">敬請期待</div>';
-    }
-    html += "</div></div>";
+    chapterVideos(ch.n).forEach(function(v, i){ feedSlides.push({chapter: ch.n, idx: i, v: v}); });
   });
-  $("videoGrid").innerHTML = html;
-  document.querySelectorAll("[data-video-ch]").forEach(function(btn){
-    btn.addEventListener("click", function(){
-      openVideoModal(parseInt(btn.getAttribute("data-video-ch"), 10),
-                     parseInt(btn.getAttribute("data-video-idx"), 10));
+  var soon = CHAPTERS.filter(function(ch){ return !chapterVideos(ch.n).length; })
+    .map(function(ch){ return "第" + ch.n + "章 " + ch.short; }).join("、");
+  var html = feedSlides.map(function(sl, i){
+    var ch = CHAPTERS[sl.chapter - 1];
+    return '<div class="feed-slide" data-feed-idx="' + i + '">' +
+      '<video class="feed-video" playsinline loop preload="metadata" data-src="' + esc(sl.v.src) + '"' +
+      (sl.v.poster ? ' poster="' + esc(sl.v.poster) + '"' : "") + '></video>' +
+      '<div class="feed-info"><span class="feed-chapter">第 ' + sl.chapter + ' 章 · ' + esc(ch.short) + '</span>' +
+      '<h2>' + esc(sl.v.title) + '</h2><p>' + esc(sl.v.desc || "") + '</p></div>' +
+      (i < feedSlides.length - 1 ? '<div class="feed-hint">↑<br>上滑下一支</div>' : "") + '</div>';
+  }).join("");
+  html += '<div class="feed-slide" data-feed-idx="' + feedSlides.length + '"><div class="feed-end">' +
+    '<h2>🎬 更多短影片敬請期待</h2><p>' + esc(soon) + '<br>之後會逐章補上，先回大廳繼續作答吧！</p>' +
+    '<button class="btn btn-blue" id="feedEndBackBtn" type="button">回大廳</button></div></div>';
+  $("videoFeed").innerHTML = html;
+  $("feedEndBackBtn").addEventListener("click", function(){ closeVideoModal(false); });
+  document.querySelectorAll(".feed-video").forEach(function(el){
+    el.addEventListener("click", function(){
+      window.__videoSoundOn = true; syncFeedSoundBtn();
+      document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = false; });
+      var b = $("videoUnmuteBtn"); if (b) b.hidden = true;
+      if (el.paused) { var p = el.play(); if (p && p.catch) p.catch(function(){}); } else el.pause();
     });
   });
+  feedObserver = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if (e.isIntersecting && e.intersectionRatio >= 0.6)
+        activateFeedSlide(parseInt(e.target.getAttribute("data-feed-idx"), 10));
+    });
+  }, { root: $("videoFeed"), threshold: [0.6] });
+  document.querySelectorAll(".feed-slide").forEach(function(el){ feedObserver.observe(el); });
 }
+function syncFeedSoundBtn(){
+  $("feedSoundBtn").textContent = window.__videoSoundOn ? "🔊" : "🔇";
+}
+function activateFeedSlide(i){
+  if (i === feedActive) return;
+  feedActive = i;
+  $("feedCount").textContent = (Math.min(i + 1, feedSlides.length)) + " / " + feedSlides.length;
+  document.querySelectorAll(".feed-slide").forEach(function(sl){
+    var v = sl.querySelector(".feed-video"); if (!v) return;
+    var n = parseInt(sl.getAttribute("data-feed-idx"), 10);
+    if (n === i) {
+      if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
+      v.muted = !window.__videoSoundOn;
+      var p = v.play();
+      if (p && p.catch) p.catch(function(){
+        v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
+        var b = $("videoUnmuteBtn"); if (b && !window.__videoSoundOn) b.hidden = false;
+      });
+      if (!window.__videoSoundOn) { var b2 = $("videoUnmuteBtn"); if (b2) b2.hidden = false; }
+    } else v.pause();
+  });
+  /* 預載下一支（只抓分段進快取，不播放） */
+  var nx = feedSlides[i + 1];
+  if (nx && window.__prefetchVideoSrc) window.__prefetchVideoSrc(nx.v.src);
+}
+function renderVideoZone(){ buildFeed(); }
 function updateChapterVideoBtns(){
   var has = chapterVideos(state.chapter).length > 0;
-  /* 課堂作答中不顯示，避免干擾教師控場；公布後解析區才出現 */
   $("chapterVideoBtn").hidden = !has || isClassroom();
   $("fbVideoBtn").hidden = !has;
 }
 function openVideoModal(chapter, idx){
-  var vids = chapterVideos(chapter);
-  if (!vids.length) return;
-  idx = Math.min(Math.max(idx || 0, 0), vids.length - 1);
-  var v = vids[idx];
-  var ch = CHAPTERS[chapter - 1];
+  buildFeed();
+  var target = 0;
+  if (chapter) {
+    var found = feedSlides.findIndex(function(sl){ return sl.chapter === chapter && sl.idx === (idx || 0); });
+    if (found >= 0) target = found;
+  }
   if (!$("videoOverlay").classList.contains("show")) {
     videoLastFocus = document.activeElement;
-    /* 自己練習倒數進行中：暫停計時，看完關閉後接續 */
     var counting = state.screen === "game" && !isClassroom() && !state.answered &&
       !state.answerLocked && !dlgSeq && /^\d+$/.test($("timerText").textContent);
-    videoPauseCtx = counting
-      ? { chapter: state.chapter, qIndex: state.qIndex } : null;
+    videoPauseCtx = counting ? { chapter: state.chapter, qIndex: state.qIndex } : null;
     if (counting) clearInterval(state.timer);
   }
-  videoModalChapter = chapter;
-  $("videoModalChapter").textContent = "第 " + chapter + " 章 · " + ch.short;
-  $("videoModalTitle").textContent = v.title;
-  $("videoModalDesc").textContent = v.desc || "";
-  var player = $("videoPlayer");
-  if (v.poster) player.poster = v.poster; else player.removeAttribute("poster");
-  player.src = v.src;
-  var list = $("videoPlaylist");
-  if (vids.length > 1) {
-    list.innerHTML = vids.map(function(item, i){
-      return '<button class="video-item" type="button" data-playlist-idx="' + i + '"' +
-        (i === idx ? ' aria-current="true"' : "") + '><span class="play-dot">' +
-        playIconSvg() + '</span><span class="vi-text"><span class="vi-title">' +
-        esc(item.title) + '</span><span class="vi-meta">' + esc(item.duration || "") +
-        "</span></span></button>";
-    }).join("");
-    list.querySelectorAll("[data-playlist-idx]").forEach(function(btn){
-      btn.addEventListener("click", function(){
-        openVideoModal(chapter, parseInt(btn.getAttribute("data-playlist-idx"), 10));
-      });
-    });
-  } else {
-    list.innerHTML = "";
-  }
+  videoModalChapter = chapter || (feedSlides[target] && feedSlides[target].chapter) || 0;
   $("videoOverlay").classList.add("show");
-  var playPromise = player.play();
-  if (playPromise && playPromise.catch) playPromise.catch(function(){});
+  syncFeedSoundBtn();
+  feedActive = -1;
+  var slide = document.querySelector('[data-feed-idx="' + target + '"]');
+  if (slide) slide.scrollIntoView({ block: "start" });
+  activateFeedSlide(target);
   $("videoCloseBtn").focus();
 }
 function closeVideoModal(skipResume){
   var overlay = $("videoOverlay");
   if (!overlay.classList.contains("show")) return;
   overlay.classList.remove("show");
-  var player = $("videoPlayer");
-  player.pause();
-  player.removeAttribute("src");
-  player.load();
+  document.querySelectorAll(".feed-video").forEach(function(v){ v.pause(); });
+  feedActive = -1;
   var ctx = videoPauseCtx;
   videoPauseCtx = null;
   if (!skipResume && ctx && state.screen === "game" && !isClassroom() &&
@@ -5509,22 +5541,33 @@ function closeVideoModal(skipResume){
   videoLastFocus = null;
 }
 $("videoZoneBtn").addEventListener("click", function(){
-  renderVideoZone();
-  showScreen("videos");
+  window.__videoSoundOn = true; /* 點入口即手勢，之後自動播放有聲 */
+  openVideoModal(0, 0);
+});
+$("feedSoundBtn").addEventListener("click", function(){
+  window.__videoSoundOn = !window.__videoSoundOn;
+  syncFeedSoundBtn();
+  document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = !window.__videoSoundOn; });
+  var b = $("videoUnmuteBtn"); if (b) b.hidden = !!window.__videoSoundOn;
 });
 $("videosBackBtn").addEventListener("click", function(){ showScreen("lobby"); });
 $("chapterVideoBtn").addEventListener("click", function(){
-  openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
 });
 $("fbVideoBtn").addEventListener("click", function(){
-  openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
 });
 $("waitVideoBtn").addEventListener("click", function(){
-  openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; openVideoModal(state.chapter, 0);
 });
 $("videoCloseBtn").addEventListener("click", function(){ closeVideoModal(false); });
-$("videoOverlay").addEventListener("click", function(e){
-  if (e.target === this) closeVideoModal(false);
+document.addEventListener("keydown", function(e){
+  if (!$("videoOverlay").classList.contains("show")) return;
+  if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+    var n = feedActive + (e.key === "ArrowDown" ? 1 : -1);
+    var sl = document.querySelector('[data-feed-idx="' + n + '"]');
+    if (sl) { e.preventDefault(); sl.scrollIntoView({ behavior: "smooth", block: "start" }); }
+  }
 });
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeVideoModal(false);
