@@ -89,8 +89,8 @@
     padding:10px 14px;font-size:16px;font-weight:700;color:var(--ink)}
   label.f input:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
   .hint{font-size:12px;color:var(--muted);font-weight:700;margin-top:5px;line-height:1.5}
-  .gender-pick{margin-top:14px;max-width:520px}
-  .gender-label{display:block;font-size:13px;font-weight:900;color:var(--brown-d);margin-bottom:8px}
+  .gender-pick{margin:14px auto 0;max-width:520px}
+  .gender-label{display:block;font-size:13px;font-weight:900;color:var(--brown-d);margin-bottom:8px;text-align:center}
   .gender-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .gender-opt{border:3px solid var(--line);border-radius:18px;background:#fff;padding:8px 8px 10px;
     font-weight:900;font-size:16px;color:var(--brown-d);min-height:48px}
@@ -98,7 +98,7 @@
     border-radius:12px;margin-bottom:7px}
   .gender-opt[aria-checked="true"]{border-color:#f59e0b;background:#fff7e0;
     box-shadow:0 0 0 3px rgba(245,158,11,.3)}
-  .gender-note{margin:9px 2px 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.6}
+  .gender-note{margin:9px 2px 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.6;text-align:center}
   .wait-avatar{width:132px;height:132px;margin:0 auto;border-radius:50%;object-fit:cover;
     object-position:center 16%;border:4px solid #fff;box-shadow:0 10px 24px rgba(29,127,196,.35)}
   .result-hero{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
@@ -1284,7 +1284,7 @@
         </label>
       </div>
       <div class="gender-pick" role="radiogroup" aria-label="選擇性別">
-        <span class="gender-label">性別（生成你的實習營養師角色）</span>
+        <span class="gender-label">性別</span>
         <div class="gender-opts">
           <button class="gender-opt" type="button" role="radio" aria-checked="true" data-gender="0">
             <img data-src="assets/img-872a07b319.b64?v=20261219vid2" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
