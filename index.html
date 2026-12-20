@@ -1050,7 +1050,7 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.slice(0,10).forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){['assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1','assets/lipoprotein-transport-v2.mp4.b64?parts=81&v=20261220lipo2','assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4','assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2','assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1'].forEach(prefetchVideo);};
+  window.__prefetchChapterVideo=function(){['assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1','assets/lipoprotein-transport-v2.mp4.b64?parts=81&v=20261220lipo2','assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4','assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2','assets/aspiration-pneumonia-v2.mp4.b64?parts=107&v=20261220asp2'].forEach(prefetchVideo);};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1888,9 +1888,9 @@ var VIDEO_ASSETS = {
   10: [
     { title: "吸入性肺炎介紹",
       desc: "食物或液體誤入氣管進入肺部，會讓肺泡發炎。影片說明常見原因（吞嚥困難、意識不清、胃食道逆流、口腔清潔不足、鼻胃管灌食姿勢不正確）、嚴重後果，以及及早評估吞嚥、調整進食姿勢與食物質地的預防重點。",
-      duration: "約 30 秒",
-      src: "assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1",
-      poster: "assets/aspiration-poster.jpg.b64?v=20261219hq1" }
+      duration: "約 106 秒",
+      src: "assets/aspiration-pneumonia-v2.mp4.b64?parts=107&v=20261220asp2",
+      poster: "assets/aspiration-poster-v2.jpg.b64?v=20261220asp2" }
   ]
 };
 function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
