@@ -1159,8 +1159,12 @@
     }catch(e){return false;}
   }
   function load(img){
-    var u=img.getAttribute('data-src');
-    if(!u){var s=img.getAttribute('src'); if(s&&s.indexOf('.b64')>-1)u=s;}
+    /* Latest src assignment wins over stale data-src: scene/staff imgs
+       keep their initial data-src, and the IntersectionObserver firing
+       when the game screen opens must not overwrite the current
+       question's background with the initial height-measurement image. */
+    var u=(img.dataset&&img.dataset.pendingSrc)||'';
+    if(!u||u.indexOf('.b64')<0){var s=img.getAttribute('src'); u=(s&&s.indexOf('.b64')>-1)?s:img.getAttribute('data-src');}
     if(!u||img.dataset.done===u)return;
     img.dataset.done=u; img.dataset.pendingSrc=u;
     blobUrl(u).then(function(b){if(img.dataset.pendingSrc===u)desc.set.call(img,b);})
@@ -1171,8 +1175,8 @@
   },{rootMargin:'600px'}):null;
   function watch(img){
     if(!img.getAttribute)return;
-    var u=img.getAttribute('data-src');
-    if(!u){var s=img.getAttribute('src'); if(s&&s.indexOf('.b64')>-1)u=s;}
+    var u=(img.dataset&&img.dataset.pendingSrc)||'';
+    if(!u||u.indexOf('.b64')<0){var s=img.getAttribute('src'); u=(s&&s.indexOf('.b64')>-1)?s:img.getAttribute('data-src');}
     if(!u)return;
     if(img.getAttribute('src')&&img.getAttribute('src').indexOf('.b64')>-1){load(img);return;}
     if(img.dataset.watched===u)return;
@@ -1364,7 +1368,7 @@
 
       <div class="scene" id="scene">
         <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261219vid2" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
-        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261219vid2" alt="營養師林小葵拿著紀錄板站在前景">
+        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261219vid2" alt="見習臨床營養師拿著紀錄板站在前景">
         <img class="student-portrait" id="studentImg" data-src="assets/img-96f900bb74.b64?v=20261219vid2" alt="你的實習營養師角色">
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
@@ -1390,7 +1394,7 @@
 
       <div class="dialogue" id="dialogue" title="點擊對話框繼續" tabindex="0" role="button"
            aria-label="對話框：點擊繼續對話或顯示完整題目">
-        <span class="nameplate" id="nameplate">【<span class="role">營養師</span> 林小葵】</span>
+        <span class="nameplate" id="nameplate">【<span class="role">見習臨床營養師</span>】</span>
         <div class="q-src" id="qSrc">營養師國考・膳食療養學真題</div>
         <p class="q-text" id="qText" aria-live="polite"></p>
         <div class="speak-line" id="speakLine"></div>
@@ -1683,18 +1687,18 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"營養師", name:"林小葵", img:"assets/img-c33f187b97.b64?v=20261219vid2", alt:"營養師林小葵拿著紀錄板站在前景" },
-  { role:"營養師", name:"周子衡", img:"assets/img-e70b5de93d.b64?v=20261219vid2", alt:"營養師周子衡拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"吳佳蓉", img:"assets/img-ac95cd2874.b64?v=20261219vid2", alt:"腸胃科醫師吳佳蓉掛著聽診器站在前景" },
-  { role:"營養師", name:"蘇蔓蔓", img:"assets/img-b76c658c70.b64?v=20261219vid2", alt:"營養師蘇蔓蔓拿著蘋果站在前景" },
-  { role:"護理師", name:"陳語晴", img:"assets/img-dbbf64d8fb.b64?v=20261219vid2", alt:"護理師陳語晴拿著病歷站在前景" },
-  { role:"護理師", name:"張家豪", img:"assets/img-f36ad622e6.b64?v=20261219vid2", alt:"護理師張家豪拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"黃心怡", img:"assets/img-37a9b716ee.b64?v=20261219vid2", alt:"糖尿病衛教師黃心怡拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"高志明", img:"assets/img-29d8178624.b64?v=20261219vid2", alt:"腎臟科醫師高志明拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"劉芷涵", img:"assets/img-87cd2843d6.b64?v=20261219vid2", alt:"腹膜透析護理師劉芷涵拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"鄭天宇", img:"assets/img-57841300b9.b64?v=20261219vid2", alt:"心臟科醫師鄭天宇拿著心臟模型站在前景" },
-  { role:"營養師主廚", name:"白雪兒", img:"assets/img-a2a5fa3f87.b64?v=20261219vid2", alt:"營養師主廚白雪兒端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"林哲宇", img:"assets/img-9d60687041.b64?v=20261219vid2", alt:"呼吸治療師林哲宇拿著霧化面罩站在前景" }
+  { role:"見習臨床營養師", name:"", img:"assets/img-c33f187b97.b64?v=20261219vid2", alt:"見習臨床營養師拿著紀錄板站在前景" },
+  { role:"見習臨床營養師", name:"", img:"assets/img-e70b5de93d.b64?v=20261219vid2", alt:"見習臨床營養師拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"", img:"assets/img-ac95cd2874.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { role:"衛教營養師", name:"", img:"assets/img-b76c658c70.b64?v=20261219vid2", alt:"衛教營養師拿著蘋果站在前景" },
+  { role:"護理師", name:"", img:"assets/img-dbbf64d8fb.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { role:"護理師", name:"", img:"assets/img-f36ad622e6.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"", img:"assets/img-37a9b716ee.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"", img:"assets/img-29d8178624.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"", img:"assets/img-87cd2843d6.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"", img:"assets/img-57841300b9.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { role:"團膳營養師", name:"", img:"assets/img-a2a5fa3f87.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"", img:"assets/img-9d60687041.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -1746,6 +1750,7 @@ var CHAPTER_IMGS = [
   "assets/img-af3cc34096.b64?v=20261219vid2",
   "assets/img-89596b448f.b64?v=20261219vid2"
 ];
+var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -1775,19 +1780,19 @@ var TIME_PER_Q = 60;
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
-   不再擔任營養題目的說話者。STAFF 索引：0林小葵 1周子衡 3蘇蔓蔓 6黃心怡 10白雪兒。 */
+   不再擔任營養題目的說話者。STAFF 索引：0/1見習臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。
 var CHAPTERS = [
   { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,3], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
   { n:3,  title:"體重控制與管理", short:"體重控制", color:"#22a55b", scenes:[1,0], staffs:[1,3] },
   { n:4,  title:"高血壓、高脂血症及心臟疾病之營養治療", short:"心血管疾病", color:"#e83a3a", scenes:[9,10], staffs:[10,3] },
   { n:5,  title:"消化道及肝、膽、胰臟疾病之營養治療", short:"消化道肝膽胰", color:"#f59e0b", scenes:[2,3,4], staffs:[3,0] },
-  { n:6,  title:"糖尿病之營養治療", short:"糖尿病", color:"#7c5cd6", scenes:[6,3], staffs:[6,3] },
+  { n:6,  title:"糖尿病之營養治療", short:"糖尿病", color:"#7c5cd6", scenes:[6,6], staffs:[6,3] },
   { n:7,  title:"腎臟疾病之營養治療", short:"腎臟疾病", color:"#0ea5a4", scenes:[7,8], staffs:[1,0] },
-  { n:8,  title:"腫瘤與癌症之營養治療", short:"腫瘤與癌症", color:"#d946ef", scenes:[4,0], staffs:[0,3] },
+  { n:8,  title:"腫瘤與癌症之營養治療", short:"腫瘤與癌症", color:"#d946ef", scenes:[4,4], staffs:[0,3] },
   { n:9,  title:"生理壓力：手術、創傷、燒傷及敗血症之營養治療", short:"生理壓力", color:"#f06423", scenes:[4,5], staffs:[1,0] },
   { n:10, title:"肺部疾病之營養治療", short:"肺部疾病", color:"#38bdf8", scenes:[11,11], staffs:[3,1] },
-  { n:11, title:"貧血之營養治療", short:"貧血", color:"#dc2626", scenes:[0,3], staffs:[0,3] },
+  { n:11, title:"貧血之營養治療", short:"貧血", color:"#dc2626", scenes:[3,3], staffs:[0,3] },
   { n:12, title:"內分泌與新陳代謝疾病之營養治療", short:"內分泌代謝", color:"#65a30d", scenes:[0,1], staffs:[0,1] },
   { n:13, title:"小兒科之營養照護", short:"小兒科", color:"#f472b6", scenes:[3,0], staffs:[3,0] },
   { n:14, title:"飲食、營養與藥物的交互作用", short:"藥物交互作用", color:"#6366f1", scenes:[3,6], staffs:[3,1] }
@@ -1828,8 +1833,27 @@ function totalVideoCount(){
 }
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
-function chapterScene(chapter, qIndex){
-  if (qIndex % 2 === 0) {
+function chapterScene(chapter, qIndex, topic){
+  var t = topic || "";
+  /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
+     胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
+     心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (t.indexOf("胃造口") > -1) {
+    return { src: GASTROSTOMY_IMG, alt: "營養支持病房：病人臥床接受胃造口灌食，營養師以針筒經腹部造口給予泥狀配方，床邊有泥狀食物" };
+  }
+  if (chapter.n === 2 && t.indexOf("靜脈") > -1) {
+    return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
+  }
+  if (chapter.n === 2 && /腸道|管灌|灌食|再餵食|吞嚥/.test(t)) {
+    return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
+  }
+  if (chapter.n === 4 && t.indexOf("心臟") > -1) {
+    return { src: SCENE_IMGS[9], alt: SCENES[9].alt };
+  }
+  if (chapter.n === 12 && t.indexOf("骨質疏鬆檢查") > -1) {
+    return { src: SCENE_IMGS[1], alt: SCENES[1].alt };
+  }
+  if (qIndex % 2 === 0 || chapter.n === 13) {
     return { src: CHAPTER_IMGS[chapter.n - 1], alt: CHAPTER_ALTS[chapter.n - 1] };
   }
   if (chapter.n === 3) {
@@ -3035,7 +3059,7 @@ function endDialogue(){
     var plate = $("nameplate");
     plate.className = "nameplate";
     plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span> " +
-      esc(c.staff.name) + "】";
+      esc(c.staff.role) + "】";
   }
   beginAnswering();
 }
@@ -3053,7 +3077,7 @@ function cancelDialogue(){
     var plate = $("nameplate");
     plate.className = "nameplate";
     plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span> " +
-      esc(c.staff.name) + "】";
+      esc(c.staff.role) + "】";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -3206,9 +3230,9 @@ var ACTIVITY_RULES = [
   /* 第2章 營養支持 */
   { ch:2, match:/^腸道營養路徑$/, act:vidAct("長期管灌路徑情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[1], "營養師", "林小葵", "{name}，張先生 83 歲，腦中風後住院，現在無法由口進食，先以鼻胃管提供營養。", 5, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"],
-      [SCENE_IMGS[5], "營養師", "周子衡", "灌食後消化情況尚可，胃腸道能吸收；但出院前評估，他至少半年無法拔管由口進食。", 5, "加護病房病人臥床，床邊有灌食幫浦與管灌配方瓶"],
-      [CHAPTER_IMGS[1], "營養師", "林小葵", "預期要長期管灌，胃功能又可用。{name}，下列營養介入方式，何者最佳？", 6, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"] ],
+    [ [CHAPTER_IMGS[1], "見習臨床營養師", "見習臨床營養師", "{name}，張先生 83 歲，腦中風後住院，現在無法由口進食，先以鼻胃管提供營養。", 5, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"],
+      [SCENE_IMGS[5], "見習臨床營養師", "見習臨床營養師", "灌食後消化情況尚可，胃腸道能吸收；但出院前評估，他至少半年無法拔管由口進食。", 5, "加護病房病人臥床，床邊有灌食幫浦與管灌配方瓶"],
+      [CHAPTER_IMGS[1], "見習臨床營養師", "見習臨床營養師", "預期要長期管灌，胃功能又可用。{name}，下列營養介入方式，何者最佳？", 6, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"] ],
     "預期管灌超過數週至半年且胃功能可使用者，經皮內視鏡胃造口（PEG）較鼻管舒適、不易脫落，是長期腸道營養的常用路徑。") },
   { ch:2, match:/^再餵食症候群$/, act:simAct("重新餵食起始量模擬",
     "調整體重、灌食速度與配方熱量密度，換算每日熱量與每公斤熱量，觀察起始量高低的差別。",
@@ -3260,9 +3284,9 @@ var ACTIVITY_RULES = [
     "益生菌調節腸道菌相可能有助降低血氨；肝性腦病變一般不常規限制蛋白質。") },
   { ch:5, match:/^胃切除與傾食症候群$/, act:vidAct("胃切除術後進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [SCENE_IMGS[4], "營養師", "蘇蔓蔓", "{name}，這位病人胃切除術後胃容量變小，吃東西後食物很容易快速進入小腸。", 5, "外科病房裡胃切除術後的老爺爺躺在病床上打點滴"],
+    [ [SCENE_IMGS[4], "衛教營養師", "衛教營養師", "{name}，這位病人胃切除術後胃容量變小，吃東西後食物很容易快速進入小腸。", 5, "外科病房裡胃切除術後的老爺爺躺在病床上打點滴"],
       [SMALL_MEAL_IMG, "病人", "胃切除術後病人", "我少量多餐好像比較舒服，可是飯後想喝碗湯，含糖飲料也想喝，食物太冷太熱又不舒服……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [OUTCOME_IMGS[1], "營養師", "蘇蔓蔓", "吃完常腹脹、心悸、冒冷汗，就是傾食症候群（dumping syndrome）。{name}，預防它的飲食調整，下列何者錯誤？", 6, "病人坐在病床上按著腹部，頭暈冒冷汗"] ],
+      [OUTCOME_IMGS[1], "衛教營養師", "衛教營養師", "吃完常腹脹、心悸、冒冷汗，就是傾食症候群（dumping syndrome）。{name}，預防它的飲食調整，下列何者錯誤？", 6, "病人坐在病床上按著腹部，頭暈冒冷汗"] ],
     "預防傾食症候群：少量多餐、限制含糖飲料、飯後不要馬上喝湯，避免加速胃排空。") },
   { ch:6, match:/^胰島素醣類比計算$/, act:simAct("醣類計算餐盤",
     "依題目點選食物，並把 ICR 滑桿調到題目給的數值，觀察換算出的胰島素單位，再用下方拉條選出注射單位並送出答案。",
@@ -3270,15 +3294,15 @@ var ACTIVITY_RULES = [
     "醣類總量除以 ICR 就是餐前胰島素單位；題目 41 公克 ÷ 5 g/U 約 8.2，取 8 單位。") },
   { ch:6, match:/^糖尿病低血糖$/, act:vidAct("低血糖處理情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_HYPO_IMG, "糖尿病衛教師", "黃心怡", "{name}，這位糖尿病病人突然不舒服，我先確認她的意識狀態，並測量血糖。", 5, "糖尿病衛教師跪在老奶奶身旁，用血糖機測她的指尖血糖，桌上有果汁盒"],
+    [ [VIDEO_HYPO_IMG, "糖尿病衛教師", "糖尿病衛教師", "{name}，這位糖尿病病人突然不舒服，我先確認她的意識狀態，並測量血糖。", 5, "糖尿病衛教師跪在老奶奶身旁，用血糖機測她的指尖血糖，桌上有果汁盒"],
       [CHAPTER_IMGS[5], "病人", "糖尿病病人", "我覺得手在發抖、冒冷汗，心跳也好快……現在該先吃點什麼嗎？", 5, "糖尿病衛教室裡老奶奶測血糖，桌上有均衡餐盤與胰島素筆"],
-      [VIDEO_HYPO_IMG, "糖尿病衛教師", "黃心怡", "介入時機、補充的食物，以及意識不清時的處置都很重要。{name}，有關糖尿病低血糖的敘述，下列何者正確？", 6, "糖尿病衛教師跪在老奶奶身旁測血糖，桌上有果汁盒與血糖機"] ],
+      [VIDEO_HYPO_IMG, "糖尿病衛教師", "糖尿病衛教師", "介入時機、補充的食物，以及意識不清時的處置都很重要。{name}，有關糖尿病低血糖的敘述，下列何者正確？", 6, "糖尿病衛教師跪在老奶奶身旁測血糖，桌上有果汁盒與血糖機"] ],
     "低血糖常見發抖、冒冷汗、心悸；應及早補充速效醣類並複測血糖，意識不清時不可經口餵食。") },
   { ch:7, match:/^血液透析與腹膜透析差異$/, act:vidAct("兩種透析治療情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_DIALYSIS_IMG, "營養師", "周子衡", "{name}，宋先生是末期腎臟病（ESRD）病人，需要透析治療，他想了解血液透析與腹膜透析的差異。", 5, "宋先生坐在血液透析機與腹膜透析液袋之間，營養師向他說明兩種透析"],
+    [ [VIDEO_DIALYSIS_IMG, "見習臨床營養師", "見習臨床營養師", "{name}，宋先生是末期腎臟病（ESRD）病人，需要透析治療，他想了解血液透析與腹膜透析的差異。", 5, "宋先生坐在血液透析機與腹膜透析液袋之間，營養師向他說明兩種透析"],
       [CHAPTER_IMGS[6], "病人", "宋先生", "兩種方式清除廢物和鉀的速度、每次脫水量，還有蛋白質流失，好像都不一樣？", 5, "血液透析室裡病人躺在透析椅上接受透析，旁有透析機"],
-      [SCENE_IMGS[8], "營養師", "周子衡", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
+      [SCENE_IMGS[8], "見習臨床營養師", "見習臨床營養師", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
   { ch:7, match:/^慢性腎臟病副甲狀腺亢進$/, act:simAct("腎臟病餐盤：鈣與磷",
     "點選食物組裝一餐，想一想哪些食物需要特別留意。",
@@ -3311,9 +3335,9 @@ var ACTIVITY_RULES = [
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_ORAL_IMG, "營養師", "林小葵", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
+    [ [VIDEO_ORAL_IMG, "見習臨床營養師", "見習臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
-      [VIDEO_ORAL_IMG, "營養師", "林小葵", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
+      [VIDEO_ORAL_IMG, "見習臨床營養師", "見習臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
     "黏膜炎與口乾時用軟質高水分食物、少量多餐；含酒精漱口液會刺激黏膜，應避免。") },
   { ch:9, match:/^燒燙傷營養支持$/, act:simAct("燒傷營養支持路徑",
     "調整燒傷面積，並切換病人能否由口進食，觀察營養支持路徑的考量。",
@@ -3337,15 +3361,15 @@ var ACTIVITY_RULES = [
   /* 第10章 肺部 */
   { ch:10, match:/^COPD營養照護目標$/, act:vidAct("COPD 進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_COPD_IMG, "營養師", "蘇蔓蔓", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
+    [ [VIDEO_COPD_IMG, "衛教營養師", "衛教營養師", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
       [SMALL_MEAL_IMG, "病人", "COPD 病人", "我吃一點就喘，藥也很多，肌肉量和水分好像都要顧……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [CHAPTER_IMGS[9], "營養師", "蘇蔓蔓", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
+      [CHAPTER_IMGS[9], "衛教營養師", "衛教營養師", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[9], "營養師", "周子衡", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
+    [ [CHAPTER_IMGS[9], "見習臨床營養師", "見習臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
-      [SCENE_IMGS[11], "營養師", "周子衡", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
+      [SCENE_IMGS[11], "見習臨床營養師", "見習臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
     "COPD 患者執行呼吸的耗能約為正常人的 10 倍，是體重流失的重要原因。") },
   { ch:10, match:/^營養不良對肺部影響$/, act:diagramAct("營養狀態與肺功能",
     "點開卡片，查看營養素缺乏如何影響攜氧、呼吸肌與體液平衡。",
@@ -4104,9 +4128,10 @@ function renderQuestion(){
       : state.qIndex === QUESTIONS.length - 1
         ? "第 " + state.chapter + " 章最後一題，醫療團隊全員為你加油！"
         : "醫療團隊正在查房，請協助完成評估！";
-  var bgScene = chapterScene(chapter, state.qIndex);
+  var bgScene = chapterScene(chapter, state.qIndex, q.topic);
   $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + displayTopic;
   var ward = $("wardImg");
+  ward.setAttribute("data-src", bgScene.src);
   ward.src = bgScene.src;
   ward.alt = bgScene.alt;
   var sceneEl = $("scene");
@@ -4117,18 +4142,18 @@ function renderQuestion(){
   if (!cls && state.qIndex + 1 < QUESTIONS.length) {
     var nq = QUESTIONS[state.qIndex + 1];
     var preBg = new Image();
-    preBg.src = chapterScene(chapter, state.qIndex + 1).src;
+    preBg.src = chapterScene(chapter, state.qIndex + 1, nq.topic).src;
     var preStaff = new Image();
     preStaff.src = STAFF[nq.staff !== undefined ? nq.staff
       : (state.chapter + state.qIndex + 1) % STAFF.length].img;
   }
   var img = $("staffImg");
+  img.setAttribute("data-src", staff.img);
   img.src = staff.img;
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "【" + '<span class="role">' + esc(staff.role) + "</span> " +
-    esc(staff.name) + "】";
+  $("nameplate").innerHTML = "【" + '<span class="role">' + esc(staff.role) + "</span>】";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
@@ -4139,6 +4164,7 @@ function renderQuestion(){
     (!cls || phase === "open") &&
     activityFor(state.chapter, state.qIndex).type !== "video";
   var studentImg = $("studentImg");
+  studentImg.setAttribute("data-src", internCutImg(state.gender));
   studentImg.src = internCutImg(state.gender);
   studentImg.alt = internAlt(state.gender);
   studentImg.className = "student-portrait enter";
@@ -4156,7 +4182,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.name, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
@@ -4406,11 +4432,11 @@ function answer(choice){
     : (choice === -1
         ? "時間到！正確答案是 " + LETTERS[q.ans]
         : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + " " + staff.name + "：" + (isCorrect
+  $("fbLine").textContent = staff.role + "：" + (isCorrect
     ? "太厲害了，見習營養師！就是這樣一路闖下去！"
     : "沒關係，看完解析記起來，下一關討回來！");
   if (q.consequence && choice === -1) {
-    $("fbLine").textContent = staff.role + " " + staff.name + (q.consequence === "feeding"
+    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
       ? "：時間到還沒做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：時間到還沒做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -4561,11 +4587,11 @@ function showClassReveal(){
       : (choice === -1
           ? "未作答，正確答案是 " + LETTERS[q.ans]
           : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + " " + staff.name + "：" + (isCorrect
+  $("fbLine").textContent = staff.role + "：" + (isCorrect
     ? "太厲害了，見習營養師！聽教師講解完，等待下一題開放。"
     : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
   if (q.consequence && (choice === -1 || choice === undefined)) {
-    $("fbLine").textContent = staff.role + " " + staff.name + (q.consequence === "feeding"
+    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
       ? "：這一題沒有做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：這一題沒有做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -5113,7 +5139,7 @@ function renderStudentPreview(control){
     var q = questions[qi];
     var act = activityFor(chapterNo, qi);
     var staff = STAFF[q.staff !== undefined ? q.staff : (chapterNo + qi) % STAFF.length];
-    var scene = chapterScene(chapter, qi);
+    var scene = chapterScene(chapter, qi, q.topic);
     var st = questionStats(qi, chapterNo);
     var phaseLabel = phase === "open" ? "作答開放中 · 第 " + (qi + 1) + " / " + questions.length + " 題"
       : phase === "revealed" ? "已公布答案 · 第 " + (qi + 1) + " / " + questions.length + " 題"
@@ -5123,7 +5149,7 @@ function renderStudentPreview(control){
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
-      '<p class="pm-staff">' + esc(staff.role) + ' ' + esc(staff.name) + '</p>' +
+      '<p class="pm-staff">' + esc(staff.role) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
