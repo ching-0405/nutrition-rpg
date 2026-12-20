@@ -737,8 +737,8 @@
   .feed{height:100%;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .feed::-webkit-scrollbar{display:none}
   .feed-slide{position:relative;height:100%;scroll-snap-align:start;scroll-snap-stop:always;background:#000;overflow:hidden}
-  .feed-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000}
-  .feed-poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000;pointer-events:none;transition:opacity .25s}
+  .feed-video{position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));width:100%;height:calc(100% - 64px - env(safe-area-inset-top,0px));object-fit:cover;background:#000}
+  .feed-poster{position:absolute;left:0;right:0;top:calc(64px + env(safe-area-inset-top,0px));width:100%;height:calc(100% - 64px - env(safe-area-inset-top,0px));object-fit:cover;background:#000;pointer-events:none;transition:opacity .25s}
   .feed-slide.playing .feed-poster{opacity:0}
   .feed-info{position:absolute;left:0;right:64px;bottom:0;padding:10px 14px calc(12px + env(safe-area-inset-bottom,0px));color:#fff;
     background:linear-gradient(180deg,transparent,rgba(0,0,0,.45));pointer-events:none;transition:opacity .6s}
@@ -1026,16 +1026,20 @@
   function decode(t,type){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
     for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([arr],{type:type}));}
-  var partCache={};
+  var partCache={},fetchQueue=[],fetchActive=0;
+  function fetchGate(fn){return new Promise(function(res,rej){
+    var run=function(){fetchActive++;fn().then(function(v){fetchActive--;res(v);next();},function(e){fetchActive--;rej(e);next();});};
+    var next=function(){if(fetchQueue.length&&fetchActive<6)fetchQueue.shift()();};
+    if(fetchActive<6)run();else fetchQueue.push(run);});}
   function fetchPart(u){
-    if(!partCache[u])partCache[u]=(window.caches?caches.open('nrpg-video-v2').then(function(c){
+    if(!partCache[u])partCache[u]=fetchGate(function(){return (window.caches?caches.open('nrpg-video-v2').then(function(c){
         return c.match(u).then(function(hit){ if(hit)return hit.text();
           return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);
             c.put(u,r.clone()).catch(function(){}); return r.text();});});
       }).catch(function(){return fetch(u).then(function(r){return r.text();});})
       :fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}))
       .then(function(t){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});
+        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});});
     return partCache[u];
   }
   function videoParts(url){
@@ -1044,9 +1048,9 @@
     var urls=[]; for(var i=0;i<+pm[1];i++)urls.push(base+'.part'+i+'.b64'+(v?'?v='+v:''));
     return urls;
   }
-  function prefetchVideo(url){var us=videoParts(url); if(us)us.forEach(function(u){fetchPart(u).catch(function(){});});}
+  function prefetchVideo(url){var us=videoParts(url); if(us)us.slice(0,10).forEach(function(u){fetchPart(u).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){prefetchVideo('assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1');prefetchVideo('assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1');prefetchVideo('assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4');};
+  window.__prefetchChapterVideo=function(){['assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1','assets/lipoprotein-transport-v2.mp4.b64?parts=81&v=20261220lipo2','assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4','assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2','assets/aspiration-pneumonia.mp4.b64?parts=31&v=20261219hq1'].forEach(prefetchVideo);};
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1079,7 +1083,7 @@
     var type=null;
     if(MS&&MS.isTypeSupported)for(var ti=0;ti<types.length;ti++)if(MS.isTypeSupported(types[ti])){type=types[ti];break;}
     if(!MS||!type)return false;
-    us.forEach(function(u){fetchPart(u).catch(function(){});}); /* parallel prefetch all segments */
+    us.slice(0,10).forEach(function(u){fetchPart(u).catch(function(){});}); /* warm first ~10s only; pump fetches ahead window */
     var dead=false, fellBack=false;
     function fallback(){
       if(dead||fellBack||el.dataset.pendingVideo!==url)return;
@@ -1107,7 +1111,7 @@
       if(el.ended){clearInterval(watchdog);return;}
       var t=el.currentTime||0;
       if(Math.abs(t-lastT)>0.05){lastT=t;lastAdvance=Date.now();return;}
-      if(el.paused&&t>0){lastAdvance=Date.now();return;} /* user paused / inactive slide */
+      if(el.paused&&el.dataset.userPaused==='1'){lastAdvance=Date.now();return;} /* explicit user pause only; iOS stall also sets paused */
       var limit=(t===0&&el.readyState<2)?4000:2200;
       if(Date.now()-lastAdvance>limit&&Date.now()-born>limit){
         clearInterval(watchdog); fallback();
@@ -1141,7 +1145,7 @@
           fetchPart(us[idx]).then(function(arr){
             if(dead||el.dataset.pendingVideo!==url){busy=false;return;}
             var done=function(){
-              sb.removeEventListener('updateend',done); busy=false;
+              sb.removeEventListener('updateend',done); busy=false; delete partCache[us[idx]];
               if(!started){started=true;tryPlay(el);}
               idx++; pump();
             };
@@ -1858,7 +1862,7 @@ var VIDEO_ASSETS = {
     { title: "脂蛋白運輸與代謝介紹",
       desc: "脂肪怕水，要搭脂蛋白車子在血液裡移動：乳糜微粒把飲食脂肪送到肌肉與脂肪組織，VLDL→IDL→LDL 運送肝臟合成的脂肪，LDL 膽固醇太多會增加動脈粥狀硬化風險，HDL 則把膽固醇回收回肝臟。",
       duration: "約 81 秒",
-      src: "assets/lipoprotein-transport.mp4.b64?parts=108&v=20261220lipo1",
+      src: "assets/lipoprotein-transport-v2.mp4.b64?parts=81&v=20261220lipo2",
       poster: "assets/lipoprotein-transport-poster.jpg.b64?v=20261220lipo1" }
   ],
   6: [
@@ -1870,7 +1874,7 @@ var VIDEO_ASSETS = {
     { title: "胰島素分泌機制介紹",
       desc: "葡萄糖進入胰臟β細胞後 ATP 變多，KATP 通道關閉、鉀離子出不去，細胞去極化讓鈣離子通道打開，鈣離子流入促使胰島素囊泡把胰島素釋放出去。",
       duration: "約 59 秒",
-      src: "assets/insulin-secretion-mechanism.mp4.b64?parts=92&v=20261220insmech1",
+      src: "assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2",
       poster: "assets/insulin-secretion-mechanism-poster.jpg.b64?v=20261220insmech1" }
   ],
   10: [
@@ -6273,7 +6277,7 @@ function buildFeed(){
       window.__videoSoundOn = true; syncFeedSoundBtn();
       document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = false; });
 if (b) b.hidden = true;
-      if (el.paused) { var p = el.play(); if (p && p.catch) p.catch(function(){}); } else el.pause();
+      if (el.paused) { el.dataset.userPaused=''; var p = el.play(); if (p && p.catch) p.catch(function(){}); } else { el.dataset.userPaused='1'; el.pause(); }
     });
   });
   feedObserver = new IntersectionObserver(function(entries){
@@ -6302,6 +6306,7 @@ function activateFeedSlide(i){
     var v = sl.querySelector(".feed-video"); if (!v) return;
     var n = parseInt(sl.getAttribute("data-feed-idx"), 10);
     if (n === i) {
+      v.dataset.userPaused='';
       if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
       v.muted = !window.__videoSoundOn;
       var p = v.play();
