@@ -558,6 +558,9 @@
     box-shadow:0 4px 12px rgba(120,70,0,.16)}
   /* 影片專區入口跟著章節地圖走：一開始的畫面（加入課堂）不顯示，
      切到自己練習、章節地圖出現時才在地圖上方顯示 */
+  .subject-row{margin-top:18px}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
+  .subject-soon{grid-column:1/-1;text-align:center;background:#fffaf0;border:3px dashed var(--orange);border-radius:18px;padding:28px 18px;font-weight:900;color:var(--brown-d);line-height:1.8}
+  .lobby-card.mode-class .subject-row{display:none}
   .lobby-card.mode-class .chapter-head,.lobby-card.mode-class .chapter-hint,
   .lobby-card.mode-class .chapter-map,.lobby-card.mode-class .video-entry{display:none}
   /* 自己練習不需要掃描加入：隱藏大廳 QR／固定網址／複製連結卡片 */
@@ -1295,6 +1298,8 @@
         </div>
       </div>
 
+      <div class="subject-row"><label class="f"><span>考科科目</span>
+        <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <h3 class="chapter-head">章節地圖</h3>
       <p class="chapter-hint" id="chapterHint">自己練習時點選一章，依自己的進度作答。</p>
       <button class="video-entry" id="videoZoneBtn" type="button">
@@ -1505,6 +1510,7 @@
         <h3>步驟 1 · 建立課堂</h3>
         <p class="step-hint">選擇今天上課的章節，再按「開始／重置課堂」。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
         <div class="teacher-chapter-row">
+          <label class="f"><span>考科科目</span><select disabled aria-label="課堂考科科目"><option>膳食療養學（課堂模式目前科目）</option></select></label>
           <label class="f"><span>上課章節</span>
             <select id="tChapter" aria-label="選擇上課章節"></select>
           </label>
@@ -1780,7 +1786,7 @@ var TIME_PER_Q = 60;
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
-   不再擔任營養題目的說話者。STAFF 索引：0/1見習臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。
+   不再擔任營養題目的說話者。STAFF 索引：0/1見習臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
 var CHAPTERS = [
   { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,3], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
@@ -1830,6 +1836,23 @@ function totalVideoCount(){
   var total = 0;
   CHAPTERS.forEach(function(ch){ total += chapterVideos(ch.n).length; });
   return total;
+}
+/* 考科科目註冊表（可擴充）：之後新增科目題目時，把該科的
+   chapters（章節陣列）、questions（各章題目）與 videos（章節->影片）
+   填進來即可；chapters 為空陣列的科目在自己練習顯示「敬請期待」。
+   課堂模式目前固定膳食療養學。 */
+var SUBJECTS = [
+  { id:"nutrition", name:"營養學", chapters:[], questions:[], videos:{} },
+  { id:"diet-therapy", name:"膳食療養學", chapters:CHAPTERS, questions:null, videos:VIDEO_ASSETS },
+  { id:"group-meal", name:"團體膳食設計與管理", chapters:[], questions:[], videos:{} },
+  { id:"public-health-nutrition", name:"公共衛生營養學", chapters:[], questions:[], videos:{} },
+  { id:"food-safety", name:"食品衛生與安全", chapters:[], questions:[], videos:{} },
+  { id:"physiology", name:"生理學", chapters:[], questions:[], videos:{} },
+  { id:"biochem", name:"生物化學", chapters:[], questions:[], videos:{} }
+];
+function currentSubject(){
+  for (var i=0;i<SUBJECTS.length;i++) if (SUBJECTS[i].id===state.subject) return SUBJECTS[i];
+  return SUBJECTS[1];
 }
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
@@ -2238,7 +2261,7 @@ var state = {
   answered: false, timer: null, timeLeft: TIME_PER_Q,
   myAnswers: [], playing: false,
   /* teacher-paced classroom */
-  mode: "class",            // "class" = teacher-paced, "practice" = solo
+  mode: "class", subject: "diet-therapy", // 考科科目（自己練習下拉選單）
   screen: "lobby",
   joined: false,            // student has joined a classroom room
   control: null,            // latest teacher control state (parsed, see parseControl)
@@ -2452,7 +2475,9 @@ function setConnUI(connected, failed){
     $("connText").textContent = "本機課堂模式";
     $("tDot").classList.add("on");
     $("tConnText").textContent = "本機課堂模式";
-    $("modeNote").innerHTML = "<b>本機課堂模式</b>：即時同步連不上，已改用同一台裝置分頁同步。教師與學生請在同一台裝置開不同分頁；正式上課連結連上後會自動使用全班同步。";
+    $("modeNote").innerHTML = state.mode === "practice"
+      ? "<b>自己練習不需連線</b>：選好科目與章節即可開始，成績不會送到教師的課堂統計。"
+      : "<b>本機課堂模式</b>：即時同步連不上，已改用同一台裝置分頁同步。教師與學生請在同一台裝置開不同分頁；正式上課連結連上後會自動使用全班同步。";
     updateLocalButtons();
     updateLobbyLead();
     return;
@@ -2464,10 +2489,12 @@ function setConnUI(connected, failed){
   $("connText").textContent = label;
   $("tDot").classList.toggle("on", connected);
   $("tConnText").textContent = label;
-  $("modeNote").innerHTML = connected
+  $("modeNote").innerHTML = state.mode === "practice"
+    ? "<b>自己練習不需連線</b>：選好科目與章節即可開始，成績不會送到教師的課堂統計。"
+    : connected
     ? "<b>已連接</b>：你的作答會同步到教師的統計與排行榜。"
     : failed
-      ? "<b>連線失敗</b>：請檢查網路後重新整理頁面。"
+      ? "<b>連線失敗</b>：請檢查網路後重新整理頁面；自己練習不受影響，可直接開始。"
       : "<b>連線中…</b>連上後，你的作答會同步到教師的統計與排行榜。";
   updateLocalButtons();
   updateLobbyLead();
@@ -2844,8 +2871,17 @@ function barsHTML(qi, mini, ch, qs){
 
 /* ---------------- chapter map ---------------- */
 function renderChapterMap(){
+  var subj = currentSubject();
+  if (!subj.chapters.length) {
+    $("chapterMap").innerHTML = '<div class="subject-soon">「' + esc(subj.name) + '」題目建置中，敬請期待！<br>先切回膳食療養學練習，或等老師慢慢把題目加進來。</div>';
+    $("chapterHint").innerHTML = "<b>" + esc(subj.name) + "</b>：敬請期待，題目建置中。";
+    $("videoZoneBtn").style.display = "none";
+    updateStartBtn();
+    return;
+  }
+  $("videoZoneBtn").style.display = "";
   var html = "";
-  CHAPTERS.forEach(function(ch){
+  subj.chapters.forEach(function(ch){
     html += '<button class="chapter-card" type="button" role="radio" data-ch="' + ch.n + '" ' +
       'aria-checked="' + (state.chapter === ch.n ? "true" : "false") + '" style="--ch:' + ch.color + '">' +
       '<span class="ch-media"><img class="ch-thumb" src="' + CHAPTER_IMGS[ch.n - 1] + '" alt="" aria-hidden="true"></span>' +
@@ -2859,6 +2895,15 @@ function renderChapterMap(){
       selectChapter(parseInt(btn.getAttribute("data-ch"), 10), false);
     });
   });
+}
+function updateStartBtn(){
+  var btn = $("startBtn"); if (!btn) return;
+  if (state.mode === "practice" && !currentSubject().chapters.length) {
+    btn.disabled = true; btn.textContent = "題目建置中，敬請期待";
+  } else {
+    btn.disabled = false;
+    btn.textContent = state.mode === "class" ? "加入課堂，等待教師出題" : "開始自己練習";
+  }
 }
 function selectChapter(n, fromRoom){
   state.chapter = n;
@@ -2879,9 +2924,10 @@ function setMode(mode){
   $("modeClassBtn").setAttribute("aria-checked", mode === "class" ? "true" : "false");
   $("modePracticeBtn").setAttribute("aria-checked", mode === "practice" ? "true" : "false");
   $("lobbyCard").className = "card lobby-card mode-" + mode;
-  $("startBtn").textContent = mode === "class" ? "加入課堂，等待教師出題" : "開始自己練習";
   $("formErr").classList.remove("show");
+  updateStartBtn();
   updateLobbyLead();
+  setConnUI(sdkConnected || restConfirmed, connFailed);
 }
 function setGender(g){
   state.gender = g === 1 ? 1 : 0;
@@ -2921,6 +2967,10 @@ $("startBtn").addEventListener("click", function(){
     Math.random().toString(36).slice(2, 7);
   resetProgress();
   if (state.mode === "practice") {
+    if (!currentSubject().chapters.length) {
+      err.textContent = "「" + currentSubject().name + "」題目建置中，敬請期待，先選膳食療養學練習吧！";
+      err.classList.add("show"); return;
+    }
     err.classList.remove("show");
     state.joined = false;
     startGame();
@@ -5864,6 +5914,16 @@ document.addEventListener("keydown", function(e){
 $("videoEntryCount").textContent = "目前 " + totalVideoCount() + " 支";
 
 /* ---------------- init ---------------- */
+$("subjectSelect").innerHTML = SUBJECTS.map(function(s){
+  return '<option value="' + s.id + '"' + (s.id === state.subject ? " selected" : "") + '>' +
+    esc(s.name) + (s.chapters.length ? "" : "（敬請期待）") + "</option>";
+}).join("");
+$("subjectSelect").addEventListener("change", function(){
+  state.subject = this.value;
+  renderChapterMap();
+  if (currentSubject().chapters.length) selectChapter(state.chapter, false);
+  updateStartBtn();
+});
 renderChapterMap();
 selectChapter(1, false);
 populateTeacherChapters();
