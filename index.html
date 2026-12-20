@@ -81,15 +81,16 @@
   .lobby-card{margin:-8px 0 0;width:100%;padding:22px 22px 24px;position:relative;z-index:3}
   .card h2{margin:0 0 4px;font-size:21px;font-weight:900;color:var(--brown-d)}
   .card .lead{margin:0 0 16px;color:var(--muted);font-weight:700;font-size:14px;line-height:1.6}
-  .form-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px}
+  .form-grid{display:grid;grid-template-columns:1fr;gap:12px;max-width:520px;margin:0 auto}
+  .form-grid label.f span{text-align:center}
   label.f{display:block;font-size:13px;font-weight:900;color:var(--brown-d)}
   label.f span{display:block;margin-bottom:6px}
   label.f input{width:100%;min-height:48px;border:2.5px solid var(--line);border-radius:14px;background:#fff;
     padding:10px 14px;font-size:16px;font-weight:700;color:var(--ink)}
   label.f input:focus{border-color:var(--orange);outline:none;box-shadow:0 0 0 3px rgba(245,158,11,.25)}
   .hint{font-size:12px;color:var(--muted);font-weight:700;margin-top:5px;line-height:1.5}
-  .gender-pick{margin:14px auto 0;max-width:520px}
-  .gender-label{display:block;font-size:13px;font-weight:900;color:var(--brown-d);margin-bottom:8px;text-align:center}
+  .gender-pick{margin-top:14px;max-width:520px}
+  .gender-label{display:block;font-size:13px;font-weight:900;color:var(--brown-d);margin-bottom:8px}
   .gender-opts{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .gender-opt{border:3px solid var(--line);border-radius:18px;background:#fff;padding:8px 8px 10px;
     font-weight:900;font-size:16px;color:var(--brown-d);min-height:48px}
@@ -97,7 +98,7 @@
     border-radius:12px;margin-bottom:7px}
   .gender-opt[aria-checked="true"]{border-color:#f59e0b;background:#fff7e0;
     box-shadow:0 0 0 3px rgba(245,158,11,.3)}
-  .gender-note{margin:9px 2px 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.6;text-align:center}
+  .gender-note{margin:9px 2px 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.6}
   .wait-avatar{width:132px;height:132px;margin:0 auto;border-radius:50%;object-fit:cover;
     object-position:center 16%;border:4px solid #fff;box-shadow:0 10px 24px rgba(29,127,196,.35)}
   .result-hero{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
@@ -592,7 +593,7 @@
   .teacher-step .step-hint{margin:0;color:var(--muted);font-weight:700;font-size:13.5px;line-height:1.65}
   .join-qr{display:flex;gap:20px;align-items:center;margin-top:16px;background:#fffaf0;
     border:2.5px solid var(--orange);border-radius:18px;padding:18px}
-  .join-qr .qr-box{flex:none;background:#fff;border:2.5px solid var(--line);border-radius:14px;
+  .join-qr .qr-box{flex:none;background:#fff;border:2.5px solid var(--line);border-radius:14px;cursor:zoom-in;
     padding:10px;line-height:0}
   .join-qr .qr-box img{display:block;height:auto}
   .join-qr.lobby .qr-box img{width:136px;max-width:56vw}
@@ -603,6 +604,13 @@
     font-size:clamp(15px,2.6vw,19px);word-break:break-all;text-decoration:underline;
     text-underline-offset:3px}
   .join-qr .btn{margin-top:12px;min-height:48px}
+  .qr-zoom{position:fixed;inset:0;z-index:95;background:rgba(8,18,38,.88);display:flex;
+    flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;cursor:zoom-out}
+  .qr-zoom[hidden]{display:none}
+  .qr-zoom img{width:min(82vw,520px);height:auto;background:#fff;border-radius:18px;padding:14px}
+  .qr-zoom p{margin:0;color:#fff;font-weight:900;font-size:clamp(15px,2.6vw,20px);text-align:center;line-height:1.6;word-break:break-all}
+  .qr-zoom-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;
+    border:2.5px solid #fff;background:transparent;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
   @media (max-width:640px){
     .join-qr{flex-direction:column;text-align:center;gap:14px;padding:16px 14px}
   }
@@ -1276,7 +1284,7 @@
         </label>
       </div>
       <div class="gender-pick" role="radiogroup" aria-label="選擇性別">
-        <span class="gender-label">性別</span>
+        <span class="gender-label">性別（生成你的實習營養師角色）</span>
         <div class="gender-opts">
           <button class="gender-opt" type="button" role="radio" aria-checked="true" data-gender="0">
             <img data-src="assets/img-872a07b319.b64?v=20261219vid2" alt="女性實習營養師角色，端著均衡餐盤，夾著營養評估板">女
@@ -1289,13 +1297,18 @@
       </div>
 
       <div class="join-qr lobby">
-        <div class="qr-box"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="136" height="136"></div>
+        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="136" height="136"></div>
         <div class="join-qr-text">
           <h4>學生掃描加入</h4>
           <p>上課固定網址：用手機掃描 QR code，或輸入下方網址，填好姓名即可加入教師的課堂。</p>
           <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener">https://ching-0405.github.io/nutrition-rpg/</a>
           <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
         </div>
+      </div>
+      <div class="qr-zoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="放大 QR code">
+        <button class="qr-zoom-close" id="qrZoomClose" type="button" aria-label="關閉放大 QR code">✕</button>
+        <img id="qrZoomImg" alt="學生掃描加入 QR code（放大）">
+        <p>學生掃描加入<br>https://ching-0405.github.io/nutrition-rpg/</p>
       </div>
 
       <div class="subject-row"><label class="f"><span>考科科目</span>
@@ -5749,6 +5762,33 @@ function copyStudentJoinUrl(){
 document.querySelectorAll("[data-copy-join]").forEach(function(btn){
   btn.addEventListener("click", copyStudentJoinUrl);
 });
+/* Click the join QR code to enlarge it for classroom projection/scanning. */
+(function(){
+  var zoom = document.getElementById("qrZoom");
+  var zoomImg = document.getElementById("qrZoomImg");
+  if (!zoom || !zoomImg) return;
+  function openQrZoom(img){
+    zoomImg.src = img.src;
+    zoom.hidden = false;
+    document.getElementById("qrZoomClose").focus();
+  }
+  function closeQrZoom(){ zoom.hidden = true; zoomImg.removeAttribute("src"); }
+  document.querySelectorAll(".join-qr .qr-box").forEach(function(box){
+    box.addEventListener("click", function(){
+      var img = box.querySelector("img"); if (img) openQrZoom(img);
+    });
+    box.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        var img = box.querySelector("img"); if (img) openQrZoom(img);
+      }
+    });
+  });
+  zoom.addEventListener("click", closeQrZoom);
+  document.addEventListener("keydown", function(e){
+    if (e.key === "Escape" && !zoom.hidden) closeQrZoom();
+  });
+})();
 
 /* ---------------- 影片專區 / 本章影片 ----------------
    專區依 14 章列出短影片（無影片的章節顯示「敬請期待」）；
