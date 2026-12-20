@@ -1063,7 +1063,13 @@
     }
     return cache[url];
   }
+  function feedIsActive(el){
+    if(!el.classList||!el.classList.contains('feed-video'))return true;
+    var sl=el.closest?el.closest('.feed-slide'):null;
+    return !!sl&&parseInt(sl.getAttribute('data-feed-idx'),10)===window.__feedActiveIdx;
+  }
   function tryPlay(el){
+    if(!feedIsActive(el)){try{el.pause();}catch(e){} el.muted=true; return;}
     el.muted=!window.__videoSoundOn;
     var p=el.play();
     if(p&&p.catch)p.catch(function(){
@@ -1108,6 +1114,7 @@
       if(dead||el.dataset.pendingVideo!==url){clearInterval(watchdog);return;}
       var ov=document.getElementById('videoOverlay');
       if(ov&&!ov.classList.contains('show')){lastAdvance=Date.now();return;}
+      if(!feedIsActive(el)){try{el.pause();}catch(e){} el.muted=true; lastAdvance=Date.now(); return;}
       if(el.ended){clearInterval(watchdog);return;}
       var t=el.currentTime||0;
       if(Math.abs(t-lastT)>0.05){lastT=t;lastAdvance=Date.now();return;}
@@ -1140,8 +1147,9 @@
              Appending the whole file at once can exceed the iOS
              ManagedMediaSource buffer quota and freeze playback. */
           var ahead=bufferedEnd()-(el.currentTime||0);
-          if(idx>2&&ahead>8)return; /* timer below re-checks */
+          if(idx>2&&ahead>14)return; /* timer below re-checks */
           busy=true;
+          for(var pf=1;pf<=6&&idx+pf<us.length;pf++)fetchPart(us[idx+pf]).catch(function(){});
           fetchPart(us[idx]).then(function(arr){
             if(dead||el.dataset.pendingVideo!==url){busy=false;return;}
             var done=function(){
@@ -1760,7 +1768,7 @@ var SCENES = [
 var CHAPTER_IMGS = [
   "assets/img-e871c45273.b64?v=20261219vid2",
   "assets/img-fc482ee2c4.b64?v=20261219vid2",
-  "assets/img-c28608e433.b64?v=20261220ch3muscle",
+  "assets/img-c28608e433.b64?v=20261219vid2",
   "assets/img-3f1e36930d.b64?v=20261219vid2",
   "assets/img-a2bf76696d.b64?v=20261219vid2",
   "assets/img-6163444a57.b64?v=20261219vid2",
@@ -6269,7 +6277,7 @@ function buildFeed(){
     el.addEventListener("waiting", function(){ var sl=el.closest(".feed-slide"); if(sl&&el.currentTime===0)sl.classList.remove("playing"); });
     el.addEventListener("click", function(){
       window.__videoSoundOn = true; syncFeedSoundBtn();
-      document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = false; });
+      document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = (v!==el); if(v!==el)v.pause(); });
 if (b) b.hidden = true;
       if (el.paused) { el.dataset.userPaused=''; var p = el.play(); if (p && p.catch) p.catch(function(){}); } else { el.dataset.userPaused='1'; el.pause(); }
     });
@@ -6288,6 +6296,7 @@ function syncFeedSoundBtn(){
 function activateFeedSlide(i){
   if (i === feedActive) return;
   feedActive = i;
+  window.__feedActiveIdx = i;
   $("feedCount").textContent = (Math.min(i + 1, feedSlides.length)) + " / " + feedSlides.length;
   document.querySelectorAll(".feed-slide").forEach(function(sl){
     var info = sl.querySelector(".feed-info");
@@ -6307,7 +6316,7 @@ function activateFeedSlide(i){
       if (p && p.catch) p.catch(function(){
         v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
       });
-    } else v.pause();
+    } else { v.pause(); v.muted = true; }
   });
   /* 預載下一支（只抓分段進快取，不播放） */
   var nx = feedSlides[i + 1];
@@ -6346,8 +6355,9 @@ function closeVideoModal(skipResume){
   var overlay = $("videoOverlay");
   if (!overlay.classList.contains("show")) return;
   overlay.classList.remove("show");
-  document.querySelectorAll(".feed-video").forEach(function(v){ v.pause(); });
+  document.querySelectorAll(".feed-video").forEach(function(v){ v.pause(); v.muted = true; });
   feedActive = -1;
+  window.__feedActiveIdx = -1;
   var ctx = videoPauseCtx;
   videoPauseCtx = null;
   if (!skipResume && ctx && state.screen === "game" && !isClassroom() &&
