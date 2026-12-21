@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light" />
 <link rel="icon" href="data:," />
-<title>營養師養成物語｜膳食療養學篇</title>
+<title>營養師養成物語</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
@@ -1260,8 +1260,7 @@
         <svg viewBox="0 0 24 24" fill="none"><path d="M12 3l2.2 5.2L20 9l-4.2 3.8L17 18.5 12 15.6 7 18.5l1.2-5.7L4 9l5.8-.8L12 3z" fill="#fff8e6" stroke="#8a5a12" stroke-width="1.2" stroke-linejoin="round"/></svg>
       </span>
       <span>
-        <span class="hud-title">營養師養成物語</span><br>
-        <span class="hud-sub">膳食療養學篇 · 臨床大冒險</span>
+        <span class="hud-title">營養師養成物語</span>
       </span>
     </div>
     <div class="hud-spacer"></div>
@@ -1278,8 +1277,7 @@
       <img data-eager="1" class="bg" data-src="assets/img-433c70792f.b64?v=20261219vid2" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
       <div class="hero-text">
         <h1 class="game-title">營養師<span class="hl">養成</span>物語</h1>
-        <div><span class="ribbon">膳食療養學篇 · 臨床大冒險</span></div>
-        <p class="hero-line">未來的營養師，醫療團隊正在病房裡查房等你！<br>跟著營養師團隊挑戰膳食療養學歷年國考真題，累積分數、登上英雄榜吧！</p>
+                <p class="hero-line">未來的營養師，醫療團隊正在病房裡查房等你！<br>跟著營養師團隊挑戰膳食療養學歷年國考真題，累積分數、登上英雄榜吧！</p>
       </div>
     </div>
 
@@ -1398,8 +1396,8 @@
 
       <div class="scene" id="scene">
         <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261219vid2" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
-        <img class="staff" id="staffImg" data-src="assets/img-c33f187b97.b64?v=20261219vid2" alt="見習臨床營養師拿著紀錄板站在前景">
-        <img class="student-portrait" id="studentImg" data-src="assets/img-96f900bb74.b64?v=20261219vid2" alt="你的實習營養師角色">
+        <img class="staff" id="staffImg" data-src="assets/img-3ce6f5e92e.b64?v=20261219vid2" alt="見習臨床營養師拿著紀錄板站在前景">
+        <img class="student-portrait" id="studentImg" data-src="assets/img-d39c523cfa.b64?v=20261219vid2" alt="你的實習營養師角色">
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
@@ -1709,8 +1707,8 @@ function internImg(g){ return INTERN_IMGS[g === 1 ? 1 : 0]; }
 /* 去背立繪（透明背景）：只用在答題場景前景，與左側營養師立繪相對站立，
    不再是整塊方卡，避免兩位人物互相遮擋。頭像／性別卡仍用上方原圖。 */
 var INTERN_CUT_IMGS = [
-  "assets/img-96f900bb74.b64?v=20261219vid2",
-  "assets/img-5f9e1b5c41.b64?v=20261219vid2"
+  "assets/img-d39c523cfa.b64?v=20261219vid2",
+  "assets/img-bb1a3a7981.b64?v=20261219vid2"
 ];
 function internCutImg(g){ return INTERN_CUT_IMGS[g === 1 ? 1 : 0]; }
 function internAlt(g){
@@ -1718,18 +1716,18 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"見習臨床營養師", name:"", img:"assets/img-c33f187b97.b64?v=20261219vid2", alt:"見習臨床營養師拿著紀錄板站在前景" },
-  { role:"見習臨床營養師", name:"", img:"assets/img-e70b5de93d.b64?v=20261219vid2", alt:"見習臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"", img:"assets/img-ac95cd2874.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"衛教營養師", name:"", img:"assets/img-b76c658c70.b64?v=20261219vid2", alt:"衛教營養師拿著蘋果站在前景" },
-  { role:"護理師", name:"", img:"assets/img-dbbf64d8fb.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", name:"", img:"assets/img-f36ad622e6.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"", img:"assets/img-37a9b716ee.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"", img:"assets/img-29d8178624.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"", img:"assets/img-87cd2843d6.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"", img:"assets/img-57841300b9.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", name:"", img:"assets/img-a2a5fa3f87.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"", img:"assets/img-9d60687041.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { role:"見習臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"見習臨床營養師拿著紀錄板站在前景" },
+  { role:"見習臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"見習臨床營養師拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { role:"衛教營養師", name:"", img:"assets/img-801269a1b9.b64?v=20261219vid2", alt:"衛教營養師拿著蘋果站在前景" },
+  { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { role:"護理師", name:"", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { role:"團膳營養師", name:"", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -1741,7 +1739,7 @@ var SCENE_IMGS = [
   "assets/img-aa7a92b808.b64?v=20261219vid2",
   "assets/img-fed9be6818.b64?v=20261219vid2",
   "assets/img-aa7a92b808.b64?v=20261219vid2",
-  "assets/img-fc482ee2c4.b64?v=20261219vid2",
+  "assets/img-fc482ee2c4.b64?v=20261220ngtube",
   "assets/img-73691e1b95.b64?v=20261219vid2",
   "assets/img-fb846834e3.b64?v=20261219vid2",
   "assets/img-fb846834e3.b64?v=20261219vid2",
@@ -1767,7 +1765,7 @@ var SCENES = [
    路徑逐一寫死，匯出單檔時才會被內嵌（同 SCENE_IMGS 的理由）。 */
 var CHAPTER_IMGS = [
   "assets/img-e871c45273.b64?v=20261219vid2",
-  "assets/img-fc482ee2c4.b64?v=20261219vid2",
+  "assets/img-fc482ee2c4.b64?v=20261220ngtube",
   "assets/img-c28608e433.b64?v=20261219vid2",
   "assets/img-3f1e36930d.b64?v=20261219vid2",
   "assets/img-a2bf76696d.b64?v=20261219vid2",
@@ -1775,7 +1773,7 @@ var CHAPTER_IMGS = [
   "assets/img-fb846834e3.b64?v=20261219vid2",
   "assets/img-33a7f09e56.b64?v=20261219vid2",
   "assets/img-3ae0f2d0c0.b64?v=20261219vid2",
-  "assets/img-934cc8510d.b64?v=20261219vid2",
+  "assets/img-934cc8510d.b64?v=20261220nomask",
   "assets/img-ba85944d73.b64?v=20261219vid2",
   "assets/img-544ae9b6b8.b64?v=20261219vid2",
   "assets/img-af3cc34096.b64?v=20261219vid2",
@@ -1864,12 +1862,7 @@ var VIDEO_ASSETS = {
       desc: "長期營養不良後恢復餵食太快，磷、鉀、鎂等電解質大量移入細胞，血中濃度下降，可能影響心臟、呼吸與神經功能；熱量應緩慢增加並監測電解質、補充硫胺素。",
       duration: "約 26 秒",
       src: "assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1",
-      poster: "assets/refeeding-poster.jpg.b64?v=20261219refeed1" },
-    { title: "MCT 中鏈三酸甘油脂介紹",
-      desc: "MCT 是 6–12 個碳的中鏈三酸甘油脂，不含必需脂肪酸，消化所需酵素與膽酸較少，可經肝門靜脈直接進入肝臟快速供能，每克 8.3 大卡；常用於脂肪吸收不良、乳糜漏、長鏈脂肪酸代謝異常與生酮飲食，需另外補充必需脂肪酸。",
-      duration: "約 49 秒",
-      src: "assets/mct-intro.mp4.b64?parts=92&v=20261220mct2",
-      poster: "assets/mct-intro-poster.jpg.b64?v=20261220mct2" }
+      poster: "assets/refeeding-poster.jpg.b64?v=20261219refeed1" }
   ],
   4: [
     { title: "脂蛋白運輸與代謝介紹",
@@ -3539,8 +3532,8 @@ function showDlgLine(){
   var line = dlgSeq[dlgStep];
   var plate = $("nameplate");
   plate.className = "nameplate" + (line.who === "me" ? " me" : "");
-  plate.innerHTML = "【" + '<span class="role">' + esc(line.role) + "</span> " +
-    esc(line.name) + "】";
+  plate.innerHTML = "【" + '<span class="role">' + esc(line.role) + "</span>" +
+    (line.name && line.name !== line.role ? " " + esc(line.name) : "") + "】";
   /* Speaker stands bright in the scene; the listener dims, VN-style. */
   $("staffImg").classList.toggle("dimmed", line.who !== "npc");
   $("studentImg").classList.toggle("dimmed", line.who !== "me");
@@ -3556,8 +3549,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span> " +
-      esc(c.staff.role) + "】";
+    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span>】";
   }
   beginAnswering();
 }
@@ -3574,8 +3566,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span> " +
-      esc(c.staff.role) + "】";
+    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span>】";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -4231,8 +4222,8 @@ function paintVideo(){
   } else {
     if (nameEl) {
       nameEl.className = "video-nameplate";
-      nameEl.innerHTML = "【<span class=\"role\">" + esc(scene[1]) + "</span> " +
-        esc(fillName(scene[2])) + "】";
+      nameEl.innerHTML = "【<span class=\"role\">" + esc(scene[1]) + "</span>" +
+        (fillName(scene[2]) && fillName(scene[2]) !== scene[1] ? " " + esc(fillName(scene[2])) : "") + "】";
     }
     if (sub) {
       /* Typewriter subtitles driven by scene elapsed time: pausing the
