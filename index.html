@@ -1029,19 +1029,28 @@
     for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);
     return URL.createObjectURL(new Blob([arr],{type:type}));}
   var partCache={},fetchQueue=[],fetchActive=0;
-  function fetchGate(fn){return new Promise(function(res,rej){
-    var run=function(){fetchActive++;fn().then(function(v){fetchActive--;res(v);next();},function(e){fetchActive--;rej(e);next();});};
-    var next=function(){if(fetchQueue.length&&fetchActive<6)fetchQueue.shift()();};
-    if(fetchActive<6)run();else fetchQueue.push(run);});}
-  function fetchPart(u){
-    if(!partCache[u])partCache[u]=fetchGate(function(){return (window.caches?caches.open('nrpg-video-v2').then(function(c){
+  /* Priority gate: parts for the video on screen jump ahead of any
+     background prefetch. Previously one FIFO queue let ~50 prefetch
+     parts (5 videos x 10) block the active video, starving playback
+     mid-stream; the whole-file fallback then queued behind them too. */
+  function fetchGate(fn,prio,key){return new Promise(function(res,rej){
+    var entry={prio:prio||0,key:key,run:function(){fetchActive++;
+      fn().then(function(v){fetchActive--;res(v);next();},function(e){fetchActive--;rej(e);next();});}};
+    function next(){fetchQueue.sort(function(a,b){return a.prio-b.prio;});
+      while(fetchQueue.length&&fetchActive<6)fetchQueue.shift().run();}
+    if(fetchActive<6)entry.run();else fetchQueue.push(entry);});}
+  function fetchPart(u,prio){
+    if(partCache[u]){ /* upgrade a queued prefetch to active priority */
+      if(prio===0)fetchQueue.forEach(function(e){if(e.key===u)e.prio=0;});
+      return partCache[u];}
+    partCache[u]=fetchGate(function(){return (window.caches?caches.open('nrpg-video-v2').then(function(c){
         return c.match(u).then(function(hit){ if(hit)return hit.text();
           return fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);
             c.put(u,r.clone()).catch(function(){}); return r.text();});});
       }).catch(function(){return fetch(u).then(function(r){return r.text();});})
       :fetch(u).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();}))
       .then(function(t){var bin=atob(t.replace(/\s/g,'')),arr=new Uint8Array(bin.length);
-        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});});
+        for(var i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return arr;});},prio==null?1:prio,u);
     return partCache[u];
   }
   function videoParts(url){
@@ -1050,9 +1059,9 @@
     var urls=[]; for(var i=0;i<+pm[1];i++)urls.push(base+'.part'+i+'.b64'+(v?'?v='+v:''));
     return urls;
   }
-  function prefetchVideo(url){var us=videoParts(url); if(us)us.slice(0,10).forEach(function(u){fetchPart(u).catch(function(){});});}
+  function prefetchVideo(url){var us=videoParts(url); if(us)us.slice(0,6).forEach(function(u){fetchPart(u,2).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
-  window.__prefetchChapterVideo=function(){['assets/refeeding-syndrome.mp4.b64?parts=27&v=20261219refeed1','assets/lipoprotein-transport-v2.mp4.b64?parts=81&v=20261220lipo2','assets/insulin-secretion-anim-v4.mp4.b64?parts=25&v=20261219anim4','assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2','assets/aspiration-pneumonia-v2.mp4.b64?parts=107&v=20261220asp2'].forEach(prefetchVideo);};
+  window.__prefetchChapterVideo=function(){}; /* no bulk warm-up: it starved the active video; next-slide prefetch covers swipe */
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -1091,7 +1100,8 @@
     var type=null;
     if(MS&&MS.isTypeSupported)for(var ti=0;ti<types.length;ti++)if(MS.isTypeSupported(types[ti])){type=types[ti];break;}
     if(!MS||!type)return false;
-    us.slice(0,10).forEach(function(u){fetchPart(u).catch(function(){});}); /* warm first ~10s only; pump fetches ahead window */
+    Object.keys(partCache).forEach(function(k){if(us.indexOf(k)<0)delete partCache[k];});
+    us.slice(0,6).forEach(function(u){fetchPart(u,0).catch(function(){});});
     var dead=false, fellBack=false;
     function fallback(){
       if(dead||fellBack||el.dataset.pendingVideo!==url)return;
@@ -1141,6 +1151,7 @@
         }
         function pump(){
           if(dead||busy||el.dataset.pendingVideo!==url)return;
+          if(!feedIsActive(el))return; /* inactive slides must not compete for bandwidth/quota */
           if(idx>=us.length){
             if(!sb.updating){try{if(ms.readyState==='open')ms.endOfStream();}catch(e){}}
             return;
@@ -1149,13 +1160,13 @@
              Appending the whole file at once can exceed the iOS
              ManagedMediaSource buffer quota and freeze playback. */
           var ahead=bufferedEnd()-(el.currentTime||0);
-          if(idx>2&&ahead>14)return; /* timer below re-checks */
+          if(idx>2&&ahead>10)return; /* timer below re-checks */
           busy=true;
-          for(var pf=1;pf<=6&&idx+pf<us.length;pf++)fetchPart(us[idx+pf]).catch(function(){});
-          fetchPart(us[idx]).then(function(arr){
+          for(var pf=1;pf<=4&&idx+pf<us.length;pf++)fetchPart(us[idx+pf],0).catch(function(){});
+          fetchPart(us[idx],0).then(function(arr){
             if(dead||el.dataset.pendingVideo!==url){busy=false;return;}
             var done=function(){
-              sb.removeEventListener('updateend',done); busy=false; delete partCache[us[idx]];
+              sb.removeEventListener('updateend',done); busy=false; /* keep cached part: fallback reuses it instead of re-downloading */
               if(!started){started=true;tryPlay(el);}
               idx++; pump();
             };
@@ -1868,12 +1879,12 @@ var VIDEO_ASSETS = {
     { title: "MCT 中鏈三酸甘油脂介紹",
       desc: "MCT 是 6–12 個碳的中鏈三酸甘油脂，不含必需脂肪酸，消化所需酵素與膽酸較少，可經肝門靜脈直接進入肝臟快速供能，每克 8.3 大卡；常用於脂肪吸收不良、乳糜漏、長鏈脂肪酸代謝異常與生酮飲食，需另外補充必需脂肪酸。",
       duration: "約 49 秒",
-      src: "assets/mct-intro.mp4.b64?parts=92&v=20261220mct2",
+      src: "assets/mct-intro-v2.mp4.b64?parts=49&v=20261221mct3",
       poster: "assets/mct-intro-poster.jpg.b64?v=20261220mct2" },
     { title: "白蛋白過低與水腫介紹",
       desc: "白蛋白正常值約 3.5–5.0 g/dL，像小磁鐵以膠體滲透壓把水留在血管裡；低到約 3.0 g/dL 以下時，水跑到組織間隙造成水腫，按壓小腿會留下凹痕且恢復慢，重點是找出白蛋白過低的原因。",
       duration: "約 36 秒",
-      src: "assets/albumin-edema.mp4.b64?parts=36&v=20261221alb4",
+      src: "assets/albumin-edema-v2.mp4.b64?parts=36&v=20261221alb5",
       poster: "assets/albumin-edema-poster.jpg.b64?v=20261221alb4" }
   ],
   4: [
