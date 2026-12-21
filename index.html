@@ -355,7 +355,9 @@
   .next-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
   .next-row .fb-video-btn{margin-right:auto}
   /* 自己練習：題目下方返回章節選擇（課堂模式由 JS 隱藏） */
-  .practice-back-btn{width:100%;margin-top:16px;min-height:56px;font-size:16.5px;letter-spacing:.04em}
+  .practice-back-btn{width:100%;margin-top:30px;min-height:56px;font-size:16.5px;letter-spacing:.04em}
+  /* 對話階段不顯示返回鈕，避免點對話框時誤觸；題目選項出現後才在題目下方顯示 */
+  .vn.dlg-pending .practice-back-btn,.vn.video-first .practice-back-btn{display:none!important}
 
   /* ---------- visual options: bottles & meal trays ---------- */
   .opts.visual{grid-template-columns:1fr 1fr;align-items:stretch}
