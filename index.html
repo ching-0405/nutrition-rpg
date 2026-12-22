@@ -110,11 +110,11 @@
      staff speaker (left) — classic RPG/visual-novel staging. Both are
      transparent-background cutouts （去背立繪）: no card frame, no backdrop
      rectangle, so the ward scene shows through between them. Widths are
-     capped in % of the scene (staff 32% + student 35% on desktop,
-     43% + 47% on phones) so the two figures can never overlap or cover
+     capped in % of the scene (staff 21% + student 23% on desktop,
+     29% + 31% on phones, bottom-anchored, max-height capped so the ward scene stays clearly visible) so the two figures can never overlap or cover
      each other's faces at any viewport width. */
-  .student-portrait{position:absolute;right:1.5%;bottom:0;z-index:3;width:35%;height:auto;
-    max-height:100%;object-fit:contain;object-position:50% 100%;
+  .student-portrait{position:absolute;right:2%;bottom:0;z-index:3;width:23%;height:auto;
+    max-height:80%;object-fit:contain;object-position:50% 100%;
     filter:drop-shadow(0 10px 18px rgba(10,30,60,.35));
     transition:filter .3s ease,opacity .3s ease;transform-origin:50% 100%}
   .student-portrait.enter{animation:studentIn .55s cubic-bezier(.2,.9,.3,1.15)}
@@ -190,7 +190,7 @@
   .scene .ward{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   .scene::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;
     background:linear-gradient(180deg,transparent,rgba(10,20,45,.55));pointer-events:none}
-  .staff{position:absolute;left:1.5%;bottom:0;width:32%;height:auto;max-height:100%;
+  .staff{position:absolute;left:2%;bottom:0;width:21%;height:auto;max-height:80%;
     object-fit:contain;object-position:50% 100%;z-index:2;
     filter:drop-shadow(0 10px 18px rgba(10,30,60,.35));transform-origin:50% 100%;
     transition:filter .3s ease}
@@ -976,10 +976,10 @@
     .hero{min-height:380px}
     .form-grid{grid-template-columns:1fr}
     .scene{aspect-ratio:4/3.55}
-    /* Phones: figures shrink to 43% + 47% of the scene width, leaving a
+    /* Phones: figures shrink to 29% + 31% of the scene width, leaving a
        clear gap of ward background between them — faces never overlap. */
-    .staff{left:0;width:43%}
-    .student-portrait{right:0;width:47%}
+    .staff{left:1%;width:29%;max-height:74%}
+    .student-portrait{right:1%;width:31%;max-height:74%}
     .dialogue{margin:-54px 0 0;min-height:128px;padding:26px 16px 16px}
     .nameplate{font-size:calc(15px * var(--qfs,1));left:14px;max-width:calc(100% - 28px)}
     .node .n{width:21px;height:21px;font-size:11px}
@@ -1435,7 +1435,7 @@
 
       <div class="dialogue" id="dialogue" title="點擊對話框繼續" tabindex="0" role="button"
            aria-label="對話框：點擊繼續對話或顯示完整題目">
-        <span class="nameplate" id="nameplate">【<span class="role">見習臨床營養師</span>】</span>
+        <span class="nameplate" id="nameplate"><span class="role">見習臨床營養師</span></span>
         <div class="q-src" id="qSrc">營養師國考・膳食療養學真題</div>
         <p class="q-text" id="qText" aria-live="polite"></p>
         <div class="speak-line" id="speakLine"></div>
@@ -1732,7 +1732,7 @@ var STAFF = [
   { role:"見習臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"見習臨床營養師拿著紀錄板站在前景" },
   { role:"見習臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"見習臨床營養師拿著體組成分析板站在前景" },
   { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"衛教營養師", name:"", img:"assets/img-801269a1b9.b64?v=20261219vid2", alt:"衛教營養師拿著蘋果站在前景" },
+  { role:"衛教營養師", name:"", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"衛教營養師穿白袍拿著紀錄板站在前景" },
   { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
   { role:"護理師", name:"", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
   { role:"糖尿病衛教師", name:"", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
@@ -1905,6 +1905,13 @@ var VIDEO_ASSETS = {
       duration: "約 59 秒",
       src: "assets/insulin-secretion-mechanism-v2.mp4.b64?parts=60&v=20261220insmech2",
       poster: "assets/insulin-secretion-mechanism-poster.jpg.b64?v=20261220insmech1" }
+  ],
+  7: [
+    { title: "血液透析介紹",
+      desc: "腎臟功能嚴重衰退時，血液經血管通路（如動靜脈瘻管）進入人工腎臟，透過半透膜擴散與超過濾，清除尿毒廢物與多餘水分，再把淨化後的血液送回體內。",
+      duration: "約 25 秒",
+      src: "assets/hemodialysis-intro-v1.mp4.b64?parts=26&v=20261222hemo1",
+      poster: "assets/hemodialysis-poster.jpg.b64?v=20261222hemo1" }
   ],
   10: [
     { title: "吸入性肺炎介紹",
@@ -3555,8 +3562,8 @@ function showDlgLine(){
   var line = dlgSeq[dlgStep];
   var plate = $("nameplate");
   plate.className = "nameplate" + (line.who === "me" ? " me" : "");
-  plate.innerHTML = "【" + '<span class="role">' + esc(line.role) + "</span>" +
-    (line.name && line.name !== line.role ? " " + esc(line.name) : "") + "】";
+  plate.innerHTML = "" + '<span class="role">' + esc(line.role) + "</span>" +
+    (line.name && line.name !== line.role ? " " + esc(line.name) : "") + "";
   /* Speaker stands bright in the scene; the listener dims, VN-style. */
   $("staffImg").classList.toggle("dimmed", line.who !== "npc");
   $("studentImg").classList.toggle("dimmed", line.who !== "me");
@@ -3572,7 +3579,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span>】";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
   }
   beginAnswering();
 }
@@ -3589,7 +3596,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "【" + '<span class="role">' + esc(c.staff.role) + "</span>】";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -4111,7 +4118,7 @@ function renderVideoActivity(act, body){
     '<div class="video-meta"><span class="video-badge" id="videoBadge">情境影片</span>' +
     '<span class="video-dots" id="videoDots" aria-hidden="true">' + dots + "</span></div>" +
     '<div class="video-dialogue" id="videoDialogue" title="點一下跳到下一幕">' +
-    '<span class="video-nameplate" id="videoName">【<span class="role">情境影片</span>】</span>' +
+    '<span class="video-nameplate" id="videoName"><span class="role">情境影片</span></span>' +
     '<p class="video-sub" id="videoSub"></p>' +
     '<div class="video-next-hint" id="videoNextHint">點對話框跳到下一幕 →</div></div>' +
     '<div class="video-track"><div class="video-fill" id="videoFill"></div></div>' +
@@ -4231,22 +4238,22 @@ function paintVideo(){
   if (videoState.ended) {
     if (nameEl) {
       nameEl.className = "video-nameplate me";
-      nameEl.innerHTML = "【<span class=\"role\">實習營養師</span> " + esc(me) + "】";
+      nameEl.innerHTML = "<span class=\"role\">實習營養師</span> " + esc(me) + "";
     }
     if (sub) sub.textContent = "影片看完了——問題就在剛才的對話裡。點「看完了，開始作答」，題幹與選項就會出現。";
     if (hint) hint.style.display = "none";
   } else if (videoState.elapsed === 0 && !videoState.playing) {
     if (nameEl) {
       nameEl.className = "video-nameplate";
-      nameEl.innerHTML = "【<span class=\"role\">情境影片</span>】";
+      nameEl.innerHTML = "<span class=\"role\">情境影片</span>";
     }
     if (sub) sub.textContent = "按「播放影片」開始：先看完病人的情境對話，問題會在影片中提出，看完才顯示題幹與選項。";
     if (hint) hint.style.display = "none";
   } else {
     if (nameEl) {
       nameEl.className = "video-nameplate";
-      nameEl.innerHTML = "【<span class=\"role\">" + esc(scene[1]) + "</span>" +
-        (fillName(scene[2]) && fillName(scene[2]) !== scene[1] ? " " + esc(fillName(scene[2])) : "") + "】";
+      nameEl.innerHTML = "<span class=\"role\">" + esc(scene[1]) + "</span>" +
+        (fillName(scene[2]) && fillName(scene[2]) !== scene[1] ? " " + esc(fillName(scene[2])) : "") + "";
     }
     if (sub) {
       /* Typewriter subtitles driven by scene elapsed time: pausing the
@@ -4671,7 +4678,7 @@ function renderQuestion(){
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "【" + '<span class="role">' + esc(staff.role) + "</span>】";
+  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.role) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
