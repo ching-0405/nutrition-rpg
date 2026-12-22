@@ -4086,8 +4086,10 @@ function renderActivity(){
 function showActivityReveal(){
   var act = state.activity;
   if (!act || act.type === "dialogue" || !act.reveal) return;
-  if (act.type === "image-options") {
-    /* Review text appears only AFTER answering/reveal, never before. */
+  if (act.type === "image-options" || act.type === "video") {
+    /* Review text appears only AFTER answering/reveal, never before.
+       For video questions the player was hidden when answering began,
+       so bring the panel back with the video body cleared. */
     $("activityPanel").className = "activity show";
     $("activityType").textContent = "活動回顧";
     $("activityTitle").textContent = "";
@@ -4173,7 +4175,10 @@ function renderVideoActivity(act, body){
     videoState.proceeded = true;
     /* Now the authentic stem + options appear and the clock starts. */
     $("vnBox").classList.remove("video-first");
-    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
+    /* Video finished: hide the player panel so it does not sit below
+       the stem while answering (user request 2026-12-23). The panel
+       returns after answering as review text only. */
+    $("activityPanel").className = "activity";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
@@ -4270,8 +4275,12 @@ function renderRealVideoActivity(act, body){
     if (isClassroom() && (!state.control || state.control.phase !== "open")) return;
     this.style.display = "none";
     videoState.proceeded = true;
+    try { v.pause(); } catch(e){}
     $("vnBox").classList.remove("video-first");
-    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
+    /* Video finished: hide the player panel so it does not sit below
+       the stem while answering (user request 2026-12-23). The panel
+       returns after answering as review text only. */
+    $("activityPanel").className = "activity";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
