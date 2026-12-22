@@ -110,11 +110,11 @@
      staff speaker (left) — classic RPG/visual-novel staging. Both are
      transparent-background cutouts （去背立繪）: no card frame, no backdrop
      rectangle, so the ward scene shows through between them. Widths are
-     capped in % of the scene (staff 21% + student 23% on desktop,
-     29% + 31% on phones, bottom-anchored, max-height capped so the ward scene stays clearly visible) so the two figures can never overlap or cover
+     capped in % of the scene (staff 26% + student 28% on desktop,
+     36% + 38% on phones, bottom-anchored, max-height capped at 85% so the ward scene stays clearly visible) so the two figures can never overlap or cover
      each other's faces at any viewport width. */
-  .student-portrait{position:absolute;right:2%;bottom:0;z-index:3;width:23%;height:auto;
-    max-height:80%;object-fit:contain;object-position:50% 100%;
+  .student-portrait{position:absolute;right:2%;bottom:0;z-index:3;width:28%;height:auto;
+    max-height:85%;object-fit:contain;object-position:50% 100%;
     filter:drop-shadow(0 10px 18px rgba(10,30,60,.35));
     transition:filter .3s ease,opacity .3s ease;transform-origin:50% 100%}
   .student-portrait.enter{animation:studentIn .55s cubic-bezier(.2,.9,.3,1.15)}
@@ -190,7 +190,7 @@
   .scene .ward{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
   .scene::after{content:"";position:absolute;inset:auto 0 0 0;height:34%;
     background:linear-gradient(180deg,transparent,rgba(10,20,45,.55));pointer-events:none}
-  .staff{position:absolute;left:2%;bottom:0;width:21%;height:auto;max-height:80%;
+  .staff{position:absolute;left:2%;bottom:0;width:26%;height:auto;max-height:85%;
     object-fit:contain;object-position:50% 100%;z-index:2;
     filter:drop-shadow(0 10px 18px rgba(10,30,60,.35));transform-origin:50% 100%;
     transition:filter .3s ease}
@@ -976,10 +976,11 @@
     .hero{min-height:380px}
     .form-grid{grid-template-columns:1fr}
     .scene{aspect-ratio:4/3.55}
-    /* Phones: figures shrink to 29% + 31% of the scene width, leaving a
-       clear gap of ward background between them — faces never overlap. */
-    .staff{left:1%;width:29%;max-height:74%}
-    .student-portrait{right:1%;width:31%;max-height:74%}
+    /* Phones: figures at 36% + 38% of the scene width (middle ground:
+       clearly readable, ward background still visible between/above them,
+       faces never overlap). */
+    .staff{left:1%;width:36%;max-height:85%}
+    .student-portrait{right:1%;width:38%;max-height:85%}
     .dialogue{margin:-54px 0 0;min-height:128px;padding:26px 16px 16px}
     .nameplate{font-size:calc(15px * var(--qfs,1));left:14px;max-width:calc(100% - 28px)}
     .node .n{width:21px;height:21px;font-size:11px}
@@ -1290,12 +1291,12 @@
       <img data-eager="1" class="bg" data-src="assets/img-433c70792f.b64?v=20261219vid2" alt="藍天下的城堡、村莊與蔬果補給站，日式卡通 RPG 世界">
       <div class="hero-text">
         <h1 class="game-title">營養師<span class="hl">養成</span>物語</h1>
-                <p class="hero-line">未來的營養師，醫療團隊正在等你加入！<br>跟著營養師團隊挑戰營養學與膳食療養學歷年國考真題，累積分數、登上英雄榜吧！</p>
+                <p class="hero-line">未來的營養師，醫療團隊正在病房裡查房等你！<br>跟著營養師團隊挑戰膳食療養學歷年國考真題，累積分數、登上英雄榜吧！</p>
       </div>
     </div>
 
     <div class="card lobby-card mode-class" id="lobbyCard">
-      <h2>見習營養師登入大廳</h2>
+      <h2>實習營養師登入大廳</h2>
       <p class="lead" id="lobbyLead">上課時選「加入課堂」：只要填好姓名，就會自動加入教師目前的課堂並進入等待畫面，跟著教師簡報進度作答；教師開放哪一題，你才能答哪一題。</p>
       <div class="mode-toggle" role="radiogroup" aria-label="選擇模式">
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>教師主控進度，配合簡報作答</small></button>
@@ -1409,7 +1410,7 @@
 
       <div class="scene" id="scene">
         <img class="ward" id="wardImg" data-src="assets/img-e871c45273.b64?v=20261219vid2" alt="營養照護門診：營養師為病人測量身高體重，牆上有食物圖表">
-        <img class="staff" id="staffImg" data-src="assets/img-3ce6f5e92e.b64?v=20261219vid2" alt="見習臨床營養師拿著紀錄板站在前景">
+        <img class="staff" id="staffImg" data-src="assets/img-3ce6f5e92e.b64?v=20261219vid2" alt="臨床營養師拿著紀錄板站在前景">
         <img class="student-portrait" id="studentImg" data-src="assets/img-d39c523cfa.b64?v=20261219vid2" alt="你的實習營養師角色">
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
@@ -1435,7 +1436,7 @@
 
       <div class="dialogue" id="dialogue" title="點擊對話框繼續" tabindex="0" role="button"
            aria-label="對話框：點擊繼續對話或顯示完整題目">
-        <span class="nameplate" id="nameplate"><span class="role">見習臨床營養師</span></span>
+        <span class="nameplate" id="nameplate"><span class="role">臨床營養師</span></span>
         <div class="q-src" id="qSrc">營養師國考・膳食療養學真題</div>
         <p class="q-text" id="qText" aria-live="polite"></p>
         <div class="speak-line" id="speakLine"></div>
@@ -1487,7 +1488,7 @@
       </div>
       </div>
       <h2 id="resultTitle">冒險完成！</h2>
-      <span class="rank-title" id="rankTitle">見習營養師</span>
+      <span class="rank-title" id="rankTitle">實習營養師</span>
       <div class="score-big num"><span id="finalScore">0</span> <small>分</small></div>
       <div class="result-stats">
         <span class="stat">答對 <span class="v num" id="finalCorrect">0 / 20</span></span>
@@ -1729,8 +1730,8 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"見習臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"見習臨床營養師拿著紀錄板站在前景" },
-  { role:"見習臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"見習臨床營養師拿著體組成分析板站在前景" },
+  { role:"臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { role:"臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
   { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
   { role:"衛教營養師", name:"", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"衛教營養師穿白袍拿著紀錄板站在前景" },
   { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
@@ -1822,7 +1823,7 @@ var TIME_PER_Q = 60;
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
-   不再擔任營養題目的說話者。STAFF 索引：0/1見習臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
+   不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
 var CHAPTERS = [
   { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,3], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
@@ -3300,7 +3301,7 @@ function leaderboard(){
   if (useRoom) {
     realPlayerIds(roomData).forEach(function(pid){
       var p = roomData.players[pid] || {};
-      rows.push({ id: pid, name: p.name || "見習營養師", hero: p.hero === 1 ? 1 : 0,
+      rows.push({ id: pid, name: p.name || "實習營養師", hero: p.hero === 1 ? 1 : 0,
         score: p.score || 0, correct: p.correct || 0, answered: p.answered || 0,
         finished: !!p.finished, updatedAt: p.updatedAt || 0 });
     });
@@ -3428,7 +3429,7 @@ $("startBtn").addEventListener("click", function(){
   var name = $("inName").value.trim();
   var err = $("formErr");
   if (!name) {
-    err.textContent = "見習營養師，請先填好姓名，教師才能依分數幫你加分喔！";
+    err.textContent = "實習營養師，請先填好姓名，教師才能依分數幫你加分喔！";
     err.classList.add("show");
     $("inName").focus();
     return;
@@ -3749,9 +3750,9 @@ var ACTIVITY_RULES = [
   /* 第2章 營養支持 */
   { ch:2, match:/^腸道營養路徑$/, act:vidAct("長期管灌路徑情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[1], "見習臨床營養師", "見習臨床營養師", "{name}，張先生 83 歲，腦中風後住院，現在無法由口進食，先以鼻胃管提供營養。", 5, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"],
-      [SCENE_IMGS[5], "見習臨床營養師", "見習臨床營養師", "灌食後消化情況尚可，胃腸道能吸收；但出院前評估，他至少半年無法拔管由口進食。", 5, "加護病房病人臥床，床邊有灌食幫浦與管灌配方瓶"],
-      [CHAPTER_IMGS[1], "見習臨床營養師", "見習臨床營養師", "預期要長期管灌，胃功能又可用。{name}，下列營養介入方式，何者最佳？", 6, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"] ],
+    [ [CHAPTER_IMGS[1], "臨床營養師", "臨床營養師", "{name}，張先生 83 歲，腦中風後住院，現在無法由口進食，先以鼻胃管提供營養。", 5, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"],
+      [SCENE_IMGS[5], "臨床營養師", "臨床營養師", "灌食後消化情況尚可，胃腸道能吸收；但出院前評估，他至少半年無法拔管由口進食。", 5, "加護病房病人臥床，床邊有灌食幫浦與管灌配方瓶"],
+      [CHAPTER_IMGS[1], "臨床營養師", "臨床營養師", "預期要長期管灌，胃功能又可用。{name}，下列營養介入方式，何者最佳？", 6, "病房裡老年病人臥床接受管灌，護理師在床邊調整灌食幫浦"] ],
     "預期管灌超過數週至半年且胃功能可使用者，經皮內視鏡胃造口（PEG）較鼻管舒適、不易脫落，是長期腸道營養的常用路徑。") },
   { ch:2, match:/^再餵食症候群$/, act:simAct("重新餵食起始量模擬",
     "調整體重、灌食速度與配方熱量密度，換算每日熱量與每公斤熱量，觀察起始量高低的差別。",
@@ -3819,9 +3820,9 @@ var ACTIVITY_RULES = [
     "低血糖常見發抖、冒冷汗、心悸；應及早補充速效醣類並複測血糖，意識不清時不可經口餵食。") },
   { ch:7, match:/^血液透析與腹膜透析差異$/, act:vidAct("兩種透析治療情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_DIALYSIS_IMG, "見習臨床營養師", "見習臨床營養師", "{name}，宋先生是末期腎臟病（ESRD）病人，需要透析治療，他想了解血液透析與腹膜透析的差異。", 5, "宋先生坐在血液透析機與腹膜透析液袋之間，營養師向他說明兩種透析"],
+    [ [VIDEO_DIALYSIS_IMG, "臨床營養師", "臨床營養師", "{name}，宋先生是末期腎臟病（ESRD）病人，需要透析治療，他想了解血液透析與腹膜透析的差異。", 5, "宋先生坐在血液透析機與腹膜透析液袋之間，營養師向他說明兩種透析"],
       [CHAPTER_IMGS[6], "病人", "宋先生", "兩種方式清除廢物和鉀的速度、每次脫水量，還有蛋白質流失，好像都不一樣？", 5, "血液透析室裡病人躺在透析椅上接受透析，旁有透析機"],
-      [SCENE_IMGS[8], "見習臨床營養師", "見習臨床營養師", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
+      [SCENE_IMGS[8], "臨床營養師", "臨床營養師", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
   { ch:7, match:/^慢性腎臟病副甲狀腺亢進$/, act:simAct("腎臟病餐盤：鈣與磷",
     "點選食物組裝一餐，想一想哪些食物需要特別留意。",
@@ -3854,9 +3855,9 @@ var ACTIVITY_RULES = [
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_ORAL_IMG, "見習臨床營養師", "見習臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
+    [ [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
-      [VIDEO_ORAL_IMG, "見習臨床營養師", "見習臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
+      [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
     "黏膜炎與口乾時用軟質高水分食物、少量多餐；含酒精漱口液會刺激黏膜，應避免。") },
   { ch:9, match:/^燒燙傷營養支持$/, act:simAct("燒傷營養支持路徑",
     "調整燒傷面積，並切換病人能否由口進食，觀察營養支持路徑的考量。",
@@ -3886,9 +3887,9 @@ var ACTIVITY_RULES = [
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[9], "見習臨床營養師", "見習臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
+    [ [CHAPTER_IMGS[9], "臨床營養師", "臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
-      [SCENE_IMGS[11], "見習臨床營養師", "見習臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
+      [SCENE_IMGS[11], "臨床營養師", "臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
     "COPD 患者執行呼吸的耗能約為正常人的 10 倍，是體重流失的重要原因。") },
   { ch:10, match:/^營養不良對肺部影響$/, act:diagramAct("營養狀態與肺功能",
     "點開卡片，查看營養素缺乏如何影響攜氧、呼吸肌與體液平衡。",
@@ -4216,7 +4217,7 @@ function paintVideo(){
   if (!videoState) return;
   var act = videoState.act, t = videoState.elapsed;
   var cur = videoSceneIndex(), idx = cur.idx, scene = act.scenes[idx];
-  var me = state.name || "見習營養師";
+  var me = state.name || "實習營養師";
   function fillName(s){ return String(s).split("{name}").join(me); }
   /* Crossfade to the other layer on scene change and restart that
      scene's Ken Burns camera move; same-image scenes still re-move. */
@@ -4694,7 +4695,7 @@ function renderQuestion(){
   studentImg.alt = internAlt(state.gender);
   studentImg.className = "student-portrait enter";
   if (talk) {
-    var me = state.name || "見習營養師";
+    var me = state.name || "實習營養師";
     var isNutri = !cls && state.subject === "nutrition";
     var npcLines = isNutri ? [
       me + "，這一題「" + displayTopic + "」交給你判斷，先想想營養學的原理！",
@@ -4722,7 +4723,7 @@ function renderQuestion(){
     dlgStep = 0;
   }
   $("qSrc").textContent = q.src + "｜第 " + state.chapter + " 章 " + chapter.short + "・" + displayTopic;
-  $("speakLine").textContent = ((q.line || "見習營養師，仔細想想再作答喔！")
+  $("speakLine").textContent = ((q.line || "實習營養師，仔細想想再作答喔！")
       .split("投票").join(cls ? "投票" : "作答")) +
     (cls && phase !== "open" ? "" : "（答得越快，速度獎勵越高）");
   $("feedback").className = "feedback";
@@ -4967,7 +4968,7 @@ function answer(choice){
         ? "時間到！正確答案是 " + LETTERS[q.ans]
         : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
   $("fbLine").textContent = staff.role + "：" + (isCorrect
-    ? "太厲害了，見習營養師！就是這樣一路闖下去！"
+    ? "太厲害了，實習營養師！就是這樣一路闖下去！"
     : "沒關係，看完解析記起來，下一關討回來！");
   if (q.consequence && choice === -1) {
     $("fbLine").textContent = staff.role + (q.consequence === "feeding"
@@ -5122,7 +5123,7 @@ function showClassReveal(){
           ? "未作答，正確答案是 " + LETTERS[q.ans]
           : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
   $("fbLine").textContent = staff.role + "：" + (isCorrect
-    ? "太厲害了，見習營養師！聽教師講解完，等待下一題開放。"
+    ? "太厲害了，實習營養師！聽教師講解完，等待下一題開放。"
     : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
   if (q.consequence && (choice === -1 || choice === undefined)) {
     $("fbLine").textContent = staff.role + (q.consequence === "feeding"
@@ -5299,9 +5300,9 @@ function rankFor(correct, total){
   if (rate >= 1) return { title:"傳說級營養師", bonus:"建議加分 +5 分（本章全對，太強了！）" };
   if (rate >= 0.8) return { title:"病房守護營養師", bonus:"建議加分 +" + bonusPts + " 分" };
   if (rate >= 0.6) return { title:"營養學院菁英", bonus:"建議加分 +" + bonusPts + " 分" };
-  if (rate >= 0.4) return { title:"合格見習營養師", bonus:"建議加分 +" + bonusPts + " 分" };
+  if (rate >= 0.4) return { title:"合格實習營養師", bonus:"建議加分 +" + bonusPts + " 分" };
   if (rate > 0) return { title:"營養系新生",   bonus:"建議加分 +1 分（完成挑戰）" };
-  return { title:"努力中的見習生", bonus:"建議加分 +1 分（完成挑戰，再接再厲）" };
+  return { title:"努力中的實習生", bonus:"建議加分 +1 分（完成挑戰，再接再厲）" };
 }
 function finishGame(){
   state.playing = false;
@@ -5769,7 +5770,7 @@ function renderStudentPreview(control){
       } else {
         chip = '<span class="stu-chip">已加入 · 已答 ' + (p.answered || 0) + ' 題</span>';
       }
-      return '<div class="stu-row"><span class="stu-name">' + esc(p.name || "見習營養師") + '</span>' +
+      return '<div class="stu-row"><span class="stu-name">' + esc(p.name || "實習營養師") + '</span>' +
         chip + '<span class="stu-score">' + (p.score || 0) + ' 分</span></div>';
     }).join("");
   }
@@ -6073,7 +6074,7 @@ function renderTeacher(){
   if (roomData && roomData.players) {
     realPlayerIds(roomData).forEach(function(pid){
       var p = roomData.players[pid] || {};
-      joinedHtml += '<span class="joined-chip">' + esc(p.name || "見習營養師") +
+      joinedHtml += '<span class="joined-chip">' + esc(p.name || "實習營養師") +
         " <small>已答 " + (p.answered || 0) + " 題</small></span>";
     });
   }
