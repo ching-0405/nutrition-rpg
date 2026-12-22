@@ -3836,16 +3836,6 @@ var ACTIVITY_RULES = [
     "assets/dialysis-question-v1.mp4.b64?parts=27&v=20261222dialq1",
     "assets/dialysis-question-poster.jpg.b64?v=20261222dialq1", 26,
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
-  { ch:7, match:/^慢性腎臟病副甲狀腺亢進$/, act:simAct("腎臟病餐盤：鈣與磷",
-    "點選食物組裝一餐，想一想哪些食物需要特別留意。",
-    "plate", { foods:[
-      ["白飯 1 碗",40,5,90],["雞胸肉 100g",210,74,330],["燙高麗菜",35,60,170],
-      ["香蕉 1 根",22,1,420],["牛奶 240ml",230,105,370],["堅果 1 把",160,2,210],
-      ["加工香腸",120,780,180],["蘋果 1 顆",15,1,195],["豆腐半盒",140,15,150] ],
-      meters:[ ["磷","毫克",350,"慢性腎臟病常需限制磷；乳製品與堅果磷含量高（上限）","max"],
-               ["鈉","毫克",800,"加工食品鈉含量高，水腫與血壓控制都要注意（上限）","max"],
-               ["鉀","毫克",700,"鉀是否限制依血鉀與病程個別調整，此處僅供參考","info"] ] },
-    "乳類與乳製品同時含較高磷，多攝取補鈣反而加重高血磷與副甲狀腺亢進；補鈣應選擇不增加磷負擔的方式。") },
   { ch:7, match:/^腹膜透析飲食$/, act:simAct("腹膜透析餐盤組裝",
     "點選食物組裝一餐，想一想哪些限制適用於所有腹膜透析病人。",
     "plate", { foods:[
@@ -4086,10 +4076,8 @@ function renderActivity(){
 function showActivityReveal(){
   var act = state.activity;
   if (!act || act.type === "dialogue" || !act.reveal) return;
-  if (act.type === "image-options" || act.type === "video") {
-    /* Review text appears only AFTER answering/reveal, never before.
-       For video questions the player was hidden when answering began,
-       so bring the panel back with the video body cleared. */
+  if (act.type === "image-options") {
+    /* Review text appears only AFTER answering/reveal, never before. */
     $("activityPanel").className = "activity show";
     $("activityType").textContent = "活動回顧";
     $("activityTitle").textContent = "";
@@ -4175,10 +4163,7 @@ function renderVideoActivity(act, body){
     videoState.proceeded = true;
     /* Now the authentic stem + options appear and the clock starts. */
     $("vnBox").classList.remove("video-first");
-    /* Video finished: hide the player panel so it does not sit below
-       the stem while answering (user request 2026-12-23). The panel
-       returns after answering as review text only. */
-    $("activityPanel").className = "activity";
+    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
@@ -4275,12 +4260,8 @@ function renderRealVideoActivity(act, body){
     if (isClassroom() && (!state.control || state.control.phase !== "open")) return;
     this.style.display = "none";
     videoState.proceeded = true;
-    try { v.pause(); } catch(e){}
     $("vnBox").classList.remove("video-first");
-    /* Video finished: hide the player panel so it does not sit below
-       the stem while answering (user request 2026-12-23). The panel
-       returns after answering as review text only. */
-    $("activityPanel").className = "activity";
+    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
