@@ -865,6 +865,7 @@
   .video-stage img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;
     opacity:0;transition:opacity .8s ease;will-change:transform,opacity}
   .video-stage img.on{opacity:1}
+  .video-stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#0b1526}
   /* Ken Burns camera move per scene + gentle character bob (whole-frame
      breathing) so the case feels like an animated video, not a slideshow.
      Paused state freezes the camera via animation-play-state. */
@@ -1126,7 +1127,7 @@
     var watchdog=setInterval(function(){
       if(dead||el.dataset.pendingVideo!==url){clearInterval(watchdog);return;}
       var ov=document.getElementById('videoOverlay');
-      if(ov&&!ov.classList.contains('show')){lastAdvance=Date.now();return;}
+      if(el.classList&&el.classList.contains('feed-video')&&ov&&!ov.classList.contains('show')){lastAdvance=Date.now();return;}
       if(!feedIsActive(el)){try{el.pause();}catch(e){} el.muted=true; lastAdvance=Date.now(); return;}
       if(el.ended){clearInterval(watchdog);return;}
       var t=el.currentTime||0;
@@ -1248,7 +1249,7 @@
       if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;self.dataset.pendingVideo=v;
         if(!streamVideo(self,v))blobUrl(v).then(function(b){
           var ov=document.getElementById('videoOverlay');
-          if(self.dataset.pendingVideo===v&&(!ov||ov.classList.contains('show'))){
+          if(self.dataset.pendingVideo===v&&(!(self.classList&&self.classList.contains('feed-video'))||!ov||ov.classList.contains('show'))){
             vdesc.set.call(self,b); tryPlay(self);
           }}).catch(function(){});
       }else{this.dataset.pendingVideo='';vdesc.set.call(this,v);}
@@ -3704,6 +3705,15 @@ function diagramAct(title, hint, caption, cards, reveal){
 function vidAct(title, hint, scenes, reveal){
   return { type:"video", label:"觀看影片", title:title, hint:hint, scenes:scenes, reveal:reveal };
 }
+/* Real scenario video (2026-12-22 pilot): actual moving video with
+   dialogue presenting the case, replacing the static-scene animation
+   for this question. Same flow: video first, then 開始作答 reveals
+   stem/options and starts the countdown. Streamed in 1s fragmented
+   segments like the video zone. */
+function realVidAct(title, hint, src, poster, duration, reveal){
+  return { type:"video", label:"觀看影片", title:title, hint:hint, scenes:[],
+           realVideo:{ src:src, poster:poster, duration:duration }, reveal:reveal };
+}
 function simAct(title, hint, kind, cfg, reveal){
   var a = { type:"interactive", label:"操作模擬", title:title, hint:hint, kind:kind, reveal:reveal };
   Object.keys(cfg || {}).forEach(function(k){ a[k] = cfg[k]; });
@@ -3821,11 +3831,10 @@ var ACTIVITY_RULES = [
       [CHAPTER_IMGS[5], "病人", "糖尿病病人", "我覺得手在發抖、冒冷汗，心跳也好快……現在該先吃點什麼嗎？", 5, "糖尿病衛教室裡老奶奶測血糖，桌上有均衡餐盤與胰島素筆"],
       [VIDEO_HYPO_IMG, "糖尿病衛教師", "糖尿病衛教師", "介入時機、補充的食物，以及意識不清時的處置都很重要。{name}，有關糖尿病低血糖的敘述，下列何者正確？", 6, "糖尿病衛教師跪在老奶奶身旁測血糖，桌上有果汁盒與血糖機"] ],
     "低血糖常見發抖、冒冷汗、心悸；應及早補充速效醣類並複測血糖，意識不清時不可經口餵食。") },
-  { ch:7, match:/^血液透析與腹膜透析差異$/, act:vidAct("兩種透析治療情境",
+  { ch:7, match:/^血液透析與腹膜透析差異$/, act:realVidAct("兩種透析治療情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_DIALYSIS_IMG, "臨床營養師", "臨床營養師", "{name}，宋先生是末期腎臟病（ESRD）病人，需要透析治療，他想了解血液透析與腹膜透析的差異。", 5, "宋先生坐在血液透析機與腹膜透析液袋之間，營養師向他說明兩種透析"],
-      [CHAPTER_IMGS[6], "病人", "宋先生", "兩種方式清除廢物和鉀的速度、每次脫水量，還有蛋白質流失，好像都不一樣？", 5, "血液透析室裡病人躺在透析椅上接受透析，旁有透析機"],
-      [SCENE_IMGS[8], "臨床營養師", "臨床營養師", "沒錯，這些差異也會影響飲食需求。{name}，下列有關兩種透析差異的敘述，何者正確？", 6, "透析室裡病人坐在透析椅上，旁邊掛著透析液袋"] ],
+    "assets/dialysis-question-v1.mp4.b64?parts=27&v=20261222dialq1",
+    "assets/dialysis-question-poster.jpg.b64?v=20261222dialq1", 26,
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
   { ch:7, match:/^慢性腎臟病副甲狀腺亢進$/, act:simAct("腎臟病餐盤：鈣與磷",
     "點選食物組裝一餐，想一想哪些食物需要特別留意。",
@@ -4026,6 +4035,8 @@ var videoTimer = null, videoState = null;
 function stopVideo(){
   clearInterval(videoTimer);
   videoTimer = null;
+  var rv = document.getElementById("realVideoEl");
+  if (rv) { try { rv.pause(); } catch(e){} rv.dataset.pendingVideo = ""; }
   videoState = null;
 }
 function startAnswerTimer(){
@@ -4107,6 +4118,7 @@ function renderImageActivity(act, body){
   });
 }
 function renderVideoActivity(act, body){
+  if (act.realVideo) { renderRealVideoActivity(act, body); return; }
   var total = act.scenes.reduce(function(s, sc){ return s + sc[4]; }, 0);
   var canAnswer = !isClassroom() ||
     (state.control && state.control.phase === "open" &&
@@ -4171,6 +4183,110 @@ function renderVideoActivity(act, body){
   });
   paintVideo();
 }
+function renderRealVideoActivity(act, body){
+  var canAnswer = !isClassroom() ||
+    (state.control && state.control.phase === "open" &&
+     state.myAnswers[state.qIndex] === undefined);
+  body.innerHTML =
+    '<div class="video-stage playing" id="videoStage">' +
+    '<video id="realVideoEl" playsinline webkit-playsinline preload="auto" ' +
+    'poster="' + act.realVideo.poster + '" aria-label="情境影片：' + esc(act.title) + '"></video>' +
+    "</div>" +
+    '<div class="video-meta"><span class="video-badge" id="videoBadge">情境影片 · 約 ' +
+    act.realVideo.duration + ' 秒</span></div>' +
+    '<div class="video-track"><div class="video-fill" id="videoFill"></div></div>' +
+    '<div class="act-tools">' +
+    '<button class="act-btn primary" type="button" id="videoPlayBtn">播放影片</button>' +
+    '<button class="act-btn" type="button" id="videoSoundBtn">聲音：開</button>' +
+    '<button class="act-btn" type="button" id="videoReplayBtn">重播</button>' +
+    '<button class="act-btn primary" type="button" id="videoProceedBtn" style="display:none">看完了，開始作答</button>' +
+    "</div>";
+  videoState = { act:act, total:act.realVideo.duration, elapsed:0, playing:false,
+                 ended:false, canAnswer:canAnswer, proceeded:false, real:true };
+  if (canAnswer) {
+    $("vnBox").classList.add("video-first");
+    setAnswerLocked(true);
+    clearInterval(state.timer);
+    $("timerFill").style.width = "100%";
+    $("timerFill").classList.remove("low");
+    $("timerText").textContent = "影片";
+    setClassBanner("先看完情境影片：題目就在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也會從那時開始。");
+  }
+  var v = $("realVideoEl");
+  window.__videoSoundOn = true;
+  function paintReal(){
+    if (!videoState || !videoState.real) return;
+    var dur = (isFinite(v.duration) && v.duration > 0) ? v.duration : act.realVideo.duration;
+    var fill = $("videoFill");
+    if (fill) fill.style.width = Math.min(100, (v.currentTime || 0) / dur * 100) + "%";
+    var badge = $("videoBadge");
+    if (badge) badge.textContent = videoState.ended
+      ? "情境影片 · 看完了"
+      : "情境影片 · 剩 " + Math.ceil(Math.max(0, dur - (v.currentTime || 0))) + " 秒";
+    var btn = $("videoPlayBtn");
+    if (btn) btn.textContent = !v.paused && !v.ended ? "暫停"
+      : (v.currentTime > 0.3 && !v.ended ? "繼續播放" : "播放影片");
+    var sb = $("videoSoundBtn");
+    if (sb) sb.textContent = v.muted ? "聲音：關（點我開啟）" : "聲音：開";
+  }
+  v.addEventListener("timeupdate", paintReal);
+  v.addEventListener("play", function(){ v.dataset.userPaused = ""; paintReal(); });
+  v.addEventListener("pause", paintReal);
+  v.addEventListener("ended", function(){
+    if (!videoState || !videoState.real) return;
+    videoState.ended = true; videoState.playing = false;
+    if (videoState.canAnswer && state.answerLocked && !state.answered) {
+      $("videoProceedBtn").style.display = "";
+    }
+    paintReal();
+  });
+  $("videoPlayBtn").addEventListener("click", function(){
+    if (v.paused || v.ended) {
+      if (v.ended) { try { v.currentTime = 0; } catch(e){} videoState.ended = false;
+        $("videoProceedBtn").style.display = "none"; }
+      v.dataset.userPaused = "";
+      v.muted = false; window.__videoSoundOn = true;
+      var pr = v.play();
+      if (pr && pr.catch) pr.catch(function(){ v.muted = true; v.play().catch(function(){}); paintReal(); });
+    } else {
+      v.dataset.userPaused = "1"; v.pause();
+    }
+    paintReal();
+  });
+  $("videoSoundBtn").addEventListener("click", function(){
+    v.muted = !v.muted; window.__videoSoundOn = !v.muted; paintReal();
+  });
+  $("videoReplayBtn").addEventListener("click", function(){
+    videoState.ended = false;
+    $("videoProceedBtn").style.display = "none";
+    try { v.currentTime = 0; } catch(e){}
+    v.dataset.userPaused = "";
+    var pr = v.play();
+    if (pr && pr.catch) pr.catch(function(){});
+    paintReal();
+  });
+  $("videoProceedBtn").addEventListener("click", function(){
+    if (!videoState || !videoState.ended || state.answered) return;
+    if (isClassroom() && (!state.control || state.control.phase !== "open")) return;
+    this.style.display = "none";
+    videoState.proceeded = true;
+    $("vnBox").classList.remove("video-first");
+    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
+    setAnswerLocked(false);
+    setClassBanner("");
+    if (dlgCtx) typeQuestion(dlgCtx.q.q);
+    state.timeLeft = TIME_PER_Q;
+    startAnswerTimer();
+    $("dialogue").scrollIntoView({ behavior:"smooth", block:"nearest" });
+  });
+  /* Setting src triggers the streaming loader (fragmented segments,
+     stall watchdog with whole-file fallback). Autoplay with sound is
+     attempted; if the browser blocks it, muted autoplay runs and the
+     sound button unmutes. */
+  v.src = act.realVideo.src;
+  paintReal();
+}
+
 function videoSceneIndex(){
   var act = videoState.act, t = videoState.elapsed, acc = 0;
   for (var i = 0; i < act.scenes.length; i++) {
