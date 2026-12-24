@@ -1795,6 +1795,7 @@ var CHAPTER_IMGS = [
   "assets/img-89596b448f.b64?v=20261219vid2"
 ];
 var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
+var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -1848,23 +1849,23 @@ var CHAPTERS = [
    題幹、選項順序與官方標準答案照原卷，遊戲風格與膳食療養學相同。 */
 var NUTRITION_CHAPTERS = [
   { n:1, title:"營養科學", short:"營養科學", color:"#3aa7e8", scenes:[0, 3], staffs:[0, 3], imgIdx:0 },
-  { n:2, title:"健康飲食的工具", short:"健康飲食工具", color:"#22a55b", scenes:[0, 10], staffs:[3, 10], imgIdx:2 },
+  { n:2, title:"健康飲食的工具", short:"健康飲食工具", color:"#22a55b", scenes:[0, 10], staffs:[3, 10], imgIdx:0 },
   { n:3, title:"糧食供應", short:"糧食供應", color:"#f59e0b", scenes:[10, 3], staffs:[10, 3], imgIdx:10 },
   { n:4, title:"消化與吸收", short:"消化與吸收", color:"#e83a3a", scenes:[3, 0], staffs:[3, 0], imgIdx:4 },
   { n:5, title:"碳水化合物", short:"碳水化合物", color:"#ec5f9e", scenes:[6, 3], staffs:[3, 6], imgIdx:5 },
-  { n:6, title:"脂質", short:"脂質", color:"#f06423", scenes:[3, 10], staffs:[3, 10], imgIdx:3 },
+  { n:6, title:"脂質", short:"脂質", color:"#f06423", scenes:[3, 10], staffs:[3, 10], imgIdx:3, img:OMEGA3_IMG },
   { n:7, title:"蛋白質", short:"蛋白質", color:"#7c5cd6", scenes:[0, 3], staffs:[0, 3], imgIdx:0 },
-  { n:8, title:"酒精", short:"酒精", color:"#6366f1", scenes:[3, 0], staffs:[3, 0], imgIdx:13 },
-  { n:9, title:"能量代謝", short:"能量代謝", color:"#0ea5a4", scenes:[1, 0], staffs:[0, 3], imgIdx:1 },
+  { n:8, title:"酒精", short:"酒精", color:"#6366f1", scenes:[3, 0], staffs:[3, 0], imgIdx:0 },
+  { n:9, title:"能量代謝", short:"能量代謝", color:"#0ea5a4", scenes:[1, 0], staffs:[0, 3], imgIdx:2 },
   { n:10, title:"能量平衡、體重控制與飲食障礙", short:"能量平衡體重", color:"#65a30d", scenes:[1, 0], staffs:[1, 3], imgIdx:2 },
   { n:11, title:"營養、體健與運動", short:"營養體健運動", color:"#38bdf8", scenes:[2, 0], staffs:[1, 3], imgIdx:2 },
   { n:12, title:"脂溶性維生素", short:"脂溶性維生素", color:"#d946ef", scenes:[0, 3], staffs:[3, 0], imgIdx:11 },
   { n:13, title:"水溶性維生素", short:"水溶性維生素", color:"#f472b6", scenes:[0, 3], staffs:[3, 0], imgIdx:10 },
-  { n:14, title:"水與巨量礦物質", short:"水與巨量礦物質", color:"#2563eb", scenes:[7, 3], staffs:[0, 3], imgIdx:6 },
-  { n:15, title:"微量礦物質", short:"微量礦物質", color:"#dc2626", scenes:[11, 3], staffs:[3, 0], imgIdx:11 },
+  { n:14, title:"水與巨量礦物質", short:"水與巨量礦物質", color:"#2563eb", scenes:[3, 0], staffs:[0, 3], imgIdx:11 },
+  { n:15, title:"微量礦物質", short:"微量礦物質", color:"#dc2626", scenes:[3, 0], staffs:[3, 0], imgIdx:10 },
   { n:16, title:"懷孕期與哺乳期營養", short:"懷孕哺乳營養", color:"#db2777", scenes:[3, 0], staffs:[3, 0], imgIdx:12 },
   { n:17, title:"成長期營養", short:"成長期營養", color:"#16a34a", scenes:[3, 0], staffs:[3, 0], imgIdx:12 },
-  { n:18, title:"成年期營養", short:"成年期營養", color:"#9333ea", scenes:[3, 0], staffs:[3, 0], imgIdx:13 }
+  { n:18, title:"成年期營養", short:"成年期營養", color:"#9333ea", scenes:[3, 0], staffs:[3, 0], imgIdx:0 }
 ];
 /* 影片專區：章節編號 -> 短影片清單。之後新增影片只要在對應章節
    加一筆 { title, desc, duration, src, poster }，專區與題目頁的
@@ -1951,8 +1952,12 @@ function currentSubject(){
 function chapterScene(chapter, qIndex, topic){
   var t = topic || "";
   if (chapter.imgIdx !== undefined) {
+    /* 脂質章的 ω-3／脂肪酸題用鮭魚、亞麻籽、核桃、魚油場景，不用量血壓圖 */
+    if (chapter.n === 6 && /ω-3|ω-6|脂肪酸|魚油/.test(t)) {
+      return { src: OMEGA3_IMG, alt: "營養諮詢室：桌上有烤鮭魚、沙丁魚、亞麻籽、核桃與魚油膠囊，旁有心臟與血管模型" };
+    }
     if (qIndex % 2 === 0) {
-      return { src: CHAPTER_IMGS[chapter.imgIdx], alt: "營養學第 " + chapter.n + " 章「" + chapter.title + "」場景" };
+      return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "營養學第 " + chapter.n + " 章「" + chapter.title + "」場景" };
     }
     var nidx = chapter.scenes[1 % chapter.scenes.length];
     return { src: SCENE_IMGS[nidx], alt: SCENES[nidx].alt };
@@ -3357,7 +3362,7 @@ function renderChapterMap(){
   subj.chapters.forEach(function(ch){
     html += '<button class="chapter-card" type="button" role="radio" data-ch="' + ch.n + '" ' +
       'aria-checked="' + (state.chapter === ch.n ? "true" : "false") + '" style="--ch:' + ch.color + '">' +
-      '<span class="ch-media"><img class="ch-thumb" src="' + CHAPTER_IMGS[ch.imgIdx !== undefined ? ch.imgIdx : ch.n - 1] + '" alt="" aria-hidden="true"></span>' +
+      '<span class="ch-media"><img class="ch-thumb" src="' + (ch.img || CHAPTER_IMGS[ch.imgIdx !== undefined ? ch.imgIdx : ch.n - 1]) + '" alt="" aria-hidden="true"></span>' +
       '<span class="ch-body"><span class="ch-badge num" aria-hidden="true">' + ch.n + '</span>' +
       '<span class="ch-text"><span class="ch-title">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</span>' +
       '<span class="ch-meta">共 ' + subj.questions[ch.n - 1].length + ' 題</span></span></span></button>';
