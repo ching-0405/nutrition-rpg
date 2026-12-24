@@ -561,7 +561,7 @@
     box-shadow:0 4px 12px rgba(120,70,0,.16)}
   /* 影片專區入口跟著章節地圖走：一開始的畫面（加入課堂）不顯示，
      切到自己練習、章節地圖出現時才在地圖上方顯示 */
-  .subject-row{margin-top:18px}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
+  .subject-row{margin:18px auto 14px;max-width:520px}.subject-row label.f span{text-align:center}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
   .subject-soon{grid-column:1/-1;text-align:center;background:#fffaf0;border:3px dashed var(--orange);border-radius:18px;padding:28px 18px;font-weight:900;color:var(--brown-d);line-height:1.8}
   .lobby-card.mode-class .subject-row{display:none}
   .lobby-card.mode-class .chapter-head,.lobby-card.mode-class .chapter-hint,
@@ -1303,6 +1303,8 @@
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>教師主控進度，配合簡報作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
+      <div class="subject-row"><label class="f"><span>考科科目</span>
+        <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <div class="form-grid">
         <label class="f"><span>姓名</span>
           <input id="inName" type="text" placeholder="例：王小明" autocomplete="name" maxlength="20">
@@ -1336,8 +1338,6 @@
         <p>學生掃描加入<br>https://ching-0405.github.io/nutrition-rpg/</p>
       </div>
 
-      <div class="subject-row"><label class="f"><span>考科科目</span>
-        <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <h3 class="chapter-head">章節地圖</h3>
       <p class="chapter-hint" id="chapterHint">自己練習時點選一章，依自己的進度作答。</p>
       <button class="video-entry" id="videoZoneBtn" type="button">
