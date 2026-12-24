@@ -1364,7 +1364,7 @@
         <h2>影片專區</h2>
         <button class="btn btn-sub" id="videosBackBtn" type="button" style="min-height:46px;padding:9px 20px">回大廳</button>
       </div>
-      <p class="lead">依章節整理膳食療養學短影片，點影片即可播放。作答時，本章有影片的題目也會出現「觀看本章影片」按鈕。</p>
+      <p class="lead">依目前選擇的考科與章節整理短影片，點影片即可播放。作答時，本章有影片的題目也會出現「觀看本章影片」按鈕。</p>
       <div class="video-grid" id="videoGrid"></div>
     </div>
   </section>
@@ -1934,18 +1934,35 @@ var VIDEO_ASSETS = {
       poster: "assets/aspiration-poster-v2.jpg.b64?v=20261220asp2" }
   ]
 };
-function chapterVideos(n){ return VIDEO_ASSETS[n] || []; }
-function totalVideoCount(){
-  var total = 0;
-  CHAPTERS.forEach(function(ch){ total += chapterVideos(ch.n).length; });
+/* 營養學影片專區：第 7 章「蛋白質」氮平衡。 */
+var NUTRITION_VIDEO_ASSETS = {
+  7: [
+    { title: "氮平衡介紹",
+      desc: "氮平衡＝氮攝取－氮排出：吃進蛋白質帶來氮，身體用胺基酸建造與修補組織，腎臟再以尿素排出多餘的氮，也會經糞便、汗液與皮膚流失。攝取等於排出是平衡，攝取大於排出是正氮平衡（成長期、懷孕、康復），攝取小於排出是負氮平衡，代表身體正在消耗蛋白質。",
+      duration: "約 75 秒",
+      src: "assets/nitrogen-balance.mp4.b64?parts=45&v=20261224nitro1",
+      poster: "assets/nitrogen-balance-poster.jpg.b64?v=20261224nitro1" }
+  ]
+};
+function chapterVideos(n, subj){
+  var videos = (subj || currentSubject()).videos || {};
+  return videos[n] || [];
+}
+function totalVideoCount(subj){
+  var subject = subj || currentSubject(), total = 0;
+  subject.chapters.forEach(function(ch){ total += chapterVideos(ch.n, subject).length; });
   return total;
+}
+function updateVideoEntryCount(){
+  var el = document.getElementById("videoEntryCount");
+  if (el) el.textContent = "目前 " + totalVideoCount() + " 支";
 }
 /* 考科科目註冊表（可擴充）：之後新增科目題目時，把該科的
    chapters（章節陣列）、questions（各章題目）與 videos（章節->影片）
    填進來即可；chapters 為空陣列的科目在自己練習顯示「敬請期待」。
    課堂模式目前固定膳食療養學。 */
 var SUBJECTS = [
-  { id:"nutrition", name:"營養學", chapters:NUTRITION_CHAPTERS, questions:null, videos:{} },
+  { id:"nutrition", name:"營養學", chapters:NUTRITION_CHAPTERS, questions:null, videos:NUTRITION_VIDEO_ASSETS },
   { id:"diet-therapy", name:"膳食療養學", chapters:CHAPTERS, questions:null, videos:VIDEO_ASSETS },
   { id:"group-meal", name:"團體膳食設計與管理", chapters:[], questions:null, videos:{} },
   { id:"public-health-nutrition", name:"公共衛生營養學", chapters:[], questions:[], videos:{} },
@@ -5929,7 +5946,7 @@ function renderWaiting(){
     return;
   }
   var ch = activeChapterObj();
-  $("waitVideoBtn").hidden = state.subject !== "diet-therapy" || chapterVideos(state.chapter).length === 0;
+  $("waitVideoBtn").hidden = chapterVideos(state.chapter).length === 0;
   $("waitChapter").textContent = currentSubject().name + " 第 " + state.chapter + " 章 · " + ch.title;
   if (control.phase === "waiting" && control.question >= 0) {
     $("waitTitle").textContent = "作答已截止，等待教師公布";
@@ -7219,21 +7236,28 @@ function playIconSvg(){
     '<path d="M7 4.5v15l13-7.5-13-7.5z" fill="#fff8e6"/></svg>';
 }
 var feedSlides = []; /* [{chapter, idx, v}] + end card */
+var feedSubjectId = "";
 var feedObserver = null;
 var feedActive = -1;
 function buildFeed(){
-  if (feedSlides.length) return;
-  CHAPTERS.forEach(function(ch){
-    chapterVideos(ch.n).forEach(function(v, i){ feedSlides.push({chapter: ch.n, idx: i, v: v}); });
+  var subj = currentSubject();
+  if (feedSlides.length && feedSubjectId === subj.id) return;
+  if (feedObserver) feedObserver.disconnect();
+  feedSlides = [];
+  feedActive = -1;
+  feedSubjectId = subj.id;
+  subj.chapters.forEach(function(ch){
+    chapterVideos(ch.n, subj).forEach(function(v, i){
+      feedSlides.push({chapter: ch.n, chapterShort: ch.short, idx: i, v: v});
+    });
   });
-  var soon = CHAPTERS.filter(function(ch){ return !chapterVideos(ch.n).length; })
+  var soon = subj.chapters.filter(function(ch){ return !chapterVideos(ch.n, subj).length; })
     .map(function(ch){ return "第" + ch.n + "章 " + ch.short; }).join("、");
   var html = feedSlides.map(function(sl, i){
-    var ch = CHAPTERS[sl.chapter - 1];
     return '<div class="feed-slide" data-feed-idx="' + i + '">' +
       '<video class="feed-video" playsinline loop preload="metadata" data-src="' + esc(sl.v.src) + '"' +
       '></video>' + (sl.v.poster ? '<img class="feed-poster" data-src="' + esc(sl.v.poster) + '" alt="">' : "") +
-      '<div class="feed-info"><span class="feed-chapter">第 ' + sl.chapter + ' 章 · ' + esc(ch.short) + '</span>' +
+      '<div class="feed-info"><span class="feed-chapter">' + esc(subj.name) + ' 第 ' + sl.chapter + ' 章 · ' + esc(sl.chapterShort) + '</span>' +
       '<h2>' + esc(sl.v.title) + '</h2></div>' +
       '</div>';
   }).join("");
@@ -7294,7 +7318,7 @@ function activateFeedSlide(i){
 }
 function renderVideoZone(){ buildFeed(); }
 function updateChapterVideoBtns(){
-  var has = state.subject === "diet-therapy" && chapterVideos(state.chapter).length > 0;
+  var has = chapterVideos(state.chapter).length > 0;
   $("chapterVideoBtn").hidden = !has || isClassroom();
   $("fbVideoBtn").hidden = !has;
 }
@@ -7369,7 +7393,7 @@ document.addEventListener("keydown", function(e){
 document.addEventListener("keydown", function(e){
   if (e.key === "Escape") closeVideoModal(false);
 });
-$("videoEntryCount").textContent = "目前 " + totalVideoCount() + " 支";
+updateVideoEntryCount();
 
 /* ---------------- init ---------------- */
 $("subjectSelect").innerHTML = SUBJECTS.map(function(s){
@@ -7378,6 +7402,7 @@ $("subjectSelect").innerHTML = SUBJECTS.map(function(s){
 }).join("");
 $("subjectSelect").addEventListener("change", function(){
   state.subject = this.value;
+  updateVideoEntryCount();
   renderChapterMap();
   if (currentSubject().chapters.length) {
     var _cs = currentSubject().chapters, _t = Math.min(state.chapter, _cs[_cs.length - 1].n), _pick = _cs[0].n; for (var _i = 0; _i < _cs.length; _i++) { if (_cs[_i].n === _t) { _pick = _t; break; } if (_cs[_i].n > _t) { _pick = _cs[_i].n; break; } _pick = _cs[_i].n; } selectChapter(_pick, false);
