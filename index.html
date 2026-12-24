@@ -3740,13 +3740,18 @@ var isTyping = false;
    completes the current line, then advances. The stem, options,
    activity and countdown only begin after the last line. */
 var dlgSeq = null, dlgStep = 0, dlgCtx = null;
+function hlPlayerName(t){
+  var html = esc(t);
+  if (state.name) html = html.split(esc(state.name)).join('<span style="color:#ffd94d">' + esc(state.name) + '</span>');
+  return html;
+}
 function typeText(text, speaker){
   clearInterval(typeTimer);
   typeFull = text;
   var el = $("qText");
   el.setAttribute("aria-label", text);
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (reduce) { el.textContent = text; isTyping = false; return; }
+  if (reduce) { el.innerHTML = hlPlayerName(text); isTyping = false; return; }
   isTyping = true;
   var i = 0;
   var step = Math.max(2, Math.ceil(text.length / 45));
@@ -3755,7 +3760,7 @@ function typeText(text, speaker){
   typeTimer = setInterval(function(){
     i += step;
     if (i >= text.length) { finishTyping(); return; }
-    el.innerHTML = esc(text.slice(0, i)) + '<span class="caret"></span>';
+    el.innerHTML = hlPlayerName(text.slice(0, i)) + '<span class="caret"></span>';
   }, 26);
 }
 function typeQuestion(text){
@@ -3767,7 +3772,7 @@ function typeQuestion(text){
 function finishTyping(){
   clearInterval(typeTimer);
   isTyping = false;
-  $("qText").textContent = typeFull;
+  $("qText").innerHTML = hlPlayerName(typeFull);
   var img = $("staffImg");
   img.classList.remove("talking");
   $("studentImg").classList.remove("talking");
