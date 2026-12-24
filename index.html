@@ -4811,8 +4811,8 @@ var VIDEO_HYPO_IMG = "assets/img-6daf952a54.b64?v=20261219vid2";
 var VIDEO_DIALYSIS_IMG = "assets/img-6da0a9c4d2.b64?v=20261219vid2";
 var VIDEO_COPD_IMG = "assets/img-6501717f88.b64?v=20261219vid2";
 var OUTCOME_IMGS = [
-  "assets/img-b61231ddcd.b64?v=20261219vid2",
-  "assets/img-f7b44fe3d5.b64?v=20261219vid2",
+  "assets/feeding-good-grandpa.b64?v=20261224grandpa1",
+  "assets/feeding-bad-grandpa.b64?v=20261224grandpa1",
   "assets/img-e66eadca70.b64?v=20261219vid2",
   "assets/img-a150148099.b64?v=20261219vid2"
 ];
@@ -6114,9 +6114,9 @@ function runFeeding(choice, isCorrect, fb){
   var out = flat
     ? { img:"assets/img-e66eadca70.b64?v=20261219vid2", title:q.flat.title, line:q.flat.line }
     : isCorrect
-      ? { img:"assets/img-b61231ddcd.b64?v=20261219vid2", title:"灌食順利，病人安穩休息",
+      ? { img:"assets/feeding-good-grandpa.b64?v=20261224grandpa1", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
-      : { img:"assets/img-f7b44fe3d5.b64?v=20261219vid2", title:"病人腹脹不適了！",
+      : { img:"assets/feeding-bad-grandpa.b64?v=20261224grandpa1", title:"病人腹脹不適了！",
           line:"這個判斷可能讓灌食出狀況，病人腹脹冒冷汗，醫療團隊先暫停灌食、重新確認處置。" };
   var overlay = $("feedOverlay"), scene = $("scene");
   scene.classList.add("feeding");
