@@ -1572,22 +1572,6 @@
         <div class="teacher-msg" id="teacherMsg" role="alert"></div>
       </div>
 
-      <div class="teacher-step">
-        <h3>步驟 2 · 控制進度（配合簡報）</h3>
-        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
-        <div class="control-status" id="controlStatus">尚未建立課堂。完成步驟 1 後，這裡會顯示目前狀態。</div>
-        <div class="control-btns">
-          <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
-          <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
-          <button class="btn btn-blue" id="teacherNextBtn" type="button">下一題</button>
-          <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
-          <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
-        </div>
-        <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
-        <div class="joined-list" id="joinedList"></div>
-        <div id="teacherQuestionList"></div>
-      </div>
-
       <div class="teacher-step" id="studentPreviewStep">
         <h3>學生畫面預覽（即時）</h3>
         <p class="step-hint">左邊是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；右邊是教師專用的每位學生作答狀態，學生看不到。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
@@ -1604,6 +1588,22 @@
           </div>
         </div>
       </div>
+      <div class="teacher-step">
+        <h3>步驟 2 · 控制進度（配合簡報）</h3>
+        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
+        <div class="control-status" id="controlStatus">尚未建立課堂。完成步驟 1 後，這裡會顯示目前狀態。</div>
+        <div class="control-btns">
+          <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
+          <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
+          <button class="btn btn-blue" id="teacherNextBtn" type="button">下一題</button>
+          <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
+          <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
+        </div>
+        <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
+        <div class="joined-list" id="joinedList"></div>
+        <div id="teacherQuestionList"></div>
+      </div>
+
 
       <p class="hint" id="tSummary" style="margin-top:16px">連線中…</p>
       <div class="control-btns">
