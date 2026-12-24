@@ -3569,8 +3569,9 @@ function showDlgLine(){
   var line = dlgSeq[dlgStep];
   var plate = $("nameplate");
   plate.className = "nameplate" + (line.who === "me" ? " me" : "");
-  plate.innerHTML = "" + '<span class="role">' + esc(line.role) + "</span>" +
-    (line.name && line.name !== line.role ? " " + esc(line.name) : "") + "";
+  plate.innerHTML = "" + '<span class="role">' +
+    esc(line.who !== "me" && line.name && line.name !== line.role ? line.name + " " + line.role : line.role) + "</span>" +
+    (line.who === "me" && line.name && line.name !== line.role ? " " + esc(line.name) : "") + "";
   /* Speaker stands bright in the scene; the listener dims, VN-style. */
   $("staffImg").classList.toggle("dimmed", line.who !== "npc");
   $("studentImg").classList.toggle("dimmed", line.who !== "me");
@@ -3586,7 +3587,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
   }
   beginAnswering();
 }
@@ -3603,7 +3604,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -4831,7 +4832,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
