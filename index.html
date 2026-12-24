@@ -561,7 +561,7 @@
     box-shadow:0 4px 12px rgba(120,70,0,.16)}
   /* 影片專區入口跟著章節地圖走：一開始的畫面（加入課堂）不顯示，
      切到自己練習、章節地圖出現時才在地圖上方顯示 */
-  .subject-row{margin-top:18px}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
+  .subject-row{margin:18px auto 14px;max-width:520px}.subject-row label.f span{text-align:center}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
   .subject-soon{grid-column:1/-1;text-align:center;background:#fffaf0;border:3px dashed var(--orange);border-radius:18px;padding:28px 18px;font-weight:900;color:var(--brown-d);line-height:1.8}
   .lobby-card.mode-class .subject-row{display:none}
   .lobby-card.mode-class .chapter-head,.lobby-card.mode-class .chapter-hint,
@@ -1303,6 +1303,8 @@
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>教師主控進度，配合簡報作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
+      <div class="subject-row"><label class="f"><span>考科科目</span>
+        <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <div class="form-grid">
         <label class="f"><span>姓名</span>
           <input id="inName" type="text" placeholder="例：王小明" autocomplete="name" maxlength="20">
@@ -1336,8 +1338,6 @@
         <p>學生掃描加入<br>https://ching-0405.github.io/nutrition-rpg/</p>
       </div>
 
-      <div class="subject-row"><label class="f"><span>考科科目</span>
-        <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <h3 class="chapter-head">章節地圖</h3>
       <p class="chapter-hint" id="chapterHint">自己練習時點選一章，依自己的進度作答。</p>
       <button class="video-entry" id="videoZoneBtn" type="button">
@@ -1731,18 +1731,18 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"臨床營養師", name:"陳小安", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
-  { role:"臨床營養師", name:"王子晴", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"高志明", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { role:"臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { role:"臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
   { role:"營養師", name:"林小葵", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"林小葵營養師穿白袍拿著紀錄板站在前景" },
-  { role:"護理師", name:"吳佳玲", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", name:"鄭雅婷", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"劉心怡", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"周建宏", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"蔡宜君", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"許文傑", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", name:"張美惠", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"謝承恩", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { role:"護理師", name:"", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { role:"團膳營養師", name:"", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -3569,8 +3569,9 @@ function showDlgLine(){
   var line = dlgSeq[dlgStep];
   var plate = $("nameplate");
   plate.className = "nameplate" + (line.who === "me" ? " me" : "");
-  plate.innerHTML = "" + '<span class="role">' + esc(line.role) + "</span>" +
-    (line.name && line.name !== line.role ? " " + esc(line.name) : "") + "";
+  plate.innerHTML = "" + '<span class="role">' +
+    esc(line.who !== "me" && line.name && line.name !== line.role ? line.name + " " + line.role : line.role) + "</span>" +
+    (line.who === "me" && line.name && line.name !== line.role ? " " + esc(line.name) : "") + "";
   /* Speaker stands bright in the scene; the listener dims, VN-style. */
   $("staffImg").classList.toggle("dimmed", line.who !== "npc");
   $("studentImg").classList.toggle("dimmed", line.who !== "me");
@@ -3586,7 +3587,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
   }
   beginAnswering();
 }
@@ -3603,7 +3604,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -3862,9 +3863,9 @@ var ACTIVITY_RULES = [
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
+    [ [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
-      [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
+      [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
     "黏膜炎與口乾時用軟質高水分食物、少量多餐；含酒精漱口液會刺激黏膜，應避免。") },
   { ch:9, match:/^燒燙傷營養支持$/, act:simAct("燒傷營養支持路徑",
     "調整燒傷面積，並切換病人能否由口進食，觀察營養支持路徑的考量。",
@@ -3894,9 +3895,9 @@ var ACTIVITY_RULES = [
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[9], "臨床營養師", "陳小安", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
+    [ [CHAPTER_IMGS[9], "臨床營養師", "臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
-      [SCENE_IMGS[11], "臨床營養師", "陳小安", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
+      [SCENE_IMGS[11], "臨床營養師", "臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
     "COPD 患者執行呼吸的耗能約為正常人的 10 倍，是體重流失的重要原因。") },
   { ch:10, match:/^營養不良對肺部影響$/, act:diagramAct("營養狀態與肺功能",
     "點開卡片，查看營養素缺乏如何影響攜氧、呼吸肌與體液平衡。",
@@ -4831,7 +4832,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
