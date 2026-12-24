@@ -599,6 +599,7 @@
     padding:10px;line-height:0}
   .join-qr .qr-box img{display:block;height:auto}
   .join-qr.lobby .qr-box img{width:136px;max-width:56vw}
+  .join-qr.teacher .qr-box img{width:180px;max-width:64vw}
   .join-qr-text{min-width:0}
   .join-qr-text h4{margin:0;font-size:21px;font-weight:900;color:var(--brown-d)}
   .join-qr-text p{margin:6px 0 0;color:var(--muted);font-weight:700;font-size:14px;line-height:1.65}
@@ -1546,13 +1547,22 @@
 
       <div class="teacher-step">
         <h3>步驟 1 · 建立課堂</h3>
-        <p class="step-hint">選擇今天上課的章節，再按「開始／重置課堂」。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
+        <p class="step-hint">選擇今天上課的考科科目與章節，再按「開始／重置課堂」。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
         <div class="teacher-chapter-row">
-          <label class="f"><span>考科科目</span><select disabled aria-label="課堂考科科目"><option>膳食療養學（課堂模式目前科目）</option></select></label>
+          <label class="f"><span>考科科目</span><select id="tSubject" aria-label="課堂考科科目"></select></label>
           <label class="f"><span>上課章節</span>
             <select id="tChapter" aria-label="選擇上課章節"></select>
           </label>
         </div>
+      <div class="join-qr teacher">
+        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="180" height="180"></div>
+        <div class="join-qr-text">
+          <h4>學生掃描加入課堂</h4>
+          <p>上課固定網址：用手機掃描 QR code，或輸入下方網址，填好姓名即可加入教師的課堂。</p>
+          <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener">https://ching-0405.github.io/nutrition-rpg/</a>
+          <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
+        </div>
+      </div>
         <span class="class-state" id="bigRoomCode" aria-live="polite">尚未開始課堂</span>
         <div class="control-btns">
           <button class="btn btn-main" id="createClassBtn" type="button">開始／重置課堂（學生進入等待畫面）</button>
@@ -1731,18 +1741,18 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
-  { role:"臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { role:"臨床營養師", name:"陳小安", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { role:"臨床營養師", name:"王子晴", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", name:"高志明", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
   { role:"營養師", name:"林小葵", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"林小葵營養師穿白袍拿著紀錄板站在前景" },
-  { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", name:"", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", name:"", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { role:"護理師", name:"吳佳玲", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { role:"護理師", name:"鄭雅婷", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", name:"劉心怡", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { role:"腎臟科醫師", name:"周建宏", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", name:"蔡宜君", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { role:"心臟科醫師", name:"許文傑", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { role:"團膳營養師", name:"張美惠", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { role:"呼吸治療師", name:"謝承恩", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -1947,6 +1957,15 @@ function currentSubject(){
   for (var i=0;i<SUBJECTS.length;i++) if (SUBJECTS[i].id===state.subject) return SUBJECTS[i];
   return SUBJECTS[1];
 }
+function subjectById(id){
+  for (var i=0;i<SUBJECTS.length;i++) if (SUBJECTS[i].id===id) return SUBJECTS[i];
+  return SUBJECTS[1];
+}
+function chapterObjOf(subj, n){
+  for (var i=0;i<subj.chapters.length;i++) if (subj.chapters[i].n===n) return subj.chapters[i];
+  return subj.chapters[0];
+}
+function questionsOf(subj, n){ return (subj.questions && subj.questions[n-1]) || []; }
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
 function chapterScene(chapter, qIndex, topic){
@@ -3496,7 +3515,7 @@ SUBJECTS[2].questions = GROUP_QUESTIONS;
 SUBJECTS[6].chapters = BIOCHEM_CHAPTERS;
 SUBJECTS[6].questions = BIOCHEM_QUESTIONS;
 SUBJECTS[1].questions = CHAPTER_QUESTIONS;
-function activeChapters(){ return isClassroom() ? CHAPTERS : currentSubject().chapters; }
+function activeChapters(){ return currentSubject().chapters; }
 function activeChapterObj(){ var cs = activeChapters(); for (var i = 0; i < cs.length; i++) if (cs[i].n === state.chapter) return cs[i]; return cs[state.chapter - 1]; }
 /* 進行中的章節題目（startGame 時依所選章節切換） */
 var QUESTIONS = CHAPTER_QUESTIONS[0];
@@ -3507,7 +3526,7 @@ var state = {
   answered: false, timer: null, timeLeft: TIME_PER_Q,
   myAnswers: [], playing: false,
   /* teacher-paced classroom */
-  mode: "class", subject: "diet-therapy", // 考科科目（自己練習下拉選單）
+  mode: "class", subject: "diet-therapy", tSubject: "diet-therapy", tChapterManual: false, // 考科科目（自己練習下拉選單）
   screen: "lobby",
   joined: false,            // student has joined a classroom room
   control: null,            // latest teacher control state (parsed, see parseControl)
@@ -3655,10 +3674,12 @@ function hashKey(key){
   h2 = Math.imul(h2 ^ (h2 >>> 16), 2246822507) ^ Math.imul(h1 ^ (h1 >>> 13), 3266489909);
   return (h2 >>> 0).toString(16).padStart(8, "0") + (h1 >>> 0).toString(16).padStart(8, "0");
 }
-function controlRecord(chapter, question, phase, sessionHash){
+function controlRecord(chapter, question, phase, sessionHash, subjectId){
+  var subjIdx = 1;
+  for (var i=0;i<SUBJECTS.length;i++) if (SUBJECTS[i].id===subjectId) subjIdx = i;
   return {
     name: "CTL|" + chapter + "|" + question + "|" + phase + "|" + sessionHash,
-    hero: 0, score: question + 1, correct: chapter,
+    hero: subjIdx + 1, score: question + 1, correct: chapter,
     answered: CONTROL_PHASES.indexOf(phase),
     finished: phase === "finished", updatedAt: Date.now()
   };
@@ -3670,15 +3691,17 @@ function parseControl(data){
   if (parts[0] !== "CTL" || parts.length < 5) return null;
   /* Name is authoritative; numeric fields cross-check / fill gaps. */
   var chapter = parseInt(parts[1], 10);
-  if (!(chapter >= 1 && chapter <= 14)) chapter = rec.correct;
+  if (!(chapter >= 1 && chapter <= 29)) chapter = rec.correct;
   var question = parseInt(parts[2], 10);
   if (!(question >= -1 && question <= 20)) question = (rec.score || 0) - 1;
   var phase = parts[3];
   if (CONTROL_PHASES.indexOf(phase) < 0) phase = CONTROL_PHASES[rec.answered];
   var keyHash = parts[4] || "";
-  if (!(chapter >= 1 && chapter <= 14) || !(question >= -1 && question <= 20) ||
+  if (!(chapter >= 1 && chapter <= 29) || !(question >= -1 && question <= 20) ||
       !phase || !/^[0-9a-f]{4,16}$/i.test(keyHash)) return null;
-  return { chapter: chapter, question: question, phase: phase,
+  var subject = (rec.hero >= 1 && rec.hero <= SUBJECTS.length)
+    ? SUBJECTS[rec.hero - 1].id : "diet-therapy";
+  return { chapter: chapter, question: question, phase: phase, subject: subject,
            keyHash: keyHash, updatedAt: rec.updatedAt || 0 };
 }
 function realPlayerIds(data){
@@ -4151,16 +4174,21 @@ function updateStartBtn(){
     btn.textContent = state.mode === "class" ? "加入課堂，等待教師出題" : "開始自己練習";
   }
 }
-function selectChapter(n, fromRoom){
+function selectChapter(n, fromRoom, subjectId){
+  if (fromRoom && subjectId && subjectId !== state.subject) {
+    state.subject = subjectId;
+    var sel = $("subjectSelect"); if (sel) sel.value = subjectId;
+    renderChapterMap();
+  }
   state.chapter = n;
-  QUESTIONS = fromRoom ? CHAPTER_QUESTIONS[n - 1] : currentSubject().questions[n - 1];
+  QUESTIONS = currentSubject().questions[n - 1];
   document.querySelectorAll(".chapter-card").forEach(function(btn){
     btn.setAttribute("aria-checked",
       parseInt(btn.getAttribute("data-ch"), 10) === n ? "true" : "false");
   });
-  var ch = fromRoom ? CHAPTERS[n - 1] : (function(){ var cs = currentSubject().chapters; for (var i = 0; i < cs.length; i++) if (cs[i].n === n) return cs[i]; return cs[n - 1]; })();
+  var ch = chapterObjOf(currentSubject(), n);
   $("chapterHint").innerHTML = fromRoom
-    ? "教師目前課堂為 <b>第 " + n + " 章 · " + esc(ch.title) + "</b>。"
+    ? "教師目前課堂為 <b>" + esc(currentSubject().name) + " 第 " + n + " 章 · " + esc(ch.title) + "</b>。"
     : "已選擇 <b>第 " + n + " 章 · " + esc(ch.title) + "</b>，依自己的進度練習，答完立刻看解析。";
 }
 
@@ -4636,9 +4664,9 @@ var ACTIVITY_RULES = [
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
+    [ [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
-      [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
+      [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
     "黏膜炎與口乾時用軟質高水分食物、少量多餐；含酒精漱口液會刺激黏膜，應避免。") },
   { ch:9, match:/^燒燙傷營養支持$/, act:simAct("燒傷營養支持路徑",
     "調整燒傷面積，並切換病人能否由口進食，觀察營養支持路徑的考量。",
@@ -4668,9 +4696,9 @@ var ACTIVITY_RULES = [
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[9], "臨床營養師", "臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
+    [ [CHAPTER_IMGS[9], "臨床營養師", "陳小安", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
-      [SCENE_IMGS[11], "臨床營養師", "臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
+      [SCENE_IMGS[11], "臨床營養師", "陳小安", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
     "COPD 患者執行呼吸的耗能約為正常人的 10 倍，是體重流失的重要原因。") },
   { ch:10, match:/^營養不良對肺部影響$/, act:diagramAct("營養狀態與肺功能",
     "點開卡片，查看營養素缺乏如何影響攜氧、呼吸肌與體液平衡。",
@@ -4744,11 +4772,12 @@ var NEW_QUESTION_TOPIC_LABELS = {
   "14-14":"葡萄柚汁與酵素交互作用", "14-15":"Digoxin與飲食交互作用",
   "14-20":"抑制胃酸藥物與維生素缺乏"
 };
-function activityFor(ch, qi){
-  if (state.mode === "practice" && (state.subject === "nutrition" || state.subject === "group-meal" || state.subject === "biochem")) {
+function activityFor(ch, qi, subjectId){
+  if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
-  var q = CHAPTER_QUESTIONS[ch - 1][qi];
+  var q = CHAPTER_QUESTIONS[ch - 1] && CHAPTER_QUESTIONS[ch - 1][qi];
+  if (!q) return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   /* 圖片選項／影片／模擬活動只屬於原有前 10 題；新增的第 11–20 題
      一律是營養師團隊對話題，不因同名子主題誤套活動。 */
   if (qi < 10) {
@@ -4772,11 +4801,12 @@ function activityFor(ch, qi){
   return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"",
            topicLabel: NEW_QUESTION_TOPIC_LABELS[ch + "-" + (qi + 1)] || "" };
 }
-function activityFor(ch, qi){
-  if (state.mode === "practice" && (state.subject === "nutrition" || state.subject === "group-meal" || state.subject === "biochem")) {
+function activityFor(ch, qi, subjectId){
+  if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
-  var q = CHAPTER_QUESTIONS[ch - 1][qi];
+  var q = CHAPTER_QUESTIONS[ch - 1] && CHAPTER_QUESTIONS[ch - 1][qi];
+  if (!q) return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   /* 圖片選項／影片／模擬活動只屬於原有前 10 題；新增的第 11–20 題
      一律是營養師團隊對話題，不因同名子主題誤套活動。 */
   if (qi < 10) {
@@ -5632,7 +5662,7 @@ function renderQuestion(){
   /* Percentages stay hidden in class until the teacher reveals. */
   $("opts").className = "opts" + (imgOpts ? " visual" : "") +
     (cls && !revealed ? " hide-votes" : "");
-  $("opts").dataset.qkey = state.chapter + "-" + state.qIndex;
+  $("opts").dataset.qkey = state.subject + "-" + state.chapter + "-" + state.qIndex;
   if (state.answerSliderMode) {
     /* The four options are the slider stops; no separate option list below. */
     $("opts").innerHTML = "";
@@ -5898,9 +5928,9 @@ function renderWaiting(){
     $("waitMsg").textContent = "你已加入，正在等待教師開始課堂。教師開始後這裡會自動顯示章節，請先專心聽教師講解，不需要重新整理。";
     return;
   }
-  var ch = CHAPTERS[state.chapter - 1];
-  $("waitVideoBtn").hidden = chapterVideos(state.chapter).length === 0;
-  $("waitChapter").textContent = "第 " + state.chapter + " 章 · " + ch.title;
+  var ch = activeChapterObj();
+  $("waitVideoBtn").hidden = state.subject !== "diet-therapy" || chapterVideos(state.chapter).length === 0;
+  $("waitChapter").textContent = currentSubject().name + " 第 " + state.chapter + " 章 · " + ch.title;
   if (control.phase === "waiting" && control.question >= 0) {
     $("waitTitle").textContent = "作答已截止，等待教師公布";
     $("waitMsg").textContent = "這一題教師已截止作答，公布答案前先聽教師講解。公布後這裡會自動顯示正解、解析與全班作答分布。";
@@ -6058,14 +6088,14 @@ function syncClassroom(force){
     var firstSync = !state.sessionKey;
     state.sessionKey = control.keyHash;
     if (!firstSync || countAnswers() > 0) resetProgress();
-    if (control.chapter >= 1 && control.chapter <= CHAPTERS.length) {
-      selectChapter(control.chapter, true);
+    if (chapterObjOf(subjectById(control.subject), control.chapter).n === control.chapter) {
+      selectChapter(control.chapter, true, control.subject);
     }
     pushPlayer(false);
   }
   if (state.screen === "waiting") renderWaiting();
   var key = control
-    ? [control.chapter, control.question, control.phase, control.updatedAt].join("|")
+    ? [control.subject, control.chapter, control.question, control.phase, control.updatedAt].join("|")
     : "none";
   if (!force && key === state.lastControlKey) {
     if (control && control.phase === "revealed" && state.screen === "game") updateVoteUI();
@@ -6078,11 +6108,11 @@ function syncClassroom(force){
     if (state.screen !== "teacher") showScreen("waiting");
     return;
   }
-  if (control.chapter >= 1 && control.chapter <= CHAPTERS.length &&
-      control.chapter !== state.chapter) {
-    selectChapter(control.chapter, true);
+  if (chapterObjOf(subjectById(control.subject), control.chapter).n === control.chapter &&
+      (control.chapter !== state.chapter || control.subject !== state.subject)) {
+    selectChapter(control.chapter, true, control.subject);
   }
-  QUESTIONS = CHAPTER_QUESTIONS[state.chapter - 1];
+  QUESTIONS = currentSubject().questions[state.chapter - 1];
   state.playing = control.phase !== "finished";
   if (control.phase === "waiting") {
     clearInterval(state.timer);
@@ -6120,7 +6150,7 @@ function syncClassroom(force){
     return;
   }
   var sameQuestionOnScreen = state.screen === "game" && state.qIndex === qi &&
-    $("opts").dataset.qkey === state.chapter + "-" + qi;
+    $("opts").dataset.qkey === state.subject + "-" + state.chapter + "-" + qi;
   state.qIndex = qi;
   if (state.screen === "teacher") return;
   if (!sameQuestionOnScreen) {
@@ -6211,7 +6241,7 @@ function finishGame(){
   $("finalRate").textContent = rate + "%";
   $("finalCombo").textContent = state.bestCombo;
   $("bonusNote").innerHTML = "教師加分參考：" + esc(rank.bonus) +
-    "<br>第 " + state.chapter + " 章 · " + esc(activeChapterObj().title) +
+    "<br>" + esc(currentSubject().name) + " 第 " + state.chapter + " 章 · " + esc(activeChapterObj().title) +
     (isClassroom() ? "<br>課堂模式" : "<br>自己練習");
   var review = "";
   QUESTIONS.forEach(function(q, i){
@@ -6511,9 +6541,10 @@ function renderStudentPreview(control){
   var summaryEl = $("studentStatusSummary");
   var pctsEl = $("previewPcts");
   if (!box || !listEl) return;
+  var subj = subjectById(control ? control.subject : state.tSubject);
   var chapterNo = control ? control.chapter : state.tChapter;
-  var chapter = CHAPTERS[chapterNo - 1];
-  var questions = CHAPTER_QUESTIONS[chapterNo - 1];
+  var chapter = chapterObjOf(subj, chapterNo);
+  var questions = questionsOf(subj, chapterNo);
   var players = (roomData && roomData.players) ? roomData.players : {};
   var pids = realPlayerIds(roomData);
   var qi = control ? control.question : -1;
@@ -6539,7 +6570,7 @@ function renderStudentPreview(control){
     var rows = leaderboard();
     html = '<span class="pm-phase">本章結束 · 結果畫面</span>' +
       '<p class="pm-title">課堂結束，教師已公布本章結果！</p>' +
-      '<span class="pm-meta"><span>第 ' + chapterNo + ' 章 · ' + esc(chapter.title) + '</span>' +
+      '<span class="pm-meta"><span>' + esc(subj.name) + ' 第 ' + chapterNo + ' 章 · ' + esc(chapter.title) + '</span>' +
       '<span>每位學生看到自己的分數、答對題數與作答回顧</span></span>' +
       '<div class="pm-lb">';
     if (!rows.length) {
@@ -6555,12 +6586,12 @@ function renderStudentPreview(control){
   } else if (phase === "waiting" && qi < 0) {
     html = '<span class="pm-phase">等待畫面</span>' +
       '<p class="pm-title">等待教師出題</p>' +
-      '<span class="pm-meta"><span>第 ' + chapterNo + ' 章 · ' + esc(chapter.title) + '</span>' +
+      '<span class="pm-meta"><span>' + esc(subj.name) + ' 第 ' + chapterNo + ' 章 · ' + esc(chapter.title) + '</span>' +
       '<span>已加入 ' + pids.length + ' 位同學</span></span>' +
       '<p class="pm-msg">你已加入課堂，請先專心聽教師講解簡報。教師講到對應主題、開放題目時，題目會自動出現在這裡，不需要重新整理。</p>';
   } else if (hasQuestion) {
     var q = questions[qi];
-    var act = activityFor(chapterNo, qi);
+    var act = activityFor(chapterNo, qi, subj.id);
     var staff = STAFF[q.staff !== undefined ? q.staff : (chapterNo + qi) % STAFF.length];
     var scene = chapterScene(chapter, qi, q.topic);
     var st = questionStats(qi, chapterNo);
@@ -6568,11 +6599,11 @@ function renderStudentPreview(control){
       : phase === "revealed" ? "已公布答案 · 第 " + (qi + 1) + " / " + questions.length + " 題"
       : "作答已截止 · 第 " + (qi + 1) + " / " + questions.length + " 題";
     html = '<span class="pm-phase">' + esc(phaseLabel) + '</span>' +
-      '<span class="pm-meta"><span>第 ' + chapterNo + ' 章 ' + esc(chapter.short) + ' · ' + esc(q.topic) + '</span>' +
+      '<span class="pm-meta"><span>' + esc(subj.name) + ' 第 ' + chapterNo + ' 章 ' + esc(chapter.short) + ' · ' + esc(q.topic) + '</span>' +
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
-      '<p class="pm-staff">' + esc(staff.role) + '</p>' +
+      '<p class="pm-staff">' + esc(staff.name ? staff.name + ' ' + staff.role : staff.role) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
@@ -6677,15 +6708,31 @@ function renderStudentPreview(control){
 }
 
 /* ---------------- teacher ---------------- */
+function populateTeacherSubjects(){
+  $("tSubject").innerHTML = SUBJECTS.map(function(su){
+    return '<option value="' + su.id + '"' + (su.chapters.length ? "" : " disabled") +
+      (su.id === state.tSubject ? " selected" : "") + '>' + esc(su.name) +
+      (su.chapters.length ? "" : "（敬請期待）") + "</option>";
+  }).join("");
+  $("tSubject").value = state.tSubject;
+}
 function populateTeacherChapters(){
+  var subj = subjectById(state.tSubject);
   var html = "";
-  CHAPTERS.forEach(function(ch){
+  subj.chapters.forEach(function(ch){
     html += '<option value="' + ch.n + '">第 ' + ch.n + ' 章 · ' + esc(ch.title) +
-      '（' + CHAPTER_QUESTIONS[ch.n - 1].length + ' 題）</option>';
+      '（' + questionsOf(subj, ch.n).length + ' 題）</option>';
   });
   $("tChapter").innerHTML = html;
   $("tChapter").value = String(state.tChapter);
 }
+$("tSubject").addEventListener("change", function(){
+  state.tSubject = this.value;
+  state.tChapter = subjectById(state.tSubject).chapters[0].n;
+  state.tChapterManual = true;
+  populateTeacherChapters();
+  renderTeacher();
+});
 $("tChapter").addEventListener("change", function(){
   state.tChapter = parseInt(this.value, 10);
   state.tChapterManual = true; /* preparing next class: don't let live room override */
@@ -6729,8 +6776,8 @@ function showConnError(text){
   showClassError("<b>" + esc(text) + "</b>請檢查網路後再按一次。");
   toast(text);
 }
-function writeControl(phase, question, chapter, sessionHash){
-  var record = controlRecord(chapter, question, phase, sessionHash);
+function writeControl(phase, question, chapter, sessionHash, subjectId){
+  var record = controlRecord(chapter, question, phase, sessionHash, subjectId || state.tSubject);
   return transportWrite("rooms/" + CLASSROOM_ROOM + "/players/" + CONTROL_ID, record)
     .then(function(){ mergeLocalPlayer(CONTROL_ID, record); });
 }
@@ -6738,7 +6785,7 @@ function teacherSetPhase(phase, question){
   if (!isTeacherSessionUnlocked()) { showTeacherGate(); return; }
   var control = teacherControl();
   if (!control) { toast("請先在步驟 1 開始課堂"); return; }
-  writeControl(phase, question, control.chapter, control.keyHash)
+  writeControl(phase, question, control.chapter, control.keyHash, control.subject)
     .then(function(){ showTeacherMsg(""); showClassError(""); })
     .catch(function(){
       if (maybeActivateLocal()) { teacherSetPhase(phase, question); return; }
@@ -6795,10 +6842,11 @@ function startClassroom(){
   var sessionHash = hashKey("session-" + Date.now() + "-" +
     Math.random().toString(36).slice(2)).slice(0, 8);
   var chapter = state.tChapter;
+  var subjectId = state.tSubject;
   transportWrite("rooms/" + CLASSROOM_ROOM, null).then(function(){
     roomData = {};
     lastRoomJson = "{}";
-    return writeControl("waiting", -1, chapter, sessionHash);
+    return writeControl("waiting", -1, chapter, sessionHash, subjectId);
   }).then(function(){
     if (attempt !== startAttempt) return;
     state.tChapterManual = false;
@@ -6853,7 +6901,7 @@ $("revealBtn").addEventListener("click", function(){
 $("teacherNextBtn").addEventListener("click", function(){
   var control = teacherControl();
   if (!control) { toast("請先開始課堂"); return; }
-  var total = CHAPTER_QUESTIONS[control.chapter - 1].length;
+  var total = questionsOf(subjectById(control.subject), control.chapter).length;
   var next = control.question + 1;
   if (next >= total) { toast("已經是本章最後一題，可以按「結束本章」"); return; }
   teacherSetPhase("open", next);
@@ -6892,19 +6940,25 @@ function renderTeacher(){
   var room = CLASSROOM_ROOM;
   var control = teacherControl();
   /* The live classroom chapter wins over the dropdown once created. */
-  if (control && control.chapter >= 1 && control.chapter <= CHAPTERS.length &&
-      watchingRoom === room && !state.tChapterManual) {
+  if (control && watchingRoom === room && !state.tChapterManual &&
+      chapterObjOf(subjectById(control.subject), control.chapter).n === control.chapter) {
+    if (state.tSubject !== control.subject) {
+      state.tSubject = control.subject;
+      $("tSubject").value = control.subject;
+      populateTeacherChapters();
+    }
     state.tChapter = control.chapter;
     $("tChapter").value = String(control.chapter);
   }
   var rows = leaderboard();
   var finished = rows.filter(function(p){ return p.finished; }).length;
-  var tChapter = CHAPTERS[state.tChapter - 1];
-  var tQuestions = CHAPTER_QUESTIONS[state.tChapter - 1];
+  var tSubj = subjectById(state.tSubject);
+  var tChapter = chapterObjOf(tSubj, state.tChapter);
+  var tQuestions = questionsOf(tSubj, state.tChapter);
   var joined = realPlayerIds(roomData).length;
 
   $("bigRoomCode").textContent = control && watchingRoom === room
-    ? "課堂進行中：第 " + state.tChapter + " 章 · " + tChapter.title +
+    ? "課堂進行中：" + tSubj.name + " 第 " + state.tChapter + " 章 · " + tChapter.title +
       (localMode ? "（本機模式：學生在同一台裝置開新分頁填姓名加入）" : "（學生填姓名自動加入）")
     : "尚未開始課堂（選章節後按「開始／重置課堂」）";
   if (!startingClass) $("createClassBtn").textContent = control && watchingRoom === room
@@ -6979,7 +7033,7 @@ function renderTeacher(){
     else if (isCurrent && control.phase === "waiting") { status = "已截止，待公布"; statusCls = "locked"; }
     else if (answeredCountFor(state.tChapter, i) > 0) { status = "已作答過"; statusCls = "revealed"; }
     else { status = "未開放"; statusCls = ""; }
-    var act = activityFor(state.tChapter, i);
+    var act = activityFor(state.tChapter, i, state.tSubject);
     qListHtml += '<div class="q-control-row' + (isCurrent ? " current" : "") + '">' +
       '<div class="q-control-info"><h4>第 ' + (i + 1) + " 題 · " + esc(q.topic) + "</h4>" +
       '<div class="meta">' + esc(q.src) + "｜正確答案 " + LETTERS[q.ans] +
@@ -7001,7 +7055,7 @@ function renderTeacher(){
   });
 
   $("tSummary").textContent = control
-    ? "第 " + state.tChapter + " 章 " + tChapter.title +
+    ? tSubj.name + " 第 " + state.tChapter + " 章 " + tChapter.title +
       "：已有 " + joined + " 位學生加入，" + finished + " 位完成。資料即時更新中。"
     : connFailed ? "連線失敗，請檢查網路後重新整理頁面。"
     : (!sdkConnected && !restConfirmed && !localMode) ? "連線中…"
@@ -7011,7 +7065,7 @@ function renderTeacher(){
   tQuestions.forEach(function(q, i){
     var r = barsHTML(i, true, state.tChapter, tQuestions);
     var isCurrent = !!control && control.question === i && control.phase !== "finished";
-    statsHtml += '<div class="q-stat' + (isCurrent ? " current" : "") + '"><h4>第 ' + state.tChapter + " 章第 " + (i + 1) + " 題 · " + esc(q.topic) + "</h4>" +
+    statsHtml += '<div class="q-stat' + (isCurrent ? " current" : "") + '"><h4>' + esc(tSubj.name) + ' 第 ' + state.tChapter + " 章第 " + (i + 1) + " 題 · " + esc(q.topic) + "</h4>" +
       '<div class="meta">' + esc(q.src) + "｜正確答案 " + LETTERS[q.ans] + "｜已作答 " + r.total + " 人</div>" +
       '<div class="mini-bars">' + r.html + "</div></div>";
   });
@@ -7032,13 +7086,14 @@ $("csvBtn").addEventListener("click", function(){
   var rows = leaderboard();
   if (!rows.length) { toast("目前沒有成績資料可下載"); return; }
   var room = CLASSROOM_ROOM;
-  var tChapter = CHAPTERS[state.tChapter - 1];
-  var tQuestions = CHAPTER_QUESTIONS[state.tChapter - 1];
-  var head = ["名次","姓名","章節","答對題數","總分","狀態"];
+  var tSubj = subjectById(state.tSubject);
+  var tChapter = chapterObjOf(tSubj, state.tChapter);
+  var tQuestions = questionsOf(tSubj, state.tChapter);
+  var head = ["名次","姓名","考科科目","章節","答對題數","總分","狀態"];
   tQuestions.forEach(function(q, i){ head.push("第" + state.tChapter + "章第" + (i + 1) + "題作答"); });
   var lines = [head.join(",")];
   rows.forEach(function(p, i){
-    var cells = [i + 1, p.name,
+    var cells = [i + 1, p.name, tSubj.name,
       "第" + state.tChapter + "章 " + tChapter.title,
       p.correct, p.score, p.finished ? "已完成" : "挑戰中"];
     tQuestions.forEach(function(q, qi){
@@ -7057,7 +7112,7 @@ $("csvBtn").addEventListener("click", function(){
   var blob = new Blob(["\ufeff" + lines.join("\r\n")], { type: "text/csv;charset=utf-8" });
   var a = document.createElement("a");
   a.href = URL.createObjectURL(blob);
-  a.download = "膳食療養學RPG成績_第" + state.tChapter + "章.csv";
+  a.download = tSubj.name + "RPG成績_第" + state.tChapter + "章.csv";
   document.body.appendChild(a); a.click(); a.remove();
   setTimeout(function(){ URL.revokeObjectURL(a.href); }, 2000);
   toast("成績 CSV 已下載");
@@ -7239,7 +7294,7 @@ function activateFeedSlide(i){
 }
 function renderVideoZone(){ buildFeed(); }
 function updateChapterVideoBtns(){
-  var has = (isClassroom() || state.subject === "diet-therapy") && chapterVideos(state.chapter).length > 0;
+  var has = state.subject === "diet-therapy" && chapterVideos(state.chapter).length > 0;
   $("chapterVideoBtn").hidden = !has || isClassroom();
   $("fbVideoBtn").hidden = !has;
 }
@@ -7331,6 +7386,7 @@ $("subjectSelect").addEventListener("change", function(){
 });
 renderChapterMap();
 selectChapter(1, false);
+populateTeacherSubjects();
 populateTeacherChapters();
 setMode("class");
 initFirebase(FIREBASE_CONFIG);
