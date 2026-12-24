@@ -4165,7 +4165,7 @@ function renderChapterMap(){
     updateStartBtn();
     return;
   }
-  $("videoZoneBtn").style.display = subj.id === "diet-therapy" ? "" : "none";
+  $("videoZoneBtn").style.display = (subj.videos && Object.keys(subj.videos).length) ? "" : "none";
   var html = "";
   subj.chapters.forEach(function(ch){
     html += '<button class="chapter-card" type="button" role="radio" data-ch="' + ch.n + '" ' +
