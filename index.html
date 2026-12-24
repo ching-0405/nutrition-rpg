@@ -225,7 +225,7 @@
     border:2.5px solid #d9a92c;border-radius:12px;padding:6px 18px;font-weight:900;font-size:calc(17px * var(--qfs,1));
     letter-spacing:.04em;box-shadow:0 5px 14px rgba(4,10,28,.5)}
   .nameplate .role{color:#ffd94d}
-  .nameplate.me .role{color:#7ee2a8}
+  .nameplate.me,.nameplate.me .role{color:#ffd94d}
   .dlg-hint{display:none;margin-top:12px;text-align:right;color:#5ec8f2;
     font-weight:900;font-size:calc(14.5px * var(--qfs,1));letter-spacing:.03em}
   .dlg-hint .arr{display:inline-block;animation:dlgBob 1s ease-in-out infinite}
@@ -930,7 +930,7 @@
     background:#0d1830;color:#fff;border:2.5px solid #d9a92c;border-radius:11px;
     padding:5px 16px;font-weight:900;font-size:calc(15.5px * var(--qfs,1));letter-spacing:.04em}
   .video-nameplate .role{color:#ffd94d}
-  .video-nameplate.me .role{color:#7ee2a8}
+  .video-nameplate.me,.video-nameplate.me .role{color:#ffd94d}
   .video-sub{margin:0;color:#fff;font-weight:800;line-height:1.7;
     font-size:calc(clamp(16px,3vw,19.5px) * var(--qfs,1));overflow-wrap:anywhere}
   .video-next-hint{margin-top:8px;text-align:right;color:#5ec8f2;
@@ -1734,7 +1734,7 @@ var STAFF = [
   { role:"臨床營養師", name:"", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
   { role:"臨床營養師", name:"", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
   { role:"腸胃科醫師", name:"", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"衛教營養師", name:"", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"衛教營養師穿白袍拿著紀錄板站在前景" },
+  { role:"營養師", name:"林小葵", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"林小葵營養師穿白袍拿著紀錄板站在前景" },
   { role:"護理師", name:"", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
   { role:"護理師", name:"", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
   { role:"糖尿病衛教師", name:"", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
@@ -1825,7 +1825,7 @@ var TIME_PER_Q = 60;
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
-   不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3衛教營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
+   不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3林小葵營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
 var CHAPTERS = [
   { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,3], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
@@ -3822,9 +3822,9 @@ var ACTIVITY_RULES = [
     "益生菌調節腸道菌相可能有助降低血氨；肝性腦病變一般不常規限制蛋白質。") },
   { ch:5, match:/^胃切除與傾食症候群$/, act:vidAct("胃切除術後進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [SCENE_IMGS[4], "衛教營養師", "衛教營養師", "{name}，這位病人胃切除術後胃容量變小，吃東西後食物很容易快速進入小腸。", 5, "外科病房裡胃切除術後的老爺爺躺在病床上打點滴"],
+    [ [SCENE_IMGS[4], "營養師", "林小葵", "{name}，這位病人胃切除術後胃容量變小，吃東西後食物很容易快速進入小腸。", 5, "外科病房裡胃切除術後的老爺爺躺在病床上打點滴"],
       [SMALL_MEAL_IMG, "病人", "胃切除術後病人", "我少量多餐好像比較舒服，可是飯後想喝碗湯，含糖飲料也想喝，食物太冷太熱又不舒服……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [OUTCOME_IMGS[1], "衛教營養師", "衛教營養師", "吃完常腹脹、心悸、冒冷汗，就是傾食症候群（dumping syndrome）。{name}，預防它的飲食調整，下列何者錯誤？", 6, "病人坐在病床上按著腹部，頭暈冒冷汗"] ],
+      [OUTCOME_IMGS[1], "營養師", "林小葵", "吃完常腹脹、心悸、冒冷汗，就是傾食症候群（dumping syndrome）。{name}，預防它的飲食調整，下列何者錯誤？", 6, "病人坐在病床上按著腹部，頭暈冒冷汗"] ],
     "預防傾食症候群：少量多餐、限制含糖飲料、飯後不要馬上喝湯，避免加速胃排空。") },
   { ch:6, match:/^胰島素醣類比計算$/, act:simAct("醣類計算餐盤",
     "依題目點選食物，並把 ICR 滑桿調到題目給的數值，觀察換算出的胰島素單位，再用下方拉條選出注射單位並送出答案。",
@@ -3888,9 +3888,9 @@ var ACTIVITY_RULES = [
   /* 第10章 肺部 */
   { ch:10, match:/^COPD營養照護目標$/, act:vidAct("COPD 進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_COPD_IMG, "衛教營養師", "衛教營養師", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
+    [ [VIDEO_COPD_IMG, "營養師", "林小葵", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
       [SMALL_MEAL_IMG, "病人", "COPD 病人", "我吃一點就喘，藥也很多，肌肉量和水分好像都要顧……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [CHAPTER_IMGS[9], "衛教營養師", "衛教營養師", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
+      [CHAPTER_IMGS[9], "營養師", "林小葵", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
@@ -4793,7 +4793,7 @@ function renderQuestion(){
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.role) + "</span>";
+  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.name ? staff.name + " " + staff.role : staff.role) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
