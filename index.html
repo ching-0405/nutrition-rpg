@@ -1805,6 +1805,7 @@ var CHAPTER_IMGS = [
   "assets/img-89596b448f.b64?v=20261219vid2"
 ];
 var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
+var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
@@ -1837,7 +1838,7 @@ var TIME_PER_Q = 60;
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
    不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3林小葵營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
 var CHAPTERS = [
-  { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,3], staffs:[0,3] },
+  { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,0], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
   { n:3,  title:"體重控制與管理", short:"體重控制", color:"#22a55b", scenes:[1,0], staffs:[1,3] },
   { n:4,  title:"高血壓、高脂血症及心臟疾病之營養治療", short:"心血管疾病", color:"#e83a3a", scenes:[9,10], staffs:[10,3] },
@@ -2008,6 +2009,9 @@ function chapterScene(chapter, qIndex, topic){
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (chapter.n === 1 && /ADIME|照護記錄|照顧紀錄|SOAP|PES|營養照護流程/.test(t)) {
+    return { src: ADIME_IMG, alt: "心臟科病房：營養師在病床邊書寫營養照護紀錄，旁有心電圖監視器與低鈉餐盤" };
+  }
   if (t.indexOf("胃造口") > -1) {
     return { src: GASTROSTOMY_IMG, alt: "營養支持病房：病人臥床接受胃造口灌食，營養師以針筒經腹部造口給予泥狀配方，床邊有泥狀食物" };
   }
