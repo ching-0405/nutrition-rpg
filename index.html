@@ -8493,7 +8493,8 @@ function updateChapterVideoBtns(){
   var has = chapterVideos(state.chapter).length > 0;
   /* 作答畫面上方不再一直顯示「觀看本章影片」；答完解析區與大廳影片專區仍可看 */
   $("chapterVideoBtn").hidden = true;
-  $("fbVideoBtn").hidden = !has;
+  var curQ = QUESTIONS[state.qIndex];
+  $("fbVideoBtn").hidden = !has || (curQ && curQ.topic === "抽血數據判讀"); /* 抽血判讀與本章影片內容不相關，不顯示 */
 }
 function openVideoModal(chapter, idx){
   buildFeed();
