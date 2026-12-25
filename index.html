@@ -4910,7 +4910,7 @@ function simAct(title, hint, kind, cfg, reveal){
 var ACTIVITY_RULES = [
   /* 第1章 營養照護 */
   { ch:1, match:/^ADIME營養照護紀錄$/, act:simAct("病歷歸位：ADIME",
-    "先點一個項目，再點病歷上正確的欄位，把四個選項的內容放進 ADIME。",
+    "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。",
     "adime-chart", {},
     "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E），所以敘述正確的是 C。")},
   { ch:1, match:/^體脂肪測量方法$/, act:diagramAct("五種測量方法在測什麼",
@@ -5217,6 +5217,7 @@ function renderActivity(){
   $("activityReveal").className = "act-reveal";
   $("activityReveal").textContent = "";
   $("adimeBox").className = "adime-box"; $("adimeBox").innerHTML = "";
+  $("opts").style.display = ""; document.querySelector(".vote-head").style.display = "";
   if (act.type === "dialogue") { panel.className = "activity"; return; }
   if (act.type === "image-options") {
     /* No auxiliary panel before answering: the options below ARE the
@@ -5635,6 +5636,7 @@ function renderAdimeChart(act){
     '<div class="adime-angry" id="adimeAngry"><img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="生氣的陳小安臨床營養師">' +
     '<p id="adimeAngryText"></p></div>' +
     '<p class="adime-msg" id="adimeMsg">把四個選項的內容，一一放進病歷正確的欄位吧！</p>';
+  $("opts").style.display = "none"; document.querySelector(".vote-head").style.display = "none";
   box.innerHTML = html;
   box.className = "adime-box show";
   var picked = -1, done = 0;
@@ -5670,8 +5672,11 @@ function renderAdimeChart(act){
         picked = -1; done++;
         $("adimeAngry").className = "adime-angry";
         $("adimeMsg").textContent = done >= items.length
-          ? "全部歸位正確！🎉 現在回到上方，選出敘述正確的選項吧。"
+          ? "全部歸位正確！🎉 病歷完成，這題答對了！"
           : "放對了！還剩 " + (items.length - done) + " 個項目。";
+        if (done >= items.length && !state.answered) {
+          setTimeout(function(){ answer(2); }, 900);
+        }
       } else {
         row.classList.remove("wrong"); void row.offsetWidth; row.classList.add("wrong");
         var oldX = row.querySelector(".adime-x"); if (oldX) oldX.remove();
