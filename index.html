@@ -1939,7 +1939,7 @@ var NUTRITION_VIDEO_ASSETS = {
   1: [
     { title: "《周禮》食醫：四醫之首",
       desc: "《周禮》天官冢宰下設食醫、疾醫、瘍醫、獸醫四醫，食醫列在首位，設中士二人，與疾醫同階而順位在前。食醫負責膳食調配與飲食養生，如同宮廷營養師與食療顧問，依四季五味調和飲食：春酸、夏苦、秋辛、冬鹹，甘味調和。以食養生、預防在先，先養生，再治病。",
-      duration: "約 70 秒",
+      duration: "約 70 秒", rate: 1.2,
       src: "assets/shiyi-zhouli.mp4.b64?parts=55&v=20261225shiyi1",
       poster: "assets/shiyi-zhouli-poster.jpg.b64?v=20261225shiyi1" }
   ],
@@ -7569,7 +7569,7 @@ function buildFeed(){
     .map(function(ch){ return "第" + ch.n + "章 " + ch.short; }).join("、");
   var html = feedSlides.map(function(sl, i){
     return '<div class="feed-slide" data-feed-idx="' + i + '">' +
-      '<video class="feed-video" playsinline loop preload="metadata" data-src="' + esc(sl.v.src) + '"' +
+      '<video class="feed-video" playsinline loop preload="metadata" data-rate="' + (sl.v.rate || 1) + '" data-src="' + esc(sl.v.src) + '"' +
       '></video>' + (sl.v.poster ? '<img class="feed-poster" data-src="' + esc(sl.v.poster) + '" alt="">' : "") +
       '<div class="feed-info"><span class="feed-chapter">' + esc(subj.name) + ' 第 ' + sl.chapter + ' 章 · ' + esc(sl.chapterShort) + '</span>' +
       '<h2>' + esc(sl.v.title) + '</h2></div>' +
@@ -7620,6 +7620,7 @@ function activateFeedSlide(i){
       v.dataset.userPaused='';
       if (!v.getAttribute("src") && v.dataset.src) v.src = v.dataset.src;
       v.muted = !window.__videoSoundOn;
+      v.playbackRate = parseFloat(v.dataset.rate) || 1;
       var p = v.play();
       if (p && p.catch) p.catch(function(){
         v.muted = true; var p2 = v.play(); if (p2 && p2.catch) p2.catch(function(){});
