@@ -5842,6 +5842,7 @@ function renderLabChart(act){
       }
     });
     $("labSubmit").disabled = true;
+    $("labSubmit").textContent = "判讀結束";
   }
   box.querySelectorAll("[data-lab]").forEach(function(row){
     row.addEventListener("click", function(){
