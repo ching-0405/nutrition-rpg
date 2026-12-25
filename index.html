@@ -168,6 +168,9 @@
   .node.now{color:#ffd94d}
   .node.now .n{background:#f6c453;color:#5b3513;box-shadow:0 0 0 3px rgba(246,196,83,.35)}
   .node.now .t{display:block}
+  button.node{background:none;border:0;font:inherit;cursor:pointer;padding:2px;border-radius:10px}
+  button.node:hover .n{box-shadow:0 0 0 3px rgba(94,200,242,.55)}
+  button.node:focus-visible{outline:2.5px solid #5ec8f2;outline-offset:1px}
   .hud-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
   .vn .stat{background:rgba(255,255,255,.08);border:1.5px solid rgba(255,255,255,.25);color:#dbe7ff;
     border-radius:12px;padding:5px 12px;font-weight:900;font-size:13.5px;
@@ -1430,7 +1433,7 @@
         <h2>影片專區</h2>
         <button class="btn btn-sub" id="videosBackBtn" type="button" style="min-height:46px;padding:9px 20px">回大廳</button>
       </div>
-      <p class="lead">依目前選擇的考科與章節整理短影片，點影片即可播放。作答時，本章有影片的題目也會出現「觀看本章影片」按鈕。</p>
+      <p class="lead">依目前選擇的考科與章節整理短影片，點影片即可播放。答完題目看解析時，也可以點「觀看本章影片」複習。</p>
       <div class="video-grid" id="videoGrid"></div>
     </div>
   </section>
@@ -4695,17 +4698,82 @@ function buildPath(){
         label = state.myAnswers[i] === QUESTIONS[i].ans ? "✓" : "✕";
       }
     } else {
-      if (i < state.qIndex) {
+      if (i === state.qIndex) cls += " now";
+      else if (state.myAnswers[i] !== undefined) {
         var ok2 = state.myAnswers[i] === QUESTIONS[i].ans;
         cls += ok2 ? " done" : " miss"; label = ok2 ? "✓" : "✕";
-      } else if (i === state.qIndex) cls += " now";
+      }
     }
     /* Neutral topic label where the subtopic would name the answer. */
     var nodeTopic = activityFor(state.chapter, i).topicLabel || QUESTIONS[i].topic;
-    html += '<span class="' + cls + '"><span class="n num">' + label + '</span>' +
-      '<span class="t">' + esc(nodeTopic) + "</span></span>";
+    if (isClassroom()) {
+      html += '<span class="' + cls + '"><span class="n num">' + label + '</span>' +
+        '<span class="t">' + esc(nodeTopic) + "</span></span>";
+    } else {
+      /* 自己練習：上方題目可直接點選跳題（課堂模式由教師控場，不開放） */
+      html += '<button class="' + cls + '" type="button" data-jump="' + i +
+        '" title="跳到第 ' + (i + 1) + ' 題：' + esc(nodeTopic) +
+        '" aria-label="跳到第 ' + (i + 1) + ' 題：' + esc(nodeTopic) +
+        '"><span class="n num">' + label + '</span>' +
+        '<span class="t">' + esc(nodeTopic) + "</span></button>";
+    }
   }
   $("path").innerHTML = html;
+  if (!isClassroom()) {
+    $("path").querySelectorAll("[data-jump]").forEach(function(btn){
+      btn.addEventListener("click", function(){
+        jumpToQuestion(parseInt(btn.getAttribute("data-jump"), 10));
+      });
+    });
+  }
+}
+function jumpToQuestion(i){
+  if (isClassroom() || state.mode !== "practice") return;
+  if (i === state.qIndex || i < 0 || i >= QUESTIONS.length) return;
+  clearInterval(state.timer);
+  clearInterval(typeTimer);
+  clearTimeout(feedTimer);
+  clearTimeout(feedSlowTimer);
+  dlgSeq = null; dlgCtx = null;
+  state.qIndex = i;
+  renderQuestion();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+function showPracticeReview(){
+  /* 跳回已作答的題目：顯示當時的作答與解析回顧，不重複計分、不重新計時 */
+  var q = QUESTIONS[state.qIndex];
+  var choice = state.myAnswers[state.qIndex];
+  var isCorrect = choice === q.ans;
+  state.answered = true;
+  document.querySelectorAll(".opt").forEach(function(btn){
+    var i = parseInt(btn.getAttribute("data-i"), 10);
+    btn.disabled = true;
+    if (i === choice) btn.classList.add("mine");
+    if (i === q.ans) { btn.classList.add("correct"); btn.querySelector(".opt-mark").textContent = "✓"; }
+    else if (i === choice) { btn.classList.add("wrong"); btn.querySelector(".opt-mark").textContent = "✕"; }
+    else btn.classList.add("dim");
+  });
+  var fb = $("feedback");
+  fb.className = "feedback show " + (isCorrect ? "good" : "bad");
+  $("fbTitle").innerHTML = isCorrect
+    ? "答對了！ <span class='pts'>+" + (state.gained[state.qIndex] || 100) + " 分</span>"
+    : (choice === -1 ? "時間到！正確答案是 " + LETTERS[q.ans]
+                     : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
+  $("fbLine").textContent = "回顧這一題：點上方題號可以跳到其他題目繼續作答。";
+  $("fbExplain").textContent = "解析：" + q.explain;
+  var srcLink = $("fbSrcLink");
+  if (q.sourceUrl) {
+    srcLink.href = q.sourceUrl;
+    srcLink.textContent = q.src + "｜考選部原卷 ↗";
+  } else {
+    srcLink.removeAttribute("href");
+    srcLink.textContent = q.src;
+  }
+  srcLink.style.display = "";
+  $("nextBtn").textContent = state.qIndex === QUESTIONS.length - 1 ? "看本章結果" : "下一題";
+  $("nextBtn").disabled = false;
+  updateChapterVideoBtns();
+  showActivityReveal();
 }
 function renderHearts(){
   var html = "";
@@ -4821,7 +4889,7 @@ function beginAnswering(){
   if (!c) return;
   var act = activityFor(state.chapter, state.qIndex);
   var videoFirst = act.type === "video" && !c.revealed &&
-    (!c.cls || (c.phase === "open" && !c.already));
+    ((!c.cls && !c.already) || (c.phase === "open" && !c.already));
   if (videoFirst) {
     /* Video FIRST: stem, options and countdown wait until the student
        has watched the case dialogue and presses 開始作答. */
@@ -4834,7 +4902,7 @@ function beginAnswering(){
   }
   typeQuestion(c.q.q);
   clearInterval(state.timer);
-  if (!c.cls || (c.phase === "open" && !c.already)) {
+  if ((!c.cls && !c.already) || (c.phase === "open" && !c.already)) {
     state.timeLeft = TIME_PER_Q;
     startAnswerTimer();
   } else {
@@ -6199,7 +6267,7 @@ function renderQuestion(){
   var phase = cls && state.control ? state.control.phase : null;
   var already = state.myAnswers[state.qIndex] !== undefined;
   var revealed = cls && (phase === "revealed" || !!state.revealedQs[state.qIndex]);
-  state.answered = cls ? already : false;
+  state.answered = already;
   state.timeLeft = TIME_PER_Q;
   buildPath(); renderHearts();
   $("hudStage").textContent = (state.qIndex + 1) + " / " + QUESTIONS.length;
@@ -6359,6 +6427,7 @@ function renderQuestion(){
   updateVoteUI();
   dlgCtx = { q:q, staff:staff, cls:cls, phase:phase,
              already:already, revealed:revealed };
+  if (!cls && already) dlgSeq = null;
   if (dlgSeq) {
     /* Lines first: answering UI hidden, countdown not started. */
     clearInterval(state.timer);
@@ -6371,6 +6440,7 @@ function renderQuestion(){
     showDlgLine();
   } else {
     beginAnswering();
+    if (!cls && already) showPracticeReview();
   }
 }
 function updateVoteUI(){
@@ -7963,7 +8033,8 @@ function activateFeedSlide(i){
 function renderVideoZone(){ buildFeed(); }
 function updateChapterVideoBtns(){
   var has = chapterVideos(state.chapter).length > 0;
-  $("chapterVideoBtn").hidden = !has || isClassroom();
+  /* 作答畫面上方不再一直顯示「觀看本章影片」；答完解析區與大廳影片專區仍可看 */
+  $("chapterVideoBtn").hidden = true;
   $("fbVideoBtn").hidden = !has;
 }
 function openVideoModal(chapter, idx){
