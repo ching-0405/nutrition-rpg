@@ -848,6 +848,32 @@
   .activity-hint{margin:8px 0 0;color:#a9bde0;font-weight:700;font-size:calc(13.5px * var(--qfs,1));line-height:1.65}
   .activity-body{margin-top:13px}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
+
+  .adime-box{display:none;margin:14px 0 4px}
+  .adime-box.show{display:block}
+  .adime-chart{background:#fffdf4;color:#22304d;border-radius:14px;padding:14px 14px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);position:relative;border-top:10px solid #b08968}
+  .adime-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
+  .adime-chart .adime-sub{text-align:center;font-size:12.5px;color:#7a6a4f;margin-bottom:10px;font-weight:700}
+  .adime-row{display:flex;gap:10px;align-items:stretch;border:2px dashed #c9b896;border-radius:10px;padding:8px;margin-bottom:8px;background:#fff;cursor:pointer;text-align:left;width:100%;font:inherit;color:inherit;position:relative}
+  .adime-row .adime-letter{flex:0 0 64px;background:#22304d;color:#ffd94d;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900}
+  .adime-row .adime-letter b{font-size:22px;line-height:1}
+  .adime-row .adime-letter small{font-size:11px;color:#cfe0ff}
+  .adime-row .adime-slot{flex:1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:44px}
+  .adime-row .adime-empty{color:#b3a888;font-size:13px;font-weight:700}
+  .adime-row.wrong{animation:adimeShake .45s;border-color:#e23b3b;background:#fff1f1}
+  .adime-row .adime-x{position:absolute;right:10px;top:50%;transform:translateY(-50%) rotate(-8deg);color:#e23b3b;font-size:52px;font-weight:900;line-height:1;pointer-events:none;animation:adimeStamp .3s}
+  @keyframes adimeShake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+  @keyframes adimeStamp{0%{transform:translateY(-50%) rotate(-8deg) scale(2.4);opacity:0}100%{transform:translateY(-50%) rotate(-8deg) scale(1);opacity:1}}
+  .adime-items{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 4px}
+  .adime-item{border:2.5px solid #3c4f7d;background:#16233f;color:#eaf6ff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14.5px;cursor:pointer;font:inherit}
+  .adime-item.picked{border-color:#ffd94d;background:#3d2f10;color:#ffd94d}
+  .adime-item.placed{opacity:.35;pointer-events:none;text-decoration:line-through}
+  .adime-placed{background:#e7f7ec;border:2px solid #22a55b;color:#14532d;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+  .adime-angry{display:none;align-items:center;gap:12px;margin-top:10px;background:#3a1420;border:2.5px solid #e23b3b;border-radius:14px;padding:10px 12px}
+  .adime-angry.show{display:flex;animation:adimeShake .45s}
+  .adime-angry img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:10px}
+  .adime-angry p{margin:0;color:#ffe1e1;font-weight:800;line-height:1.55}
+  .adime-msg{margin-top:10px;color:#cfe0ff;font-weight:800;line-height:1.6}
   .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   .diagram-card{min-height:64px;border-radius:14px;border:2.5px solid #3c4f7d;background:#16233f;
     color:#ffeec2;font-weight:900;font-size:calc(15px * var(--qfs,1));padding:12px 10px;line-height:1.5;text-align:center}
@@ -1463,6 +1489,7 @@
         </span>
       </div>
       <div class="opts" id="opts"></div>
+      <div class="adime-box" id="adimeBox"></div>
       <div class="ans-slider" id="ansSlider"></div>
       <div class="class-banner" id="classBanner" aria-live="polite"></div>
 
@@ -4882,15 +4909,10 @@ function simAct(title, hint, kind, cfg, reveal){
    cover-cropping, subtitles never overlay faces. */
 var ACTIVITY_RULES = [
   /* 第1章 營養照護 */
-  { ch:1, match:/^ADIME營養照護紀錄$/, act:diagramAct("ADIME 五個步驟",
-    "點開每張卡片，確認 ADIME 各步驟在記錄什麼，再把題目中的項目歸到對應步驟。",
-    "營養照護流程（NCP）的紀錄架構：先評估、診斷，再介入、監測與評值。",
-    [ {t:"A · Assessment 評估",d:"系統性收集與解釋資料：病史、飲食史、體位測量、生化值、營養需求估算。"},
-      {t:"D · Diagnosis 診斷",d:"依評估結果以 PES 陳述營養問題（問題、病因、徵象／症狀）。"},
-      {t:"I · Intervention 介入",d:"依診斷訂定並執行營養介入，例如飲食調整、衛教、營養支持。"},
-      {t:"M · Monitoring 監測",d:"追蹤介入執行情形與相關指標的變化。"},
-      {t:"E · Evaluation 評值",d:"評值介入是否達到預期成效，必要時修訂計畫。"} ],
-    "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E）。") },
+  { ch:1, match:/^ADIME營養照護紀錄$/, act:simAct("病歷歸位：ADIME",
+    "先點一個項目，再點病歷上正確的欄位，把四個選項的內容放進 ADIME。",
+    "adime-chart", {},
+    "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E），所以敘述正確的是 C。")},
   { ch:1, match:/^體脂肪測量方法$/, act:diagramAct("五種測量方法在測什麼",
     "點開卡片，確認每種方法的測量原理，再判斷哪些能測體脂肪含量。",
     "名稱相近的儀器，測量的生理量可能完全不同。",
@@ -5194,6 +5216,7 @@ function renderActivity(){
   var panel = $("activityPanel");
   $("activityReveal").className = "act-reveal";
   $("activityReveal").textContent = "";
+  $("adimeBox").className = "adime-box"; $("adimeBox").innerHTML = "";
   if (act.type === "dialogue") { panel.className = "activity"; return; }
   if (act.type === "image-options") {
     /* No auxiliary panel before answering: the options below ARE the
@@ -5204,6 +5227,11 @@ function renderActivity(){
     $("activityTitle").textContent = act.title;
     $("activityHint").textContent = act.hint;
     $("activityBody").innerHTML = "";
+    return;
+  }
+  if (act.kind === "adime-chart") {
+    panel.className = "activity";
+    renderAdimeChart(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -5581,6 +5609,82 @@ function bindSlider(id, fn){
     fn(v);
   });
   fn(parseFloat(el.value));
+}
+
+function renderAdimeChart(act){
+  var rows = [["A","評估"],["D","診斷"],["I","介入"],["M","監測"],["E","評值"]];
+  var items = [
+    { t:"身高 162 公分、體重 56 公斤", ok:["A"] },
+    { t:"給予低鈉飲食", ok:["I"] },
+    { t:"用 24 小時飲食回憶法追蹤鈉攝取量", ok:["M","E"] },
+    { t:"每日熱量需求 1,600 大卡", ok:["A"] }
+  ];
+  var box = $("adimeBox");
+  var html = '<div class="adime-chart"><h4>📋 營養照護病歷（ADIME）</h4>' +
+    '<div class="adime-sub">陳女士 66 歲 · 心臟衰竭住院 · 先點項目，再點正確欄位</div>';
+  rows.forEach(function(r){
+    html += '<button class="adime-row" type="button" data-row="' + r[0] + '">' +
+      '<span class="adime-letter"><b>' + r[0] + '</b><small>' + r[1] + '</small></span>' +
+      '<span class="adime-slot"><span class="adime-empty">點此放入項目…</span></span></button>';
+  });
+  html += '</div><div class="adime-items">';
+  items.forEach(function(it, i){
+    html += '<button class="adime-item" type="button" data-item="' + i + '">' + esc(it.t) + '</button>';
+  });
+  html += '</div>' +
+    '<div class="adime-angry" id="adimeAngry"><img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="生氣的陳小安臨床營養師">' +
+    '<p id="adimeAngryText"></p></div>' +
+    '<p class="adime-msg" id="adimeMsg">把四個選項的內容，一一放進病歷正確的欄位吧！</p>';
+  box.innerHTML = html;
+  box.className = "adime-box show";
+  var picked = -1, done = 0;
+  var scolds = [
+    "陳小安 臨床營養師：「不對！這項不屬於這一欄，病歷上先畫個 ✗，再想想它是哪一步！」",
+    "陳小安 臨床營養師：「放錯欄位了！想清楚：這是在收集資料、訂計畫，還是追蹤成效？」",
+    "陳小安 臨床營養師：「又錯了！ADIME 的順序是評估、診斷、介入、監測、評值，重新歸位！」"
+  ];
+  var scoldIdx = 0;
+  box.querySelectorAll("[data-item]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      box.querySelectorAll("[data-item]").forEach(function(b){ b.classList.remove("picked"); });
+      btn.classList.add("picked");
+      picked = parseInt(btn.getAttribute("data-item"), 10);
+      $("adimeMsg").textContent = "已選「" + items[picked].t + "」，現在點病歷上正確的欄位。";
+    });
+  });
+  box.querySelectorAll("[data-row]").forEach(function(row){
+    row.addEventListener("click", function(){
+      if (picked < 0) { $("adimeMsg").textContent = "先點下面一個項目，再點欄位喔！"; return; }
+      var letter = row.getAttribute("data-row");
+      var it = items[picked];
+      if (it.ok.indexOf(letter) > -1) {
+        var slot = row.querySelector(".adime-slot");
+        var empty = slot.querySelector(".adime-empty");
+        if (empty) empty.remove();
+        var chip = document.createElement("span");
+        chip.className = "adime-placed";
+        chip.textContent = "✓ " + it.t;
+        slot.appendChild(chip);
+        box.querySelector('[data-item="' + picked + '"]').classList.add("placed");
+        box.querySelector('[data-item="' + picked + '"]').classList.remove("picked");
+        picked = -1; done++;
+        $("adimeAngry").className = "adime-angry";
+        $("adimeMsg").textContent = done >= items.length
+          ? "全部歸位正確！🎉 現在回到上方，選出敘述正確的選項吧。"
+          : "放對了！還剩 " + (items.length - done) + " 個項目。";
+      } else {
+        row.classList.remove("wrong"); void row.offsetWidth; row.classList.add("wrong");
+        var oldX = row.querySelector(".adime-x"); if (oldX) oldX.remove();
+        var x = document.createElement("span");
+        x.className = "adime-x"; x.textContent = "✗";
+        row.appendChild(x);
+        setTimeout(function(){ if (x.parentNode) x.remove(); }, 1600);
+        $("adimeAngryText").textContent = scolds[scoldIdx % scolds.length]; scoldIdx++;
+        var ang = $("adimeAngry");
+        ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
+      }
+    });
+  });
 }
 function renderSimActivity(act, body){
   if (act.kind === "plate") {
