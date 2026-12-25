@@ -874,6 +874,16 @@
   .adime-angry img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:10px}
   .adime-angry p{margin:0;color:#ffe1e1;font-weight:800;line-height:1.55}
   .adime-msg{margin-top:10px;color:#cfe0ff;font-weight:800;line-height:1.6}
+  .adime-full-angry{display:none;position:fixed;inset:0;z-index:9999;background:#1a0505;cursor:pointer}
+  .adime-full-angry.show{display:block;animation:adimeShake .5s}
+  .adime-full-angry img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+  .adime-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;
+    background:linear-gradient(transparent,rgba(20,0,0,.92) 45%);color:#ffe1e1;text-align:center}
+  .adime-full-angry .afa-cap b{display:block;font-size:clamp(24px,6vw,40px);line-height:1.35;color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,.8)}
+  .adime-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
+    font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
   .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
   .lab-chart.wrong{animation:adimeShake .5s}
   .lab-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
@@ -4942,7 +4952,7 @@ function simAct(title, hint, kind, cfg, reveal){
 var ACTIVITY_RULES = [
   /* 第1章 營養照護 */
   { ch:1, match:/^ADIME營養照護紀錄$/, act:simAct("病歷歸位：ADIME",
-    "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。",
+    "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。連續放錯 2 次，陳小安會直接公布答案喔！",
     "adime-chart", {},
     "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E），所以敘述正確的是 C。")},
   { ch:1, match:/^體脂肪測量方法$/, act:diagramAct("五種測量方法在測什麼",
@@ -5676,11 +5686,50 @@ function renderAdimeChart(act){
   html += '</div>' +
     '<div class="adime-angry" id="adimeAngry"><img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="生氣的陳小安臨床營養師">' +
     '<p id="adimeAngryText"></p></div>' +
+    '<div class="adime-full-angry" id="adimeFullAngry" role="alertdialog" aria-label="陳小安臨床營養師超生氣，公布答案">' +
+    '<img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="超生氣的陳小安臨床營養師滿版貼圖">' +
+    '<div class="afa-cap"><b>陳小安 臨床營養師：「連續錯兩次！！<br>答案我直接公布，給我看清楚！」</b>' +
+    '<span>點我看公布的答案</span></div></div>' +
     '<p class="adime-msg" id="adimeMsg">把四個選項的內容，一一放進病歷正確的欄位吧！</p>';
   $("opts").style.display = "none"; document.querySelector(".vote-head").style.display = "none";
   box.innerHTML = html;
   box.className = "adime-box show";
-  var picked = -1, done = 0;
+  var picked = -1, done = 0, wrongStreak = 0, finished = false, placedSet = {};
+  function revealAnswer(){
+    /* Two consecutive wrong placements: reveal every remaining item in
+       its correct ADIME row at once, show the full-screen angry
+       dietitian sticker, and record the question as answered wrong
+       (correct statement is C) once the sticker is dismissed. */
+    finished = true;
+    clearInterval(state.timer);
+    items.forEach(function(it, i){
+      if (placedSet[i]) return;
+      var row = box.querySelector('[data-row="' + it.ok[0] + '"]');
+      var slot = row.querySelector(".adime-slot");
+      var empty = slot.querySelector(".adime-empty");
+      if (empty) empty.remove();
+      var chip = document.createElement("span");
+      chip.className = "adime-placed revealed";
+      chip.textContent = "✓ " + it.t;
+      slot.appendChild(chip);
+      var btn = box.querySelector('[data-item="' + i + '"]');
+      btn.classList.add("placed"); btn.classList.remove("picked");
+    });
+    box.querySelectorAll("[data-item],[data-row]").forEach(function(b){ b.disabled = true; });
+    $("adimeAngry").className = "adime-angry";
+    $("adimeMsg").textContent = "答案公布：身高體重與每日熱量需求 → A 評估；給予低鈉飲食 → I 介入；用 24 小時飲食回憶追蹤鈉攝取 → M 監測（放 E 評值也可以）。正確敘述是 C，這題算答錯，看完解析記起來！";
+    var full = $("adimeFullAngry");
+    full.className = "adime-full-angry show";
+    var dismissed = false;
+    function dismiss(){
+      if (dismissed) return;
+      dismissed = true;
+      full.className = "adime-full-angry";
+      if (!state.answered) setTimeout(function(){ answer(0); }, 1600);
+    }
+    full.addEventListener("click", dismiss);
+    setTimeout(dismiss, 4000);
+  }
   var scolds = [
     "陳小安 臨床營養師：「不對！這項不屬於這一欄，病歷上先畫個 ✗，再想想它是哪一步！」",
     "陳小安 臨床營養師：「放錯欄位了！想清楚：這是在收集資料、訂計畫，還是追蹤成效？」",
@@ -5689,6 +5738,7 @@ function renderAdimeChart(act){
   var scoldIdx = 0;
   box.querySelectorAll("[data-item]").forEach(function(btn){
     btn.addEventListener("click", function(){
+      if (finished) return;
       box.querySelectorAll("[data-item]").forEach(function(b){ b.classList.remove("picked"); });
       btn.classList.add("picked");
       picked = parseInt(btn.getAttribute("data-item"), 10);
@@ -5697,6 +5747,7 @@ function renderAdimeChart(act){
   });
   box.querySelectorAll("[data-row]").forEach(function(row){
     row.addEventListener("click", function(){
+      if (finished) return;
       if (picked < 0) { $("adimeMsg").textContent = "先點下面一個項目，再點欄位喔！"; return; }
       var letter = row.getAttribute("data-row");
       var it = items[picked];
@@ -5710,7 +5761,7 @@ function renderAdimeChart(act){
         slot.appendChild(chip);
         box.querySelector('[data-item="' + picked + '"]').classList.add("placed");
         box.querySelector('[data-item="' + picked + '"]').classList.remove("picked");
-        picked = -1; done++;
+        placedSet[picked] = true; picked = -1; done++; wrongStreak = 0;
         $("adimeAngry").className = "adime-angry";
         $("adimeMsg").textContent = done >= items.length
           ? "全部歸位正確！🎉 病歷完成，這題答對了！"
@@ -5725,9 +5776,13 @@ function renderAdimeChart(act){
         x.className = "adime-x"; x.textContent = "✗";
         row.appendChild(x);
         setTimeout(function(){ if (x.parentNode) x.remove(); }, 1600);
-        $("adimeAngryText").textContent = scolds[scoldIdx % scolds.length]; scoldIdx++;
+        wrongStreak++;
+        if (wrongStreak >= 2) { revealAnswer(); return; }
+        $("adimeAngryText").textContent = scolds[scoldIdx % scolds.length] +
+          "（連續錯 1 次，再錯一次我就直接公布答案！）"; scoldIdx++;
         var ang = $("adimeAngry");
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
+        $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次陳小安就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
       }
     });
   });
