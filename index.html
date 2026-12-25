@@ -886,6 +886,30 @@
     text-shadow:0 3px 14px rgba(0,0,0,.8)}
   .adime-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
     font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  /* 病人罵人全螢幕：持續抖動增加真實感 */
+  @keyframes rageShake{0%{transform:scale(1.07) translate(0,0) rotate(0)}
+    15%{transform:scale(1.07) translate(-7px,3px) rotate(-.7deg)}
+    30%{transform:scale(1.08) translate(6px,-4px) rotate(.7deg)}
+    45%{transform:scale(1.07) translate(-5px,-3px) rotate(-.5deg)}
+    60%{transform:scale(1.08) translate(7px,4px) rotate(.6deg)}
+    75%{transform:scale(1.07) translate(-6px,2px) rotate(-.6deg)}
+    90%{transform:scale(1.08) translate(4px,-2px) rotate(.4deg)}
+    100%{transform:scale(1.07) translate(0,0) rotate(0)}}
+  @keyframes rageCap{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}
+    50%{transform:translateX(3px)}75%{transform:translateX(-2px)}}
+  @keyframes ragePulse{0%,100%{box-shadow:inset 0 0 90px rgba(226,59,59,.35)}
+    50%{box-shadow:inset 0 0 150px rgba(226,59,59,.75)}}
+  .lab-full-angry{display:none;position:fixed;inset:0;z-index:9999;background:#1a0505;cursor:pointer;overflow:hidden}
+  .lab-full-angry.show{display:block;animation:ragePulse .9s ease-in-out infinite}
+  .lab-full-angry img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+    animation:rageShake .38s linear infinite}
+  .lab-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;
+    background:linear-gradient(transparent,rgba(20,0,0,.94) 45%);color:#ffe1e1;text-align:center;
+    animation:rageCap .38s linear infinite}
+  .lab-full-angry .afa-cap b{display:block;font-size:clamp(21px,5.4vw,32px);line-height:1.4;color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,.85)}
+  .lab-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
+    font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
   .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
   .lab-chart.wrong{animation:adimeShake .5s}
@@ -5911,6 +5935,31 @@ function renderLabChart(act){
     $("labSubmit").disabled = true;
     $("labSubmit").textContent = "判讀結束";
   }
+  function showLabFullAngry(text, pill, onDone){
+    var old = document.getElementById("labFullAngry");
+    if (old) old.remove();
+    clearInterval(state.timer); /* 罵人期間暫停倒數 */
+    var ov = document.createElement("div");
+    ov.id = "labFullAngry";
+    ov.className = "lab-full-angry show";
+    ov.setAttribute("role", "alertdialog");
+    ov.setAttribute("aria-label", "林先生爆氣罵人");
+    ov.innerHTML = '<img src="assets/angry-patient.jpg.b64?v=20261225lab1" alt="爆氣罵人的林先生">' +
+      '<div class="afa-cap"><b></b><span></span></div>';
+    ov.querySelector("b").textContent = text;
+    ov.querySelector("span").textContent = pill;
+    document.body.appendChild(ov);
+    var done = false;
+    function dismiss(){
+      if (done) return;
+      done = true;
+      ov.remove();
+      if (onDone) onDone();
+      else if (!finished && !state.answered && state.timeLeft > 0) startAnswerTimer();
+    }
+    ov.addEventListener("click", dismiss);
+    setTimeout(dismiss, 5000);
+  }
   box.querySelectorAll("[data-lab]").forEach(function(row){
     row.addEventListener("click", function(){
       if (finished) return;
@@ -5948,6 +5997,7 @@ function renderLabChart(act){
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       $("labSubmit").textContent = "送出判讀（還剩 1 次機會）";
       $("labMsg").textContent = "判讀不正確，病人爆氣了！還剩 1 次機會，重新檢查每一項結果（不提示哪幾項錯）。";
+      showLabFullAngry($("labAngryText").textContent, "點我繼續判讀（還剩 1 次機會）", null);
     } else {
       finished = true;
       clearInterval(state.timer);
@@ -5955,7 +6005,9 @@ function renderLabChart(act){
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       reveal();
       $("labMsg").textContent = "兩次機會用完了，病人爆氣叫主任了……紅字標出的 5 項才是異常：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。看完解析記起來！";
-      setTimeout(function(){ answer(1); }, 2800);
+      showLabFullAngry($("labAngryText").textContent, "點我看公布的異常項目", function(){
+        setTimeout(function(){ answer(1); }, 1600);
+      });
     }
   });
 }
