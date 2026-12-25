@@ -238,7 +238,7 @@
   .dialogue.talking .q-src,.dialogue.talking .speak-line{display:none}
   .dialogue.talking .q-text{font-size:calc(clamp(19px,3.4vw,24px) * var(--qfs,1));line-height:1.75}
   .dialogue.talking .dlg-hint{display:block}
-  .vn.dlg-pending .activity,.vn.dlg-pending .vote-head,
+  .vn.dlg-pending .activity,.vn.dlg-pending .adime-box,.vn.dlg-pending .vote-head,
   .vn.dlg-pending .opts,.vn.dlg-pending .ans-slider{display:none!important}
   /* Video questions: the case plays FIRST as an RPG dialogue video;
      scene, stem dialogue box, options and slider stay hidden until
@@ -6249,6 +6249,7 @@ function paintAnswerSlider(){
 
 function renderQuestion(){
   stopFlatlineSound();
+  $("adimeBox").className = "adime-box"; $("adimeBox").innerHTML = "";
   dlgSeq = null; dlgStep = 0; dlgCtx = null;
   $("vnBox").classList.remove("dlg-pending");
   $("vnBox").classList.remove("video-first");
