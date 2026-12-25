@@ -1901,6 +1901,7 @@ var CHAPTER_IMGS = [
 var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
+var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
@@ -6989,6 +6990,28 @@ function runFeeding(choice, isCorrect, fb){
     setTimeout(function(){ fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 1000);
   }, reduce ? 400 : 2350);
 }
+function showHfSymptoms(onDone){
+  var ov = document.getElementById("hfFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "hfFull"; ov.className = "adime-full-angry";
+    ov.innerHTML = '<img alt="心臟衰竭病人呼吸困難與下肢水腫">' +
+      '<div class="afa-cap"><b>病人呼吸越來越喘……<br>下肢水腫也加劇了！<br>心臟衰竭 stage C／D 不能多喝水，<br>水分與鈉都要控制！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = HF_IMG;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 function answer(choice){
   if (state.answered) return;
   if (state.answerLocked && choice >= 0) {
@@ -7076,7 +7099,14 @@ function answer(choice){
   stopVideo();
   showActivityReveal();
   if (feeding) runFeeding(choice, isCorrect, fb);
-  else {
+  else if (!isCorrect && choice >= 0 && state.chapter === 4 &&
+      q.topic === "心臟衰竭" && /stage C/.test(q.stem || "")) {
+    /* 心臟衰竭 stage C/D 題答錯：先全螢幕出現呼吸困難與水腫症狀 */
+    showHfSymptoms(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else {
     fb.classList.add("show");
     fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }
