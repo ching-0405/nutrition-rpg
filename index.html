@@ -8163,6 +8163,7 @@ function renderTeacher(){
     }
     state.tChapter = control.chapter;
     $("tChapter").value = String(control.chapter);
+    populateTeacherStartQ();
   }
   var rows = leaderboard();
   var finished = rows.filter(function(p){ return p.finished; }).length;
