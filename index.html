@@ -1900,6 +1900,7 @@ var CHAPTER_IMGS = [
 ];
 var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
+var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
@@ -2103,6 +2104,9 @@ function chapterScene(chapter, qIndex, topic){
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (chapter.n === 6 && t === "抽血數據判讀") {
+    return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
   if (chapter.n === 1 && /ADIME|照護記錄|照顧紀錄|SOAP|PES|營養照護流程/.test(t)) {
     return { src: ADIME_IMG, alt: "心臟科病房：營養師在病床邊書寫營養照護紀錄，旁有心電圖監視器與低鈉餐盤" };
   }
@@ -5517,11 +5521,10 @@ var ACTIVITY_RULES = [
       {t:"腸道菌相",d:"調節腸道菌相、減少產氨菌，可能有助降低血氨。"},
       {t:"蛋白質與營養狀態",d:"長期嚴格限制蛋白質會加重肌肉流失與營養不良，一般不常規限制。"} ],
     "益生菌調節腸道菌相可能有助降低血氨；肝性腦病變一般不常規限制蛋白質。") },
-  { ch:5, match:/^胃切除與傾食症候群$/, act:vidAct("胃切除術後進食情境",
+  { ch:5, match:/^胃切除與傾食症候群$/, act:realVidAct("胃切除術後進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [SCENE_IMGS[4], "營養師", "林小葵", "{name}，這位病人胃切除術後胃容量變小，吃東西後食物很容易快速進入小腸。", 5, "外科病房裡胃切除術後的老爺爺躺在病床上打點滴"],
-      [SMALL_MEAL_IMG, "病人", "胃切除術後病人", "我少量多餐好像比較舒服，可是飯後想喝碗湯，含糖飲料也想喝，食物太冷太熱又不舒服……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [OUTCOME_IMGS[1], "營養師", "林小葵", "吃完常腹脹、心悸、冒冷汗，就是傾食症候群（dumping syndrome）。{name}，預防它的飲食調整，下列何者錯誤？", 6, "病人坐在病床上按著腹部，頭暈冒冷汗"] ],
+    "assets/gastrectomy-question-v1.mp4.b64?parts=18&v=20261225gastq1",
+    "assets/gastrectomy-question-poster.jpg.b64?v=20261225gastq1", 17,
     "預防傾食症候群：少量多餐、限制含糖飲料、飯後不要馬上喝湯，避免加速胃排空。") },
   { ch:6, match:/^胰島素醣類比計算$/, act:simAct("醣類計算餐盤",
     "依題目點選食物，並把 ICR 滑桿調到題目給的數值，觀察換算出的胰島素單位，再用下方拉條選出注射單位並送出答案。",
@@ -8490,7 +8493,8 @@ function updateChapterVideoBtns(){
   var has = chapterVideos(state.chapter).length > 0;
   /* 作答畫面上方不再一直顯示「觀看本章影片」；答完解析區與大廳影片專區仍可看 */
   $("chapterVideoBtn").hidden = true;
-  $("fbVideoBtn").hidden = !has;
+  var curQ = QUESTIONS[state.qIndex];
+  $("fbVideoBtn").hidden = !has || (curQ && curQ.topic === "抽血數據判讀"); /* 抽血判讀與本章影片內容不相關，不顯示 */
 }
 function openVideoModal(chapter, idx){
   buildFeed();
