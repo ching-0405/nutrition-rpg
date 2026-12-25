@@ -5150,7 +5150,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart") break;
         return r.act;
       }
     }
@@ -5179,7 +5179,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart") break;
         return r.act;
       }
     }
