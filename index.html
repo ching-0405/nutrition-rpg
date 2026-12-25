@@ -874,6 +874,36 @@
   .adime-angry img{width:74px;height:92px;object-fit:cover;object-position:top;border-radius:10px}
   .adime-angry p{margin:0;color:#ffe1e1;font-weight:800;line-height:1.55}
   .adime-msg{margin-top:10px;color:#cfe0ff;font-weight:800;line-height:1.6}
+  .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
+  .lab-chart.wrong{animation:adimeShake .5s}
+  .lab-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
+  .lab-sub{text-align:center;font-size:12.5px;color:#8a6d4f;margin-bottom:10px;font-weight:700}
+  .lab-head,.lab-row{display:grid;grid-template-columns:1.5fr .95fr .95fr 44px;gap:6px;align-items:center;width:100%}
+  .lab-head{font-size:12px;font-weight:900;color:#8a6d4f;padding:0 10px 6px;text-align:center}
+  .lab-head span:first-child{text-align:left}
+  .lab-row{border:2px solid #e3d9c2;border-radius:10px;padding:9px 10px;margin-bottom:7px;background:#fff;cursor:pointer;text-align:center;font:inherit;color:inherit}
+  .lab-row .lab-name{text-align:left;font-weight:800;font-size:14.5px;line-height:1.35}
+  .lab-row .lab-name small{display:block;color:#8a94a6;font-size:11.5px;font-weight:700}
+  .lab-row .lab-val{font-weight:900;font-size:16px;color:#22304d}
+  .lab-row .lab-val small{font-size:11px;color:#8a94a6;font-weight:700}
+  .lab-row .lab-ref{font-size:13px;color:#5b6b85;font-weight:700}
+  .lab-row .lab-check{width:28px;height:28px;margin:0 auto;border:2.5px solid #c9b896;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:transparent;background:#fff}
+  .lab-row.picked{border-color:#7c5cd6;background:#f1ebff}
+  .lab-row.picked .lab-check{background:#7c5cd6;border-color:#7c5cd6;color:#fff}
+  .lab-row.revealed-abnormal{border-color:#e23b3b;background:#fff1f1}
+  .lab-row.revealed-abnormal .lab-val{color:#d61f1f}
+  .lab-row.revealed-abnormal .lab-check{background:#e23b3b;border-color:#e23b3b;color:#fff}
+  .lab-row.revealed-wrong{border-color:#e23b3b;background:#fff1f1}
+  .lab-row.revealed-wrong .lab-check{background:#fff;border-color:#e23b3b;color:#e23b3b}
+  .lab-row:disabled{cursor:default;opacity:1}
+  .lab-arrow{display:none;color:#d61f1f;font-weight:900}
+  .lab-row.revealed-abnormal .lab-arrow{display:inline}
+  .lab-submit{display:block;width:100%;margin-top:10px;border:0;border-radius:999px;background:#7c5cd6;color:#fff;font:inherit;font-weight:900;font-size:16px;padding:13px;cursor:pointer;box-shadow:0 4px 14px rgba(124,92,214,.45)}
+  .lab-submit:disabled{opacity:.55;cursor:default}
+  .lab-angry img{width:104px;height:124px}
+  .lab-angry p{font-size:15.5px}
+  .lab-ok{display:none;margin-top:10px;background:#12351f;border:2.5px solid #22a55b;border-radius:14px;padding:11px 13px;color:#d9ffe4;font-weight:800;line-height:1.6}
+  .lab-ok.show{display:block}
   .diagram-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
   .diagram-card{min-height:64px;border-radius:14px;border:2.5px solid #3c4f7d;background:#16233f;
     color:#ffeec2;font-weight:900;font-size:calc(15px * var(--qfs,1));padding:12px 10px;line-height:1.5;text-align:center}
@@ -1856,9 +1886,9 @@ var LETTERS = ["A","B","C","D"];
 var BAR_COLORS = ["#ec5f9e","#3aa7e8","#22a55b","#f59e0b"];
 var TIME_PER_Q = 60;
 
-/* 《膳食療養學》六版修訂版 14 章，每章 20 題，共 280 題（每章前 10 題為原題庫，後 10 題為新增歷年真題）。
-   全部為考選部專門職業及技術人員高等考試營養師「膳食療養學」測驗題真題：
-   題幹、選項順序與官方標準答案照原卷，未改寫、未加入自編題。
+/* 《膳食療養學》六版修訂版 14 章，每章 20 題、第 6 章糖尿病另加 1 題模擬情境題，共 281 題。
+   除第 6 章最後一題「抽血數據判讀」為教師指定的模擬情境題（畫面標示模擬、非國考真題）外，
+   其餘皆為考選部專門職業及技術人員高等考試營養師「膳食療養學」測驗題真題，題幹、選項順序與官方標準答案照原卷。
    場景、人物與對話僅為呈現外框，不改變題目內容。 */
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
@@ -2187,6 +2217,7 @@ var EXAM_BANK = [
 {"chapter": 6, "chapterTitle": "糖尿病之營養治療", "subtopic": "糖尿病前期預防照護", "examYearROC": 107, "session": "第一次", "questionNo": 21, "stem": "針對糖尿病前期（prediabetes）病人，預防罹患糖尿病的照護原則，下列敘述何者錯誤？", "options": ["建議使用 sulfonylurea", "建議中強度有氧運動應至少維持 150 分鐘／星期", "建議每星期可進行 2～3 次肌力訓練", "建議減少含糖飲料及飽和脂肪之攝取"], "answer": "A", "explanation": "糖尿病前期以生活型態調整預防為主，藥物預防主要考慮 metformin；sulfonylurea 不用於預防且可能造成低血糖與增重，故 A 錯誤。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=107030&c=103&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=107030&c=103&s=0203&q=1"},
 {"chapter": 6, "chapterTitle": "糖尿病之營養治療", "subtopic": "糖尿病飲食纖維", "examYearROC": 104, "session": "第一次", "questionNo": 20, "stem": "關於糖尿病病患的飲食建議，下列敘述何者正確？", "options": ["醣類種類比醣類總量對血糖的影響更大", "纖維質攝取建議量大於一般健康人", "建議糖尿病病患避免食用含果糖及蔗糖的食物", "若纖維質攝取量＞5克，需將纖維質攝取量一半當作醣類攝取量"], "answer": "D", "explanation": "影響血糖的主要是醣類總量而非種類；醣類計算時纖維量超過 5 公克者，須將纖維的一半納入醣量調整，故選 D。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=104030&c=106&s=0303&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=104030&c=106&s=0303&q=1"},
 {"chapter": 6, "chapterTitle": "糖尿病之營養治療", "subtopic": "血糖監測指標A1c", "examYearROC": 103, "session": "第二次", "questionNo": 19, "stem": "醫生建議李先生服用口服降血糖藥物控制血糖值，若要監測其後3個月中血糖控制狀況，下列何者為最適合之參考指標？", "options": ["fasting blood glucose", "postprandial blood glucose", "A1c", "OGTT"], "answer": "C", "explanation": "A1c 反映過去約 2～3 個月的平均血糖，最適合評估口服降血糖藥物治療後 3 個月的血糖控制，故選 C。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=103100&c=106&s=0303&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=103100&c=106&s=0303&q=1"},
+{"chapter": 6, "chapterTitle": "糖尿病之營養治療", "subtopic": "抽血數據判讀", "simulated": true, "stem": "林先生 58 歲，第 2 型糖尿病回診，空腹抽血報告如下（異常值未標紅字）。請點選所有異常項目，共有 2 次判讀機會；判錯的話，病人可是會爆氣的！", "options": ["空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT 異常", "空腹血糖、HbA1c、HDL-C、肌酸酐異常", "LDL-C、三酸甘油酯、鉀、鈉異常", "全部都在正常範圍"], "answer": "A", "explanation": "異常共 5 項：空腹血糖 186 mg/dL（參考 70–99）、HbA1c 8.6%（參考 <5.7%，糖尿病控制目標一般 <7%）、LDL-C 148 mg/dL（參考 <130，糖尿病建議 <100）、三酸甘油酯 268 mg/dL（參考 <150）、ALT 58 U/L（參考 ≤40）皆偏高，顯示血糖與血脂控制不佳、肝功能亦需留意。HDL-C 52、肌酸酐 0.9、eGFR 92、鉀 4.3、鈉 138 則在正常範圍。", "sourceQuestionUrl": "", "sourceAnswerUrl": ""},
 {"chapter": 7, "chapterTitle": "腎臟疾病之營養治療", "subtopic": "腎結石飲食", "examYearROC": 115, "session": "第二次", "questionNo": 22, "stem": "蔡先生因腎結石入院治療，排出的結石經分析後是發生率最高的種類，要避免他的腎結石復發，下列何項飲食建議最不適當？", "options": ["降低鈣質攝取", "降低草酸攝取", "降低鈉的攝取", "降低果糖攝取"], "answer": "A", "explanation": "最常見的是草酸鈣結石；飲食鈣太低反而使腸道草酸吸收增加。應維持正常鈣攝取，並降低草酸、鈉與果糖。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=115100&c=101&s=0101&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=115100&c=101&s=0101&q=1"},
 {"chapter": 7, "chapterTitle": "腎臟疾病之營養治療", "subtopic": "血液透析與腹膜透析差異", "examYearROC": 114, "session": "第一次", "questionNo": 25, "stem": "宋先生為末期腎臟病病人（ESRD）需要進行透析治療，他想瞭解血液透析與腹膜透析的差異，下列何者正確？", "options": ["腹膜透析清除的鉀較少", "腹膜透析每小時清除的代謝廢物較多", "腹膜透析每次脫水量較多", "腹膜透析流失的蛋白質較多"], "answer": "D", "explanation": "腹膜透析會經透析液流失較多蛋白質，因此蛋白質需求需相應提高。其清除速率通常較血液透析緩慢。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=114030&c=102&s=0201&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=114030&c=102&s=0201&q=1"},
 {"chapter": 7, "chapterTitle": "腎臟疾病之營養治療", "subtopic": "慢性腎臟病副甲狀腺亢進", "examYearROC": 113, "session": "第一次", "questionNo": 22, "stem": "王先生有慢性腎臟病且有初期副甲狀腺亢進，下列有關延緩其腎骨病變發生的飲食調整，何者錯誤？", "options": ["降低磷的攝取量維持血磷正常", "補充足夠的鈣質避免低血鈣", "多攝取乳類與乳製品補充鈣質", "使用鈣片避免高血磷"], "answer": "C", "explanation": "乳類與乳製品同時含較高磷，慢性腎臟病患者多攝取反而加重高血磷與副甲狀腺亢進，故C錯誤。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=113030&c=102&s=11&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=113030&c=102&s=11&q=1"},
@@ -2419,9 +2450,10 @@ var CHAPTER_QUESTIONS = CHAPTERS.map(function(ch){
     .map(function(r, i){
       var key = r.chapter + "-" + r.examYearROC + "-" + r.session + "-" + r.questionNo;
       return {
-        src: examSource(r), topic: r.subtopic, q: r.stem, opts: r.options,
+        src: r.simulated ? "模擬情境題（非國考真題）" : examSource(r),
+        topic: r.subtopic, q: r.stem, opts: r.options,
         ans: "ABCD".indexOf(r.answer), explain: r.explanation,
-        sourceUrl: r.sourceQuestionUrl, line: CHAPTER_LINES[ch.n - 1],
+        sourceUrl: r.simulated ? "" : r.sourceQuestionUrl, line: CHAPTER_LINES[ch.n - 1],
         scene: ch.scenes[i % ch.scenes.length],
         staff: ch.staffs[i % ch.staffs.length],
         consequence: FEEDING_KEYS[key] ? "feeding"
@@ -4996,6 +5028,10 @@ var ACTIVITY_RULES = [
       [CHAPTER_IMGS[5], "病人", "糖尿病病人", "我覺得手在發抖、冒冷汗，心跳也好快……現在該先吃點什麼嗎？", 5, "糖尿病衛教室裡老奶奶測血糖，桌上有均衡餐盤與胰島素筆"],
       [VIDEO_HYPO_IMG, "糖尿病衛教師", "糖尿病衛教師", "介入時機、補充的食物，以及意識不清時的處置都很重要。{name}，有關糖尿病低血糖的敘述，下列何者正確？", 6, "糖尿病衛教師跪在老奶奶身旁測血糖，桌上有果汁盒與血糖機"] ],
     "低血糖常見發抖、冒冷汗、心悸；應及早補充速效醣類並複測血糖，意識不清時不可經口餵食。") },
+  { ch:6, match:/^抽血數據判讀$/, act:simAct("幫病人看抽血報告",
+    "異常值沒有標紅字：對照參考值，點選所有異常項目再送出判讀，共有 2 次機會。判錯病人會爆氣喔！",
+    "lab-chart", {},
+    "異常的是空腹血糖 186、HbA1c 8.6%、LDL-C 148、三酸甘油酯 268 與 ALT 58；其餘五項在正常範圍。") },
   { ch:7, match:/^血液透析與腹膜透析差異$/, act:realVidAct("兩種透析治療情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
     "assets/dialysis-question-v1.mp4.b64?parts=27&v=20261222dialq1",
@@ -5137,7 +5173,7 @@ function activityFor(ch, qi, subjectId){
   if (!q) return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   /* 圖片選項／影片／模擬活動只屬於原有前 10 題；新增的第 11–20 題
      一律是營養師團隊對話題，不因同名子主題誤套活動。 */
-  if (qi < 10) {
+  if (qi < 10 || q.topic === "抽血數據判讀") {
     for (var i = 0; i < ACTIVITY_RULES.length; i++) {
       var r = ACTIVITY_RULES[i];
       if (r.ch === ch && r.match.test(q.topic)) {
@@ -5150,7 +5186,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart") break;
         return r.act;
       }
     }
@@ -5166,7 +5202,7 @@ function activityFor(ch, qi, subjectId){
   if (!q) return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   /* 圖片選項／影片／模擬活動只屬於原有前 10 題；新增的第 11–20 題
      一律是營養師團隊對話題，不因同名子主題誤套活動。 */
-  if (qi < 10) {
+  if (qi < 10 || q.topic === "抽血數據判讀") {
     for (var i = 0; i < ACTIVITY_RULES.length; i++) {
       var r = ACTIVITY_RULES[i];
       if (r.ch === ch && r.match.test(q.topic)) {
@@ -5179,7 +5215,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart") break;
         return r.act;
       }
     }
@@ -5233,6 +5269,11 @@ function renderActivity(){
   if (act.kind === "adime-chart") {
     panel.className = "activity";
     renderAdimeChart(act);
+    return;
+  }
+  if (act.kind === "lab-chart") {
+    panel.className = "activity";
+    renderLabChart(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -5691,6 +5732,111 @@ function renderAdimeChart(act){
     });
   });
 }
+function renderLabChart(act){
+  /* Simulated fasting lab report for a type-2 diabetes patient.
+     Abnormal values are NOT shown in red and carry no H/L flag:
+     the student compares each result with its reference range and
+     selects every abnormal item. Two submissions are allowed; a
+     wrong submission makes the patient scold (first time) and then
+     explode and demand the director (second time), after which the
+     abnormal values are revealed in red and the answer is recorded. */
+  var items = [
+    { n:"空腹血糖", en:"Glucose (fasting)", v:"186", u:"mg/dL", ref:"70–99", ab:1 },
+    { n:"肌酸酐", en:"Creatinine", v:"0.9", u:"mg/dL", ref:"0.7–1.3", ab:0 },
+    { n:"糖化血色素", en:"HbA1c", v:"8.6", u:"%", ref:"<5.7", ab:1 },
+    { n:"高密度脂蛋白膽固醇", en:"HDL-C", v:"52", u:"mg/dL", ref:">40", ab:0 },
+    { n:"三酸甘油酯", en:"Triglyceride", v:"268", u:"mg/dL", ref:"<150", ab:1 },
+    { n:"鉀", en:"Potassium (K)", v:"4.3", u:"mmol/L", ref:"3.5–5.0", ab:0 },
+    { n:"低密度脂蛋白膽固醇", en:"LDL-C", v:"148", u:"mg/dL", ref:"<130", ab:1 },
+    { n:"腎絲球過濾率", en:"eGFR", v:"92", u:"mL/min/1.73m²", ref:"≥60", ab:0 },
+    { n:"麩丙酮酸轉胺酶", en:"ALT", v:"58", u:"U/L", ref:"≤40", ab:1 },
+    { n:"鈉", en:"Sodium (Na)", v:"138", u:"mmol/L", ref:"136–145", ab:0 }
+  ];
+  var box = $("adimeBox");
+  var html = '<div class="lab-chart" id="labChart"><h4>🩸 抽血檢驗報告（模擬）</h4>' +
+    '<div class="lab-sub">林先生 58 歲 · 第 2 型糖尿病 · 空腹抽血 · 異常值未標示，請自行判讀</div>' +
+    '<div class="lab-head"><span>檢驗項目</span><span>結果</span><span>參考值</span><span>異常</span></div>';
+  items.forEach(function(it, i){
+    html += '<button class="lab-row" type="button" data-lab="' + i + '" aria-pressed="false">' +
+      '<span class="lab-name">' + esc(it.n) + '<small>' + esc(it.en) + '</small></span>' +
+      '<span class="lab-val">' + esc(it.v) + ' <small>' + esc(it.u) + '</small>' +
+      '<span class="lab-arrow"> ↑</span></span>' +
+      '<span class="lab-ref">' + esc(it.ref) + '</span>' +
+      '<span class="lab-check">✓</span></button>';
+  });
+  html += '</div>' +
+    '<button class="lab-submit" type="button" id="labSubmit">送出判讀（還剩 2 次機會）</button>' +
+    '<div class="adime-angry lab-angry" id="labAngry">' +
+    '<img src="assets/angry-patient.jpg.b64?v=20261225lab1" alt="爆氣罵人的林先生">' +
+    '<p id="labAngryText"></p></div>' +
+    '<div class="lab-ok" id="labOk"></div>' +
+    '<p class="adime-msg" id="labMsg">點選你認為異常的項目（可複選），對照參考值仔細判讀，再按「送出判讀」。你有 2 次機會！</p>';
+  $("opts").style.display = "none"; document.querySelector(".vote-head").style.display = "none";
+  box.innerHTML = html;
+  box.className = "adime-box show";
+  var picked = {}, tries = 0, finished = false;
+  function pickedCount(){ return Object.keys(picked).length; }
+  function reveal(){
+    box.querySelectorAll("[data-lab]").forEach(function(row){
+      var i = parseInt(row.getAttribute("data-lab"), 10);
+      row.disabled = true;
+      if (items[i].ab) row.classList.add("revealed-abnormal");
+      else if (picked[i]) {
+        row.classList.add("revealed-wrong");
+        row.querySelector(".lab-check").textContent = "✗";
+      }
+    });
+    $("labSubmit").disabled = true;
+  }
+  box.querySelectorAll("[data-lab]").forEach(function(row){
+    row.addEventListener("click", function(){
+      if (finished) return;
+      var i = row.getAttribute("data-lab");
+      if (picked[i]) { delete picked[i]; row.classList.remove("picked"); row.setAttribute("aria-pressed", "false"); }
+      else { picked[i] = true; row.classList.add("picked"); row.setAttribute("aria-pressed", "true"); }
+      $("labMsg").textContent = "已選 " + pickedCount() + " 項為異常。確認每一項都對照過參考值，再送出判讀（還剩 " + (2 - tries) + " 次機會）。";
+    });
+  });
+  $("labSubmit").addEventListener("click", function(){
+    if (finished || state.answered) return;
+    if (!pickedCount()) {
+      $("labMsg").textContent = "還沒選任何項目喔！先點選你認為異常的項目，這次不扣機會。";
+      return;
+    }
+    var correct = items.every(function(it, i){ return !!picked[i] === !!it.ab; });
+    tries++;
+    if (correct) {
+      finished = true;
+      clearInterval(state.timer);
+      reveal();
+      $("labAngry").className = "adime-angry lab-angry";
+      var ok = $("labOk");
+      ok.textContent = "林先生：「嗯，這樣判讀就對了！原來我的血糖跟血脂都還沒控制好……那接下來飲食要怎麼調整，你慢慢跟我說。」";
+      ok.className = "lab-ok show";
+      $("labMsg").textContent = "判讀正確！🎉 紅字就是異常的 5 項：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。";
+      setTimeout(function(){ answer(0); }, 1600);
+      return;
+    }
+    var chart = $("labChart");
+    chart.classList.remove("wrong"); void chart.offsetWidth; chart.classList.add("wrong");
+    var ang = $("labAngry");
+    if (tries < 2) {
+      $("labAngryText").textContent = "林先生：「蛤？你到底有沒有看清楚？我的報告你這樣亂判，我怎麼敢讓你衛教！再給你一次機會，每一項都給我仔細對照參考值！」";
+      ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
+      $("labSubmit").textContent = "送出判讀（還剩 1 次機會）";
+      $("labMsg").textContent = "判讀不正確，病人爆氣了！還剩 1 次機會，重新檢查每一項結果與參考值（不提示哪幾項錯）。";
+    } else {
+      finished = true;
+      clearInterval(state.timer);
+      $("labAngryText").textContent = "林先生：「夠了！把你們主任叫過來！我要投訴！這是什麼實習營養師，連抽血報告都看不懂，還判錯兩次！主任呢？叫主任出來跟我解釋！」";
+      ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
+      reveal();
+      $("labMsg").textContent = "兩次機會用完了，病人爆氣叫主任了……紅字標出的 5 項才是異常：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。看完解析記起來！";
+      setTimeout(function(){ answer(1); }, 2800);
+    }
+  });
+}
+
 function renderSimActivity(act, body){
   if (act.kind === "plate") {
     /* Neutral exploration only: food names, no nutrient values,
@@ -6339,8 +6485,15 @@ function answer(choice){
   }
   $("fbExplain").textContent = "解析：" + q.explain;
   var srcLink = $("fbSrcLink");
-  srcLink.href = q.sourceUrl;
-  srcLink.textContent = q.src + "｜考選部原卷 ↗";
+  if (q.sourceUrl) {
+    srcLink.href = q.sourceUrl;
+    srcLink.textContent = q.src + "｜考選部原卷 ↗";
+    srcLink.style.display = "";
+  } else {
+    srcLink.removeAttribute("href");
+    srcLink.textContent = q.src;
+    srcLink.style.display = "";
+  }
   $("nextBtn").textContent = state.qIndex === QUESTIONS.length - 1 ? "看本章結果" : "下一題";
   pushAnswer(state.qIndex, choice, isCorrect);
   pushPlayer(false);
@@ -6494,8 +6647,15 @@ function showClassReveal(){
   }
   $("fbExplain").textContent = "解析：" + q.explain;
   var srcLink = $("fbSrcLink");
-  srcLink.href = q.sourceUrl;
-  srcLink.textContent = q.src + "｜考選部原卷 ↗";
+  if (q.sourceUrl) {
+    srcLink.href = q.sourceUrl;
+    srcLink.textContent = q.src + "｜考選部原卷 ↗";
+    srcLink.style.display = "";
+  } else {
+    srcLink.removeAttribute("href");
+    srcLink.textContent = q.src;
+    srcLink.style.display = "";
+  }
   $("nextBtn").textContent = "等待教師開放下一題";
   $("nextBtn").disabled = true;
   stopVideo();
