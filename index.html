@@ -6734,7 +6734,7 @@ function renderQuestion(){
         ? "臨床情境題：處置判斷攸關病人安全，請謹慎作答！"
       : state.qIndex === QUESTIONS.length - 1
         ? "第 " + state.chapter + " 章最後一題，醫療團隊全員為你加油！"
-        : (!cls && state.subject !== "diet-therapy" ? "營養師團隊正在出題，請協助完成判斷！" : "醫療團隊正在查房，請協助完成評估！");
+        : (!cls && state.subject !== "diet-therapy" ? "營養師團隊正在出題，請協助完成判斷！" : "醫療團隊正在討論這個情境，請協助完成判斷！");
   var bgScene = chapterScene(chapter, state.qIndex, q.topic);
   $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + displayTopic;
   var ward = $("wardImg");
@@ -6784,7 +6784,7 @@ function renderQuestion(){
       me + "，實習營養師的功課來了：「" + displayTopic + "」，想清楚再選答案！"
     ] : [
       me + "，這位病人的「" + displayTopic + "」交給你判斷，先想想營養治療的重點！",
-      me + "，查房到這裡了。「" + displayTopic + "」這個情境，你會怎麼處置？",
+      me + "，來到「" + displayTopic + "」了。先看清楚病人的狀況與生活型態，你會怎麼處置？",
       me + "，實習營養師的功課來了：「" + displayTopic + "」，仔細看題目再作答！"
     ];
     var meLines = isNutri ? [
