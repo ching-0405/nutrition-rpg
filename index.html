@@ -2015,6 +2015,7 @@ var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn1";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
+var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
 var EN_FORMULA_IMG = "assets/en-formula.jpg.b64?v=20261226ch2a";
 var TUBE_RESIDUAL_IMG = "assets/tube-residual.jpg.b64?v=20261226ch2a";
 var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
@@ -2250,7 +2251,7 @@ function chapterScene(chapter, qIndex, topic){
     return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
   }
   if (chapter.n === 2 && t.indexOf("再餵食") > -1) {
-    return { src: SCENE_IMGS[5], alt: SCENES[5].alt };
+    return { src: REFEEDING_IMG, alt: "病房：消瘦長者接受管灌飲食，心電圖監視中，營養師查看電解質檢驗報告" };
   }
   if (chapter.n === 2 && t === "腸道與靜脈營養比較") {
     return { src: ENPN_IMG, alt: "病房對照：左側病人鼻胃管腸道營養，右側病人靜脈營養點滴，營養師在中間講解" };
