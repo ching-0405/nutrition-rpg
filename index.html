@@ -2014,6 +2014,8 @@ var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
 var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
 var PD_IMG = "assets/peritoneal-dialysis-scene.jpg.b64?v=20261226pd1";
+var NEPHROTIC_WARD_IMG = "assets/nephrotic-ward-scene.jpg.b64?v=20261226neph1";
+var AKI_WARD_IMG = "assets/aki-ward-scene.jpg.b64?v=20261226aki1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn3";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
@@ -2275,6 +2277,13 @@ function chapterScene(chapter, qIndex, topic){
   }
   if (chapter.n === 7 && /血液透析水分控制|CVVH/.test(t)) {
     return { src: CHAPTER_IMGS[6], alt: CHAPTER_ALTS[6] };
+  }
+  /* 住院題用病房圖，不用門診圖：腎病症候群李女士、急性腎損傷張先生皆住院 */
+  if (chapter.n === 7 && t === "腎病症候群症狀") {
+    return { src: NEPHROTIC_WARD_IMG, alt: "腎臟科病房：李女士坐在病床上，營養師在床邊討論，牆上腎臟解剖圖，床邊有點滴與餐盤" };
+  }
+  if (chapter.n === 7 && t.indexOf("急性腎損傷") > -1) {
+    return { src: AKI_WARD_IMG, alt: "腎臟科病房：張先生坐在病床上，營養師在床邊討論，牆上腎臟解剖圖，床邊有點滴與尿袋" };
   }
   if (chapter.n === 7) {
     return { src: PREDIALYSIS_IMG, alt: "腎臟科門診：病人與營養師、腎臟科醫師討論飲食，牆上腎臟解剖圖，桌上有定量餐盤與血壓計，無透析機" };
