@@ -2014,6 +2014,7 @@ var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
+var ALCOHOL_IMG = "assets/alcohol-scene.jpg.b64?v=20261226alc1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -2206,6 +2207,9 @@ function chapterScene(chapter, qIndex, topic){
     /* 脂質章的 ω-3／脂肪酸題用鮭魚、亞麻籽、核桃、魚油場景，不用量血壓圖 */
     if (chapter.n === 6 && chapter.img && chapter.img.indexOf("nutri-") > -1 && /ω-3|ω-6|脂肪酸|魚油/.test(t)) {
       return { src: OMEGA3_IMG, alt: "營養諮詢室：桌上有烤鮭魚、沙丁魚、亞麻籽、核桃與魚油膠囊，旁有心臟與血管模型" };
+    }
+    if (chapter.n === 8 && chapter.img && chapter.img.indexOf("nutri-") > -1) {
+      return { src: ALCOHOL_IMG, alt: "酒精代謝衛教：桌上有啤酒、紅酒與清酒，牆上肝臟代謝路徑圖，臉紅男子扶著頭，營養師講解" };
     }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
