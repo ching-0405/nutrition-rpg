@@ -2012,6 +2012,7 @@ var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
 var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
+var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2221,6 +2222,9 @@ function chapterScene(chapter, qIndex, topic){
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (chapter.n === 2 && t === "腸道與靜脈營養比較") {
+    return { src: ENPN_IMG, alt: "病房對照：左側病人鼻胃管腸道營養，右側病人靜脈營養點滴，營養師在中間講解" };
+  }
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
   }
