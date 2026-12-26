@@ -911,6 +911,19 @@
   .lab-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
     font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
+.tube-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #2e86ab}
+  .tube-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
+  .tube-sub{text-align:center;font-size:13px;color:#5b6b8c;margin-bottom:6px}
+  .tube-svg{width:100%;max-width:380px;display:block;margin:0 auto}
+  .tube-path{fill:none;stroke:#e74c3c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+  .tube-organ-label{font-size:13px;font-weight:700;fill:#33507e}
+  .tube-organ-label.hit{fill:#c0392b}
+  .tube-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+  .tube-opt{border:2px solid #b9c8e2;background:#eef3fb;color:#22304d;border-radius:12px;padding:10px 8px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+  .tube-opt b{display:inline-block;background:#2e86ab;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
+  .tube-opt:disabled{opacity:.75;cursor:default}
+  .tube-opt.chosen{border-color:#e74c3c;background:#fdecea}
+  .tube-msg{text-align:center;font-size:14px;font-weight:700;color:#c0392b;min-height:20px;margin-top:8px}
   .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
   .lab-chart.wrong{animation:adimeShake .5s}
   .lab-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
@@ -5472,15 +5485,10 @@ var ACTIVITY_RULES = [
       {t:"握力器",d:"測量手部握力，反映肌肉功能。"} ],
     "能測體脂肪的是 BIA、DXA 與 BOD-POD；間接能量測定測能量消耗，握力器測肌力。") },
   /* 第2章 營養支持 */
-  { ch:2, match:/^腸道營養路徑$/, act:imgOptAct(
-    [ "assets/img-d74abaf6b0.b64?v=20261222ent1", "assets/img-b6c03604aa.b64?v=20261222ent1",
-      "assets/img-23c2f4db94.b64?v=20261222ent1", "assets/img-acdf128954.b64?v=20261222ent1" ],
-    [ "消化道示意圖：餵食管由鼻腔經食道與胃，管尖位於十二指腸",
-      "消化道示意圖：餵食管由鼻腔經食道、胃與十二指腸，管尖位於空腸",
-      "消化道示意圖：餵食管由腹壁直接進入胃，管尖位於胃內",
-      "消化道示意圖：餵食管由腹壁經胃與十二指腸，管尖位於空腸" ],
-    "預期管灌超過數週至半年且胃功能可使用者，經皮內視鏡胃造口（PEG）較鼻管舒適、不易脫落，是長期腸道營養的常用路徑。",
-    "腸道營養路徑") },
+  { ch:2, match:/^腸道營養路徑$/, act:simAct("管路插到哪裡？",
+    "下方人體圖的器官標示英文名稱。點選你認為最佳的餵食路徑，管路會動畫插到該部位。",
+    "tube-route", {},
+    "預期管灌超過數週至半年且胃功能可使用者，經皮內視鏡胃造口（PEG）較鼻管舒適、不易脫落，是長期腸道營養的常用路徑。") },
   { ch:2, match:/^再餵食症候群$/, act:simAct("重新餵食起始量模擬",
     "調整體重、灌食速度與配方熱量密度，換算每日熱量與每公斤熱量，觀察起始量高低的差別。",
     "rate", {},
@@ -5679,7 +5687,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
         return r.act;
       }
     }
@@ -5708,7 +5716,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
         return r.act;
       }
     }
@@ -5767,6 +5775,11 @@ function renderActivity(){
   if (act.kind === "lab-chart") {
     panel.className = "activity";
     renderLabChart(act);
+    return;
+  }
+  if (act.kind === "tube-route") {
+    panel.className = "activity";
+    renderTubeRoute(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -6267,6 +6280,101 @@ function renderAdimeChart(act){
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
         $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次陳小安就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
       }
+    });
+  });
+}
+function renderTubeRoute(act){
+  var box = $("adimeBox");
+  $("opts").style.display = "none";
+  document.querySelector(".vote-head").style.display = "none";
+  var routes = [
+    { name:"nasoduodenal（ND）feeding", target:"Duodenum",
+      d:"M180,60 L180,148 C180,172 198,180 216,183 C242,187 250,206 237,226" },
+    { name:"nasojejunal（NJ）feeding", target:"Jejunum",
+      d:"M180,60 L180,148 C180,172 198,180 216,183 C242,187 250,206 237,226 C226,244 206,250 192,264" },
+    { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach",
+      d:"M92,182 C122,182 144,184 170,188" },
+    { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum",
+      d:"M92,258 C126,258 154,262 184,266" }
+  ];
+  var html = '<div class="tube-chart"><h4>🧍 人體消化道圖</h4>' +
+    '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
+    '<svg class="tube-svg" viewBox="0 0 360 420" role="img" aria-label="人體消化道示意圖">' +
+    '<circle cx="180" cy="52" r="34" fill="#ffe3c2" stroke="#d9a066" stroke-width="2"/>' +
+    '<circle cx="168" cy="48" r="3.5" fill="#22304d"/><circle cx="192" cy="48" r="3.5" fill="#22304d"/>' +
+    '<path d="M180,52 L176,62 L184,62" fill="none" stroke="#d9a066" stroke-width="2"/>' +
+    '<path d="M168,72 Q180,79 192,72" fill="none" stroke="#c0392b" stroke-width="2"/>' +
+    '<rect x="95" y="92" width="170" height="308" rx="58" fill="#ffe9d2" stroke="#d9a066" stroke-width="2"/>' +
+    '<path d="M180,86 L180,150" stroke="#e8a2b4" stroke-width="10" stroke-linecap="round"/>' +
+    '<path d="M168,148 C140,150 128,172 138,194 C148,216 182,222 204,208 C222,197 224,176 210,164 C198,154 184,146 168,148 Z" fill="#f6b8c1" stroke="#d96c85" stroke-width="2.5"/>' +
+    '<path d="M212,182 C242,186 252,206 238,228 C230,240 216,244 204,240" fill="none" stroke="#f0a35e" stroke-width="11" stroke-linecap="round"/>' +
+    '<g fill="none" stroke="#e58e6d" stroke-width="9" stroke-linecap="round">' +
+    '<path d="M140,252 C160,240 185,252 205,244 C225,236 238,250 228,264"/>' +
+    '<path d="M132,282 C155,270 180,284 202,274 C222,265 236,278 226,292"/>' +
+    '<path d="M142,312 C164,300 188,314 208,304 C224,296 234,308 226,320"/></g>' +
+    '<text class="tube-organ-label" data-organ="Esophagus" x="196" y="122">Esophagus</text>' +
+    '<text class="tube-organ-label" data-organ="Stomach" x="34" y="196">Stomach</text>' +
+    '<text class="tube-organ-label" data-organ="Duodenum" x="256" y="212">Duodenum</text>' +
+    '<text class="tube-organ-label" data-organ="Jejunum" x="36" y="292">Jejunum</text>' +
+    '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
+    '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>' +
+    '</svg><div class="tube-opts">';
+  routes.forEach(function(r, i){
+    html += '<button class="tube-opt" type="button" data-route="' + i + '"><b>' + LETTERS[i] + '</b>' + esc(r.name) + '</button>';
+  });
+  html += '</div><div class="tube-msg" id="tubeMsg"></div></div>';
+  box.innerHTML = html;
+  var done = false;
+  function drawRoute(i, animate, cb){
+    var path = $("tubePath"), tip = $("tubeTip");
+    path.setAttribute("d", routes[i].d);
+    path.style.display = ""; tip.style.display = "";
+    var len = path.getTotalLength();
+    path.style.strokeDasharray = len;
+    document.querySelectorAll(".tube-organ-label").forEach(function(el){
+      el.classList.toggle("hit", el.getAttribute("data-organ") === routes[i].target);
+    });
+    if (!animate) {
+      path.style.transition = "none";
+      path.style.strokeDashoffset = "0";
+      var end = path.getPointAtLength(len);
+      tip.setAttribute("cx", end.x); tip.setAttribute("cy", end.y);
+      if (cb) cb();
+      return;
+    }
+    path.style.transition = "none";
+    path.style.strokeDashoffset = len;
+    var start = null, dur = 1700;
+    function step(ts){
+      if (!start) start = ts;
+      var p = Math.min(1, (ts - start) / dur);
+      path.style.strokeDashoffset = len * (1 - p);
+      var pt = path.getPointAtLength(len * p);
+      tip.setAttribute("cx", pt.x); tip.setAttribute("cy", pt.y);
+      if (p < 1) requestAnimationFrame(step);
+      else if (cb) cb();
+    }
+    requestAnimationFrame(step);
+  }
+  if (state.answered) {
+    done = true;
+    document.querySelectorAll(".tube-opt").forEach(function(b){ b.disabled = true; });
+    drawRoute(2, false);
+    $("tubeMsg").textContent = "正確路徑：PEG，管尖位於 Stomach（胃）。";
+    return;
+  }
+  document.querySelectorAll(".tube-opt").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (done || state.answered) return;
+      done = true;
+      var i = parseInt(btn.getAttribute("data-route"), 10);
+      btn.classList.add("chosen");
+      document.querySelectorAll(".tube-opt").forEach(function(b){ b.disabled = true; });
+      $("tubeMsg").textContent = "管路插入中…管尖前往 " + routes[i].target + "…";
+      drawRoute(i, true, function(){
+        $("tubeMsg").textContent = "管尖已到達 " + routes[i].target + "。";
+        setTimeout(function(){ if (!state.answered) answer(i); }, 650);
+      });
     });
   });
 }
