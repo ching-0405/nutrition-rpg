@@ -98,7 +98,6 @@
     border-radius:12px;margin-bottom:7px}
   .gender-opt[aria-checked="true"]{border-color:#f59e0b;background:#fff7e0;
     box-shadow:0 0 0 3px rgba(245,158,11,.3)}
-  .gender-note{margin:9px 2px 0;font-size:13px;font-weight:800;color:var(--muted);line-height:1.6;text-align:center}
   .wait-avatar{width:132px;height:132px;margin:0 auto;border-radius:50%;object-fit:cover;
     object-position:center 16%;border:4px solid #fff;box-shadow:0 10px 24px rgba(29,127,196,.35)}
   .result-hero{display:flex;align-items:center;justify-content:center;gap:16px;flex-wrap:wrap}
@@ -1517,7 +1516,6 @@
             <img data-src="assets/img-b4609b6799.b64?v=20261219vid2" alt="男性實習營養師角色，端著均衡餐盤，夾著營養評估板">男
           </button>
         </div>
-        <p class="gender-note" id="genderNote">你的角色：實習營養師（女），答題對話時會出現在場景中。</p>
       </div>
 
       <div class="join-qr lobby">
@@ -5696,16 +5694,12 @@ function setGender(g){
     btn.setAttribute("aria-checked",
       parseInt(btn.getAttribute("data-gender"), 10) === state.gender ? "true" : "false");
   });
-  var name = $("inName").value.trim();
-  $("genderNote").textContent = "你的角色：" + (name ? name + " · " : "") +
-    "實習營養師（" + (state.gender === 1 ? "男" : "女") + "），答題對話時會出現在場景中。";
 }
 document.querySelectorAll("[data-gender]").forEach(function(btn){
   btn.addEventListener("click", function(){
     setGender(parseInt(btn.getAttribute("data-gender"), 10));
   });
 });
-$("inName").addEventListener("input", function(){ setGender(state.gender); });
 $("modeClassBtn").addEventListener("click", function(){ setMode("class"); });
 $("modePracticeBtn").addEventListener("click", function(){ setMode("practice"); });
 function resetProgress(){
