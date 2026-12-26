@@ -502,7 +502,8 @@
   .feed-bar.run{animation:feedFill 2.3s linear forwards}
   .feed-bar.run.slow{animation-duration:4.05s}
   @keyframes feedFill{from{width:0}to{width:100%}}
-  .feed-ecg{display:block;margin:7px auto 0;width:min(300px,80%);height:30px}
+  .feed-ecg{display:none;margin:7px auto 0;width:min(300px,80%);height:30px}
+  .feed-overlay.flat .feed-ecg,.feed-overlay.slowing .feed-ecg{display:block}
   .feed-ecg path{fill:none;stroke:#2ee06f;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;
     stroke-dasharray:340;stroke-dashoffset:340;animation:ecgDraw 1.5s linear infinite}
   .feed-ecg path.flat{stroke:#ff6b6b;display:none}
