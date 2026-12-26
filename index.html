@@ -995,10 +995,8 @@
   .elder-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;z-index:2;
     background:linear-gradient(transparent,rgba(20,0,0,.94) 45%);color:#ffe1e1;text-align:center;
     animation:rageCap .38s linear infinite}
-  .elder-full-angry .afa-cap b{display:block;font-size:clamp(19px,5.8vw,34px);line-height:1.4;color:#fff;
+  .elder-full-angry .afa-cap b{display:block;font-size:clamp(22px,5.8vw,34px);line-height:1.4;color:#fff;
     text-shadow:0 3px 14px rgba(0,0,0,.85)}
-  .elder-full-angry .afa-cap b.afa-oneline{font-size:clamp(15px,5.2vw,30px);white-space:nowrap;letter-spacing:0}
-  .fine-full-angry .afa-cap{padding-left:14px;padding-right:14px}
   .elder-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
     font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
@@ -7206,7 +7204,7 @@ function renderLabChart(act){
       reveal();
       $("labAngry").className = "adime-angry lab-angry";
       var ok = $("labOk");
-      ok.textContent = "林先生：「嗯，這樣判讀就對了！原來我的血糖跟血脂都還沒控制好……那接下來飲食要怎麼調整，你慢慢跟我說。」";
+      ok.textContent = "林先生：「嗯，判對了！那飲食要怎麼調整？」";
       ok.className = "lab-ok show";
       $("labMsg").textContent = "判讀正確！🎉 紅字就是異常的 5 項：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。";
       setTimeout(function(){ answer(0); }, 1600);
@@ -7216,7 +7214,7 @@ function renderLabChart(act){
     chart.classList.remove("wrong"); void chart.offsetWidth; chart.classList.add("wrong");
     var ang = $("labAngry");
     if (tries < 2) {
-      $("labAngryText").textContent = "林先生：「蛤？你到底有沒有看清楚？我的報告你這樣亂判，我怎麼敢讓你衛教！再給你一次機會，每一項都給我想清楚正常範圍！」";
+      $("labAngryText").textContent = "林先生：「判錯了！再給你一次機會，想清楚正常範圍！」";
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       $("labSubmit").textContent = "送出判讀（還剩 1 次機會）";
       $("labMsg").textContent = "判讀不正確，病人爆氣了！還剩 1 次機會，重新檢查每一項結果（不提示哪幾項錯）。";
@@ -7224,7 +7222,7 @@ function renderLabChart(act){
     } else {
       finished = true;
       clearInterval(state.timer);
-      $("labAngryText").textContent = "林先生：「夠了！把你們主任叫過來！我要投訴！這是什麼實習營養師，連抽血報告都看不懂，還判錯兩次！主任呢？叫主任出來跟我解釋！」";
+      $("labAngryText").textContent = "林先生：「夠了！判錯兩次！把主任叫過來，我要投訴！」";
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       reveal();
       $("labMsg").textContent = "兩次機會用完了，病人爆氣叫主任了……紅字標出的 5 項才是異常：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。看完解析記起來！";
@@ -8014,11 +8012,11 @@ function showHealthBureauFine(onDone){
   var ov = document.getElementById("fineFull");
   if (!ov) {
     ov = document.createElement("div");
-    ov.id = "fineFull"; ov.className = "elder-full-angry fine-full-angry";
+    ov.id = "fineFull"; ov.className = "elder-full-angry";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答錯了，慘遭地方衛生局罰鍰，並令限期改善");
     ov.innerHTML = '<img alt="地方衛生局人員遞出罰鍰通知，營養師驚慌抱頭">' +
-      '<div class="afa-cap"><b>答錯了！</b><b class="afa-oneline">慘遭地方衛生局罰鍰，並令限期改善</b>' +
+      '<div class="afa-cap"><b>答錯了！<br>慘遭地方衛生局罰鍰，並令限期改善</b>' +
       '<span>點我看解析</span></div>';
     document.body.appendChild(ov);
   }
