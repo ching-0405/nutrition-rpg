@@ -2028,6 +2028,8 @@ var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
 var TPN_IMG = "assets/tpn-prep.jpg.b64?v=20261226ch2a";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
+var DIETITIAN_LICENSE_IMG = "assets/dietitian-license-scene.jpg.b64?v=20261226license1";
+var HEALTH_BUREAU_FINE_IMG = "assets/health-bureau-fine.jpg.b64?v=20261226fine1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var ALCOHOL_IMG = "assets/alcohol-scene.jpg.b64?v=20261226alc1";
 var CYCLE_MENU_IMG = "assets/cycle-menu.jpg.b64?v=20261226cycle2";
@@ -2241,6 +2243,9 @@ function chapterScene(chapter, qIndex, topic){
     /* 公衛第2章我國營養政策與執行不用身高測量門診圖：營養標示題用超市包裝食品看背面標示圖，
        其餘政策/法規/指南/DRIs題用營養政策會議室圖，圖內無可讀文字不洩漏答案 */
     if (chapter.title === "我國營養政策與執行") {
+      if (t.indexOf("營養師法") > -1) {
+        return { src: DIETITIAN_LICENSE_IMG, alt: "地方衛生局櫃檯：營養師拿著執業證書與櫃檯人員辦理業務，旁有法規書籍與印章" };
+      }
       if (t.indexOf("營養標示") > -1) {
         return { src: NUTRITION_LABEL_IMG, alt: "超市貨架擺滿包裝食品，營養師拿起一盒包裝食品查看背面標示" };
       }
@@ -4181,24 +4186,24 @@ SUBJECTS[4].questions = FOODSAFETY_QUESTIONS;
 /* 公共衛生營養學：依《社區營養學》七版（華格那 IF10-7）18 章分類，共 360 題（每章20題）。
    全部取自營養師國考「公共衛生營養學」考科真題，題幹、選項順序與官方標準答案照原卷。 */
 var PUBLICHEALTH_CHAPTERS = [
-  { n:1, title:"社區營養概論", short:"社區營養概論", color:"#3aa7e8", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch01.jpg.b64?v=20261226pub1" },
-  { n:2, title:"我國營養政策與執行", short:"營養政策執行", color:"#22a55b", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch02.jpg.b64?v=20261226pub1" },
-  { n:3, title:"社區營養狀況評估：由流行病學出發", short:"營養狀況評估", color:"#f59e0b", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch03.jpg.b64?v=20261226pub1" },
-  { n:4, title:"問卷設計與調查方法", short:"問卷與調查", color:"#6366f1", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch04.jpg.b64?v=20261226pub1" },
-  { n:5, title:"營養監測與營養偵察", short:"監測與偵察", color:"#ec5f9e", scenes:[0, 3], staffs:[3, 0], imgIdx:10, img:"assets/public-ch05.jpg.b64?v=20261226pub1" },
-  { n:6, title:"社區營養需求評估與社區營養計畫之規劃", short:"需求評估規劃", color:"#0ea5a4", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch06.jpg.b64?v=20261226pub1" },
-  { n:7, title:"社區營養計畫之執行與管理", short:"計畫執行管理", color:"#16a34a", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch07.jpg.b64?v=20261226pub1" },
-  { n:8, title:"社區營養計畫之評估與預算編列", short:"評估與預算", color:"#dc2626", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch08.jpg.b64?v=20261226pub1" },
-  { n:9, title:"孕產期營養", short:"孕產期營養", color:"#db2777", scenes:[0, 3], staffs:[3, 0], imgIdx:12, img:"assets/public-ch09.jpg.b64?v=20261226pub1" },
-  { n:10, title:"嬰兒期營養", short:"嬰兒期營養", color:"#f472b6", scenes:[0, 3], staffs:[3, 0], imgIdx:12, img:"assets/public-ch10.jpg.b64?v=20261226pub1" },
-  { n:11, title:"兒童期營養", short:"兒童期營養", color:"#38bdf8", scenes:[0, 3], staffs:[3, 0], imgIdx:12, img:"assets/public-ch11.jpg.b64?v=20261226pub1" },
-  { n:12, title:"青春期營養", short:"青春期營養", color:"#65a30d", scenes:[0, 3], staffs:[3, 0], imgIdx:12, img:"assets/public-ch12.jpg.b64?v=20261226pub1" },
-  { n:13, title:"成人期營養", short:"成人期營養", color:"#9333ea", scenes:[0, 3], staffs:[3, 0], imgIdx:2, img:"assets/public-ch13.jpg.b64?v=20261226pub1" },
-  { n:14, title:"老年期營養", short:"老年期營養", color:"#2563eb", scenes:[0, 3], staffs:[3, 0], imgIdx:3, img:"assets/public-ch14.jpg.b64?v=20261226pub1" },
-  { n:15, title:"社區營養教育理論", short:"營養教育理論", color:"#7c5cd6", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch15.jpg.b64?v=20261226pub1" },
-  { n:16, title:"社區營養教育教材與教法", short:"教材與教法", color:"#f06423", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch16.jpg.b64?v=20261226pub1" },
-  { n:17, title:"營養諮詢", short:"營養諮詢", color:"#e83a3a", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch17.jpg.b64?v=20261226pub1" },
-  { n:18, title:"糧食與衛生安全", short:"糧食衛生安全", color:"#14b8a6", scenes:[0, 3], staffs:[3, 0], imgIdx:13, img:"assets/public-ch18.jpg.b64?v=20261226pub1" }
+  { n:1, title:"社區營養概論", short:"社區營養概論", color:"#3aa7e8", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:2, title:"我國營養政策與執行", short:"營養政策執行", color:"#22a55b", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:3, title:"社區營養狀況評估：由流行病學出發", short:"營養狀況評估", color:"#f59e0b", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:4, title:"問卷設計與調查方法", short:"問卷與調查", color:"#6366f1", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:5, title:"營養監測與營養偵察", short:"監測與偵察", color:"#ec5f9e", scenes:[0, 3], staffs:[3, 0], imgIdx:10 },
+  { n:6, title:"社區營養需求評估與社區營養計畫之規劃", short:"需求評估規劃", color:"#0ea5a4", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:7, title:"社區營養計畫之執行與管理", short:"計畫執行管理", color:"#16a34a", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:8, title:"社區營養計畫之評估與預算編列", short:"評估與預算", color:"#dc2626", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:9, title:"孕產期營養", short:"孕產期營養", color:"#db2777", scenes:[0, 3], staffs:[3, 0], imgIdx:12 },
+  { n:10, title:"嬰兒期營養", short:"嬰兒期營養", color:"#f472b6", scenes:[0, 3], staffs:[3, 0], imgIdx:12 },
+  { n:11, title:"兒童期營養", short:"兒童期營養", color:"#38bdf8", scenes:[0, 3], staffs:[3, 0], imgIdx:12 },
+  { n:12, title:"青春期營養", short:"青春期營養", color:"#65a30d", scenes:[0, 3], staffs:[3, 0], imgIdx:12 },
+  { n:13, title:"成人期營養", short:"成人期營養", color:"#9333ea", scenes:[0, 3], staffs:[3, 0], imgIdx:2 },
+  { n:14, title:"老年期營養", short:"老年期營養", color:"#2563eb", scenes:[0, 3], staffs:[3, 0], imgIdx:3 },
+  { n:15, title:"社區營養教育理論", short:"營養教育理論", color:"#7c5cd6", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:16, title:"社區營養教育教材與教法", short:"教材與教法", color:"#f06423", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:17, title:"營養諮詢", short:"營養諮詢", color:"#e83a3a", scenes:[0, 3], staffs:[3, 0], imgIdx:0 },
+  { n:18, title:"糧食與衛生安全", short:"糧食衛生安全", color:"#14b8a6", scenes:[0, 3], staffs:[3, 0], imgIdx:13 }
 ];
 var PUBLICHEALTH_EXAM_BANK = [
 {"chapter": 1, "chapterTitle": "社區營養概論", "subtopic": "社區營養概論・服務範圍與早期發現", "examYearROC": 115, "session": "第一次", "questionNo": 9, "stem": "為提高癌症早期發現、早期治療，以提升存活率，政府於民國111年起，除原有的「四癌篩檢」外，新增的第五種癌症篩檢為何？", "options": ["肝癌", "前列腺癌", "肺癌", "胃癌"], "answer": "C", "explanation": "政府自民國111年起將肺癌篩檢納入，成為第五種癌症篩檢。", "sourceQuestionUrl": "https://uav.taiko.ac/questions/dietitian-public-bank.html", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=A&code=115030", "subjectName": "公共衛生營養學"},
@@ -7700,6 +7705,9 @@ function renderQuestion(){
     if (imgOpts && imgOpts.calendar) {
       var preElder = new Image(); preElder.src = ELDER_PROTEST_IMG;
     }
+    if (isDietitianLawQ(q)) {
+      var preFine = new Image(); preFine.src = HEALTH_BUREAU_FINE_IMG;
+    }
     if (imgOpts && imgOpts.calendar && !already && !revealed) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
@@ -7996,6 +8004,34 @@ function showElderProtest(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+function isDietitianLawQ(q){
+  return !!(q && ((q.topic || "").indexOf("營養師法") > -1 ||
+    (q.q || "").indexOf("營養師執業之相關規範") > -1));
+}
+function showHealthBureauFine(onDone){
+  var ov = document.getElementById("fineFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "fineFull"; ov.className = "elder-full-angry";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，慘遭地方衛生局罰鍰");
+    ov.innerHTML = '<img alt="地方衛生局人員遞出罰鍰通知，營養師驚慌抱頭">' +
+      '<div class="afa-cap"><b>答錯了！<br>慘遭地方衛生局罰鍰</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = HEALTH_BUREAU_FINE_IMG;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 function answer(choice){
   if (state.answered) return;
   if (state.answerLocked && choice >= 0) {
@@ -8094,6 +8130,12 @@ function answer(choice){
   } else if (!isCorrect && choice >= 0 && isCalendarCycleQ(q)) {
     /* 循環菜單週期題答錯：滿版住戶抗議圖，點按後才看解析 */
     showElderProtest(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && isDietitianLawQ(q)) {
+    /* 營養師法題答錯：滿版地方衛生局罰鍰圖，點按後才看解析 */
+    showHealthBureauFine(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -8274,6 +8316,18 @@ function showClassReveal(){
     staffImgW.className = "staff sad";
     setTimeout(function(){ staffImgW.className = "staff idle"; }, 900);
     showElderProtest(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      isDietitianLawQ(q) &&
+      state.fineShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 課堂公布後才出現罰鍰圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.fineShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    var staffImgF = $("staffImg");
+    staffImgF.className = "staff sad";
+    setTimeout(function(){ staffImgF.className = "staff idle"; }, 900);
+    showHealthBureauFine(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
