@@ -1940,19 +1940,20 @@ function internAlt(g){
   return g === 1 ? "男性實習營養師角色，端著均衡餐盤，夾著營養評估板"
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
+function staffLabel(st){ return (st.name ? st.name + " " : "") + st.role; }
 var STAFF = [
-  { role:"臨床營養師", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
-  { role:"臨床營養師", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"營養師", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"營養師穿白袍拿著紀錄板站在前景" },
-  { role:"護理師", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { name:"陳小安", role:"臨床營養師", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { name:"王子豪", role:"臨床營養師", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
+  { name:"高志明", role:"腸胃科醫師", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { name:"林小葵", role:"營養師", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"營養師穿白袍拿著紀錄板站在前景" },
+  { name:"吳佳玲", role:"護理師", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { name:"鄭雅婷", role:"護理師", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { name:"劉心怡", role:"糖尿病衛教師", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { name:"周建宏", role:"腎臟科醫師", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { name:"蔡宜君", role:"腹膜透析護理師", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { name:"許文傑", role:"心臟科醫師", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { name:"張美惠", role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { name:"謝承恩", role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -2013,6 +2014,10 @@ var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn1";
+var EN_FORMULA_IMG = "assets/en-formula.jpg.b64?v=20261226ch2a";
+var TUBE_RESIDUAL_IMG = "assets/tube-residual.jpg.b64?v=20261226ch2a";
+var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
+var TPN_IMG = "assets/tpn-prep.jpg.b64?v=20261226ch2a";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2222,6 +2227,30 @@ function chapterScene(chapter, qIndex, topic){
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (chapter.n === 2 && /配方|氮熱量比/.test(t)) {
+    return { src: EN_FORMULA_IMG, alt: "營養室：營養師比較腸道營養配方罐與水分，桌上有量杯與計算機，背景有灌食幫浦" };
+  }
+  if (chapter.n === 2 && /殘留量|灌食方法|管灌方式/.test(t)) {
+    return { src: TUBE_RESIDUAL_IMG, alt: "病房：護理師以針筒經鼻胃管抽查胃殘留量，病人床頭抬高，旁有腸道營養袋" };
+  }
+  if (chapter.n === 2 && t.indexOf("吞嚥") > -1) {
+    return { src: SWALLOW_IMG, alt: "復健室：語言治療師指導中風長者以增稠食物練習吞嚥" };
+  }
+  if (chapter.n === 2 && /全靜脈營養輸液|全靜脈營養熱量/.test(t)) {
+    return { src: TPN_IMG, alt: "藥局無菌調配室：藥師在層流櫃調配全靜脈營養輸液袋" };
+  }
+  if (chapter.n === 2 && t === "腸道營養禁忌") {
+    return { src: SCENE_IMGS[9], alt: SCENES[9].alt };
+  }
+  if (chapter.n === 2 && /腸道營養併發症|管灌併發症/.test(t)) {
+    return { src: SCENE_IMGS[3], alt: SCENES[3].alt };
+  }
+  if (chapter.n === 2 && /靜脈營養併發症|全靜脈營養併發症/.test(t)) {
+    return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
+  }
+  if (chapter.n === 2 && t.indexOf("再餵食") > -1) {
+    return { src: SCENE_IMGS[5], alt: SCENES[5].alt };
+  }
   if (chapter.n === 2 && t === "腸道與靜脈營養比較") {
     return { src: ENPN_IMG, alt: "病房對照：左側病人鼻胃管腸道營養，右側病人靜脈營養點滴，營養師在中間講解" };
   }
@@ -5857,7 +5886,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(staffLabel(c.staff)) + "</span>";
   }
   beginAnswering();
 }
@@ -5874,7 +5903,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(staffLabel(c.staff)) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -7496,7 +7525,7 @@ function renderQuestion(){
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.role) + "</span>";
+  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staffLabel(staff)) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
@@ -7534,7 +7563,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
@@ -7926,11 +7955,11 @@ function answer(choice){
     : (choice === -1
         ? "時間到！正確答案是 " + LETTERS[q.ans]
         : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + "：" + (isCorrect
+   $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！就是這樣一路闖下去！"
     : "沒關係，看完解析記起來，下一關討回來！");
   if (q.consequence && choice === -1) {
-    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
+     $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：時間到還沒做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：時間到還沒做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -8103,11 +8132,11 @@ function showClassReveal(){
       : (choice === -1
           ? "未作答，正確答案是 " + LETTERS[q.ans]
           : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + "：" + (isCorrect
+   $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！聽教師講解完，等待下一題開放。"
     : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
   if (q.consequence && (choice === -1 || choice === undefined)) {
-    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
+     $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：這一題沒有做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：這一題沒有做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -8685,7 +8714,7 @@ function renderStudentPreview(control){
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
-      '<p class="pm-staff">' + esc(staff.role) + '</p>' +
+      '<p class="pm-staff">' + esc(staffLabel(staff)) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
@@ -8694,7 +8723,7 @@ function renderStudentPreview(control){
     if (act.type === "video" && phase === "open") {
       html += '<p class="pm-msg">影片題：學生先看情境影片（對話中提出問題），看完點「開始作答」後題幹與選項才出現並開始倒數。</p>';
     } else if (qi % 3 === 0) {
-      html += '<p class="pm-msg">對話場景：' + esc(staff.role) +
+      html += '<p class="pm-msg">對話場景：' + esc(staffLabel(staff)) +
         '稱呼學生姓名，學生實習營養師角色出現在場景中回應後作答。</p>';
     }
     html += '<p class="pm-msg">' + (phase === "revealed"
