@@ -456,6 +456,9 @@
     padding:5px 16px;font-weight:900;font-size:15px;letter-spacing:1px;white-space:nowrap;
     box-shadow:0 4px 14px rgba(0,0,0,.45);display:none}
   .feed-operator b{color:#ffd94d}
+  .feed-operator{display:none;align-items:center;gap:8px}
+  .feed-operator img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;
+    border:2px solid #ffd94d;background:#fff}
   .table-chart{background:#fff8ec;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   .table-chart h4{margin:2px 0 8px;text-align:center;color:#5b4326;font-size:16px}
   .table-wrap{position:relative;border-radius:12px;overflow:hidden}
@@ -4926,17 +4929,27 @@ function playFlatlineSound(){
   }
   /* Heartbeat flatline clip supplied by the teacher (edited: monitor
      beeps slowing, then continuous flatline tone fading out). */
-  if (!window.__flatlineAudio) {
-    window.__flatlineAudio = new Audio();
-    window.__flatlineAudio.src = "assets/flatline.mp3.b64?v=20261226flat1";
-    window.__flatlineAudio.preload = "auto";
+  var playClip = function(){
+    try {
+      window.__flatlineAudio.currentTime = 0;
+      window.__flatlineAudio.volume = 1;
+      var _p = window.__flatlineAudio.play();
+      if (_p && _p.catch) _p.catch(function(){});
+    } catch (e) {}
+  };
+  if (window.__flatlineAudio) {
+    playClip();
+  } else if (!window.__flatlineLoading) {
+    window.__flatlineLoading = true;
+    fetch("assets/flatline.mp3.b64?v=20261226flat2").then(function(r){ return r.text(); })
+      .then(function(b64){
+        var bin = atob(b64.trim());
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        window.__flatlineAudio = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+        playClip();
+      }).catch(function(){ window.__flatlineLoading = false; });
   }
-  try {
-    window.__flatlineAudio.currentTime = 0;
-    window.__flatlineAudio.volume = 0.9;
-    var _p = window.__flatlineAudio.play();
-    if (_p && _p.catch) _p.catch(function(){});
-  } catch (e) {}
   /* Somber background music under the flatline: slow minor-key piano-like
      arpeggio (A minor -> F -> E), synthesized, no external audio. */
   function note(freq, start, dur, peak){
@@ -4958,7 +4971,7 @@ function playFlatlineSound(){
     [110.00, 164.81, 220.00, 261.63]   /* Am */
   ];
   chords.forEach(function(chord, ci){
-    var cs = t0 + 2.95 + ci * 1.7;
+    var cs = t0 + 4.1 + ci * 1.7;
     chord.forEach(function(f, ni){
       note(f, cs + ni * 0.42, 2.2, ni === 0 ? 0.55 : 0.38);
     });
@@ -7684,8 +7697,9 @@ function runFeeding(choice, isCorrect, fb){
   var opName = state.name || "實習營養師";
   var opEl = $("feedOperator");
   if (flat) {
-    opEl.innerHTML = "操作人員：<b>" + esc(opName) + "</b>　執行處置中…";
-    opEl.style.display = "block";
+    opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　執行處置中…';
+    opEl.querySelector("img").src = internCutImg(state.gender);
+    opEl.style.display = "flex";
   } else {
     opEl.style.display = "none";
   }
@@ -7712,8 +7726,9 @@ function runFeeding(choice, isCorrect, fb){
       ? opName + "，是你的處置把病人害死了！" + out.line
       : out.line;
     if (flat) {
-      opEl.innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
-      opEl.style.display = "block";
+      opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　病人死亡';
+      opEl.querySelector("img").src = internCutImg(state.gender);
+      opEl.style.display = "flex";
     }
     /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
