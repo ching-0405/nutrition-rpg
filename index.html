@@ -948,6 +948,19 @@
     text-shadow:0 3px 14px rgba(0,0,0,.85)}
   .lab-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
     font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
+  .elder-full-angry{display:none;position:fixed;inset:0;z-index:9999;background:#1a0505;cursor:pointer;overflow:hidden}
+  .elder-full-angry.show{display:block;animation:ragePulse .9s ease-in-out infinite}
+  .elder-full-angry::after{content:"";position:absolute;inset:0;pointer-events:none;
+    background:radial-gradient(ellipse at center,transparent 52%,rgba(160,10,10,.55) 100%)}
+  .elder-full-angry img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block;
+    animation:rageShake .38s linear infinite}
+  .elder-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;z-index:2;
+    background:linear-gradient(transparent,rgba(20,0,0,.94) 45%);color:#ffe1e1;text-align:center;
+    animation:rageCap .38s linear infinite}
+  .elder-full-angry .afa-cap b{display:block;font-size:clamp(22px,5.8vw,34px);line-height:1.4;color:#fff;
+    text-shadow:0 3px 14px rgba(0,0,0,.85)}
+  .elder-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
+    font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
 .tube-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #2e86ab}
   .tube-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
@@ -1957,6 +1970,7 @@ var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var TEAM_IMG = "assets/team-communication-scene.jpg.b64?v=20261226team1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
+var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
@@ -7447,6 +7461,9 @@ function renderQuestion(){
           '<span class="vote-count">(0票)</span></span></button>';
       }
     });
+    if (imgOpts && imgOpts.calendar) {
+      var preElder = new Image(); preElder.src = ELDER_PROTEST_IMG;
+    }
     if (imgOpts && imgOpts.calendar && !already && !revealed) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
@@ -7617,6 +7634,34 @@ function showHfSymptoms(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+function isCalendarCycleQ(q){
+  return !!(q && q.topic === "循環菜單週期" && q.opts &&
+    q.opts.join(",") === "7天,10天,15天,30天");
+}
+function showElderProtest(onDone){
+  var ov = document.getElementById("elderFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "elderFull"; ov.className = "elder-full-angry";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，安養機構住戶集體抗議天天吃一樣的食物");
+    ov.innerHTML = '<img alt="安養機構老年人集體生氣抗議，每份餐盤都是相同的食物">' +
+      '<div class="afa-cap"><b>答錯了！天天吃一樣，<br>住戶集體抗議了！<br>循環週期太短，菜色重複單調</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = ELDER_PROTEST_IMG;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 function answer(choice){
   if (state.answered) return;
   if (state.answerLocked && choice >= 0) {
@@ -7709,6 +7754,12 @@ function answer(choice){
       q.topic === "心臟衰竭" && /stage C/.test(q.q || "")) {
     /* 心臟衰竭 stage C/D 題答錯：先全螢幕出現呼吸困難與水腫症狀 */
     showHfSymptoms(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && isCalendarCycleQ(q)) {
+    /* 循環菜單週期題答錯：滿版住戶抗議圖，點按後才看解析 */
+    showElderProtest(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -7880,6 +7931,18 @@ function showClassReveal(){
     (q.consequence === "feeding" || isFlatChoice(q, choice));
   if (feeding) {
     runFeeding(choice, isCorrect, fb);
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      isCalendarCycleQ(q) &&
+      state.elderShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 課堂公布後才出現抗議圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.elderShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    var staffImgW = $("staffImg");
+    staffImgW.className = "staff sad";
+    setTimeout(function(){ staffImgW.className = "staff idle"; }, 900);
+    showElderProtest(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else {
     var staffImg = $("staffImg");
     staffImg.className = "staff " + (isCorrect ? "happy" : "sad");
