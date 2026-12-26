@@ -7832,6 +7832,33 @@ function showDeathFull(out, opName){
   ov.onclick = close;
   setTimeout(close, 7000);
 }
+function showFeedBadFull(out, opName){
+  var ov = document.getElementById("feedBadFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "feedBadFull"; ov.className = "death-full";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","病人腹脹不適");
+    ov.innerHTML = '<img class="death-img" alt="病人腹脹不適情境">' +
+      '<div class="death-op"><img class="death-avatar" alt="操作人員頭像"><span></span></div>' +
+      '<div class="afa-cap"><b></b><p></p><span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector(".death-img").src = out.img;
+  ov.querySelector(".death-avatar").src = internCutImg(state.gender);
+  ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人腹脹不適";
+  ov.querySelector(".afa-cap b").textContent = out.title;
+  ov.querySelector(".afa-cap p").textContent = out.line;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
 function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
@@ -7905,6 +7932,8 @@ function runFeeding(choice, isCorrect, fb){
       opEl.querySelector("img").src = internCutImg(state.gender);
       opEl.style.display = "flex";
       showDeathFull(out, opName);
+    } else if (!isCorrect) {
+      showFeedBadFull(out, opName);
     }
     /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
