@@ -2018,6 +2018,7 @@ var NEPHROTIC_WARD_IMG = "assets/nephrotic-ward-scene.jpg.b64?v=20261226neph1";
 var AKI_WARD_IMG = "assets/aki-ward-scene.jpg.b64?v=20261226aki1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var INSULIN_FUNCTION_IMG = "assets/insulin-function-scene.jpg.b64?v=20261226insfunc1";
+var REDS_ATHLETE_IMG = "assets/reds-athlete-scene.jpg.b64?v=20261226reds1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn3";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
 var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
@@ -2228,6 +2229,14 @@ function chapterScene(chapter, qIndex, topic){
     }
     if (chapter.img && chapter.img.indexOf("group-") > -1 && t.indexOf("循環菜單") > -1) {
       return { src: CYCLE_MENU_IMG, alt: "團膳辦公室：牆上循環菜單週期表，營養師規劃菜單，櫃檯上有不同菜色的餐盤" };
+    }
+    /* 營養學第11章運動題不用身高測量門診圖：REDS／青春期女性運動員用操場女運動員圖，
+       其餘運動營養題用章節運動餐圖（餐盤、水壺、啞鈴），不再奇偶輪替到門診場景 */
+    if (chapter.n === 11 && chapter.img && chapter.img.indexOf("nutri-") > -1) {
+      if (/運動相對能量不足|青春期女性運動員/.test(t)) {
+        return { src: REDS_ATHLETE_IMG, alt: "學校操場：女運動員穿訓練服坐在長椅上休息，手拿水壺，旁有小餐盒與香蕉，營養師在旁諮詢" };
+      }
+      return { src: chapter.img, alt: "運動營養：桌上有雞胸肉均衡餐盤、牛奶、香蕉、水壺與啞鈴" };
     }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
