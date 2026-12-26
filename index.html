@@ -451,6 +451,11 @@
   .scene.feeding .staff{opacity:0;transform:translateX(-30px);transition:opacity .3s,transform .3s}
   .scene.shake-scene{animation:shake .5s ease}
   .feed-overlay{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+  .feed-operator{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;
+    background:rgba(120,10,10,.88);color:#ffe9e9;border:2px solid #ff6b6b;border-radius:999px;
+    padding:5px 16px;font-weight:900;font-size:15px;letter-spacing:1px;white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.45);display:none}
+  .feed-operator b{color:#ffd94d}
   .feed-overlay.show{display:block}
   .feed-svg{position:absolute;inset:0;width:100%;height:100%}
   .feed-tube{fill:none;stroke:rgba(255,255,255,.85);stroke-width:7;stroke-linecap:round}
@@ -1581,6 +1586,7 @@
             <span class="bottle-cap"></span>
             <span class="bottle-body"><span class="bottle-liquid" id="feedLiquid"></span></span>
           </span>
+          <div class="feed-operator" id="feedOperator"></div>
           <div class="feed-card">
             <p class="feed-title" id="feedTitle">正在灌食…</p>
             <p class="feed-line" id="feedLine">營養液正沿著鼻胃管緩慢滴入，請觀察病人的反應。</p>
@@ -7612,6 +7618,14 @@ function runFeeding(choice, isCorrect, fb){
   overlay.className = "feed-overlay show" +
     (flat && !q.flat.bottle ? " no-bottle" : "");
   $("feedLiquid").style.background = "#f2d492";
+  var opName = state.name || "實習營養師";
+  var opEl = $("feedOperator");
+  if (flat) {
+    opEl.innerHTML = "操作人員：<b>" + esc(opName) + "</b>　執行處置中…";
+    opEl.style.display = "block";
+  } else {
+    opEl.style.display = "none";
+  }
   $("feedTitle").textContent = flat ? q.flat.lead : "正在灌食…";
   $("feedLine").textContent = flat ? q.flat.leadLine
     : "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
@@ -7630,7 +7644,13 @@ function runFeeding(choice, isCorrect, fb){
     ward.alt = out.title + "：" + out.line;
     overlay.className = "feed-overlay show outcome " + (isCorrect ? "good" : "bad") + (flat ? " flat" : "");
     $("feedTitle").textContent = out.title;
-    $("feedLine").textContent = out.line;
+    $("feedLine").textContent = flat
+      ? opName + "，是你的處置把病人害死了！" + out.line
+      : out.line;
+    if (flat) {
+      opEl.innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
+      opEl.style.display = "block";
+    }
     if (flat) playFlatlineSound();
     if (isCorrect) spawnSparks();
     else scene.classList.add("shake-scene");
