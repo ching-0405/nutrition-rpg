@@ -2227,7 +2227,7 @@ function chapterScene(chapter, qIndex, topic){
       return { src: ALCOHOL_IMG, alt: "酒精代謝衛教：桌上有啤酒、紅酒與清酒，牆上肝臟代謝路徑圖，臉紅男子扶著頭，營養師講解" };
     }
     if (chapter.img && chapter.img.indexOf("group-") > -1 && t.indexOf("循環菜單") > -1) {
-      return { src: CYCLE_MENU_IMG, alt: "團膳辦公室：牆上循環菜單週期表，營養師規劃菜單，櫃檯上有不同菜色的餐盤" };
+      return { src: CYCLE_MENU_IMG, alt: "安養機構餐廳：長者們用餐，照服員送餐，牆上有每週菜單表" };
     }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
