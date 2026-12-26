@@ -2009,6 +2009,7 @@ var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
 var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
+var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2216,6 +2217,9 @@ function chapterScene(chapter, qIndex, topic){
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
+  if (chapter.n === 7 && t === "糖尿病腎病變") {
+    return { src: DN_IMG, alt: "糖尿病腎臟門診：病人桌上有血糖機，營養師講解定量餐盤，醫師在旁，牆上腎臟與胰臟解剖圖，無透析機" };
   }
   if (chapter.n === 7 && /透析前|慢性腎衰竭蛋白質|慢性腎臟病副甲狀腺/.test(t)) {
     return { src: PREDIALYSIS_IMG, alt: "腎臟科門診：未透析CKD病人與營養師、腎臟科醫師討論飲食，牆上腎臟解剖圖，桌上有定量餐盤與血壓計，無透析機" };
@@ -6160,6 +6164,11 @@ var ACTIVITY_RULES = [
       {t:"血清濃度 vs 功能指標",d:"血清濃度是直接測量；功能性指標更能反映組織層次的營養狀態。"} ],
     "MMA 是評估維生素 B12 營養狀態的功能性指標。") },
   /* 第12章 內分泌與新陳代謝 */
+  { ch:7, match:/^透析前CKD營養治療$/, act:imgOptAct(
+    ["assets/ckd-lowsodium.jpg.b64?v=20261226ckd1","assets/ckd-calcium.jpg.b64?v=20261226ckd1",
+     "assets/ckd-protein.jpg.b64?v=20261226ckd1","assets/ckd-potassium.jpg.b64?v=20261226ckd1"],
+    ["清淡餐點，鹽罐醬油推開","牛奶、豆腐、小魚與深綠色蔬菜","磅秤上定量的小份雞肉與蛋","手灑鉀鹽，旁有香蕉柳橙"],
+    "透析前CKD應限制鈉與蛋白質並注意鈣磷平衡；鉀排泄減少，不應增加鉀鹽。") },
   { ch:12, match:/^骨質疏鬆預防$/, act:imgOptAct(
     ["assets/osteo-walking.jpg.b64?v=20261226osteo1","assets/osteo-vitd.jpg.b64?v=20261226osteo1",
      "assets/osteo-swimming.jpg.b64?v=20261226osteo1","assets/osteo-lowsodium.jpg.b64?v=20261226osteo1"],
