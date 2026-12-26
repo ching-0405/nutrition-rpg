@@ -456,6 +456,17 @@
     padding:5px 16px;font-weight:900;font-size:15px;letter-spacing:1px;white-space:nowrap;
     box-shadow:0 4px 14px rgba(0,0,0,.45);display:none}
   .feed-operator b{color:#ffd94d}
+  .table-chart{background:#fff8ec;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .table-chart h4{margin:2px 0 8px;text-align:center;color:#5b4326;font-size:16px}
+  .table-wrap{position:relative;border-radius:12px;overflow:hidden}
+  .table-wrap img{width:100%;display:block}
+  .table-spot{position:absolute;background:transparent;border:3px solid transparent;border-radius:14px;cursor:pointer;padding:0}
+  .table-spot:hover,.table-spot:focus{border-color:rgba(255,217,77,.9);background:rgba(255,217,77,.12)}
+  .table-spot .spot-chip{position:absolute;background:rgba(20,28,48,.88);color:#fff;border-radius:999px;
+    padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none}
+  .table-spot.chosen{border-color:#ffd94d;background:rgba(255,217,77,.18)}
+  .table-spot.correct{border-color:#2ecc71;background:rgba(46,204,113,.16)}
+  .table-spot:disabled{cursor:default}
   .feed-overlay.show{display:block}
   .feed-svg{position:absolute;inset:0;width:100%;height:100%}
   .feed-tube{fill:none;stroke:rgba(255,255,255,.85);stroke-width:7;stroke-linecap:round}
@@ -5984,10 +5995,9 @@ var ACTIVITY_RULES = [
      "assets/htn-oil.jpg.b64?v=20261225htn1","assets/htn-exercise.jpg.b64?v=20261225htn1"],
     ["高鉀食物與補充品","外食選擇低鹽菜色","橄欖油等單元不飽和脂肪酸油脂烹調","在公園健走運動"],
     "病人多外食且口味偏重，優先教導選擇低鹽菜色最能直接降低鈉攝取，符合其生活型態。") },
-  { ch:4, match:/^DASH飲食$/, act:imgOptAct(
-    ["assets/dash-lean.jpg.b64?v=20261226dash1","assets/dash-produce.jpg.b64?v=20261226dash1",
-     "assets/dash-nuts.jpg.b64?v=20261226dash1","assets/dash-salt.jpg.b64?v=20261226dash1"],
-    ["餐桌上的瘦肉與脫脂奶","餐桌上的天然蔬果","餐桌上的各式堅果","餐桌上灑鹽的餐點"],
+  { ch:4, match:/^DASH飲食$/, act:simAct("餐桌上的食物",
+    "同一張餐桌上擺著四個選項的食物，點選食物作答。",
+    "table-options", { img:"assets/dash-table.jpg.b64?v=20261226table1" },
     "DASH飲食強調蔬果、全穀、瘦肉、脫脂奶與堅果並減少鈉攝取，但低鈉鹽多以鉀取代鈉，並非DASH飲食的內容。") },
   { ch:4, match:/^高血壓分類$/, act:diagramAct("血壓分類門檻（ACC/AHA）",
     "點開卡片查看各分類門檻，再判讀題目中安靜狀態下的血壓數值。",
@@ -6202,7 +6212,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
         return r.act;
       }
     }
@@ -6235,7 +6245,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
         return r.act;
       }
     }
@@ -6299,6 +6309,11 @@ function renderActivity(){
   if (act.kind === "tube-route") {
     panel.className = "activity";
     renderTubeRoute(act);
+    return;
+  }
+  if (act.kind === "table-options") {
+    panel.className = "activity";
+    renderTableOptions(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -6799,6 +6814,47 @@ function renderAdimeChart(act){
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
         $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次臨床營養師就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
       }
+    });
+  });
+}
+function renderTableOptions(act){
+  var box = $("adimeBox");
+  box.className = "adime-box show";
+  $("opts").style.display = "none";
+  document.querySelector(".vote-head").style.display = "none";
+  var q = QUESTIONS[state.qIndex];
+  var letters = ["A","B","C","D"];
+  var spots = [
+    { left:0, top:0, width:50, height:52, chip:"left:8px;top:8px" },
+    { left:50, top:0, width:50, height:52, chip:"right:8px;top:8px" },
+    { left:0, top:52, width:50, height:48, chip:"left:8px;bottom:8px" },
+    { left:50, top:52, width:50, height:48, chip:"right:8px;bottom:8px" }
+  ];
+  var html = '<div class="table-chart"><h4>🍽️ 餐桌上有四種食物，點選食物作答</h4>' +
+    '<div class="table-wrap"><img data-src="' + act.img + '" alt="同一張餐桌上擺著瘦肉與脫脂奶、天然蔬果、各式堅果與灑鹽餐點">';
+  spots.forEach(function(sp, i){
+    html += '<button type="button" class="table-spot" data-spot="' + i + '" ' +
+      'style="left:' + sp.left + '%;top:' + sp.top + '%;width:' + sp.width + '%;height:' + sp.height + '%" ' +
+      'aria-label="' + letters[i] + ' ' + esc(q.opts[i]) + '">' +
+      '<span class="spot-chip" style="' + sp.chip + '">' + letters[i] + ' ' + esc(q.opts[i]) + '</span></button>';
+  });
+  html += '</div></div>';
+  box.innerHTML = html;
+  var img = box.querySelector("img");
+  img.src = act.img;
+  var btns = box.querySelectorAll(".table-spot");
+  if (state.answered) {
+    btns.forEach(function(b, i){
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+    });
+    return;
+  }
+  btns.forEach(function(b, i){
+    b.addEventListener("click", function(){
+      btns.forEach(function(x){ x.disabled = true; });
+      b.classList.add("chosen");
+      setTimeout(function(){ answer(i); }, 350);
     });
   });
 }
