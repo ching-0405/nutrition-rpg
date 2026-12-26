@@ -2017,6 +2017,8 @@ var AKI_WARD_IMG = "assets/aki-ward-scene.jpg.b64?v=20261226aki1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var INSULIN_FUNCTION_IMG = "assets/insulin-function-scene.jpg.b64?v=20261226insfunc1";
 var REDS_ATHLETE_IMG = "assets/reds-athlete-scene.jpg.b64?v=20261226reds1";
+var NUTRITION_LABEL_IMG = "assets/nutrition-label-scene.jpg.b64?v=20261226label1";
+var NUTRITION_POLICY_IMG = "assets/nutrition-policy-scene.jpg.b64?v=20261226policy1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn3";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
 var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
@@ -2235,6 +2237,14 @@ function chapterScene(chapter, qIndex, topic){
         return { src: REDS_ATHLETE_IMG, alt: "學校操場：女運動員穿訓練服坐在長椅上休息，手拿水壺，旁有小餐盒與香蕉，營養師在旁諮詢" };
       }
       return { src: chapter.img, alt: "運動營養：桌上有雞胸肉均衡餐盤、牛奶、香蕉、水壺與啞鈴" };
+    }
+    /* 公衛第2章我國營養政策與執行不用身高測量門診圖：營養標示題用超市包裝食品看背面標示圖，
+       其餘政策/法規/指南/DRIs題用營養政策會議室圖，圖內無可讀文字不洩漏答案 */
+    if (chapter.title === "我國營養政策與執行") {
+      if (t.indexOf("營養標示") > -1) {
+        return { src: NUTRITION_LABEL_IMG, alt: "超市貨架擺滿包裝食品，營養師拿起一盒包裝食品查看背面標示" };
+      }
+      return { src: NUTRITION_POLICY_IMG, alt: "營養政策會議室：營養師與同事討論，牆上有食物類別圖示與圖表，桌上有均衡餐盤模型" };
     }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
