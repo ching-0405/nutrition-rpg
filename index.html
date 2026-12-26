@@ -372,6 +372,14 @@
   .opt.visual .vote-badge{justify-content:center;margin-top:auto}
   .opt.visual .opt-mark{position:absolute;top:14px;right:16px;z-index:3;font-size:26px;
     text-shadow:0 2px 8px rgba(4,10,28,.7)}
+  /* calendar options: 4 identical month calendars, first N days marked */
+  .opt.visual.cal-opt .cal-wrap{display:block;width:100%;margin-top:38px;background:#fff;border-radius:12px;padding:8px 7px 7px;color:#23406b;box-shadow:inset 0 0 0 1.5px #d7e3f2}
+  .cal-head{text-align:center;font-weight:900;font-size:12.5px;letter-spacing:3px;color:#5b7ba6;margin-bottom:5px}
+  .cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px}
+  .cal-dow{font-size:9.5px;text-align:center;color:#93a9c4;font-weight:800;padding-bottom:2px}
+  .cal-day{aspect-ratio:1;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#a7b8cf;border-radius:50%}
+  .cal-day.on{background:#3aa7e8;color:#fff}
+  .opt.visual.cal-opt .opt-text{text-align:center;font-size:calc(19px * var(--qfs,1))}
   .img-wrap{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#bcd9ea}
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
@@ -1851,18 +1859,18 @@ function internAlt(g){
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
 var STAFF = [
-  { role:"臨床營養師", name:"陳小安", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
-  { role:"臨床營養師", name:"王子豪", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", name:"高志明", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"營養師", name:"林小葵", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"林小葵營養師穿白袍拿著紀錄板站在前景" },
-  { role:"護理師", name:"吳佳玲", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", name:"鄭雅婷", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", name:"劉心怡", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", name:"周建宏", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", name:"蔡宜君", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", name:"許文傑", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", name:"張美惠", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", name:"謝承恩", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { role:"臨床營養師", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { role:"臨床營養師", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
+  { role:"腸胃科醫師", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { role:"營養師", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"營養師穿白袍拿著紀錄板站在前景" },
+  { role:"護理師", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { role:"護理師", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { role:"糖尿病衛教師", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { role:"腎臟科醫師", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { role:"腹膜透析護理師", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { role:"心臟科醫師", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -1949,7 +1957,7 @@ var TIME_PER_Q = 60;
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病衛教師
    出題，屬糖尿病衛教專業）。護理師／醫師等人物只出現在情境背景與影片畫面，
-   不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3林小葵營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
+   不再擔任營養題目的說話者。STAFF 索引：0/1臨床營養師 3營養師 6糖尿病衛教師 10團膳營養師（只顯示職稱、不顯示姓名）。 */
 var CHAPTERS = [
   { n:1,  title:"營養照護", short:"營養照護", color:"#3aa7e8", scenes:[0,0], staffs:[0,3] },
   { n:2,  title:"營養支持", short:"營養支持", color:"#ec5f9e", scenes:[5,4], staffs:[0,1] },
@@ -5699,7 +5707,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
   }
   beginAnswering();
 }
@@ -5716,7 +5724,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.name ? c.staff.name + " " + c.staff.role : c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -5858,7 +5866,7 @@ function simAct(title, hint, kind, cfg, reveal){
 var ACTIVITY_RULES = [
   /* 第1章 營養照護 */
   { ch:1, match:/^ADIME營養照護紀錄$/, act:simAct("病歷歸位：ADIME",
-    "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。連續放錯 2 次，陳小安會直接公布答案喔！",
+    "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。連續放錯 2 次，臨床營養師會直接公布答案喔！",
     "adime-chart", {},
     "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E），所以敘述正確的是 C。")},
   { ch:1, match:/^體脂肪測量方法$/, act:diagramAct("五種測量方法在測什麼",
@@ -5960,9 +5968,9 @@ var ACTIVITY_RULES = [
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
+    [ [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
-      [VIDEO_ORAL_IMG, "臨床營養師", "陳小安", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
+      [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
     "黏膜炎與口乾時用軟質高水分食物、少量多餐；含酒精漱口液會刺激黏膜，應避免。") },
   { ch:9, match:/^燒燙傷營養支持$/, act:simAct("燒傷營養支持路徑",
     "調整燒傷面積，並切換病人能否由口進食，觀察營養支持路徑的考量。",
@@ -5986,15 +5994,15 @@ var ACTIVITY_RULES = [
   /* 第10章 肺部 */
   { ch:10, match:/^COPD營養照護目標$/, act:vidAct("COPD 進食情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [VIDEO_COPD_IMG, "營養師", "林小葵", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
+    [ [VIDEO_COPD_IMG, "營養師", "營養師", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
       [SMALL_MEAL_IMG, "病人", "COPD 病人", "我吃一點就喘，藥也很多，肌肉量和水分好像都要顧……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
-      [CHAPTER_IMGS[9], "營養師", "林小葵", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
+      [CHAPTER_IMGS[9], "營養師", "營養師", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
     "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
-    [ [CHAPTER_IMGS[9], "臨床營養師", "陳小安", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
+    [ [CHAPTER_IMGS[9], "臨床營養師", "臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
-      [SCENE_IMGS[11], "臨床營養師", "陳小安", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
+      [SCENE_IMGS[11], "臨床營養師", "臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
     "COPD 患者執行呼吸的耗能約為正常人的 10 倍，是體重流失的重要原因。") },
   { ch:10, match:/^營養不良對肺部影響$/, act:diagramAct("營養狀態與肺功能",
     "點開卡片，查看營養素缺乏如何影響攜氧、呼吸肌與體液平衡。",
@@ -6052,7 +6060,24 @@ var ACTIVITY_RULES = [
     "warfarin與營養素") }
 ];
 var NEW_QUESTION_TOPIC_LABELS = {}; /* 題目重排後不再用題號標籤，避免錯標 */
+function calendarHtml(n){
+  var dow=["一","二","三","四","五","六","日"], h='<span class="cal-wrap" aria-hidden="true"><span class="cal-head">循環菜單</span><span class="cal-grid">';
+  dow.forEach(function(d){ h+='<span class="cal-dow">'+d+'</span>'; });
+  for(var d=1;d<=30;d++) h+='<span class="cal-day'+(d<=n?' on':'')+'">'+d+'</span>';
+  return h+'</span></span>';
+}
+function calendarAct(){
+  return { type:"image-options", label:"日曆選項", title:"點日曆作答",
+    hint:"四張日曆分別是 A、B、C、D 四個選項，點日曆作答。",
+    calendar:[7,10,15,30], images:[], alts:[],
+    reveal:"安養中心住戶長期用餐，循環週期太短易使菜色重複單調；30天週期變化較充足，也兼顧採購與製備規劃。",
+    topicLabel:"循環菜單週期" };
+}
 function activityFor(ch, qi, subjectId){
+  if ((subjectId || state.subject) === "group-meal" && ch === 2) {
+    var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
+    if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
   if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
@@ -6082,6 +6107,10 @@ function activityFor(ch, qi, subjectId){
            topicLabel: NEW_QUESTION_TOPIC_LABELS[ch + "-" + (qi + 1)] || "" };
 }
 function activityFor(ch, qi, subjectId){
+  if ((subjectId || state.subject) === "group-meal" && ch === 2) {
+    var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
+    if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
   if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
@@ -6566,11 +6595,11 @@ function renderAdimeChart(act){
     html += '<button class="adime-item" type="button" data-item="' + i + '">' + esc(it.t) + '</button>';
   });
   html += '</div>' +
-    '<div class="adime-angry" id="adimeAngry"><img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="生氣的陳小安臨床營養師">' +
+    '<div class="adime-angry" id="adimeAngry"><img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="生氣的臨床營養師">' +
     '<p id="adimeAngryText"></p></div>' +
-    '<div class="adime-full-angry" id="adimeFullAngry" role="alertdialog" aria-label="陳小安臨床營養師超生氣，公布答案">' +
-    '<img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="超生氣的陳小安臨床營養師滿版貼圖">' +
-    '<div class="afa-cap"><b>陳小安 臨床營養師：<br>「連續錯兩次！！<br>答案我直接公布，<br>給我看清楚！」</b>' +
+    '<div class="adime-full-angry" id="adimeFullAngry" role="alertdialog" aria-label="臨床營養師超生氣，公布答案">' +
+    '<img src="assets/angry-dietitian.jpg.b64?v=20261225angry1" alt="超生氣的臨床營養師滿版貼圖">' +
+    '<div class="afa-cap"><b>臨床營養師：<br>「連續錯兩次！！<br>答案我直接公布，<br>給我看清楚！」</b>' +
     '<span>點我看公布的答案</span></div></div>' +
     '<p class="adime-msg" id="adimeMsg">把四個選項的內容，一一放進病歷正確的欄位吧！</p>';
   $("opts").style.display = "none"; document.querySelector(".vote-head").style.display = "none";
@@ -6613,9 +6642,9 @@ function renderAdimeChart(act){
     setTimeout(dismiss, 4000);
   }
   var scolds = [
-    "陳小安 臨床營養師：「不對！這項不屬於這一欄，病歷上先畫個 ✗，再想想它是哪一步！」",
-    "陳小安 臨床營養師：「放錯欄位了！想清楚：這是在收集資料、訂計畫，還是追蹤成效？」",
-    "陳小安 臨床營養師：「又錯了！ADIME 的順序是評估、診斷、介入、監測、評值，重新歸位！」"
+    "臨床營養師：「不對！這項不屬於這一欄，病歷上先畫個 ✗，再想想它是哪一步！」",
+    "臨床營養師：「放錯欄位了！想清楚：這是在收集資料、訂計畫，還是追蹤成效？」",
+    "臨床營養師：「又錯了！ADIME 的順序是評估、診斷、介入、監測、評值，重新歸位！」"
   ];
   var scoldIdx = 0;
   box.querySelectorAll("[data-item]").forEach(function(btn){
@@ -6664,14 +6693,13 @@ function renderAdimeChart(act){
           "（連續錯 1 次，再錯一次我就直接公布答案！）"; scoldIdx++;
         var ang = $("adimeAngry");
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
-        $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次陳小安就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
+        $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次臨床營養師就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
       }
     });
   });
 }
 function renderTubeRoute(act){
   var box = $("adimeBox");
-  box.className = "adime-box show";
   $("opts").style.display = "none";
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
@@ -7249,7 +7277,7 @@ function renderQuestion(){
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.name ? staff.name + " " + staff.role : staff.role) + "</span>";
+  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.role) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
@@ -7287,7 +7315,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
@@ -7307,8 +7335,11 @@ function renderQuestion(){
       ? (cls ? "拉動拉條選擇你的答案，再按「送出答案」（公布前看不到全班百分比）："
              : "拉動拉條選擇你的答案，再按「送出答案」：")
       : imgOpts
-        ? (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
-               : "請點圖片選項作答：")
+        ? (imgOpts.calendar
+            ? (cls ? "請點日曆選項作答（公布前看不到全班百分比）："
+                   : "請點日曆選項作答：")
+            : (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
+                   : "請點圖片選項作答："))
         : cls ? "請點選你的答案（公布前看不到全班百分比）："
               : "請點選你的答案：";
   /* Percentages stay hidden in class until the teacher reveals. */
@@ -7330,12 +7361,15 @@ function renderQuestion(){
         /* The option itself is an image card: image + letter + the
            authentic option text. Tapping anywhere on the card answers.
            Images load lazily, only when this question is shown. */
-        optsHtml += '<button class="opt visual" type="button" data-i="' + i + '">' +
+        optsHtml += '<button class="opt visual' + (imgOpts.calendar ? " cal-opt" : "") +
+          '" type="button" data-i="' + i + '"' +
+          (imgOpts.calendar ? ' aria-label="' + LETTERS[i] + " " + esc(text) + "日曆" + '"' : "") + '>' +
           '<span class="opt-fill"></span>' +
           '<span class="letter">' + LETTERS[i] + "</span>" +
-          '<span class="img-wrap"><img class="opt-img" src="' + imgOpts.images[i] +
-          '" alt="' + esc(imgOpts.alts[i]) + '" loading="lazy" decoding="async" ' +
-          'width="560" height="560"></span>' +
+          (imgOpts.calendar ? calendarHtml(imgOpts.calendar[i])
+            : '<span class="img-wrap"><img class="opt-img" src="' + imgOpts.images[i] +
+              '" alt="' + esc(imgOpts.alts[i]) + '" loading="lazy" decoding="async" ' +
+              'width="560" height="560"></span>') +
           '<span class="opt-text">' + esc(text) + "</span>" +
           '<span class="opt-mark" aria-hidden="true"></span>' +
           '<span class="vote-badge"><span class="vote-pct num">0.0%</span>' +
@@ -8300,7 +8334,7 @@ function renderStudentPreview(control){
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
-      '<p class="pm-staff">' + esc(staff.name ? staff.name + ' ' + staff.role : staff.role) + '</p>' +
+      '<p class="pm-staff">' + esc(staff.role) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
