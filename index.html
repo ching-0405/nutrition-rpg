@@ -4913,12 +4913,38 @@ function playFlatlineSound(){
   tone(800, t0 + 2.28, 0.15, 0.8);
   /* …then the continuous flatline tone, fading out at the end. */
   tone(880, t0 + 2.85, 2.6, 0.75, 0.9);
+  /* Somber background music under the flatline: slow minor-key piano-like
+     arpeggio (A minor -> F -> E), synthesized, no external audio. */
+  function note(freq, start, dur, peak){
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(peak, start + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(start); osc.stop(start + dur + 0.05);
+    oscs.push(osc);
+  }
+  var chords = [
+    [110.00, 164.81, 220.00, 261.63],  /* Am */
+    [87.31, 130.81, 174.61, 220.00],   /* F  */
+    [82.41, 123.47, 164.81, 207.65],   /* E  */
+    [110.00, 164.81, 220.00, 261.63]   /* Am */
+  ];
+  chords.forEach(function(chord, ci){
+    var cs = t0 + 2.85 + ci * 1.7;
+    chord.forEach(function(f, ni){
+      note(f, cs + ni * 0.42, 2.2, ni === 0 ? 0.55 : 0.38);
+    });
+  });
   flatlineNodes = {
     master: master, oscs: oscs,
     cleanupTimer: setTimeout(function(){
       if (flatlineNodes && flatlineNodes.master === master) flatlineNodes = null;
       try { master.disconnect(); } catch (e) {}
-    }, 5800)
+    }, 11000)
   };
 }
 $("soundBtn").addEventListener("click", function(){
