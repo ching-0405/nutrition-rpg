@@ -2017,6 +2017,7 @@ var PD_IMG = "assets/peritoneal-dialysis-scene.jpg.b64?v=20261226pd1";
 var NEPHROTIC_WARD_IMG = "assets/nephrotic-ward-scene.jpg.b64?v=20261226neph1";
 var AKI_WARD_IMG = "assets/aki-ward-scene.jpg.b64?v=20261226aki1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
+var INSULIN_FUNCTION_IMG = "assets/insulin-function-scene.jpg.b64?v=20261226insfunc1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn3";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
 var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
@@ -2259,6 +2260,10 @@ function chapterScene(chapter, qIndex, topic){
   }
   if (chapter.n === 2 && t === "腸道與靜脈營養比較") {
     return { src: ENPN_IMG, alt: "病房對照：左側病人鼻胃管腸道營養，右側病人靜脈營養點滴，營養師在中間講解" };
+  }
+  /* 第6章生理/機制題用胰臟β細胞教學圖，不用血糖機餐盤圖；圖內無文字不洩漏功能答案 */
+  if (chapter.n === 6 && /胰島素功能|口服降血糖藥物機轉|降血糖藥物/.test(t)) {
+    return { src: INSULIN_FUNCTION_IMG, alt: "糖尿病衛教室：衛教師指著胰臟與胰島β細胞放大圖，胰島素分子前往細胞受體，桌上有胰臟模型" };
   }
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
