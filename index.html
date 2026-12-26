@@ -7732,7 +7732,7 @@ function showDeathFull(out, opName){
   ov.querySelector(".death-avatar").src = internCutImg(state.gender);
   ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
   ov.querySelector(".afa-cap b").textContent = out.title;
-  ov.querySelector(".afa-cap p").textContent = opName + "，是你的處置把病人害死了！" + out.line;
+  ov.querySelector(".afa-cap p").textContent = "處置把病人害死了！" + out.line;
   ov.classList.add("show");
   var done = false;
   function close(){
@@ -7747,7 +7747,7 @@ function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
   var out = flat
-    ? { img:"assets/img-e66eadca70.b64?v=20261219vid2", title:q.flat.title, line:q.flat.line }
+    ? { img:"assets/death-scene.jpg.b64?v=20261226death1", title:q.flat.title, line:q.flat.line }
     : isCorrect
       ? { img:"assets/feeding-good-grandpa.b64?v=20261224grandpa1", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
