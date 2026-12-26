@@ -4872,6 +4872,7 @@ function primeFlatlineAudio(){
   } catch (e) { /* audio unavailable: game continues silently */ }
 }
 function stopFlatlineSound(){
+  if (window.__flatlineAudio) { try { window.__flatlineAudio.pause(); } catch (e) {} }
   if (!flatlineNodes || !flatlineCtx) { flatlineNodes = null; return; }
   var nodes = flatlineNodes;
   flatlineNodes = null;
@@ -4912,13 +4913,19 @@ function playFlatlineSound(){
     osc.start(start); osc.stop(start + dur + 0.05);
     oscs.push(osc);
   }
-  /* Monitor beeps, slowing and dropping slightly in pitch… */
-  tone(880, t0,        0.13, 0.9);
-  tone(880, t0 + 0.62, 0.13, 0.9);
-  tone(845, t0 + 1.38, 0.14, 0.85);
-  tone(800, t0 + 2.28, 0.15, 0.8);
-  /* …then the continuous flatline tone, fading out at the end. */
-  tone(880, t0 + 2.85, 2.6, 0.75, 0.9);
+  /* Heartbeat flatline clip supplied by the teacher (edited: monitor
+     beeps slowing, then continuous flatline tone fading out). */
+  if (!window.__flatlineAudio) {
+    window.__flatlineAudio = new Audio();
+    window.__flatlineAudio.src = "assets/flatline.mp3.b64?v=20261226flat1";
+    window.__flatlineAudio.preload = "auto";
+  }
+  try {
+    window.__flatlineAudio.currentTime = 0;
+    window.__flatlineAudio.volume = 0.9;
+    var _p = window.__flatlineAudio.play();
+    if (_p && _p.catch) _p.catch(function(){});
+  } catch (e) {}
   /* Somber background music under the flatline: slow minor-key piano-like
      arpeggio (A minor -> F -> E), synthesized, no external audio. */
   function note(freq, start, dur, peak){
@@ -4940,7 +4947,7 @@ function playFlatlineSound(){
     [110.00, 164.81, 220.00, 261.63]   /* Am */
   ];
   chords.forEach(function(chord, ci){
-    var cs = t0 + 2.85 + ci * 1.7;
+    var cs = t0 + 2.95 + ci * 1.7;
     chord.forEach(function(f, ni){
       note(f, cs + ni * 0.42, 2.2, ni === 0 ? 0.55 : 0.38);
     });
@@ -7629,6 +7636,7 @@ function runFeeding(choice, isCorrect, fb){
   $("feedTitle").textContent = flat ? q.flat.lead : "正在灌食…";
   $("feedLine").textContent = flat ? q.flat.leadLine
     : "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
+  if (flat) playFlatlineSound();
   var bar = $("feedBar");
   bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
   scene.scrollIntoView({ behavior:"smooth", block:"center" });
@@ -7651,7 +7659,7 @@ function runFeeding(choice, isCorrect, fb){
       opEl.innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
       opEl.style.display = "block";
     }
-    if (flat) playFlatlineSound();
+    /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
     else scene.classList.add("shake-scene");
     fb.classList.add("show");
