@@ -1903,6 +1903,7 @@ var CHAPTER_IMGS = [
 ];
 var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
+var TEAM_IMG = "assets/team-communication-scene.jpg.b64?v=20261226team1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2110,6 +2111,9 @@ function chapterScene(chapter, qIndex, topic){
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
+  if (chapter.n === 1 && t === "照護記錄") {
+    return { src: TEAM_IMG, alt: "醫療團隊會議：醫師、護理師、營養師與藥師圍桌討論營養照護紀錄" };
   }
   if (chapter.n === 1 && /ADIME|照護記錄|照顧紀錄|SOAP|PES|營養照護流程/.test(t)) {
     return { src: ADIME_IMG, alt: "心臟科病房：營養師在病床邊書寫營養照護紀錄，旁有心電圖監視器與低鈉餐盤" };
