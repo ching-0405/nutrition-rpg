@@ -7790,7 +7790,7 @@ function runFeeding(choice, isCorrect, fb){
     overlay.className = "feed-overlay show outcome " + (isCorrect ? "good" : "bad") + (flat ? " flat" : "");
     $("feedTitle").textContent = out.title;
     $("feedLine").textContent = flat
-      ? opName + "，是你的處置把病人害死了！" + out.line
+      ? "處置把病人害死了！" + out.line
       : out.line;
     if (flat) {
       opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　病人死亡';
