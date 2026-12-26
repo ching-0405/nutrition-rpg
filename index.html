@@ -497,6 +497,7 @@
   .feed-bar{height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,#f6c453,#f59e0b)}
   .feed-bar.run{animation:feedFill 2.3s linear forwards}
+  .feed-bar.run.slow{animation-duration:4.05s}
   @keyframes feedFill{from{width:0}to{width:100%}}
   .feed-ecg{display:block;margin:7px auto 0;width:min(300px,80%);height:30px}
   .feed-ecg path{fill:none;stroke:#2ee06f;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;
@@ -7715,13 +7716,15 @@ function runFeeding(choice, isCorrect, fb){
     : "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
   if (flat) playFlatlineSound();
   var bar = $("feedBar");
-  bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+  bar.classList.remove("run", "slow"); void bar.offsetWidth;
+  if (flat) bar.classList.add("slow");
+  bar.classList.add("run");
   scene.scrollIntoView({ behavior:"smooth", block:"center" });
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   clearTimeout(feedSlowTimer);
   if (flat && !reduce) {
     /* ECG trace slows (and turns amber) before it goes flat. */
-    feedSlowTimer = setTimeout(function(){ overlay.classList.add("slowing"); }, 1150);
+    feedSlowTimer = setTimeout(function(){ overlay.classList.add("slowing"); }, 2600);
   }
   feedTimer = setTimeout(function(){
     var ward = $("wardImg");
@@ -7742,7 +7745,7 @@ function runFeeding(choice, isCorrect, fb){
     else scene.classList.add("shake-scene");
     fb.classList.add("show");
     setTimeout(function(){ fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 1000);
-  }, reduce ? 400 : 2350);
+  }, reduce ? 400 : (flat ? 4100 : 2350)); /* flat: death scene lands exactly when the clip flatlines */
 }
 function showHfSymptoms(onDone){
   var ov = document.getElementById("hfFull");
