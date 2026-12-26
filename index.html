@@ -2007,6 +2007,7 @@ var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var TEAM_IMG = "assets/team-communication-scene.jpg.b64?v=20261226team1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
+var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2214,6 +2215,9 @@ function chapterScene(chapter, qIndex, topic){
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
+  if (chapter.n === 12 && t === "第二型骨質疏鬆") {
+    return { src: OSTEO2_IMG, alt: "老年門診：駝背長者使用助行器，營養師衛教，醫師指著髖骨與脊椎模型，桌上有牛奶、小魚、豆腐與深綠色蔬菜" };
   }
   if (chapter.n === 12 && t === "高尿酸血症與痛風") {
     return { src: GOUT_IMG, alt: "門診：中年男子腳趾關節紅腫痛風發作，醫師檢查腳部，營養師拿病歷，旁有啤酒與海鮮" };
