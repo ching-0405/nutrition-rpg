@@ -502,7 +502,8 @@
   .feed-bar.run{animation:feedFill 2.3s linear forwards}
   .feed-bar.run.slow{animation-duration:4.05s}
   @keyframes feedFill{from{width:0}to{width:100%}}
-  .feed-ecg{display:block;margin:7px auto 0;width:min(300px,80%);height:30px}
+  .feed-ecg{display:none;margin:7px auto 0;width:min(300px,80%);height:30px}
+  .feed-overlay.flat .feed-ecg,.feed-overlay.slowing .feed-ecg{display:block}
   .feed-ecg path{fill:none;stroke:#2ee06f;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;
     stroke-dasharray:340;stroke-dashoffset:340;animation:ecgDraw 1.5s linear infinite}
   .feed-ecg path.flat{stroke:#ff6b6b;display:none}
@@ -2623,26 +2624,16 @@ var CHAPTER_LINES = [
    選到它代表判斷正確，也絕不觸發。課堂模式在教師公布答案時才播放，
    公布前不洩漏對錯；個人練習在作答後播放。 */
 var FEEDING_KEYS = { "2-115-第一次-4":true, "2-114-第二次-5":true, "2-113-第一次-7":true };
-/* 灌食管端點依題目路徑對準場景圖位置（座標為場景圖寬高比例）：
-   胃造口 PBGT 經腹部造口、鼻胃管經鼻孔，絕不落在脖子。
-   2-115-第一次-4 胃造口圖：腹部造口按鈕；2-114-第二次-5 場景為鼻胃管病人鼻孔；
-   2-113-第一次-7 配方圖右側病人鼻孔。flatline 兩題座標在 FLATLINE_SCENES.nostril。 */
-var FEEDING_ROUTES = {
-  "2-115-第一次-4": { route:"gastrostomy", point:[0.407,0.746],
-    line:"泥狀配方正經腹部胃造口緩慢灌入，請觀察病人的反應…" },
-  "2-114-第二次-5": { route:"nasogastric", point:[0.267,0.542] },
-  "2-113-第一次-7": { route:"nasogastric", point:[0.739,0.354] }
-};
 var FLATLINE_SCENES = {
   /* 第2章第5題 再餵食症候群（110第二次#5，正解A）：選D加快給予速度 */
-  "2-110-第二次-5": { choices:[3], bottle:true, nostril:[0.289,0.466], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
+  "2-110-第二次-5": { choices:[3], bottle:true, nostril:[0.273,0.40], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"重新開始營養支持…",
     leadLine:"營養液正沿著管路緩慢滴入，請觀察病人的反應…",
     title:"病況急轉直下！",
     line:"再餵食症候群時加快營養給予速度，會讓磷、鉀、鎂急遽移入細胞內，引發心律不整，心電圖變成平線！" },
   /* 第2章第7題 腸道營養禁忌（108第二次#7，正解C）：任一錯誤選項＝
      沒認出敗血症休克血流動力不穩定是腸道營養禁忌 */
-  "2-108-第二次-7": { anyWrong:true, bottle:true, nostril:[0.275,0.485], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
+  "2-108-第二次-7": { anyWrong:true, bottle:true, nostril:[0.262,0.493], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"開始腸道營養…",
     leadLine:"營養液開始滴入，但病人血壓持續下降、四肢冰冷…",
     title:"病況急轉直下！",
@@ -2689,8 +2680,7 @@ var CHAPTER_QUESTIONS = CHAPTERS.map(function(ch){
         staff: ch.staffs[i % ch.staffs.length],
         consequence: FEEDING_KEYS[key] ? "feeding"
           : (key in FLATLINE_SCENES ? "flatline" : null),
-        flat: FLATLINE_SCENES[key] || null,
-        feedRoute: FEEDING_ROUTES[key] || null
+        flat: FLATLINE_SCENES[key] || null
       };
     });
 });
@@ -7812,12 +7802,10 @@ function runFeeding(choice, isCorrect, fb){
   scene.classList.add("feeding");
   overlay.className = "feed-overlay show" +
     (flat && !q.flat.bottle ? " no-bottle" : "");
-  /* 灌食管末端依路徑精準對準：鼻胃管到鼻孔、胃造口到腹部造口，
-     依場景圖 object-fit:cover 裁切換算顯示座標，絕不落在脖子 */
+  /* 灌食管末端精準對到病人鼻孔：依場景圖 object-fit:cover 裁切換算顯示座標 */
   (function(){
     var paths = overlay.querySelectorAll(".feed-tube,.feed-flow");
-    var n = (flat && q.flat.nostril) ? q.flat.nostril
-      : (q.feedRoute ? q.feedRoute.point : null);
+    var n = (flat && q.flat.nostril) ? q.flat.nostril : null;
     if (!n) return;
     var r = scene.getBoundingClientRect();
     if (!r.width || !r.height) return;
@@ -7825,10 +7813,8 @@ function runFeeding(choice, isCorrect, fb){
     if (ca < ia) { var vw = ca / ia; dx = (n[0] - (1 - vw) / 2) / vw; dy = n[1]; }
     else { var vh = ia / ca; dx = n[0]; dy = (n[1] - (1 - vh) / 2) / vh; }
     var ex = Math.round(dx * 800), ey = Math.round(dy * 430);
-    var d = ex > 560
-      ? "M712 92 C765 175, 745 255, " + ex + " " + ey
-      : "M712 92 C690 210, 470 315, 300 292 C215 282, " +
-        (ex + 55) + " " + (ey + 26) + ", " + ex + " " + ey;
+    var d = "M712 92 C690 210, 470 315, 300 292 C215 282, " +
+      (ex + 55) + " " + (ey + 26) + ", " + ex + " " + ey;
     paths.forEach(function(p){ p.setAttribute("d", d); });
   })();
   $("feedLiquid").style.background = "#f2d492";
@@ -7843,8 +7829,7 @@ function runFeeding(choice, isCorrect, fb){
   }
   $("feedTitle").textContent = flat ? q.flat.lead : "正在灌食…";
   $("feedLine").textContent = flat ? q.flat.leadLine
-    : (q.feedRoute && q.feedRoute.line) ||
-      "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
+    : "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
   if (flat) playFlatlineSound();
   var bar = $("feedBar");
   bar.classList.remove("run", "slow"); void bar.offsetWidth;
