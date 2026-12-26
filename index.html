@@ -7206,7 +7206,7 @@ function renderLabChart(act){
       reveal();
       $("labAngry").className = "adime-angry lab-angry";
       var ok = $("labOk");
-      ok.textContent = "林先生：「嗯，這樣判讀就對了！原來我的血糖跟血脂都還沒控制好……那接下來飲食要怎麼調整，你慢慢跟我說。」";
+      ok.textContent = "林先生：「嗯，判對了！那飲食要怎麼調整？」";
       ok.className = "lab-ok show";
       $("labMsg").textContent = "判讀正確！🎉 紅字就是異常的 5 項：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。";
       setTimeout(function(){ answer(0); }, 1600);
@@ -7216,7 +7216,7 @@ function renderLabChart(act){
     chart.classList.remove("wrong"); void chart.offsetWidth; chart.classList.add("wrong");
     var ang = $("labAngry");
     if (tries < 2) {
-      $("labAngryText").textContent = "林先生：「蛤？你到底有沒有看清楚？我的報告你這樣亂判，我怎麼敢讓你衛教！再給你一次機會，每一項都給我想清楚正常範圍！」";
+      $("labAngryText").textContent = "林先生：「判錯了！再給你一次機會，想清楚正常範圍！」";
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       $("labSubmit").textContent = "送出判讀（還剩 1 次機會）";
       $("labMsg").textContent = "判讀不正確，病人爆氣了！還剩 1 次機會，重新檢查每一項結果（不提示哪幾項錯）。";
@@ -7224,7 +7224,7 @@ function renderLabChart(act){
     } else {
       finished = true;
       clearInterval(state.timer);
-      $("labAngryText").textContent = "林先生：「夠了！把你們主任叫過來！我要投訴！這是什麼實習營養師，連抽血報告都看不懂，還判錯兩次！主任呢？叫主任出來跟我解釋！」";
+      $("labAngryText").textContent = "林先生：「夠了！判錯兩次！把主任叫過來，我要投訴！」";
       ang.className = "adime-angry lab-angry"; void ang.offsetWidth; ang.className = "adime-angry lab-angry show";
       reveal();
       $("labMsg").textContent = "兩次機會用完了，病人爆氣叫主任了……紅字標出的 5 項才是異常：空腹血糖、HbA1c、LDL-C、三酸甘油酯、ALT。看完解析記起來！";
