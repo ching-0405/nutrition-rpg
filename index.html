@@ -1613,8 +1613,8 @@
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
-            <path class="feed-tube" d="M712 92 C690 210, 470 315, 300 292 C215 280, 155 258, 124 240"></path>
-            <path class="feed-flow" d="M712 92 C690 210, 470 315, 300 292 C215 280, 155 258, 124 240"></path>
+            <path class="feed-tube" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
+            <path class="feed-flow" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
           </svg>
           <span class="feed-bottle" id="feedBottle" aria-hidden="true">
             <span class="bottle-cap"></span>
@@ -2613,35 +2613,35 @@ var CHAPTER_LINES = [
 var FEEDING_KEYS = { "2-115-第一次-4":true, "2-114-第二次-5":true, "2-113-第一次-7":true };
 var FLATLINE_SCENES = {
   /* 第2章第5題 再餵食症候群（110第二次#5，正解A）：選D加快給予速度 */
-  "2-110-第二次-5": { choices:[3], bottle:true,
+  "2-110-第二次-5": { choices:[3], bottle:true, nostril:[0.273,0.40], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"重新開始營養支持…",
     leadLine:"營養液正沿著管路緩慢滴入，請觀察病人的反應…",
     title:"病況急轉直下！",
     line:"再餵食症候群時加快營養給予速度，會讓磷、鉀、鎂急遽移入細胞內，引發心律不整，心電圖變成平線！" },
   /* 第2章第7題 腸道營養禁忌（108第二次#7，正解C）：任一錯誤選項＝
      沒認出敗血症休克血流動力不穩定是腸道營養禁忌 */
-  "2-108-第二次-7": { anyWrong:true, bottle:true,
+  "2-108-第二次-7": { anyWrong:true, bottle:true, nostril:[0.262,0.493], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"開始腸道營養…",
     leadLine:"營養液開始滴入，但病人血壓持續下降、四肢冰冷…",
     title:"病況急轉直下！",
     line:"血流動力不穩定的敗血症休克病人開始腸道營養，腸道灌流不足造成腸缺血，病況惡化，心電圖變成平線！" },
   /* 第2章第10題 脫離管灌吞嚥訓練（103第一次#8，正解D）：選A從喝水開始
      或C儘量給液體食物＝給吞嚥障礙病人稀薄液體；選B只是一般答錯 */
-  "2-103-第一次-8": { choices:[0,2], bottle:false,
+  "2-103-第一次-8": { choices:[0,2], bottle:false, img:"assets/death-scene.jpg.b64?v=20261226death1",
     lead:"開始由口進食訓練…",
     leadLine:"稀薄的液體一入口，病人立刻嗆咳、呼吸變得急促…",
     title:"嚴重嗆咳，呼吸衰竭！",
     line:"吞嚥障礙病人喝稀薄液體最容易嗆入氣管，引發吸入性肺炎與呼吸衰竭，心電圖變成平線！" },
   /* 第6章第5題 糖尿病低血糖（111第二次#18，正解A）：選D意識不清注射
      生理食鹽水＝嚴重低血糖未給葡萄糖／升糖素；選B、C只是一般答錯 */
-  "6-111-第二次-18": { choices:[3], bottle:false,
+  "6-111-第二次-18": { choices:[3], bottle:false, img:"assets/death-scene.jpg.b64?v=20261226death1",
     lead:"緊急處置中…",
     leadLine:"病人意識不清，醫療團隊正在確認處置，血糖仍持續偏低…",
     title:"低血糖未獲糾正！",
     line:"意識不清的嚴重低血糖要給葡萄糖或升糖素，只注射生理食鹽水無法升糖，心電圖變成平線！" },
   /* 第7章第4題 糖尿病腎病變（112第二次#21，正解A）：選D注意補充鉀＝
      腎臟排鉀能力下降時再補鉀；選B、C只是一般答錯 */
-  "7-112-第二次-21": { choices:[3], bottle:false,
+  "7-112-第二次-21": { choices:[3], bottle:false, img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"調整飲食處方中…",
     leadLine:"新的飲食處方送出後，病人開始覺得心悸、全身無力…",
     title:"高血鉀引發心律不整！",
@@ -6128,6 +6128,16 @@ var ACTIVITY_RULES = [
     "assets/dialysis-question-v1.mp4.b64?parts=27&v=20261222dialq1",
     "assets/dialysis-question-poster.jpg.b64?v=20261222dialq1", 26,
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
+  { ch:7, match:/^腹膜透析飲食$/, act:simAct("腹膜透析餐盤組裝",
+    "點選食物組裝一餐，想一想哪些限制適用於所有腹膜透析病人。",
+    "plate", { foods:[
+      ["白飯 1 碗",40,5,90],["雞胸肉 100g",210,74,330],["燙高麗菜",35,60,170],
+      ["香蕉 1 根",22,1,420],["牛奶 240ml",230,105,370],["堅果 1 把",160,2,210],
+      ["加工香腸",120,780,180],["蘋果 1 顆",15,1,195],["豆腐半盒",140,15,150] ],
+      meters:[ ["磷","毫克",350,"腹膜透析病人通常需限制磷，留意乳製品與堅果（上限）","max"],
+               ["鈉","毫克",800,"加工食品鈉含量高，水腫與血壓控制都要注意（上限）","max"],
+               ["鉀","毫克",700,"腹膜透析經透析液流失鉀，是否限鉀依血鉀個別調整，此處僅供參考","info"] ] },
+    "腹膜透析病人鉀流失較多，未必人人需要限制鉀，應依血鉀個別調整；磷與鈉則通常需留意。") },
   /* 第8章 腫瘤與癌症 */
   { ch:8, match:/^癌症預防建議$/, act:imgOptAct(
     [ "assets/img-56e9147569.b64?v=20261219vid2", "assets/img-5fd64a407a.b64?v=20261219vid2",
@@ -7779,7 +7789,7 @@ function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
   var out = flat
-    ? { img:"assets/death-scene.jpg.b64?v=20261226death1", title:q.flat.title, line:q.flat.line }
+    ? { img:(q.flat.img || "assets/death-grandpa.jpg.b64?v=20261226deathg1"), title:q.flat.title, line:q.flat.line }
     : isCorrect
       ? { img:"assets/feeding-good-grandpa.b64?v=20261224grandpa1", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
@@ -7789,6 +7799,21 @@ function runFeeding(choice, isCorrect, fb){
   scene.classList.add("feeding");
   overlay.className = "feed-overlay show" +
     (flat && !q.flat.bottle ? " no-bottle" : "");
+  /* 灌食管末端精準對到病人鼻孔：依場景圖 object-fit:cover 裁切換算顯示座標 */
+  (function(){
+    var paths = overlay.querySelectorAll(".feed-tube,.feed-flow");
+    var n = (flat && q.flat.nostril) ? q.flat.nostril : null;
+    if (!n) return;
+    var r = scene.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var ca = r.width / r.height, ia = 16 / 9, dx, dy;
+    if (ca < ia) { var vw = ca / ia; dx = (n[0] - (1 - vw) / 2) / vw; dy = n[1]; }
+    else { var vh = ia / ca; dx = n[0]; dy = (n[1] - (1 - vh) / 2) / vh; }
+    var ex = Math.round(dx * 800), ey = Math.round(dy * 430);
+    var d = "M712 92 C690 210, 470 315, 300 292 C215 282, " +
+      (ex + 55) + " " + (ey + 26) + ", " + ex + " " + ey;
+    paths.forEach(function(p){ p.setAttribute("d", d); });
+  })();
   $("feedLiquid").style.background = "#f2d492";
   var opName = state.name || "實習營養師";
   var opEl = $("feedOperator");
