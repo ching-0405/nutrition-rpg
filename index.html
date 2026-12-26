@@ -282,16 +282,15 @@
   .vote-pct{background:rgba(6,12,28,.8);border:1.5px solid rgba(94,200,242,.65);color:#5ec8f2;
     border-radius:9px;padding:3px 10px;font-weight:800;font-size:calc(15px * var(--qfs,1));min-width:76px;text-align:center}
   .vote-count{color:#a9bde0;font-weight:800;font-size:calc(13.5px * var(--qfs,1));white-space:nowrap}
-  .opt.correct{border-color:#ffd94d;border-width:3px;background:linear-gradient(180deg,#7a5f08,#54400a);box-shadow:0 0 18px rgba(255,217,77,.55)}
-  .opt.correct .opt-text{color:#fff3b0;font-weight:900}
-  .opt.correct .letter{background:#ffd94d;color:#3a2c00}
-  .opt.correct .vote-pct{border-color:#ffd94d;color:#ffe98a}
+  .opt.correct{border-color:#3c4f7d;background:#16233f;box-shadow:none}
+  .opt.correct .opt-text{color:#eef4ff;font-weight:900}
+  .opt.correct .vote-pct{border-color:rgba(94,200,242,.65);color:#5ec8f2}
   .opt.wrong{border-color:#ff6b6b;background:#3d1620;animation:shake .4s ease}
-  .opt.mine{box-shadow:0 0 0 2.5px #d9a92c inset}
+  .opt.mine{box-shadow:0 0 0 2.5px #5ec8f2 inset}
   .opt.dim{opacity:.55}
   .opt[disabled]{cursor:default}
   .opt-mark{position:relative;flex:none;font-weight:900;font-size:19px;display:none}
-  .opt.correct .opt-mark{display:block;color:#ffd94d}
+  .opt.correct .opt-mark{display:block;color:#2ee06f}
   .opt.wrong .opt-mark{display:block;color:#ff6b6b}
 
   /* ---------- answer slider (options as a slider, e.g. insulin units) ---------- */
@@ -330,10 +329,10 @@
   .ans-stop .letter{display:block;font-size:calc(13px * var(--qfs,1));color:#a9bde0;letter-spacing:.08em}
   .ans-stop .pct{display:none;font-size:calc(12.5px * var(--qfs,1));color:#5ec8f2;font-weight:800;margin-top:2px}
   .ans-slider.show-pcts .ans-stop .pct{display:block}
-  .ans-stop.sel{border-color:#ffd94d;background:#3d2f10;box-shadow:0 0 0 2px rgba(255,217,77,.45) inset}
-  .ans-stop.sel .letter{color:#ffd94d}
-  .ans-stop.mine{box-shadow:0 0 0 2.5px #d9a92c inset}
-  .ans-stop.correct{border-color:#ffd94d;background:#3d3410}
+  .ans-stop.sel{border-color:#5ec8f2;background:#1b2c4d;box-shadow:0 0 0 2px rgba(94,200,242,.45) inset}
+  .ans-stop.sel .letter{color:#5ec8f2}
+  .ans-stop.mine{box-shadow:0 0 0 2.5px #5ec8f2 inset}
+  .ans-stop.correct{border-color:#3c4f7d;background:#16233f}
   .ans-stop.correct .pct{color:#7ee2a8}
   .ans-stop.wrong{border-color:#ff6b6b;background:#3d1620}
   .ans-stop.dim{opacity:.55}
@@ -353,6 +352,7 @@
   .feedback.bad{border-color:#f59e0b}
   .fb-title{font-size:calc(19px * var(--qfs,1));font-weight:900;margin:0;color:#fff}
   .fb-title .pts{color:#7ee2a8}
+  .ans-letter{color:#ffd94d;font-weight:900;font-size:1.4em;line-height:1}
   .fb-line{margin:7px 0 0;color:#5ec8f2;font-weight:800;font-size:calc(14.5px * var(--qfs,1));line-height:1.6}
   .fb-explain{margin:8px 0 0;font-weight:700;line-height:1.75;font-size:calc(15px * var(--qfs,1));color:#dbe7ff;overflow-wrap:anywhere}
   .fb-src{margin:9px 0 0;font-size:calc(13px * var(--qfs,1));font-weight:800}
@@ -392,15 +392,15 @@
   .opt.visual.cal-chip .letter{position:static;box-shadow:none}
   .opt.visual.cal-chip .opt-text{text-align:left;font-size:calc(19px * var(--qfs,1))}
   .opt.visual.cal-chip .vote-badge{margin:0 0 0 auto}
-  .opt.visual.cal-chip.sel{border-color:#ffd94d;box-shadow:0 0 0 2.5px #d9a92c inset}
+  .opt.visual.cal-chip.sel{border-color:#5ec8f2;box-shadow:0 0 0 2.5px #5ec8f2 inset}
   .cal-submit{grid-column:1/-1;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:900;background:linear-gradient(180deg,#ffd94d,#f5b301);color:#4a3200;cursor:pointer}
   .cal-submit[disabled]{opacity:.45;cursor:default}
   .cal-single .cal-day{position:relative}
   button.cal-pick{border:0;background:transparent;font:inherit;cursor:pointer;padding:0;
     color:#23406b;font-weight:900;box-shadow:inset 0 0 0 2.5px #3aa7e8;-webkit-tap-highlight-color:transparent}
   button.cal-pick.on{background:#3aa7e8;color:#fff}
-  button.cal-pick.sel{box-shadow:0 0 0 3px #ffd94d,inset 0 0 0 2.5px #d9a92c}
-  button.cal-pick.correct{background:#ffd94d;color:#3a2c00;box-shadow:0 0 0 3px #ffd94d}
+  button.cal-pick.sel{box-shadow:0 0 0 3px #5ec8f2,inset 0 0 0 2.5px #23406b}
+  button.cal-pick.correct{background:#22a55b;color:#fff;box-shadow:0 0 0 3px #22a55b}
   button.cal-pick.wrong{background:#e5484d;color:#fff;box-shadow:0 0 0 3px #e5484d}
   button.cal-pick.dim{opacity:.45}
   button.cal-pick:disabled{cursor:default}
@@ -469,8 +469,8 @@
   .table-spot:hover,.table-spot:focus{border-color:rgba(255,217,77,.9);background:rgba(255,217,77,.12)}
   .table-spot .spot-chip{position:absolute;background:rgba(20,28,48,.88);color:#fff;border-radius:999px;
     padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none}
-  .table-spot.chosen{border-color:#ffd94d;background:rgba(255,217,77,.18)}
-  .table-spot.correct{border-color:#ffd94d;background:rgba(255,217,77,.22)}
+  .table-spot.chosen{border-color:#3aa7e8;background:rgba(58,167,232,.18)}
+  .table-spot.correct{border-color:#22a55b;background:rgba(34,165,91,.20)}
   .table-spot:disabled{cursor:default}
   .feed-overlay.show{display:block}
   .feed-svg{position:absolute;inset:0;width:100%;height:100%}
@@ -873,9 +873,8 @@
     border:2px solid #3c4f7d;border-radius:14px;padding:11px 13px;font-weight:700;line-height:1.6;font-size:14.5px;overflow-wrap:anywhere}
   .pm-opt .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
     background:#3aa7e8;color:#fff;font-weight:900}
-  .pm-opt.correct{border-color:#ffd94d;background:rgba(255,217,77,.16)}
-  .pm-opt.correct .letter{background:#ffd94d;color:#3a2c00}
-  .pm-opt .pm-pct{margin-left:auto;flex:none;font-weight:900;color:#ffd94d;white-space:nowrap}
+  .pm-opt.correct{border-color:#3c4f7d;background:rgba(255,255,255,.06)}
+  .pm-opt .pm-pct{margin-left:auto;flex:none;font-weight:900;color:#5ec8f2;white-space:nowrap}
   .pm-banner{margin-top:12px;border-radius:14px;padding:12px 15px;font-weight:800;line-height:1.65;font-size:14.5px;
     background:rgba(94,200,242,.13);border:2px solid rgba(94,200,242,.6);color:#dff2ff}
   .pm-banner.good{background:rgba(46,224,111,.13);border-color:rgba(46,224,111,.65);color:#eafff1}
@@ -5784,9 +5783,9 @@ function showPracticeReview(){
   var fb = $("feedback");
   fb.className = "feedback show " + (isCorrect ? "good" : "bad");
   $("fbTitle").innerHTML = isCorrect
-    ? "答對了！ <span class='pts'>+" + (state.gained[state.qIndex] || 100) + " 分</span>"
-    : (choice === -1 ? "時間到！正確答案是 " + LETTERS[q.ans]
-                     : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
+    ? "答對了！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span> <span class='pts'>+" + (state.gained[state.qIndex] || 100) + " 分</span>"
+    : (choice === -1 ? "時間到！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>"
+                     : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
   $("fbLine").textContent = "回顧這一題：點上方題號可以跳到其他題目繼續作答。";
   $("fbExplain").textContent = "解析：" + q.explain;
   var srcLink = $("fbSrcLink");
@@ -7959,10 +7958,10 @@ function answer(choice){
   fb.className = "feedback " + (isCorrect ? "good" : "bad");
   var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + state.qIndex) % STAFF.length];
   $("fbTitle").innerHTML = isCorrect
-    ? "答對了！ <span class='pts'>+" + gained + " 分</span>"
+    ? "答對了！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span> <span class='pts'>+" + gained + " 分</span>"
     : (choice === -1
-        ? "時間到！正確答案是 " + LETTERS[q.ans]
-        : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
+        ? "時間到！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>"
+        : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
    $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！就是這樣一路闖下去！"
     : "沒關係，看完解析記起來，下一關討回來！");
@@ -8134,12 +8133,12 @@ function showClassReveal(){
   fb.className = "feedback " + (isCorrect ? "good" : "bad");
   var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + qi) % STAFF.length];
   $("fbTitle").innerHTML = choice === undefined
-    ? "教師已公布：正確答案是 " + LETTERS[q.ans] + "（你未作答這一題）"
+    ? "教師已公布：正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>" + "（你未作答這一題）"
     : isCorrect
-      ? "答對了！ <span class='pts'>+" + (state.gained[qi] || 100) + " 分</span>"
+      ? "答對了！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span> <span class='pts'>+" + (state.gained[qi] || 100) + " 分</span>"
       : (choice === -1
-          ? "未作答，正確答案是 " + LETTERS[q.ans]
-          : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
+          ? "未作答，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>"
+          : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
    $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！聽教師講解完，等待下一題開放。"
     : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
@@ -8369,7 +8368,7 @@ function finishGame(){
     review += '<div class="review-row"><span class="review-mark ' + (ok ? "ok" : "no") + '">' + (ok ? "✓" : "✕") + "</span>" +
       "<span>第 " + (i + 1) + " 題 · " + esc(q.topic) +
       "<small>你的答案：" + (mine === -1 || mine === undefined ? "未作答" : LETTERS[mine]) +
-      "｜正確答案：" + LETTERS[q.ans] + "（" + esc(q.src) + "）</small></span></div>";
+      "｜正確答案：<span class='ans-letter'>" + LETTERS[q.ans] + "</span>" + "（" + esc(q.src) + "）</small></span></div>";
   });
   $("reviewList").innerHTML = review;
   renderResultLb();
@@ -8765,7 +8764,7 @@ function renderStudentPreview(control){
         '<br>已作答的學生看到：「作答已截止，已作答，等待教師公布。你選的是（自己選的選項）。」' +
         '公布前先聽教師講解，學生還看不到正解與百分比。</div>';
     } else if (phase === "revealed") {
-      html += '<div class="pm-banner good">教師已公布：正確答案是 ' + LETTERS[q.ans] +
+      html += '<div class="pm-banner good">教師已公布：正確答案是 <span class="ans-letter">' + LETTERS[q.ans] + '</span>' +
         '。答對的學生看到加分與鼓勵，答錯或未作答的學生看到正確答案與解析。</div>' +
         '<p class="pm-explain">解析：' + esc(q.explain) + '</p>' +
         '<p class="pm-msg">學生畫面下方按鈕：「等待教師開放下一題」</p>';
@@ -8817,7 +8816,7 @@ function renderStudentPreview(control){
     pctsEl.style.display = "";
     pctsEl.innerHTML = "<h5>目前這題各選項百分比（教師即時可見）</h5>" +
       '<div class="meta" style="font-size:12.5px;color:var(--muted);font-weight:800">第 ' + (qi + 1) +
-      " 題 · " + esc(questions[qi].topic) + "｜正確答案 " + LETTERS[questions[qi].ans] +
+      " 題 · " + esc(questions[qi].topic) + "｜正確答案 <span class='ans-letter'>" + LETTERS[questions[qi].ans] + "</span>" +
       "｜已作答 " + r.total + " 人</div>" +
       '<div class="mini-bars">' + r.html + "</div>";
   } else {
