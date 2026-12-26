@@ -367,7 +367,7 @@
   .opt.visual{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:10px;gap:8px;height:100%}
   .opt.visual .letter{position:absolute;top:16px;left:16px;z-index:3;min-width:44px;height:36px;
     box-shadow:0 4px 10px rgba(4,10,28,.45)}
-  .opt.visual .opt-text{flex:1;text-align:left;font-weight:800;font-size:calc(15px * var(--qfs,1))}
+  .opt.visual .opt-text{flex:1;text-align:center;font-weight:800;font-size:calc(15px * var(--qfs,1))}
   .opt-sub{display:block;font-size:calc(12.5px * var(--qfs,1));color:#a9bde0;font-weight:800;margin-top:2px}
   .opt.visual .vote-badge{justify-content:center;margin-top:auto}
   .opt.visual .opt-mark{position:absolute;top:14px;right:16px;z-index:3;font-size:26px;
@@ -936,6 +936,22 @@
   .adime-angry p{margin:0;color:#ffe1e1;font-weight:800;line-height:1.55}
   .adime-msg{margin-top:10px;color:#cfe0ff;font-weight:800;line-height:1.6}
   .adime-full-angry{display:none;position:fixed;inset:0;z-index:9999;background:#1a0505;cursor:pointer}
+  .death-full{display:none;position:fixed;inset:0;z-index:9999;background:#0d0202;cursor:pointer;overflow:hidden}
+  .death-full.show{display:block}
+  .death-full>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(.75) saturate(.7)}
+  .death-full .death-op{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+    background:rgba(120,10,10,.92);color:#ffe9e9;border:2px solid #ff6b6b;border-radius:999px;padding:6px 18px 6px 8px;
+    font-weight:900;font-size:clamp(15px,4vw,20px);white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+  .death-full .death-op img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ffd94d;background:#fff}
+  .death-full .death-op b{color:#ffd94d}
+  .death-full .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 34px;
+    background:linear-gradient(transparent,rgba(15,0,0,.95) 42%);color:#ffe1e1;text-align:center}
+  .death-full .afa-cap b{display:block;font-size:clamp(24px,6vw,38px);line-height:1.3;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+  .death-full .afa-cap p{margin:10px auto 0;max-width:640px;font-size:clamp(15px,4vw,19px);line-height:1.55;font-weight:700}
+  .death-full .afa-cap span{display:inline-block;margin-top:16px;background:#e23b3b;color:#fff;border-radius:999px;
+    padding:8px 22px;font-weight:900;font-size:15px}
+  .death-ecg{display:block;margin:14px auto 0;width:min(420px,80vw);height:26px}
+  .death-ecg path{fill:none;stroke:#ff3b30;stroke-width:3}
   .adime-full-angry.show{display:block;animation:adimeShake .5s}
   .adime-full-angry img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
   .adime-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;
@@ -1990,6 +2006,7 @@ var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var TEAM_IMG = "assets/team-communication-scene.jpg.b64?v=20261226team1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
+var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
@@ -2197,6 +2214,9 @@ function chapterScene(chapter, qIndex, topic){
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
+  if (chapter.n === 12 && t === "高尿酸血症與痛風") {
+    return { src: GOUT_IMG, alt: "門診：中年男子腳趾關節紅腫痛風發作，醫師檢查腳部，營養師拿病歷，旁有啤酒與海鮮" };
   }
   if (chapter.n === 1 && t === "照護記錄") {
     return { src: TEAM_IMG, alt: "醫療團隊會議：醫師、護理師、營養師與藥師圍桌討論營養照護紀錄" };
@@ -6011,7 +6031,7 @@ var ACTIVITY_RULES = [
     "病人多外食且口味偏重，優先教導選擇低鹽菜色最能直接降低鈉攝取，符合其生活型態。") },
   { ch:4, match:/^DASH飲食$/, act:simAct("餐桌上的食物",
     "同一張餐桌上擺著四個選項的食物，點選食物作答。",
-    "table-options", { img:"assets/dash-table.jpg.b64?v=20261226table3" },
+    "table-options", { img:"assets/dash-table.jpg.b64?v=20261226table4" },
     "DASH飲食強調蔬果、全穀、瘦肉、脫脂奶與堅果並減少鈉攝取，但低鈉鹽多以鉀取代鈉，並非DASH飲食的內容。") },
   { ch:4, match:/^高血壓分類$/, act:diagramAct("血壓分類門檻（ACC/AHA）",
     "點開卡片查看各分類門檻，再判讀題目中安靜狀態下的血壓數值。",
@@ -6132,16 +6152,6 @@ var ACTIVITY_RULES = [
       {t:"血清濃度 vs 功能指標",d:"血清濃度是直接測量；功能性指標更能反映組織層次的營養狀態。"} ],
     "MMA 是評估維生素 B12 營養狀態的功能性指標。") },
   /* 第12章 內分泌與新陳代謝 */
-  { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("痛風誘因餐盤",
-    "點選食物組裝一餐，想一想哪些是常見誘因。",
-    "plate", { foods:[
-      ["白飯 1 碗",0,0,0],["豆腐半盒",0,0,0],["香菇 1 盤",0,0,0],
-      ["啤酒 1 罐",15,14,0],["含糖飲料 500ml",0,0,1],["內臟類 100g",320,0,0],
-      ["海鮮 100g",180,0,0],["雞蛋 1 顆",5,0,0],["低脂牛奶 240ml",5,0,0] ],
-      meters:[ ["動物性高普林（約）","毫克",200,"內臟、海鮮等動物性高普林食物較易誘發痛風（上限）","max"],
-               ["酒精","公克",0,"啤酒與酒精是痛風發作的常見誘因（目標 0）","max"],
-               ["含糖飲料","份",0,"含糖飲料的果糖可能誘發痛風（目標 0）","max"] ] },
-    "飢餓快速減重、含糖飲料與啤酒可能誘發痛風；香菇豆腐等植物性普林並非典型誘因。") },
   { ch:12, match:/^骨質疏鬆預防$/, act:imgOptAct(
     ["assets/osteo-walking.jpg.b64?v=20261226osteo1","assets/osteo-vitd.jpg.b64?v=20261226osteo1",
      "assets/osteo-swimming.jpg.b64?v=20261226osteo1","assets/osteo-lowsodium.jpg.b64?v=20261226osteo1"],
@@ -7687,6 +7697,35 @@ function spawnSparks(){
     setTimeout(function(el){ el.remove(); }, 1600, sp);
   }
 }
+function showDeathFull(out, opName){
+  var ov = document.getElementById("deathFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "deathFull"; ov.className = "death-full";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","病人死亡");
+    ov.innerHTML = '<img class="death-img" alt="病人死亡情境">' +
+      '<div class="death-op"><img class="death-avatar" alt="操作人員頭像"><span></span></div>' +
+      '<div class="afa-cap"><b></b><p></p>' +
+      '<svg class="death-ecg" viewBox="0 0 300 30" aria-hidden="true"><path d="M0 15 H300"/></svg>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector(".death-img").src = out.img;
+  ov.querySelector(".death-avatar").src = internCutImg(state.gender);
+  ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
+  ov.querySelector(".afa-cap b").textContent = out.title;
+  ov.querySelector(".afa-cap p").textContent = opName + "，是你的處置把病人害死了！" + out.line;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
 function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
@@ -7739,6 +7778,7 @@ function runFeeding(choice, isCorrect, fb){
       opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　病人死亡';
       opEl.querySelector("img").src = internCutImg(state.gender);
       opEl.style.display = "flex";
+      showDeathFull(out, opName);
     }
     /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
