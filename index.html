@@ -282,9 +282,9 @@
   .vote-pct{background:rgba(6,12,28,.8);border:1.5px solid rgba(94,200,242,.65);color:#5ec8f2;
     border-radius:9px;padding:3px 10px;font-weight:800;font-size:calc(15px * var(--qfs,1));min-width:76px;text-align:center}
   .vote-count{color:#a9bde0;font-weight:800;font-size:calc(13.5px * var(--qfs,1));white-space:nowrap}
-  .opt.correct{border-color:#3c4f7d;background:#16233f;box-shadow:none}
+  .opt.correct{border-color:#2ee06f;background:linear-gradient(180deg,#14532d,#0f3d22);box-shadow:0 0 0 2px rgba(46,224,111,.35),0 6px 18px rgba(46,224,111,.25)}
   .opt.correct .opt-text{color:#eef4ff;font-weight:900}
-  .opt.correct .vote-pct{border-color:rgba(94,200,242,.65);color:#5ec8f2}
+  .opt.correct .vote-pct{border-color:rgba(46,224,111,.8);color:#7ee2a8}
   .opt.wrong{border-color:#ff6b6b;background:#3d1620;animation:shake .4s ease}
   .opt.mine{box-shadow:0 0 0 2.5px #5ec8f2 inset}
   .opt.dim{opacity:.55}
@@ -332,7 +332,7 @@
   .ans-stop.sel{border-color:#5ec8f2;background:#1b2c4d;box-shadow:0 0 0 2px rgba(94,200,242,.45) inset}
   .ans-stop.sel .letter{color:#5ec8f2}
   .ans-stop.mine{box-shadow:0 0 0 2.5px #5ec8f2 inset}
-  .ans-stop.correct{border-color:#3c4f7d;background:#16233f}
+  .ans-stop.correct{border-color:#2ee06f;background:linear-gradient(180deg,#14532d,#0f3d22);box-shadow:0 0 0 2px rgba(46,224,111,.35)}
   .ans-stop.correct .pct{color:#7ee2a8}
   .ans-stop.wrong{border-color:#ff6b6b;background:#3d1620}
   .ans-stop.dim{opacity:.55}
@@ -873,7 +873,7 @@
     border:2px solid #3c4f7d;border-radius:14px;padding:11px 13px;font-weight:700;line-height:1.6;font-size:14.5px;overflow-wrap:anywhere}
   .pm-opt .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
     background:#3aa7e8;color:#fff;font-weight:900}
-  .pm-opt.correct{border-color:#3c4f7d;background:rgba(255,255,255,.06)}
+  .pm-opt.correct{border-color:#2ee06f;background:rgba(46,224,111,.18)}
   .pm-opt .pm-pct{margin-left:auto;flex:none;font-weight:900;color:#5ec8f2;white-space:nowrap}
   .pm-banner{margin-top:12px;border-radius:14px;padding:12px 15px;font-weight:800;line-height:1.65;font-size:14.5px;
     background:rgba(94,200,242,.13);border:2px solid rgba(94,200,242,.6);color:#dff2ff}
@@ -1612,8 +1612,8 @@
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
-            <path class="feed-tube" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
-            <path class="feed-flow" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
+            <path class="feed-tube" d="M712 92 C690 210, 470 315, 300 292 C212 280, 150 254, 118 232"></path>
+            <path class="feed-flow" d="M712 92 C690 210, 470 315, 300 292 C212 280, 150 254, 118 232"></path>
           </svg>
           <span class="feed-bottle" id="feedBottle" aria-hidden="true">
             <span class="bottle-cap"></span>
