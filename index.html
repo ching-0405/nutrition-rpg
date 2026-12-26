@@ -282,14 +282,16 @@
   .vote-pct{background:rgba(6,12,28,.8);border:1.5px solid rgba(94,200,242,.65);color:#5ec8f2;
     border-radius:9px;padding:3px 10px;font-weight:800;font-size:calc(15px * var(--qfs,1));min-width:76px;text-align:center}
   .vote-count{color:#a9bde0;font-weight:800;font-size:calc(13.5px * var(--qfs,1));white-space:nowrap}
-  .opt.correct{border-color:#2ee06f;background:#123524}
-  .opt.correct .vote-pct{border-color:#2ee06f;color:#7ee2a8}
+  .opt.correct{border-color:#ffd94d;border-width:3px;background:linear-gradient(180deg,#7a5f08,#54400a);box-shadow:0 0 18px rgba(255,217,77,.55)}
+  .opt.correct .opt-text{color:#fff3b0;font-weight:900}
+  .opt.correct .letter{background:#ffd94d;color:#3a2c00}
+  .opt.correct .vote-pct{border-color:#ffd94d;color:#ffe98a}
   .opt.wrong{border-color:#ff6b6b;background:#3d1620;animation:shake .4s ease}
   .opt.mine{box-shadow:0 0 0 2.5px #d9a92c inset}
   .opt.dim{opacity:.55}
   .opt[disabled]{cursor:default}
   .opt-mark{position:relative;flex:none;font-weight:900;font-size:19px;display:none}
-  .opt.correct .opt-mark{display:block;color:#2ee06f}
+  .opt.correct .opt-mark{display:block;color:#ffd94d}
   .opt.wrong .opt-mark{display:block;color:#ff6b6b}
 
   /* ---------- answer slider (options as a slider, e.g. insulin units) ---------- */
@@ -331,7 +333,7 @@
   .ans-stop.sel{border-color:#ffd94d;background:#3d2f10;box-shadow:0 0 0 2px rgba(255,217,77,.45) inset}
   .ans-stop.sel .letter{color:#ffd94d}
   .ans-stop.mine{box-shadow:0 0 0 2.5px #d9a92c inset}
-  .ans-stop.correct{border-color:#2ee06f;background:#123524}
+  .ans-stop.correct{border-color:#ffd94d;background:#3d3410}
   .ans-stop.correct .pct{color:#7ee2a8}
   .ans-stop.wrong{border-color:#ff6b6b;background:#3d1620}
   .ans-stop.dim{opacity:.55}
@@ -367,7 +369,7 @@
   .opt.visual{flex-direction:column;flex-wrap:nowrap;align-items:stretch;padding:10px;gap:8px;height:100%}
   .opt.visual .letter{position:absolute;top:16px;left:16px;z-index:3;min-width:44px;height:36px;
     box-shadow:0 4px 10px rgba(4,10,28,.45)}
-  .opt.visual .opt-text{flex:1;text-align:left;font-weight:800;font-size:calc(15px * var(--qfs,1))}
+  .opt.visual .opt-text{flex:1;text-align:center;font-weight:800;font-size:calc(15px * var(--qfs,1))}
   .opt-sub{display:block;font-size:calc(12.5px * var(--qfs,1));color:#a9bde0;font-weight:800;margin-top:2px}
   .opt.visual .vote-badge{justify-content:center;margin-top:auto}
   .opt.visual .opt-mark{position:absolute;top:14px;right:16px;z-index:3;font-size:26px;
@@ -398,7 +400,7 @@
     color:#23406b;font-weight:900;box-shadow:inset 0 0 0 2.5px #3aa7e8;-webkit-tap-highlight-color:transparent}
   button.cal-pick.on{background:#3aa7e8;color:#fff}
   button.cal-pick.sel{box-shadow:0 0 0 3px #ffd94d,inset 0 0 0 2.5px #d9a92c}
-  button.cal-pick.correct{background:#22a35a;color:#fff;box-shadow:0 0 0 3px #22a35a}
+  button.cal-pick.correct{background:#ffd94d;color:#3a2c00;box-shadow:0 0 0 3px #ffd94d}
   button.cal-pick.wrong{background:#e5484d;color:#fff;box-shadow:0 0 0 3px #e5484d}
   button.cal-pick.dim{opacity:.45}
   button.cal-pick:disabled{cursor:default}
@@ -451,6 +453,25 @@
   .scene.feeding .staff{opacity:0;transform:translateX(-30px);transition:opacity .3s,transform .3s}
   .scene.shake-scene{animation:shake .5s ease}
   .feed-overlay{position:absolute;inset:0;z-index:5;display:none;pointer-events:none}
+  .feed-operator{position:absolute;left:50%;top:8px;transform:translateX(-50%);z-index:6;
+    background:rgba(120,10,10,.88);color:#ffe9e9;border:2px solid #ff6b6b;border-radius:999px;
+    padding:5px 16px;font-weight:900;font-size:15px;letter-spacing:1px;white-space:nowrap;
+    box-shadow:0 4px 14px rgba(0,0,0,.45);display:none}
+  .feed-operator b{color:#ffd94d}
+  .feed-operator{display:none;align-items:center;gap:8px}
+  .feed-operator img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;
+    border:2px solid #ffd94d;background:#fff}
+  .table-chart{background:#fff8ec;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
+  .table-chart h4{margin:2px 0 8px;text-align:center;color:#5b4326;font-size:16px}
+  .table-wrap{position:relative;border-radius:12px;overflow:hidden}
+  .table-wrap img{width:100%;display:block}
+  .table-spot{position:absolute;background:transparent;border:3px solid transparent;border-radius:14px;cursor:pointer;padding:0}
+  .table-spot:hover,.table-spot:focus{border-color:rgba(255,217,77,.9);background:rgba(255,217,77,.12)}
+  .table-spot .spot-chip{position:absolute;background:rgba(20,28,48,.88);color:#fff;border-radius:999px;
+    padding:4px 10px;font-weight:800;font-size:13px;white-space:nowrap;pointer-events:none}
+  .table-spot.chosen{border-color:#ffd94d;background:rgba(255,217,77,.18)}
+  .table-spot.correct{border-color:#ffd94d;background:rgba(255,217,77,.22)}
+  .table-spot:disabled{cursor:default}
   .feed-overlay.show{display:block}
   .feed-svg{position:absolute;inset:0;width:100%;height:100%}
   .feed-tube{fill:none;stroke:rgba(255,255,255,.85);stroke-width:7;stroke-linecap:round}
@@ -466,7 +487,8 @@
   .feed-overlay.outcome .feed-svg,.feed-overlay.outcome .feed-bottle{display:none}
   .feed-overlay.no-bottle .feed-svg,.feed-overlay.no-bottle .feed-bottle{display:none}
   .feed-overlay.slowing .feed-ecg path.normal{animation-duration:2.8s;stroke:#f6c453}
-  .feed-card{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:min(88%,520px);
+  .scene.feeding{overflow:visible}
+  .feed-card{position:absolute;left:50%;top:calc(100% + 10px);transform:translateX(-50%);width:min(92%,520px);z-index:20;
     background:rgba(9,17,38,.92);border:2.5px solid #d9a92c;border-radius:16px;
     padding:11px 16px 13px;text-align:center;box-shadow:0 12px 26px rgba(4,10,28,.55)}
   .feed-overlay.outcome.good .feed-card{border-color:#2ee06f}
@@ -478,6 +500,7 @@
   .feed-bar{height:100%;width:0;border-radius:99px;
     background:linear-gradient(90deg,#f6c453,#f59e0b)}
   .feed-bar.run{animation:feedFill 2.3s linear forwards}
+  .feed-bar.run.slow{animation-duration:4.05s}
   @keyframes feedFill{from{width:0}to{width:100%}}
   .feed-ecg{display:block;margin:7px auto 0;width:min(300px,80%);height:30px}
   .feed-ecg path{fill:none;stroke:#2ee06f;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round;
@@ -850,8 +873,8 @@
     border:2px solid #3c4f7d;border-radius:14px;padding:11px 13px;font-weight:700;line-height:1.6;font-size:14.5px;overflow-wrap:anywhere}
   .pm-opt .letter{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
     background:#3aa7e8;color:#fff;font-weight:900}
-  .pm-opt.correct{border-color:#2ee06f;background:rgba(46,224,111,.14)}
-  .pm-opt.correct .letter{background:var(--green)}
+  .pm-opt.correct{border-color:#ffd94d;background:rgba(255,217,77,.16)}
+  .pm-opt.correct .letter{background:#ffd94d;color:#3a2c00}
   .pm-opt .pm-pct{margin-left:auto;flex:none;font-weight:900;color:#ffd94d;white-space:nowrap}
   .pm-banner{margin-top:12px;border-radius:14px;padding:12px 15px;font-weight:800;line-height:1.65;font-size:14.5px;
     background:rgba(94,200,242,.13);border:2px solid rgba(94,200,242,.6);color:#dff2ff}
@@ -916,6 +939,22 @@
   .adime-angry p{margin:0;color:#ffe1e1;font-weight:800;line-height:1.55}
   .adime-msg{margin-top:10px;color:#cfe0ff;font-weight:800;line-height:1.6}
   .adime-full-angry{display:none;position:fixed;inset:0;z-index:9999;background:#1a0505;cursor:pointer}
+  .death-full{display:none;position:fixed;inset:0;z-index:9999;background:#0d0202;cursor:pointer;overflow:hidden}
+  .death-full.show{display:block}
+  .death-full>img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;filter:brightness(.75) saturate(.7)}
+  .death-full .death-op{position:absolute;top:18px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:10px;
+    background:rgba(120,10,10,.92);color:#ffe9e9;border:2px solid #ff6b6b;border-radius:999px;padding:6px 18px 6px 8px;
+    font-weight:900;font-size:clamp(15px,4vw,20px);white-space:nowrap;box-shadow:0 6px 20px rgba(0,0,0,.6)}
+  .death-full .death-op img{width:40px;height:40px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #ffd94d;background:#fff}
+  .death-full .death-op b{color:#ffd94d}
+  .death-full .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:70px 22px 34px;
+    background:linear-gradient(transparent,rgba(15,0,0,.95) 42%);color:#ffe1e1;text-align:center}
+  .death-full .afa-cap b{display:block;font-size:clamp(24px,6vw,38px);line-height:1.3;color:#fff;text-shadow:0 3px 14px rgba(0,0,0,.85)}
+  .death-full .afa-cap p{margin:10px auto 0;max-width:640px;font-size:clamp(15px,4vw,19px);line-height:1.55;font-weight:700}
+  .death-full .afa-cap span{display:inline-block;margin-top:16px;background:#e23b3b;color:#fff;border-radius:999px;
+    padding:8px 22px;font-weight:900;font-size:15px}
+  .death-ecg{display:block;margin:14px auto 0;width:min(420px,80vw);height:26px}
+  .death-ecg path{fill:none;stroke:#ff3b30;stroke-width:3}
   .adime-full-angry.show{display:block;animation:adimeShake .5s}
   .adime-full-angry img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
   .adime-full-angry .afa-cap{position:absolute;left:0;right:0;bottom:0;padding:56px 20px 30px;
@@ -1574,13 +1613,14 @@
         <span class="scene-tag" id="sceneTag">營養門診 · 營養照護流程</span>
         <div class="feed-overlay" id="feedOverlay" aria-live="polite">
           <svg class="feed-svg" viewBox="0 0 800 430" preserveAspectRatio="none" aria-hidden="true">
-            <path class="feed-tube" d="M712 92 C700 190, 610 210, 520 238 C460 256, 420 262, 372 268"></path>
-            <path class="feed-flow" d="M712 92 C700 190, 610 210, 520 238 C460 256, 420 262, 372 268"></path>
+            <path class="feed-tube" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
+            <path class="feed-flow" d="M712 92 C690 210, 470 315, 300 292 C215 282, 150 238, 100 212"></path>
           </svg>
           <span class="feed-bottle" id="feedBottle" aria-hidden="true">
             <span class="bottle-cap"></span>
             <span class="bottle-body"><span class="bottle-liquid" id="feedLiquid"></span></span>
           </span>
+          <div class="feed-operator" id="feedOperator"></div>
           <div class="feed-card">
             <p class="feed-title" id="feedTitle">正在灌食…</p>
             <p class="feed-line" id="feedLine">營養液正沿著鼻胃管緩慢滴入，請觀察病人的反應。</p>
@@ -1818,7 +1858,7 @@
   </section>
 
   <footer>
-    題目全部選自考選部專門職業及技術人員高等考試營養師測驗題真題（不含申論題）：膳食療養學依《膳食療養學》六版修訂版14章分類；營養學依《透視營養學》第12版18章分類，全部取自營養學科目真題；第3章糧食供應真題較少，該章共14題，其餘各章20題。團體膳食依《團體膳食管理》第六版9章分類，全部取自團體膳食設計與管理科目真題，每章20題。生物化學依 Mathews Biochemistry 4th ed. 分類，取自生理學與生物化學考科之生物化學題；第16章光合作用無真題省略，共28章500題，不足20題之章節依實際題數。食品衛生與安全依《新編食品衛生與安全》八版15章分類，全部取自食品衛生與安全科目真題，共15章268題，不足20題之章節依實際題數。生理學依 Fox《Human Physiology》16版20章分類，取自生理學與生物化學考科之生理學題，共20章342題，不足20題之章節依實際題數。<br>
+    題目全部選自考選部專門職業及技術人員高等考試營養師測驗題真題（不含申論題）：膳食療養學依《膳食療養學》六版修訂版14章分類；營養學依《透視營養學》第12版18章分類，全部取自營養學科目真題；第3章糧食供應真題較少，該章共14題，其餘各章20題。團體膳食依《團體膳食管理》第六版9章分類，全部取自團體膳食設計與管理科目真題，每章20題。生物化學依 Mathews Biochemistry 4th ed. 分類，取自生理學與生物化學考科之生物化學題；第16章光合作用無真題省略，共28章500題，不足20題之章節依實際題數。食品衛生與安全依《新編食品衛生與安全》八版15章分類，全部取自食品衛生與安全科目真題，共15章268題，不足20題之章節依實際題數。生理學依 Fox《Human Physiology》16版20章分類，取自生理學與生物化學考科之生理學題，共20章342題，不足20題之章節依實際題數。公共衛生營養學依《社區營養學》7版18章分類，全部取自公共衛生營養學科目真題，共18章360題，每章20題。<br>
     每題標示民國年份、第一次／第二次與題號，作答後解析附考選部原卷連結，可逐題查證。
   </footer>
 </main>
@@ -1901,19 +1941,20 @@ function internAlt(g){
   return g === 1 ? "男性實習營養師角色，端著均衡餐盤，夾著營養評估板"
                  : "女性實習營養師角色，拿著紀錄板與蘋果";
 }
+function staffLabel(st){ return (st.name ? st.name + " " : "") + st.role; }
 var STAFF = [
-  { role:"臨床營養師", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
-  { role:"臨床營養師", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
-  { role:"腸胃科醫師", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
-  { role:"營養師", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"營養師穿白袍拿著紀錄板站在前景" },
-  { role:"護理師", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
-  { role:"護理師", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
-  { role:"糖尿病衛教師", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
-  { role:"腎臟科醫師", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
-  { role:"腹膜透析護理師", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
-  { role:"心臟科醫師", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
-  { role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
-  { role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
+  { name:"陳小安", role:"臨床營養師", img:"assets/img-3ce6f5e92e.b64?v=20261219vid2", alt:"臨床營養師拿著紀錄板站在前景" },
+  { name:"王子豪", role:"臨床營養師", img:"assets/img-07f4020bd0.b64?v=20261219vid2", alt:"臨床營養師拿著體組成分析板站在前景" },
+  { name:"高志明", role:"腸胃科醫師", img:"assets/img-67e272dd29.b64?v=20261219vid2", alt:"腸胃科醫師掛著聽診器站在前景" },
+  { name:"林小葵", role:"營養師", img:"assets/img-325e63dadb.b64?v=20261222edu3", alt:"營養師穿白袍拿著紀錄板站在前景" },
+  { name:"吳佳玲", role:"護理師", img:"assets/img-4f1dc30b6d.b64?v=20261219vid2", alt:"護理師拿著病歷站在前景" },
+  { name:"鄭雅婷", role:"護理師", img:"assets/img-60dfaa7cda.b64?v=20261219vid2", alt:"護理師拿著管灌配方瓶站在前景" },
+  { name:"劉心怡", role:"糖尿病衛教師", img:"assets/img-340955ad8a.b64?v=20261219vid2", alt:"糖尿病衛教師拿著血糖機站在前景" },
+  { name:"周建宏", role:"腎臟科醫師", img:"assets/img-06efd36441.b64?v=20261219vid2", alt:"腎臟科醫師拿著腎臟模型站在前景" },
+  { name:"蔡宜君", role:"腹膜透析護理師", img:"assets/img-819ba9d81a.b64?v=20261219vid2", alt:"腹膜透析護理師拿著透析液袋站在前景" },
+  { name:"許文傑", role:"心臟科醫師", img:"assets/img-b4ee9e36bb.b64?v=20261219vid2", alt:"心臟科醫師拿著心臟模型站在前景" },
+  { name:"張美惠", role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
+  { name:"謝承恩", role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
@@ -1969,9 +2010,21 @@ var GASTROSTOMY_IMG = "assets/img-4988640f0d.b64?v=20261220scene1";
 var ADIME_IMG = "assets/adime-record-scene.jpg.b64?v=20261225adime1";
 var TEAM_IMG = "assets/team-communication-scene.jpg.b64?v=20261226team1";
 var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
+var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
+var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
+var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
+var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
+var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn2";
+var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
+var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
+var EN_FORMULA_IMG = "assets/en-formula.jpg.b64?v=20261226ch2a";
+var TUBE_RESIDUAL_IMG = "assets/tube-residual.jpg.b64?v=20261226ch2a";
+var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
+var TPN_IMG = "assets/tpn-prep.jpg.b64?v=20261226ch2a";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
+var ALCOHOL_IMG = "assets/alcohol-scene.jpg.b64?v=20261226alc1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -2165,6 +2218,9 @@ function chapterScene(chapter, qIndex, topic){
     if (chapter.n === 6 && chapter.img && chapter.img.indexOf("nutri-") > -1 && /ω-3|ω-6|脂肪酸|魚油/.test(t)) {
       return { src: OMEGA3_IMG, alt: "營養諮詢室：桌上有烤鮭魚、沙丁魚、亞麻籽、核桃與魚油膠囊，旁有心臟與血管模型" };
     }
+    if (chapter.n === 8 && chapter.img && chapter.img.indexOf("nutri-") > -1) {
+      return { src: ALCOHOL_IMG, alt: "酒精代謝衛教：桌上有啤酒、紅酒與清酒，牆上肝臟代謝路徑圖，臉紅男子扶著頭，營養師講解" };
+    }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
     }
@@ -2174,8 +2230,47 @@ function chapterScene(chapter, qIndex, topic){
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
      心臟衰竭用心臟科病房、骨質疏鬆檢查用 DXA 檢查室。 */
+  if (chapter.n === 2 && /配方|氮熱量比/.test(t)) {
+    return { src: EN_FORMULA_IMG, alt: "營養室：營養師比較腸道營養配方罐與水分，桌上有量杯與計算機，背景有灌食幫浦" };
+  }
+  if (chapter.n === 2 && /殘留量|灌食方法|管灌方式/.test(t)) {
+    return { src: TUBE_RESIDUAL_IMG, alt: "病房：護理師以針筒經鼻胃管抽查胃殘留量，病人床頭抬高，旁有腸道營養袋" };
+  }
+  if (chapter.n === 2 && t.indexOf("吞嚥") > -1) {
+    return { src: SWALLOW_IMG, alt: "復健室：語言治療師指導中風長者以增稠食物練習吞嚥" };
+  }
+  if (chapter.n === 2 && /全靜脈營養輸液|全靜脈營養熱量/.test(t)) {
+    return { src: TPN_IMG, alt: "藥局無菌調配室：藥師在層流櫃調配全靜脈營養輸液袋" };
+  }
+  if (chapter.n === 2 && t === "腸道營養禁忌") {
+    return { src: ICU_GRANDPA_IMG, alt: "加護病房：阿公臥床鼻導管吸氧，心電圖與血壓監視中，營養師與護理師討論是否開始腸道營養" };
+  }
+  if (chapter.n === 2 && /腸道營養併發症|管灌併發症/.test(t)) {
+    return { src: SCENE_IMGS[3], alt: SCENES[3].alt };
+  }
+  if (chapter.n === 2 && /靜脈營養併發症|全靜脈營養併發症/.test(t)) {
+    return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
+  }
+  if (chapter.n === 2 && t.indexOf("再餵食") > -1) {
+    return { src: REFEEDING_IMG, alt: "病房：消瘦長者接受管灌飲食，心電圖監視中，營養師查看電解質檢驗報告" };
+  }
+  if (chapter.n === 2 && t === "腸道與靜脈營養比較") {
+    return { src: ENPN_IMG, alt: "病房對照：左側病人鼻胃管腸道營養，右側病人靜脈營養點滴，營養師在中間講解" };
+  }
   if (chapter.n === 6 && t === "抽血數據判讀") {
     return { src: LAB_IMG, alt: "糖尿病衛教室：林先生拿著抽血報告，衛教師指著報告講解，桌上有血糖機" };
+  }
+  if (chapter.n === 7 && t === "糖尿病腎病變") {
+    return { src: DN_IMG, alt: "糖尿病腎臟門診：病人桌上有血糖機，營養師講解定量餐盤，醫師在旁，牆上腎臟與胰臟解剖圖，無透析機" };
+  }
+  if (chapter.n === 7 && /透析前|慢性腎衰竭蛋白質|慢性腎臟病副甲狀腺/.test(t)) {
+    return { src: PREDIALYSIS_IMG, alt: "腎臟科門診：未透析CKD病人與營養師、腎臟科醫師討論飲食，牆上腎臟解剖圖，桌上有定量餐盤與血壓計，無透析機" };
+  }
+  if (chapter.n === 12 && t === "第二型骨質疏鬆") {
+    return { src: OSTEO2_IMG, alt: "老年門診：駝背長者使用助行器，營養師衛教，醫師指著髖骨與脊椎模型，桌上有牛奶、小魚、豆腐與深綠色蔬菜" };
+  }
+  if (chapter.n === 12 && t === "高尿酸血症與痛風") {
+    return { src: GOUT_IMG, alt: "門診：中年男子腳趾關節紅腫痛風發作，醫師檢查腳部，營養師拿病歷，旁有啤酒與海鮮" };
   }
   if (chapter.n === 1 && t === "照護記錄") {
     return { src: TEAM_IMG, alt: "醫療團隊會議：醫師、護理師、營養師與藥師圍桌討論營養照護紀錄" };
@@ -2368,7 +2463,7 @@ var EXAM_BANK = [
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "造血細胞移植飲食安全", "examYearROC": 103, "session": "第二次", "questionNo": 37, "stem": "對於造血細胞移植（hematopoietic cell transplantation）病患在治療上的建議，下列敘述何者錯誤？", "options": ["需注意藥物、飲食改變和避免感染等問題", "安全上特別要留意食物是否受到污染", "食物的儲存建議在10℃以下", "避免生食"], "answer": "C", "explanation": "免疫低下病患食物應冷藏於4℃以下以抑制細菌生長，10℃並不足夠；同時應避免生食並注意食物污染。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=103100&c=106&s=0303&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=103100&c=106&s=0303&q=1"},
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "化學治療", "examYearROC": 113, "session": "第一次", "questionNo": 36, "stem": "「使用試劑或藥物，系統性治療癌症，這些試劑會干擾細胞週期的步驟或階段，特別是干擾 DNA 合成和癌細胞的複製」，是屬於那一類抗腫瘤治療？", "options": ["生物療法", "荷爾蒙療法", "化學療法", "放射線療法"], "answer": "C", "explanation": "以藥物經全身循環干擾癌細胞週期、DNA合成與複製的治療稱為化學療法；放射線療法為局部照射，荷爾蒙與生物療法則分別作用於荷爾蒙路徑與免疫或標靶機制。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=113030&c=102&s=11&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=113030&c=102&s=11&q=1"},
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症口腔黏膜炎照護", "examYearROC": 108, "session": "第二次", "questionNo": 37, "stem": "癌症病人的口腔黏膜炎是化學及放射線治療後常見重要的併發症之一，在飲食調整或補充上，下列何者處置較不適當？", "options": ["選擇軟質食物，將食物切成塊煮軟加上湯汁或勾芡", "避免質地粗糙乾燥、硬度或溫度高的食物", "避免攝取刺激性食物，如：酒精、油炸類、酸或辣味的食物", "建議補充麩醯胺酸粉末，作為主要蛋白質來源"], "answer": "D", "explanation": "口腔黏膜炎應選軟質、濕潤、非刺激性食物，避免粗糙、乾燥、高溫與酸辣油炸食物；麩醯胺酸是單一胺基酸，不能取代完整蛋白質作為主要蛋白質來源。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=108110&c=103&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=108110&c=103&s=0203&q=1"},
-{"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症疲憊感改善", "examYearROC": 106, "session": "第二次", "questionNo": 37, "stem": "改善癌症病患 fatigue 的現象，下列何者錯誤？", "options": ["挑選容易製備及攝食之食物", "食慾好時就多攝食", "餐間多攝食營養密度高的點心", "減少日常活動量以降低熱量消耗"], "answer": "D", "explanation": "癌症疲憊感應以省力備餐、食慾佳時多吃及餐間高營養密度點心來補足攝取，並維持適度日常活動；一味減少活動反而會加速肌肉流失與體能下降。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=106110&c=103&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=106110&c=103&s=0203&q=1"},
+{"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症惡病質", "examYearROC": 106, "session": "第二次", "questionNo": 37, "stem": "有關癌症惡病質（cancer cachexia）之描述，下列何者錯誤？", "options": ["因脂肪組織分解增加而導致脂肪組織流失", "大部分發生於初期的癌症病患，未接受治療之前", "是導致末期癌症病患營養不良的主要原因", "部分原因為 cytokines（immune-modulating agents）引起之代謝變化"], "answer": "D", "explanation": "依考選部標準答案為D。癌症惡病質由腫瘤與宿主發炎反應驅動，脂肪與肌肉持續分解，是末期癌症營養不良的主因，且可在病程早期、治療前即出現；cytokines 屬促發炎介質而非免疫調節劑，其引起的代謝變化敘述用詞錯誤。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=106110&c=103&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=106110&c=103&s=0203&q=1"},
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症病患食慾照顧", "examYearROC": 102, "session": "第二次", "questionNo": 34, "stem": "有關照顧食慾降低的癌症病患，下列敘述何者錯誤？", "options": ["晚餐供應食物之耐受性最佳", "以少量多餐為佳", "對有腸胃不適噁心、嘔吐之病患給冷食較適當", "對味覺改變之病患應避免給予含苦味之食物"], "answer": "A", "explanation": "食慾降低的癌症病人通常早餐耐受性較佳，晚餐反而較差；少量多餐、噁心時給冷食、味覺改變時避免苦味食物，都是合適的照顧方式。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=102110&c=106&s=0303&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=102110&c=106&s=0303&q=1"},
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症末期安寧營養介入", "examYearROC": 109, "session": "第一次", "questionNo": 36, "stem": "有關接受 Hospice care 的癌症末期病人之營養介入措施，下列何者最適當？", "options": ["病人攝食量必須符合營養治療所建議的熱量及蛋白質", "若病人熱量攝入未達建議量，應積極補充靜脈營養", "提供病人喜好的食物，使其生理及心靈上獲得尊重及滿足", "若病人攝食量不足，建議管灌餵食以達到 100% DRIs 之維生素、礦物質為目標"], "answer": "C", "explanation": "安寧照護以舒適與尊嚴為優先，提供病人喜好的食物，不強求達到營養建議量或積極管灌、靜脈營養。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=109030&c=103&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=109030&c=103&s=0203&q=1"},
 {"chapter": 8, "chapterTitle": "腫瘤與癌症之營養治療", "subtopic": "癌症診斷初期體重流失", "examYearROC": 114, "session": "第一次", "questionNo": 36, "stem": "下列何種癌症於診斷初期，最有可能已經出現體重嚴重流失？", "options": ["血液腫瘤", "乳癌", "大腸直腸癌", "食道癌"], "answer": "D", "explanation": "食道癌會直接妨礙吞嚥與食物通過，病人常在確診前已因進食量大減而明顯消瘦；乳癌、大腸直腸癌與血液腫瘤在診斷初期較少出現如此嚴重的體重流失。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=114030&c=102&s=0201&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=114030&c=102&s=0201&q=1"},
@@ -2518,35 +2613,35 @@ var CHAPTER_LINES = [
 var FEEDING_KEYS = { "2-115-第一次-4":true, "2-114-第二次-5":true, "2-113-第一次-7":true };
 var FLATLINE_SCENES = {
   /* 第2章第5題 再餵食症候群（110第二次#5，正解A）：選D加快給予速度 */
-  "2-110-第二次-5": { choices:[3], bottle:true,
+  "2-110-第二次-5": { choices:[3], bottle:true, nostril:[0.273,0.40], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"重新開始營養支持…",
     leadLine:"營養液正沿著管路緩慢滴入，請觀察病人的反應…",
     title:"病況急轉直下！",
     line:"再餵食症候群時加快營養給予速度，會讓磷、鉀、鎂急遽移入細胞內，引發心律不整，心電圖變成平線！" },
   /* 第2章第7題 腸道營養禁忌（108第二次#7，正解C）：任一錯誤選項＝
      沒認出敗血症休克血流動力不穩定是腸道營養禁忌 */
-  "2-108-第二次-7": { anyWrong:true, bottle:true,
+  "2-108-第二次-7": { anyWrong:true, bottle:true, nostril:[0.262,0.493], img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"開始腸道營養…",
     leadLine:"營養液開始滴入，但病人血壓持續下降、四肢冰冷…",
     title:"病況急轉直下！",
     line:"血流動力不穩定的敗血症休克病人開始腸道營養，腸道灌流不足造成腸缺血，病況惡化，心電圖變成平線！" },
   /* 第2章第10題 脫離管灌吞嚥訓練（103第一次#8，正解D）：選A從喝水開始
      或C儘量給液體食物＝給吞嚥障礙病人稀薄液體；選B只是一般答錯 */
-  "2-103-第一次-8": { choices:[0,2], bottle:false,
+  "2-103-第一次-8": { choices:[0,2], bottle:false, img:"assets/death-scene.jpg.b64?v=20261226death1",
     lead:"開始由口進食訓練…",
     leadLine:"稀薄的液體一入口，病人立刻嗆咳、呼吸變得急促…",
     title:"嚴重嗆咳，呼吸衰竭！",
     line:"吞嚥障礙病人喝稀薄液體最容易嗆入氣管，引發吸入性肺炎與呼吸衰竭，心電圖變成平線！" },
   /* 第6章第5題 糖尿病低血糖（111第二次#18，正解A）：選D意識不清注射
      生理食鹽水＝嚴重低血糖未給葡萄糖／升糖素；選B、C只是一般答錯 */
-  "6-111-第二次-18": { choices:[3], bottle:false,
+  "6-111-第二次-18": { choices:[3], bottle:false, img:"assets/death-scene.jpg.b64?v=20261226death1",
     lead:"緊急處置中…",
     leadLine:"病人意識不清，醫療團隊正在確認處置，血糖仍持續偏低…",
     title:"低血糖未獲糾正！",
     line:"意識不清的嚴重低血糖要給葡萄糖或升糖素，只注射生理食鹽水無法升糖，心電圖變成平線！" },
   /* 第7章第4題 糖尿病腎病變（112第二次#21，正解A）：選D注意補充鉀＝
      腎臟排鉀能力下降時再補鉀；選B、C只是一般答錯 */
-  "7-112-第二次-21": { choices:[3], bottle:false,
+  "7-112-第二次-21": { choices:[3], bottle:false, img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
     lead:"調整飲食處方中…",
     leadLine:"新的飲食處方送出後，病人開始覺得心悸、全身無力…",
     title:"高血鉀引發心律不整！",
@@ -4866,6 +4961,7 @@ function primeFlatlineAudio(){
   } catch (e) { /* audio unavailable: game continues silently */ }
 }
 function stopFlatlineSound(){
+  if (window.__flatlineAudio) { try { window.__flatlineAudio.pause(); } catch (e) {} }
   if (!flatlineNodes || !flatlineCtx) { flatlineNodes = null; return; }
   var nodes = flatlineNodes;
   flatlineNodes = null;
@@ -4906,19 +5002,61 @@ function playFlatlineSound(){
     osc.start(start); osc.stop(start + dur + 0.05);
     oscs.push(osc);
   }
-  /* Monitor beeps, slowing and dropping slightly in pitch… */
-  tone(880, t0,        0.13, 0.9);
-  tone(880, t0 + 0.62, 0.13, 0.9);
-  tone(845, t0 + 1.38, 0.14, 0.85);
-  tone(800, t0 + 2.28, 0.15, 0.8);
-  /* …then the continuous flatline tone, fading out at the end. */
-  tone(880, t0 + 2.85, 2.6, 0.75, 0.9);
+  /* Heartbeat flatline clip supplied by the teacher (edited: monitor
+     beeps slowing, then continuous flatline tone fading out). */
+  var playClip = function(){
+    try {
+      window.__flatlineAudio.currentTime = 0;
+      window.__flatlineAudio.volume = 1;
+      var _p = window.__flatlineAudio.play();
+      if (_p && _p.catch) _p.catch(function(){});
+    } catch (e) {}
+  };
+  if (window.__flatlineAudio) {
+    playClip();
+  } else if (!window.__flatlineLoading) {
+    window.__flatlineLoading = true;
+    fetch("assets/flatline.mp3.b64?v=20261226flat2").then(function(r){ return r.text(); })
+      .then(function(b64){
+        var bin = atob(b64.trim());
+        var bytes = new Uint8Array(bin.length);
+        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+        window.__flatlineAudio = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+        playClip();
+      }).catch(function(){ window.__flatlineLoading = false; });
+  }
+  /* Somber background music under the flatline: slow minor-key piano-like
+     arpeggio (A minor -> F -> E), synthesized, no external audio. */
+  function note(freq, start, dur, peak){
+    var osc = ctx.createOscillator();
+    var g = ctx.createGain();
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(freq, start);
+    g.gain.setValueAtTime(0, start);
+    g.gain.linearRampToValueAtTime(peak, start + 0.03);
+    g.gain.exponentialRampToValueAtTime(0.001, start + dur);
+    osc.connect(g); g.connect(master);
+    osc.start(start); osc.stop(start + dur + 0.05);
+    oscs.push(osc);
+  }
+  var chords = [
+    [110.00, 164.81, 220.00, 261.63],  /* Am */
+    [87.31, 130.81, 174.61, 220.00],   /* F  */
+    [82.41, 123.47, 164.81, 207.65],   /* E  */
+    [110.00, 164.81, 220.00, 261.63]   /* Am */
+  ];
+  chords.forEach(function(chord, ci){
+    var cs = t0 + 4.1 + ci * 1.7;
+    chord.forEach(function(f, ni){
+      note(f, cs + ni * 0.42, 2.2, ni === 0 ? 0.55 : 0.38);
+    });
+  });
   flatlineNodes = {
     master: master, oscs: oscs,
     cleanupTimer: setTimeout(function(){
       if (flatlineNodes && flatlineNodes.master === master) flatlineNodes = null;
       try { master.disconnect(); } catch (e) {}
-    }, 5800)
+    }, 11000)
   };
 }
 $("soundBtn").addEventListener("click", function(){
@@ -5751,7 +5889,7 @@ function endDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(staffLabel(c.staff)) + "</span>";
   }
   beginAnswering();
 }
@@ -5768,7 +5906,7 @@ function cancelDialogue(){
   if (c) {
     var plate = $("nameplate");
     plate.className = "nameplate";
-    plate.innerHTML = "" + '<span class="role">' + esc(c.staff.role) + "</span>";
+    plate.innerHTML = "" + '<span class="role">' + esc(staffLabel(c.staff)) + "</span>";
     typeFull = c.q.q;
   }
   finishTyping();
@@ -5945,10 +6083,9 @@ var ACTIVITY_RULES = [
      "assets/htn-oil.jpg.b64?v=20261225htn1","assets/htn-exercise.jpg.b64?v=20261225htn1"],
     ["高鉀食物與補充品","外食選擇低鹽菜色","橄欖油等單元不飽和脂肪酸油脂烹調","在公園健走運動"],
     "病人多外食且口味偏重，優先教導選擇低鹽菜色最能直接降低鈉攝取，符合其生活型態。") },
-  { ch:4, match:/^DASH飲食$/, act:imgOptAct(
-    ["assets/dash-lean.jpg.b64?v=20261226dash1","assets/dash-produce.jpg.b64?v=20261226dash1",
-     "assets/dash-nuts.jpg.b64?v=20261226dash1","assets/dash-salt.jpg.b64?v=20261226dash1"],
-    ["餐桌上的瘦肉與脫脂奶","餐桌上的天然蔬果","餐桌上的各式堅果","餐桌上灑鹽的餐點"],
+  { ch:4, match:/^DASH飲食$/, act:simAct("餐桌上的食物",
+    "同一張餐桌上擺著四個選項的食物，點選食物作答。",
+    "table-options", { img:"assets/dash-table.jpg.b64?v=20261226table4" },
     "DASH飲食強調蔬果、全穀、瘦肉、脫脂奶與堅果並減少鈉攝取，但低鈉鹽多以鉀取代鈉，並非DASH飲食的內容。") },
   { ch:4, match:/^高血壓分類$/, act:diagramAct("血壓分類門檻（ACC/AHA）",
     "點開卡片查看各分類門檻，再判讀題目中安靜狀態下的血壓數值。",
@@ -6069,16 +6206,11 @@ var ACTIVITY_RULES = [
       {t:"血清濃度 vs 功能指標",d:"血清濃度是直接測量；功能性指標更能反映組織層次的營養狀態。"} ],
     "MMA 是評估維生素 B12 營養狀態的功能性指標。") },
   /* 第12章 內分泌與新陳代謝 */
-  { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("痛風誘因餐盤",
-    "點選食物組裝一餐，想一想哪些是常見誘因。",
-    "plate", { foods:[
-      ["白飯 1 碗",0,0,0],["豆腐半盒",0,0,0],["香菇 1 盤",0,0,0],
-      ["啤酒 1 罐",15,14,0],["含糖飲料 500ml",0,0,1],["內臟類 100g",320,0,0],
-      ["海鮮 100g",180,0,0],["雞蛋 1 顆",5,0,0],["低脂牛奶 240ml",5,0,0] ],
-      meters:[ ["動物性高普林（約）","毫克",200,"內臟、海鮮等動物性高普林食物較易誘發痛風（上限）","max"],
-               ["酒精","公克",0,"啤酒與酒精是痛風發作的常見誘因（目標 0）","max"],
-               ["含糖飲料","份",0,"含糖飲料的果糖可能誘發痛風（目標 0）","max"] ] },
-    "飢餓快速減重、含糖飲料與啤酒可能誘發痛風；香菇豆腐等植物性普林並非典型誘因。") },
+  { ch:7, match:/^透析前CKD營養治療$/, act:imgOptAct(
+    ["assets/ckd-lowsodium.jpg.b64?v=20261226ckd1","assets/ckd-calcium.jpg.b64?v=20261226ckd1",
+     "assets/ckd-protein.jpg.b64?v=20261226ckd1","assets/ckd-potassium.jpg.b64?v=20261226ckd1"],
+    ["清淡餐點，鹽罐醬油推開","牛奶、豆腐、小魚與深綠色蔬菜","磅秤上定量的小份雞肉與蛋","手灑鉀鹽，旁有香蕉柳橙"],
+    "透析前CKD應限制鈉與蛋白質並注意鈣磷平衡；鉀排泄減少，不應增加鉀鹽。") },
   { ch:12, match:/^骨質疏鬆預防$/, act:imgOptAct(
     ["assets/osteo-walking.jpg.b64?v=20261226osteo1","assets/osteo-vitd.jpg.b64?v=20261226osteo1",
      "assets/osteo-swimming.jpg.b64?v=20261226osteo1","assets/osteo-lowsodium.jpg.b64?v=20261226osteo1"],
@@ -6163,7 +6295,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
         return r.act;
       }
     }
@@ -6196,7 +6328,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
         return r.act;
       }
     }
@@ -6260,6 +6392,11 @@ function renderActivity(){
   if (act.kind === "tube-route") {
     panel.className = "activity";
     renderTubeRoute(act);
+    return;
+  }
+  if (act.kind === "table-options") {
+    panel.className = "activity";
+    renderTableOptions(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -6760,6 +6897,54 @@ function renderAdimeChart(act){
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
         $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次臨床營養師就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
       }
+    });
+  });
+}
+function renderTableOptions(act){
+  var box = $("adimeBox");
+  box.className = "adime-box show";
+  $("opts").style.display = "none";
+  document.querySelector(".vote-head").style.display = "none";
+  var q = QUESTIONS[state.qIndex];
+  var letters = ["A","B","C","D"];
+  var spots = [
+    { left:0, top:0, width:50, height:52, chip:"left:8px;top:8px" },
+    { left:50, top:0, width:50, height:52, chip:"right:8px;top:8px" },
+    { left:0, top:52, width:50, height:48, chip:"left:8px;bottom:8px" },
+    { left:50, top:52, width:50, height:48, chip:"right:8px;bottom:8px" }
+  ];
+  var html = '<div class="table-chart"><h4>🍽️ 餐桌上有四種食物，點選食物作答</h4>' +
+    '<div class="table-wrap"><img data-src="' + act.img + '" alt="同一張餐桌上擺著瘦肉與脫脂奶、天然蔬果、各式堅果與低鈉鹽（無餐點）">';
+  spots.forEach(function(sp, i){
+    html += '<button type="button" class="table-spot" data-spot="' + i + '" ' +
+      'style="left:' + sp.left + '%;top:' + sp.top + '%;width:' + sp.width + '%;height:' + sp.height + '%" ' +
+      'aria-label="' + letters[i] + ' ' + esc(q.opts[i]) + '">' +
+      '<span class="spot-chip" style="' + sp.chip + '">' + letters[i] + ' ' + esc(q.opts[i]) + '</span></button>';
+  });
+  html += '</div></div>';
+  box.innerHTML = html;
+  var img = box.querySelector("img");
+  img.src = act.img;
+  var btns = box.querySelectorAll(".table-spot");
+  if (state.answered) {
+    btns.forEach(function(b, i){
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+    });
+    return;
+  }
+  var locked = false;
+  btns.forEach(function(b, i){
+    b.addEventListener("click", function(){
+      if (locked || state.answered) return;
+      locked = true;
+      btns.forEach(function(x){
+        x.disabled = true;
+        x.style.pointerEvents = "none";
+        if (x !== b) x.style.opacity = ".55";
+      });
+      b.classList.add("chosen");
+      setTimeout(function(){ answer(i); }, 350);
     });
   });
 }
@@ -7343,7 +7528,7 @@ function renderQuestion(){
   img.alt = staff.alt;
   img.className = "staff enter";
   $("nameplate").className = "nameplate";
-  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staff.role) + "</span>";
+  $("nameplate").innerHTML = "" + '<span class="role">' + esc(staffLabel(staff)) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
      才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
@@ -7381,7 +7566,7 @@ function renderQuestion(){
     ];
     var li = (state.chapter + state.qIndex) % 3;
     dlgSeq = [
-      { who:"npc", role:staff.role, name:staff.role, text:npcLines[li] },
+      { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
       { who:"me", role:"實習營養師", name:me, text:meLines[li] }
     ];
     dlgStep = 0;
@@ -7571,11 +7756,40 @@ function spawnSparks(){
     setTimeout(function(el){ el.remove(); }, 1600, sp);
   }
 }
+function showDeathFull(out, opName){
+  var ov = document.getElementById("deathFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "deathFull"; ov.className = "death-full";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","病人死亡");
+    ov.innerHTML = '<img class="death-img" alt="病人死亡情境">' +
+      '<div class="death-op"><img class="death-avatar" alt="操作人員頭像"><span></span></div>' +
+      '<div class="afa-cap"><b></b><p></p>' +
+      '<svg class="death-ecg" viewBox="0 0 300 30" aria-hidden="true"><path d="M0 15 H300"/></svg>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector(".death-img").src = out.img;
+  ov.querySelector(".death-avatar").src = internCutImg(state.gender);
+  ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
+  ov.querySelector(".afa-cap b").textContent = out.title;
+  ov.querySelector(".afa-cap p").textContent = "處置把病人害死了！" + out.line;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show");
+    ov.onclick = null;
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
 function runFeeding(choice, isCorrect, fb){
   var q = QUESTIONS[state.qIndex];
   var flat = isFlatChoice(q, choice);
   var out = flat
-    ? { img:"assets/img-e66eadca70.b64?v=20261219vid2", title:q.flat.title, line:q.flat.line }
+    ? { img:(q.flat.img || "assets/death-grandpa.jpg.b64?v=20261226deathg1"), title:q.flat.title, line:q.flat.line }
     : isCorrect
       ? { img:"assets/feeding-good-grandpa.b64?v=20261224grandpa1", title:"灌食順利，病人安穩休息",
           line:"判斷正確，灌食順利進行，生命徵象穩定，病人睡得很安穩。" }
@@ -7585,18 +7799,45 @@ function runFeeding(choice, isCorrect, fb){
   scene.classList.add("feeding");
   overlay.className = "feed-overlay show" +
     (flat && !q.flat.bottle ? " no-bottle" : "");
+  /* 灌食管末端精準對到病人鼻孔：依場景圖 object-fit:cover 裁切換算顯示座標 */
+  (function(){
+    var paths = overlay.querySelectorAll(".feed-tube,.feed-flow");
+    var n = (flat && q.flat.nostril) ? q.flat.nostril : null;
+    if (!n) return;
+    var r = scene.getBoundingClientRect();
+    if (!r.width || !r.height) return;
+    var ca = r.width / r.height, ia = 16 / 9, dx, dy;
+    if (ca < ia) { var vw = ca / ia; dx = (n[0] - (1 - vw) / 2) / vw; dy = n[1]; }
+    else { var vh = ia / ca; dx = n[0]; dy = (n[1] - (1 - vh) / 2) / vh; }
+    var ex = Math.round(dx * 800), ey = Math.round(dy * 430);
+    var d = "M712 92 C690 210, 470 315, 300 292 C215 282, " +
+      (ex + 55) + " " + (ey + 26) + ", " + ex + " " + ey;
+    paths.forEach(function(p){ p.setAttribute("d", d); });
+  })();
   $("feedLiquid").style.background = "#f2d492";
+  var opName = state.name || "實習營養師";
+  var opEl = $("feedOperator");
+  if (flat) {
+    opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　執行處置中…';
+    opEl.querySelector("img").src = internCutImg(state.gender);
+    opEl.style.display = "flex";
+  } else {
+    opEl.style.display = "none";
+  }
   $("feedTitle").textContent = flat ? q.flat.lead : "正在灌食…";
   $("feedLine").textContent = flat ? q.flat.leadLine
     : "營養液正沿著管路緩慢滴入，請觀察病人的反應…";
+  if (flat) playFlatlineSound();
   var bar = $("feedBar");
-  bar.classList.remove("run"); void bar.offsetWidth; bar.classList.add("run");
+  bar.classList.remove("run", "slow"); void bar.offsetWidth;
+  if (flat) bar.classList.add("slow");
+  bar.classList.add("run");
   scene.scrollIntoView({ behavior:"smooth", block:"center" });
   var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   clearTimeout(feedSlowTimer);
   if (flat && !reduce) {
     /* ECG trace slows (and turns amber) before it goes flat. */
-    feedSlowTimer = setTimeout(function(){ overlay.classList.add("slowing"); }, 1150);
+    feedSlowTimer = setTimeout(function(){ overlay.classList.add("slowing"); }, 2600);
   }
   feedTimer = setTimeout(function(){
     var ward = $("wardImg");
@@ -7604,13 +7845,21 @@ function runFeeding(choice, isCorrect, fb){
     ward.alt = out.title + "：" + out.line;
     overlay.className = "feed-overlay show outcome " + (isCorrect ? "good" : "bad") + (flat ? " flat" : "");
     $("feedTitle").textContent = out.title;
-    $("feedLine").textContent = out.line;
-    if (flat) playFlatlineSound();
+    $("feedLine").textContent = flat
+      ? "處置把病人害死了！" + out.line
+      : out.line;
+    if (flat) {
+      opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　病人死亡';
+      opEl.querySelector("img").src = internCutImg(state.gender);
+      opEl.style.display = "flex";
+      showDeathFull(out, opName);
+    }
+    /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
     else scene.classList.add("shake-scene");
     fb.classList.add("show");
     setTimeout(function(){ fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 1000);
-  }, reduce ? 400 : 2350);
+  }, reduce ? 400 : (flat ? 4100 : 2350)); /* flat: death scene lands exactly when the clip flatlines */
 }
 function showHfSymptoms(onDone){
   var ov = document.getElementById("hfFull");
@@ -7724,11 +7973,11 @@ function answer(choice){
     : (choice === -1
         ? "時間到！正確答案是 " + LETTERS[q.ans]
         : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + "：" + (isCorrect
+   $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！就是這樣一路闖下去！"
     : "沒關係，看完解析記起來，下一關討回來！");
   if (q.consequence && choice === -1) {
-    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
+     $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：時間到還沒做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：時間到還沒做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -7901,11 +8150,11 @@ function showClassReveal(){
       : (choice === -1
           ? "未作答，正確答案是 " + LETTERS[q.ans]
           : "可惜答錯了，正確答案是 " + LETTERS[q.ans]);
-  $("fbLine").textContent = staff.role + "：" + (isCorrect
+   $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? "太厲害了，實習營養師！聽教師講解完，等待下一題開放。"
     : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
   if (q.consequence && (choice === -1 || choice === undefined)) {
-    $("fbLine").textContent = staff.role + (q.consequence === "feeding"
+     $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：這一題沒有做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
       : "：這一題沒有做出判斷，醫療團隊先重新確認處置，病人的安全最重要！");
   }
@@ -8483,7 +8732,7 @@ function renderStudentPreview(control){
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
-      '<p class="pm-staff">' + esc(staff.role) + '</p>' +
+      '<p class="pm-staff">' + esc(staffLabel(staff)) + '</p>' +
       '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
@@ -8492,7 +8741,7 @@ function renderStudentPreview(control){
     if (act.type === "video" && phase === "open") {
       html += '<p class="pm-msg">影片題：學生先看情境影片（對話中提出問題），看完點「開始作答」後題幹與選項才出現並開始倒數。</p>';
     } else if (qi % 3 === 0) {
-      html += '<p class="pm-msg">對話場景：' + esc(staff.role) +
+      html += '<p class="pm-msg">對話場景：' + esc(staffLabel(staff)) +
         '稱呼學生姓名，學生實習營養師角色出現在場景中回應後作答。</p>';
     }
     html += '<p class="pm-msg">' + (phase === "revealed"
