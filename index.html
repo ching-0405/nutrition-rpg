@@ -380,6 +380,19 @@
   .cal-day{aspect-ratio:1;display:grid;place-items:center;font-size:10.5px;font-weight:700;color:#a7b8cf;border-radius:50%}
   .cal-day.on{background:#3aa7e8;color:#fff}
   .opt.visual.cal-opt .opt-text{text-align:center;font-size:calc(19px * var(--qfs,1))}
+  .cal-single{grid-column:1/-1}
+  .cal-single .cal-wrap{display:block;background:#fff;border-radius:14px;padding:12px 12px 10px;color:#23406b;box-shadow:inset 0 0 0 1.5px #d7e3f2}
+  .cal-single .cal-head{font-size:15px;margin-bottom:7px}
+  .cal-single .cal-dow{font-size:12px}
+  .cal-single .cal-day{font-size:15px;max-width:44px;width:100%;margin:0 auto}
+  .cal-cap{text-align:center;color:#a9bde0;font-weight:800;font-size:13.5px;margin-top:8px}
+  .opt.visual.cal-chip{flex-direction:row;align-items:center;padding:12px;gap:10px}
+  .opt.visual.cal-chip .letter{position:static;box-shadow:none}
+  .opt.visual.cal-chip .opt-text{text-align:left;font-size:calc(19px * var(--qfs,1))}
+  .opt.visual.cal-chip .vote-badge{margin:0 0 0 auto}
+  .opt.visual.cal-chip.sel{border-color:#ffd94d;box-shadow:0 0 0 2.5px #d9a92c inset}
+  .cal-submit{grid-column:1/-1;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:900;background:linear-gradient(180deg,#ffd94d,#f5b301);color:#4a3200;cursor:pointer}
+  .cal-submit[disabled]{opacity:.45;cursor:default}
   .img-wrap{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#bcd9ea}
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
@@ -6063,12 +6076,20 @@ var NEW_QUESTION_TOPIC_LABELS = {}; /* 題目重排後不再用題號標籤，�
 function calendarHtml(n){
   var dow=["一","二","三","四","五","六","日"], h='<span class="cal-wrap" aria-hidden="true"><span class="cal-head">循環菜單</span><span class="cal-grid">';
   dow.forEach(function(d){ h+='<span class="cal-dow">'+d+'</span>'; });
-  for(var d=1;d<=30;d++) h+='<span class="cal-day'+(d<=n?' on':'')+'">'+d+'</span>';
+  for(var d=1;d<=30;d++) h+='<span class="cal-day'+(d<=n?' on':'')+'" data-d="'+d+'">'+d+'</span>';
   return h+'</span></span>';
+}
+function paintCalendarDays(n){
+  document.querySelectorAll("#calSingle .cal-day").forEach(function(el){
+    el.classList.toggle("on", parseInt(el.getAttribute("data-d"),10) <= n);
+  });
+}
+function lockCalendarSubmit(){
+  var b=document.getElementById("calSubmit"); if(b){ b.disabled=true; b.style.display="none"; }
 }
 function calendarAct(){
   return { type:"image-options", label:"日曆選項", title:"點日曆作答",
-    hint:"四張日曆分別是 A、B、C、D 四個選項，點日曆作答。",
+    hint:"一張日曆，點下方天數選項，日曆會標出前幾天，再按送出答案。",
     calendar:[7,10,15,30], images:[], alts:[],
     reveal:"安養中心住戶長期用餐，循環週期太短易使菜色重複單調；30天週期變化較充足，也兼顧採購與製備規劃。",
     topicLabel:"循環菜單週期" };
@@ -7336,8 +7357,8 @@ function renderQuestion(){
              : "拉動拉條選擇你的答案，再按「送出答案」：")
       : imgOpts
         ? (imgOpts.calendar
-            ? (cls ? "請點日曆選項作答（公布前看不到全班百分比）："
-                   : "請點日曆選項作答：")
+            ? (cls ? "在日曆上選擇天數作答（公布前看不到全班百分比）："
+                   : "在日曆上選擇天數作答：")
             : (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
                    : "請點圖片選項作答："))
         : cls ? "請點選你的答案（公布前看不到全班百分比）："
@@ -7356,17 +7377,27 @@ function renderQuestion(){
     $("ansSlider").className = "ans-slider";
     $("ansSlider").innerHTML = "";
     var optsHtml = "";
+    if (imgOpts && imgOpts.calendar) {
+      var calInit = revealed ? imgOpts.calendar[q.ans]
+        : (already && state.myAnswers[state.qIndex] >= 0)
+          ? imgOpts.calendar[state.myAnswers[state.qIndex]] : 0;
+      state.calChoice = (already && state.myAnswers[state.qIndex] >= 0)
+        ? state.myAnswers[state.qIndex] : undefined;
+      optsHtml += '<div class="cal-single" id="calSingle">' + calendarHtml(calInit) +
+        '<div class="cal-cap">點下方天數，日曆會標出前幾天</div></div>';
+    }
     q.opts.forEach(function(text, i){
       if (imgOpts) {
         /* The option itself is an image card: image + letter + the
            authentic option text. Tapping anywhere on the card answers.
            Images load lazily, only when this question is shown. */
-        optsHtml += '<button class="opt visual' + (imgOpts.calendar ? " cal-opt" : "") +
+        optsHtml += '<button class="opt visual' + (imgOpts.calendar ? " cal-chip" : "") +
+          (imgOpts.calendar && state.calChoice === i ? " sel" : "") +
           '" type="button" data-i="' + i + '"' +
-          (imgOpts.calendar ? ' aria-label="' + LETTERS[i] + " " + esc(text) + "日曆" + '"' : "") + '>' +
+          (imgOpts.calendar ? ' aria-label="' + LETTERS[i] + " " + esc(text) + '"' : "") + '>' +
           '<span class="opt-fill"></span>' +
           '<span class="letter">' + LETTERS[i] + "</span>" +
-          (imgOpts.calendar ? calendarHtml(imgOpts.calendar[i])
+          (imgOpts.calendar ? ""
             : '<span class="img-wrap"><img class="opt-img" src="' + imgOpts.images[i] +
               '" alt="' + esc(imgOpts.alts[i]) + '" loading="lazy" decoding="async" ' +
               'width="560" height="560"></span>') +
@@ -7384,9 +7415,29 @@ function renderQuestion(){
           '<span class="vote-count">(0票)</span></span></button>';
       }
     });
+    if (imgOpts && imgOpts.calendar && !already && !revealed) {
+      optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
+    }
     $("opts").innerHTML = optsHtml;
     document.querySelectorAll(".opt").forEach(function(btn){
-      btn.addEventListener("click", function(){ answer(parseInt(btn.getAttribute("data-i"), 10)); });
+      btn.addEventListener("click", function(){
+        var i = parseInt(btn.getAttribute("data-i"), 10);
+        if (btn.classList.contains("cal-chip")) {
+          state.calChoice = i;
+          document.querySelectorAll(".cal-chip").forEach(function(c){
+            c.classList.toggle("sel", parseInt(c.getAttribute("data-i"),10) === i);
+          });
+          paintCalendarDays([7,10,15,30][i]);
+          var sb = document.getElementById("calSubmit");
+          if (sb) { sb.disabled = false; sb.textContent = "送出答案：" + LETTERS[i] + " " + q.opts[i]; }
+          return;
+        }
+        answer(i);
+      });
+    });
+    var calSubmitBtn = document.getElementById("calSubmit");
+    if (calSubmitBtn) calSubmitBtn.addEventListener("click", function(){
+      if (state.calChoice !== undefined) answer(state.calChoice);
     });
     if (cls && (already || phase !== "open")) {
       document.querySelectorAll(".opt").forEach(function(btn){
@@ -7583,6 +7634,7 @@ function answer(choice){
     else if (i === choice) { btn.classList.add("wrong"); btn.querySelector(".opt-mark").textContent = "✕"; }
     else btn.classList.add("dim");
   });
+  if (document.getElementById("calSingle")) { paintCalendarDays([7,10,15,30][q.ans]); lockCalendarSubmit(); }
   $("hudScore").textContent = state.score;
   $("hudCombo").style.display = state.combo >= 2 ? "" : "none";
   $("comboVal").textContent = state.combo;
@@ -7697,6 +7749,7 @@ function answerClassroom(choice){
   $("timerText").textContent = "—";
   buildPath();
   updateVoteUI();
+  lockCalendarSubmit();
   setClassBanner(choice === -1
     ? "時間到，已記錄為未作答。等待教師公布答案，公布前先聽教師講解。"
     : "已作答，等待教師公布。你選的是 " + LETTERS[choice] + "，公布前不會顯示正解與全班百分比，請先聽教師講解。");
@@ -7748,6 +7801,7 @@ function showClassReveal(){
     else if (i === choice) { btn.classList.add("wrong"); btn.querySelector(".opt-mark").textContent = "✕"; }
     else btn.classList.add("dim");
   });
+  if (document.getElementById("calSingle")) { paintCalendarDays([7,10,15,30][q.ans]); lockCalendarSubmit(); }
   $("opts").className = "opts" +
     (activityFor(state.chapter, qi).type === "image-options" ? " visual" : "");
   $("voteAsk").textContent = "全班作答分布（教師已公布）：";
