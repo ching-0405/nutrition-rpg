@@ -6147,6 +6147,12 @@ var ACTIVITY_RULES = [
     "assets/gastrectomy-question-v1.mp4.b64?parts=18&v=20261225gastq1",
     "assets/gastrectomy-question-poster.jpg.b64?v=20261225gastq1", 17,
     "預防傾食症候群：少量多餐、限制含糖飲料、飯後不要馬上喝湯，避免加速胃排空。") },
+  { ch:6, match:/^糖尿病胃輕癱$/, act:imgOptAct(
+    ["assets/gastroparesis-small-meals.jpg.b64?v=20261226gp1","assets/gastroparesis-low-fiber.jpg.b64?v=20261226gp1",
+     "assets/gastroparesis-high-fat.jpg.b64?v=20261226gp1","assets/gastroparesis-liquid.jpg.b64?v=20261226gp1"],
+    ["桌上多份小份餐盤與時鐘","白粥、蒸蛋、豆腐、胡蘿蔔與白吐司等軟質食物","炸雞、奶油、起司、酪梨與食用油","清湯、牛奶、果汁與稀粥等液態食物"],
+    "胃輕癱應少量多餐、降低纖維、液態食物為佳，並降低脂肪含量以加速胃排空；增加脂肪反而延緩排空，故錯誤的是 C。",
+    "胃輕癱營養治療") },
   { ch:6, match:/^胰島素醣類比計算$/, act:simAct("醣類計算餐盤",
     "依題目點選食物，並把 ICR 滑桿調到題目給的數值，觀察換算出的胰島素單位，再用下方拉條選出注射單位並送出答案。",
     "carb", { answerSlider:true },
