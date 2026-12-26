@@ -393,6 +393,23 @@
   .opt.visual.cal-chip.sel{border-color:#ffd94d;box-shadow:0 0 0 2.5px #d9a92c inset}
   .cal-submit{grid-column:1/-1;border:0;border-radius:16px;padding:15px;font-size:18px;font-weight:900;background:linear-gradient(180deg,#ffd94d,#f5b301);color:#4a3200;cursor:pointer}
   .cal-submit[disabled]{opacity:.45;cursor:default}
+  .cal-single .cal-day{position:relative}
+  button.cal-pick{border:0;background:transparent;font:inherit;cursor:pointer;padding:0;
+    color:#23406b;font-weight:900;box-shadow:inset 0 0 0 2.5px #3aa7e8;-webkit-tap-highlight-color:transparent}
+  button.cal-pick.on{background:#3aa7e8;color:#fff}
+  button.cal-pick.sel{box-shadow:0 0 0 3px #ffd94d,inset 0 0 0 2.5px #d9a92c}
+  button.cal-pick.correct{background:#22a35a;color:#fff;box-shadow:0 0 0 3px #22a35a}
+  button.cal-pick.wrong{background:#e5484d;color:#fff;box-shadow:0 0 0 3px #e5484d}
+  button.cal-pick.dim{opacity:.45}
+  button.cal-pick:disabled{cursor:default}
+  .cal-pick .opt-fill{display:none}
+  .cal-pick .opt-mark{position:absolute;top:-9px;left:-7px;font-size:15px;font-weight:900;
+    color:#22a35a;text-shadow:0 1px 3px #fff;z-index:2}
+  .cal-pick.wrong .opt-mark{color:#e5484d}
+  .cal-vote{position:absolute;top:-11px;right:-13px;z-index:3;background:#12325e;color:#fff;
+    border-radius:99px;padding:1px 5px;font-size:9.5px;font-weight:900;line-height:1.35;white-space:nowrap}
+  .cal-vote:empty{display:none}
+  .cal-vote .vote-count{font-weight:700;opacity:.85;margin-left:2px}
   .img-wrap{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#bcd9ea}
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
@@ -5604,7 +5621,7 @@ function showPracticeReview(){
   var choice = state.myAnswers[state.qIndex];
   var isCorrect = choice === q.ans;
   state.answered = true;
-  document.querySelectorAll(".opt").forEach(function(btn){
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
     btn.disabled = true;
     if (i === choice) btn.classList.add("mine");
@@ -6074,14 +6091,27 @@ var ACTIVITY_RULES = [
 ];
 var NEW_QUESTION_TOPIC_LABELS = {}; /* 題目重排後不再用題號標籤，避免錯標 */
 function calendarHtml(n){
-  var dow=["一","二","三","四","五","六","日"], h='<span class="cal-wrap" aria-hidden="true"><span class="cal-head">循環菜單</span><span class="cal-grid">';
-  dow.forEach(function(d){ h+='<span class="cal-dow">'+d+'</span>'; });
-  for(var d=1;d<=30;d++) h+='<span class="cal-day'+(d<=n?' on':'')+'" data-d="'+d+'">'+d+'</span>';
+  var dow=["一","二","三","四","五","六","日"], picks=[7,10,15,30],
+      h='<span class="cal-wrap"><span class="cal-head">循環菜單</span><span class="cal-grid">';
+  dow.forEach(function(d){ h+='<span class="cal-dow" aria-hidden="true">'+d+'</span>'; });
+  for(var d=1;d<=30;d++){
+    var pi=picks.indexOf(d);
+    if(pi>=0){
+      h+='<button type="button" class="cal-day cal-pick'+(d<=n?' on':'')+(d===n?' sel':'')+
+        '" data-d="'+d+'" data-i="'+pi+'" aria-label="'+LETTERS[pi]+' '+d+'天">'+d+
+        '<span class="opt-fill"></span><span class="opt-mark" aria-hidden="true"></span>'+
+        '<span class="cal-vote"><span class="vote-pct num"></span><span class="vote-count"></span></span></button>';
+    } else {
+      h+='<span class="cal-day'+(d<=n?' on':'')+'" data-d="'+d+'" aria-hidden="true">'+d+'</span>';
+    }
+  }
   return h+'</span></span>';
 }
 function paintCalendarDays(n){
   document.querySelectorAll("#calSingle .cal-day").forEach(function(el){
-    el.classList.toggle("on", parseInt(el.getAttribute("data-d"),10) <= n);
+    var d=parseInt(el.getAttribute("data-d"),10);
+    el.classList.toggle("on", d <= n);
+    if(el.classList.contains("cal-pick")) el.classList.toggle("sel", d === n);
   });
 }
 function lockCalendarSubmit(){
@@ -6089,7 +6119,7 @@ function lockCalendarSubmit(){
 }
 function calendarAct(){
   return { type:"image-options", label:"日曆選項", title:"點日曆作答",
-    hint:"一張日曆，點下方天數選項，日曆會標出前幾天，再按送出答案。",
+    hint:"一張日曆，直接點日曆上的 7、10、15、30 選擇天數，再按送出答案。",
     calendar:[7,10,15,30], images:[], alts:[],
     reveal:"安養中心住戶長期用餐，循環週期太短易使菜色重複單調；30天週期變化較充足，也兼顧採購與製備規劃。",
     topicLabel:"循環菜單週期" };
@@ -6179,7 +6209,7 @@ function startAnswerTimer(){
 }
 function setAnswerLocked(locked){
   state.answerLocked = locked;
-  document.querySelectorAll(".opt").forEach(function(btn){ btn.disabled = locked; });
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){ btn.disabled = locked; });
 }
 function renderActivity(){
   stopVideo();
@@ -6721,6 +6751,7 @@ function renderAdimeChart(act){
 }
 function renderTubeRoute(act){
   var box = $("adimeBox");
+  box.className = "adime-box show";
   $("opts").style.display = "none";
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
@@ -7384,9 +7415,10 @@ function renderQuestion(){
       state.calChoice = (already && state.myAnswers[state.qIndex] >= 0)
         ? state.myAnswers[state.qIndex] : undefined;
       optsHtml += '<div class="cal-single" id="calSingle">' + calendarHtml(calInit) +
-        '<div class="cal-cap">點下方天數，日曆會標出前幾天</div></div>';
+        '<div class="cal-cap">點日曆上的 7、10、15、30 選擇天數</div></div>';
     }
     q.opts.forEach(function(text, i){
+      if (imgOpts && imgOpts.calendar) return; /* 天數直接點日曆日期，下方不另列選項 */
       if (imgOpts) {
         /* The option itself is an image card: image + letter + the
            authentic option text. Tapping anywhere on the card answers.
@@ -7419,14 +7451,11 @@ function renderQuestion(){
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
     $("opts").innerHTML = optsHtml;
-    document.querySelectorAll(".opt").forEach(function(btn){
+    document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
       btn.addEventListener("click", function(){
         var i = parseInt(btn.getAttribute("data-i"), 10);
-        if (btn.classList.contains("cal-chip")) {
+        if (btn.classList.contains("cal-pick")) {
           state.calChoice = i;
-          document.querySelectorAll(".cal-chip").forEach(function(c){
-            c.classList.toggle("sel", parseInt(c.getAttribute("data-i"),10) === i);
-          });
           paintCalendarDays([7,10,15,30][i]);
           var sb = document.getElementById("calSubmit");
           if (sb) { sb.disabled = false; sb.textContent = "送出答案：" + LETTERS[i] + " " + q.opts[i]; }
@@ -7440,7 +7469,7 @@ function renderQuestion(){
       if (state.calChoice !== undefined) answer(state.calChoice);
     });
     if (cls && (already || phase !== "open")) {
-      document.querySelectorAll(".opt").forEach(function(btn){
+      document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
         var i = parseInt(btn.getAttribute("data-i"), 10);
         btn.disabled = true;
         if (already && i === state.myAnswers[state.qIndex]) btn.classList.add("mine");
@@ -7470,10 +7499,11 @@ function updateVoteUI(){
   if (!isClassroom()) {
     /* 自己練習不顯示即時投票：無票數、無百分比、無填充條，
        只在作答後顯示對錯與解析（課堂模式公布後照常顯示分布）。 */
-    document.querySelectorAll(".opt").forEach(function(btn){
+    document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
       btn.querySelector(".opt-fill").style.width = "0%";
       btn.querySelector(".vote-pct").textContent = "";
       btn.querySelector(".vote-count").textContent = "";
+      var cv=btn.querySelector(".cal-vote"); if(cv) cv.style.display="none";
     });
     $("voteTotal").textContent = "";
     paintAnswerSlider();
@@ -7481,10 +7511,11 @@ function updateVoteUI(){
   }
   if (isClassroom() && !(state.control && state.control.phase === "revealed") &&
       !state.revealedQs[state.qIndex]) {
-    document.querySelectorAll(".opt").forEach(function(btn){
+    document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
       btn.querySelector(".opt-fill").style.width = "0%";
-      btn.querySelector(".vote-pct").textContent = "—";
+      btn.querySelector(".vote-pct").textContent = btn.classList.contains("cal-pick") ? "" : "—";
       btn.querySelector(".vote-count").textContent = "";
+      var cv2=btn.querySelector(".cal-vote"); if(cv2) cv2.style.display="none";
     });
     $("voteTotal").textContent = state.myAnswers[state.qIndex] !== undefined
       ? "已作答，等待教師公布" : "作答中，公布後顯示全班百分比";
@@ -7492,12 +7523,13 @@ function updateVoteUI(){
     return;
   }
   var st = questionStats(state.qIndex);
-  document.querySelectorAll(".opt").forEach(function(btn){
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
     var pct = st.total ? st.counts[i] / st.total * 100 : 0;
     btn.querySelector(".opt-fill").style.width = pct + "%";
     btn.querySelector(".vote-pct").textContent = pct.toFixed(1) + "%";
     btn.querySelector(".vote-count").textContent = "(" + st.counts[i] + "票)";
+    var cv3=btn.querySelector(".cal-vote"); if(cv3) cv3.style.display="";
   });
   $("voteTotal").textContent = "本關投票：" + st.total + " 票";
   paintAnswerSlider();
@@ -7626,7 +7658,7 @@ function answer(choice){
       if (state.answered) staffImg.className = "staff idle";
     }, 900);
   }
-  document.querySelectorAll(".opt").forEach(function(btn){
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
     btn.disabled = true;
     if (i === choice) btn.classList.add("mine");
@@ -7740,7 +7772,7 @@ function answerClassroom(choice){
   clearInterval(state.timer);
   finishTyping();
   recordClassAnswer(state.qIndex, choice);
-  document.querySelectorAll(".opt").forEach(function(btn){
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
     btn.disabled = true;
     if (i === choice) btn.classList.add("mine");
@@ -7792,7 +7824,7 @@ function showClassReveal(){
   applyResult(qi);
   finishTyping();
   var isCorrect = choice === q.ans;
-  document.querySelectorAll(".opt").forEach(function(btn){
+  document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
     btn.disabled = true;
     btn.classList.remove("dim");
