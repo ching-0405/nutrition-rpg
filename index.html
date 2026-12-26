@@ -2029,6 +2029,7 @@ var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var ALCOHOL_IMG = "assets/alcohol-scene.jpg.b64?v=20261226alc1";
+var CYCLE_MENU_IMG = "assets/cycle-menu.jpg.b64?v=20261226cycle1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -2224,6 +2225,9 @@ function chapterScene(chapter, qIndex, topic){
     }
     if (chapter.n === 8 && chapter.img && chapter.img.indexOf("nutri-") > -1) {
       return { src: ALCOHOL_IMG, alt: "酒精代謝衛教：桌上有啤酒、紅酒與清酒，牆上肝臟代謝路徑圖，臉紅男子扶著頭，營養師講解" };
+    }
+    if (chapter.img && chapter.img.indexOf("group-") > -1 && t.indexOf("循環菜單") > -1) {
+      return { src: CYCLE_MENU_IMG, alt: "團膳辦公室：牆上循環菜單週期表，營養師規劃菜單，櫃檯上有不同菜色的餐盤" };
     }
     if (qIndex % 2 === 0) {
       return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
