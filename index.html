@@ -1982,7 +1982,7 @@ var SCENES = [
   { tag:"加護病房 · 管灌飲食", alt:"加護病房：奶奶躺在病床上，旁邊有灌食幫浦與管灌瓶" },
   { tag:"糖尿病衛教室 · 糖尿病", alt:"糖尿病衛教室：桌上有血糖機與水果模型，老奶奶坐著聽講" },
   { tag:"腎臟科病房 · 腎結石", alt:"腎臟科病房：床邊有腎臟模型與水壺，病人躺在病床上" },
-  { tag:"透析室 · 腹膜透析", alt:"透析室：病人坐在透析椅上，旁邊掛著透析液袋" },
+  { tag:"透析室 · 血液透析", alt:"血液透析室：病人坐在透析椅上，旁有血液透析機與血液管路" },
   { tag:"心臟科病房 · 心臟衰竭", alt:"心臟科病房：老爺爺躺在病床上，旁邊有心電圖監視器" },
   { tag:"醫院廚房 · 低鈉餐盤", alt:"醫院廚房出餐檯：保溫燈下擺著一份份蓋好的餐盤冒著熱氣" },
   { tag:"呼吸治療室 · 肺部疾病", alt:"呼吸治療室：病人坐在病床上使用霧化器，窗外陽光充足" }
@@ -2012,6 +2012,7 @@ var LAB_IMG = "assets/lab-report-scene.jpg.b64?v=20261225labscene1";
 var GOUT_IMG = "assets/gout-scene.jpg.b64?v=20261226gout1";
 var OSTEO2_IMG = "assets/osteo2-scene.jpg.b64?v=20261226osteo2";
 var PREDIALYSIS_IMG = "assets/predialysis-scene.jpg.b64?v=20261226pre1";
+var PD_IMG = "assets/peritoneal-dialysis-scene.jpg.b64?v=20261226pd1";
 var DN_IMG = "assets/dn-scene.jpg.b64?v=20261226dn1";
 var ENPN_IMG = "assets/enpn-scene.jpg.b64?v=20261226enpn3";
 var ICU_GRANDPA_IMG = "assets/icu-grandpa.jpg.b64?v=20261226icu1";
@@ -2264,6 +2265,18 @@ function chapterScene(chapter, qIndex, topic){
   }
   if (chapter.n === 7 && /透析前|慢性腎衰竭蛋白質|慢性腎臟病副甲狀腺/.test(t)) {
     return { src: PREDIALYSIS_IMG, alt: "腎臟科門診：未透析CKD病人與營養師、腎臟科醫師討論飲食，牆上腎臟解剖圖，桌上有定量餐盤與血壓計，無透析機" };
+  }
+  /* 第7章透析場景對題：腹膜透析用居家腹膜透析圖（透析液袋＋腹部導管），
+     血液透析/CVVH 用血液透析機圖，其餘腎臟題用無透析機的腎臟科門診圖，
+     不再奇偶輪替到血液透析機背景。 */
+  if (chapter.n === 7 && (t === "腹膜透析" || t === "腹膜透析飲食")) {
+    return { src: PD_IMG, alt: "居家腹膜透析：病人坐在家中扶手椅，透析液袋懸掛在旁，管路連接腹部導管，地上有引流袋，無血液透析機" };
+  }
+  if (chapter.n === 7 && /血液透析水分控制|CVVH/.test(t)) {
+    return { src: CHAPTER_IMGS[6], alt: CHAPTER_ALTS[6] };
+  }
+  if (chapter.n === 7) {
+    return { src: PREDIALYSIS_IMG, alt: "腎臟科門診：病人與營養師、腎臟科醫師討論飲食，牆上腎臟解剖圖，桌上有定量餐盤與血壓計，無透析機" };
   }
   if (chapter.n === 12 && t === "第二型骨質疏鬆") {
     return { src: OSTEO2_IMG, alt: "老年門診：駝背長者使用助行器，營養師衛教，醫師指著髖骨與脊椎模型，桌上有牛奶、小魚、豆腐與深綠色蔬菜" };
