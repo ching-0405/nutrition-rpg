@@ -864,8 +864,8 @@
     padding:10px 14px;font-size:16px;font-weight:700;color:var(--ink)}
   .preview-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .preview-head h3{flex:1;min-width:180px}
-  .preview-stage{position:relative}
-  .preview-stage .phone-mock{padding-top:116px}
+  .preview-stage{position:relative;width:100%;aspect-ratio:16/9}
+  .preview-stage .phone-mock{padding-top:116px;height:100%;overflow:auto;box-sizing:border-box}
   .join-qr.preview-qr{position:absolute;top:12px;left:12px;z-index:3;margin:0;padding:6px 6px 4px;
     flex-direction:column;gap:2px;background:#fff;border:2.5px solid var(--line);border-radius:14px;
     box-shadow:0 6px 16px rgba(13,24,48,.35)}
@@ -876,14 +876,14 @@
   .join-link-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;
     font-weight:800;font-size:14px;color:var(--muted);line-height:1.6}
   #studentPreviewStep:fullscreen{overflow:auto;background:#fff8ec;padding:24px 28px}
-  #studentPreviewStep:fullscreen .preview-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}
+  #studentPreviewStep:fullscreen .preview-stage{width:min(100%,calc((100vh - 240px)*16/9));margin:0 auto}
   #studentPreviewStep:fullscreen .preview-stage .phone-mock{padding-top:158px}
   #studentPreviewStep:fullscreen .join-qr.preview-qr .qr-box img{width:124px}
   #studentPreviewStep:fullscreen .phone-mock .pm-title{font-size:27px}
   #studentPreviewStep:fullscreen .phone-mock .pm-q{font-size:19px}
   #studentPreviewStep:fullscreen .phone-mock .pm-opt{font-size:17px}
   #studentPreviewStep:fullscreen .phone-mock .pm-msg{font-size:16.5px}
-  .preview-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;margin-top:14px;align-items:start}
+  .preview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
   .preview-col h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--brown-d)}
   .preview-col .preview-sub{margin:0 0 10px;color:var(--muted);font-weight:700;font-size:13px;line-height:1.6}
   .phone-mock{background:linear-gradient(180deg,#16294d,#0d1830);border:3px solid #3c4f7d;border-radius:24px;
@@ -895,7 +895,7 @@
   .phone-mock .pm-meta{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
   .phone-mock .pm-meta span{background:rgba(94,200,242,.14);border:1.5px solid rgba(94,200,242,.55);
     color:#bfe6ff;border-radius:999px;padding:4px 12px;font-weight:800;font-size:12.5px}
-  .pm-scene{margin-top:12px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:#bcd9ea}
+  .pm-scene{max-width:760px;margin-top:12px;border-radius:16px;overflow:hidden;border:2px solid rgba(255,255,255,.3);background:#bcd9ea}
   .pm-scene img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#dceefb}
   .pm-staff{margin-top:10px;font-weight:900;color:#ffeec2;font-size:14px}
   .pm-src{margin-top:2px;color:#a9bde0;font-weight:700;font-size:12.5px;line-height:1.55}
@@ -1261,12 +1261,9 @@
     #screen-teacher .teacher-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       column-gap:18px;align-items:start;padding:24px 28px 28px}
     #screen-teacher .teacher-card>*{grid-column:1/-1;min-width:0}
-    /* 建立課堂與控制進度（合併面板）與學生畫面預覽左右並排，善用 16:9 寬度 */
-    #screen-teacher .teacher-card>.teacher-step:nth-child(4){grid-column:1}
-    #screen-teacher #studentPreviewStep{grid-column:2;position:sticky;top:14px}
+    /* 電腦版直向排列：建立課堂 → 16:9 學生預覽（滿寬）→ 控制進度在預覽下方 */
     #screen-teacher .teacher-head h2{font-size:26px}
     #screen-teacher .teacher-step h3{font-size:18px}
-    #screen-teacher .preview-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
     #screen-teacher .teacher-grid{grid-template-columns:1fr 1fr}
     /* 題目清單雙欄，減少上下捲動 */
     #screen-teacher #teacherQuestionList{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
@@ -1278,6 +1275,8 @@
     #screen-teacher .teacher-card{display:block;padding:18px 16px}
     #screen-teacher .teacher-grid{grid-template-columns:1fr}
     #screen-teacher .preview-grid{grid-template-columns:1fr}
+    #screen-teacher .preview-stage{aspect-ratio:auto}
+    #screen-teacher .preview-stage .phone-mock{height:auto;overflow:visible}
     #screen-teacher #teacherQuestionList{display:block}
     #screen-teacher .teacher-chapter-row{flex-direction:column;align-items:stretch}
     #screen-teacher .teacher-chapter-row label.f{flex:none;min-width:0;width:100%}
@@ -1812,7 +1811,7 @@
       </div>
 
       <div class="teacher-step">
-        <h3>建立課堂與控制進度</h3>
+        <h3>建立課堂</h3>
         <p class="step-hint">選擇今天上課的考科科目、章節與起始題目，再按「開始／重置課堂」，學生加入後直接從起始題目開始作答。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
         <div class="teacher-chapter-row">
           <label class="f"><span>考科科目</span><select id="tSubject" aria-label="課堂考科科目"></select></label>
@@ -1845,19 +1844,6 @@
           </div>
         </div>
         <div class="teacher-msg" id="teacherMsg" role="alert"></div>
-        <h3 class="merged-subhead">控制進度（配合簡報）</h3>
-        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
-        <div class="control-status" id="controlStatus">尚未建立課堂。開始課堂後，這裡會顯示目前狀態。</div>
-        <div class="control-btns">
-          <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
-          <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
-          <button class="btn btn-blue" id="teacherNextBtn" type="button">下一題</button>
-          <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
-          <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
-        </div>
-        <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
-        <div class="joined-list" id="joinedList"></div>
-        <div id="teacherQuestionList"></div>
       </div>
 
       <div class="teacher-step" id="studentPreviewStep">
@@ -1865,7 +1851,7 @@
           <h3>學生畫面預覽（即時）</h3>
           <button class="btn btn-sub" id="previewFsBtn" type="button" style="min-height:44px;padding:8px 18px">滿版顯示</button>
         </div>
-        <p class="step-hint">左邊是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；右邊是教師專用的每位學生作答狀態，學生看不到。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
+        <p class="step-hint">上方 16:9 畫面是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；下方是教師專用的每位學生作答狀態，學生看不到。控制進度按鈕與題目清單在預覽下方。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
         <div class="preview-grid">
           <div class="preview-col">
             <h4>學生目前看到的畫面</h4>
@@ -1884,6 +1870,21 @@
             <div class="preview-pcts" id="previewPcts" style="display:none"></div>
           </div>
         </div>
+      </div>
+      <div class="teacher-step" id="teacherControlStep">
+        <h3>控制進度（配合簡報）</h3>
+        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
+        <div class="control-status" id="controlStatus">尚未建立課堂。開始課堂後，這裡會顯示目前狀態。</div>
+        <div class="control-btns">
+          <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
+          <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
+          <button class="btn btn-blue" id="teacherNextBtn" type="button">下一題</button>
+          <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
+          <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
+        </div>
+        <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
+        <div class="joined-list" id="joinedList"></div>
+        <div id="teacherQuestionList"></div>
       </div>
       <p class="hint" id="tSummary" style="margin-top:16px">連線中…</p>
       <div class="control-btns">
