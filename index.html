@@ -2037,6 +2037,7 @@ var OMEGA3_IMG = "assets/omega3-lipid-scene.jpg.b64?v=20261224omega1";
 var ALCOHOL_IMG = "assets/alcohol-scene.jpg.b64?v=20261226alc1";
 var CYCLE_MENU_IMG = "assets/cycle-menu.jpg.b64?v=20261226cycle2";
 var COPD_IMG = "assets/copd-scene.jpg.b64?v=20261227copdbg1";
+var TPN_WARD_IMG = "assets/tpn-ward.jpg.b64?v=20261227tpnbg1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -2281,6 +2282,9 @@ function chapterScene(chapter, qIndex, topic){
   }
   if (chapter.n === 2 && /腸道營養併發症|管灌併發症/.test(t)) {
     return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
+  }
+  if (chapter.n === 2 && t === "全靜脈營養併發症") {
+    return { src: TPN_WARD_IMG, alt: "病房：中年男子接受全靜脈營養輸液，營養師確認輸液速度" };
   }
   if (chapter.n === 2 && /靜脈營養併發症|全靜脈營養併發症/.test(t)) {
     return { src: TPN_WARD_IMG, alt: "病房：病人臥床接受全靜脈營養，乳白色三合一營養袋掛在點滴架上，經輸液幫浦連接胸口中央靜脈導管，營養師在旁查看營養袋" };
