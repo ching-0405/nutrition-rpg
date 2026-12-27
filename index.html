@@ -2028,6 +2028,7 @@ var EN_FORMULA_IMG = "assets/en-formula.jpg.b64?v=20261226ch2a";
 var TUBE_RESIDUAL_IMG = "assets/tube-residual.jpg.b64?v=20261226ch2a";
 var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
 var TPN_IMG = "assets/tpn-prep.jpg.b64?v=20261226ch2a";
+var TPN_WARD_IMG = "assets/tpn-ward-scene.jpg.b64?v=20261227tpnward1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
 var ELDER_PROTEST_IMG = "assets/elder-protest-same-food.jpg.b64?v=20261226elder1";
 var DIETITIAN_LICENSE_IMG = "assets/dietitian-license-scene.jpg.b64?v=20261226license1";
@@ -2279,10 +2280,10 @@ function chapterScene(chapter, qIndex, topic){
     return { src: ICU_GRANDPA_IMG, alt: "加護病房：阿公臥床鼻導管吸氧，心電圖與血壓監視中，營養師與護理師討論是否開始腸道營養" };
   }
   if (chapter.n === 2 && /腸道營養併發症|管灌併發症/.test(t)) {
-    return { src: SCENE_IMGS[3], alt: SCENES[3].alt };
+    return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
   }
   if (chapter.n === 2 && /靜脈營養併發症|全靜脈營養併發症/.test(t)) {
-    return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
+    return { src: TPN_WARD_IMG, alt: "病房：病人臥床接受全靜脈營養，乳白色三合一營養袋掛在點滴架上，經輸液幫浦連接胸口中央靜脈導管，營養師在旁查看營養袋" };
   }
   if (chapter.n === 2 && t.indexOf("再餵食") > -1) {
     return { src: REFEEDING_IMG, alt: "病房：消瘦長者接受管灌飲食，心電圖監視中，營養師查看電解質檢驗報告" };
@@ -2341,7 +2342,7 @@ function chapterScene(chapter, qIndex, topic){
     return { src: GASTROSTOMY_IMG, alt: "營養支持病房：病人臥床接受胃造口灌食，營養師以針筒經腹部造口給予泥狀配方，床邊有泥狀食物" };
   }
   if (chapter.n === 2 && t.indexOf("靜脈") > -1) {
-    return { src: SCENE_IMGS[4], alt: SCENES[4].alt };
+    return { src: TPN_WARD_IMG, alt: "病房：病人臥床接受全靜脈營養，乳白色三合一營養袋掛在點滴架上，經輸液幫浦連接胸口中央靜脈導管，營養師在旁查看營養袋" };
   }
   if (chapter.n === 2 && /腸道|管灌|灌食|再餵食|吞嚥/.test(t)) {
     return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
@@ -6285,7 +6286,7 @@ var ACTIVITY_RULES = [
     "COPD病人進食減少主因呼吸急促、腸胃不適與液體限制等；吞嚥困難並非COPD的典型常見原因。") },
   { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("餐桌上的誘因",
     "同一張餐桌上擺著四個選項，點選作答。",
-    "table-options", { img:"assets/gout-table.jpg.b64?v=20261227gouttable2" },
+    "table-options", { img:"assets/gout-table.jpg.b64?v=20261227gouttable1" },
     "植物性普林食物如香菇、豆腐並非痛風發作的典型誘因；飢餓快速減重、含糖飲料與啤酒則可能誘發。") },
   { ch:12, match:/^骨質疏鬆檢查$/, act:imgOptAct(
     [ "assets/img-3099b52fa7.b64?v=20261219vid2", "assets/img-c319e988df.b64?v=20261219vid2",
@@ -7991,29 +7992,6 @@ function showHfSymptoms(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
-var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
-function showGoutWorse(onDone){
-  var ov = document.getElementById("goutFull");
-  if (!ov) {
-    ov = document.createElement("div");
-    ov.id = "goutFull"; ov.className = "adime-full-angry";
-    ov.innerHTML = '<img alt="痛風病人腳趾關節紅腫劇痛">' +
-      '<div class="afa-cap"><b>痛風發作了！<br>腳趾又紅又腫，痛到不能走！</b>' +
-      '<span>點我看解析</span></div>';
-    document.body.appendChild(ov);
-  }
-  ov.querySelector("img").src = GOUT_WORSE_IMG;
-  ov.classList.add("show");
-  var done = false;
-  function close(){
-    if (done) return; done = true;
-    ov.classList.remove("show");
-    ov.onclick = null;
-    if (onDone) onDone();
-  }
-  ov.onclick = close;
-  setTimeout(close, 6000);
-}
 function isCalendarCycleQ(q){
   return !!(q && q.topic === "循環菜單週期" && q.opts &&
     q.opts.join(",") === "7天,10天,15天,30天");
@@ -8162,12 +8140,6 @@ function answer(choice){
       q.topic === "心臟衰竭" && /stage C/.test(q.q || "")) {
     /* 心臟衰竭 stage C/D 題答錯：先全螢幕出現呼吸困難與水腫症狀 */
     showHfSymptoms(function(){
-      fb.classList.add("show");
-      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
-  } else if (!isCorrect && choice >= 0 && state.chapter === 12 &&
-      q.topic === "高尿酸血症與痛風") {
-    showGoutWorse(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
