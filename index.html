@@ -8059,6 +8059,43 @@ function showTpnStop(onDone){
   v.onended = close;
   setTimeout(close, 10000);
 }
+function showHhs(onDone){
+  var ov = document.getElementById("hhsFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "hhsFull"; ov.className = "adime-full-angry";
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>' +
+      '<div class="afa-cap"><b>HHS不是第1型的專利！<br>高齡臥床老奶奶嚴重脫水，<br>意識越來越混亂！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/hhs.mp4.b64?parts=3&v=20261227hhsvid1";
+  ov.classList.add("show");
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show"); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, 12000);
+}
 function isCalendarCycleQ(q){
   return !!(q && q.topic === "循環菜單週期" && q.opts &&
     q.opts.join(",") === "7天,10天,15天,30天");
@@ -8219,6 +8256,12 @@ function answer(choice){
   } else if (!isCorrect && choice >= 0 && state.chapter === 2 &&
       q.topic === "全靜脈營養併發症") {
     showTpnStop(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.chapter === 6 &&
+      q.topic === "糖尿病急性併發症") {
+    showHhs(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
