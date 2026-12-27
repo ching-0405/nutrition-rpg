@@ -1229,6 +1229,42 @@
     *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
     html{scroll-behavior:auto}
   }
+
+  /* teacher-console-aspect-auto v20261227: 教師控制台依裝置寬高比自動切換版面，
+     電腦橫式螢幕（16:9）預設寬版雙欄，手機直式（9:16）單欄；僅限教師畫面，
+     學生畫面（大廳／等待／作答）不受影響。 */
+  @media (min-aspect-ratio:1/1) and (min-width:900px){
+    /* 16:9 電腦版：控制台放寬到近全寬（只在教師畫面啟用時） */
+    body:has(#screen-teacher.active) .wrap{max-width:min(1600px,96vw)}
+    body:has(#screen-teacher.active) .hud-in{max-width:min(1600px,96vw)}
+    #screen-teacher .teacher-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+      column-gap:18px;align-items:start;padding:24px 28px 28px}
+    #screen-teacher .teacher-card>*{grid-column:1/-1;min-width:0}
+    /* 步驟1（建立課堂）與學生畫面預覽左右並排，善用 16:9 寬度 */
+    #screen-teacher .teacher-card>.teacher-step:nth-child(4){grid-column:1}
+    #screen-teacher #studentPreviewStep{grid-column:2}
+    #screen-teacher .teacher-head h2{font-size:26px}
+    #screen-teacher .teacher-step h3{font-size:18px}
+    #screen-teacher .preview-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+    #screen-teacher .teacher-grid{grid-template-columns:1fr 1fr}
+    /* 步驟2題目清單雙欄，減少上下捲動 */
+    #screen-teacher #teacherQuestionList{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+    #screen-teacher .teacher-chapter-row label.f{flex:1;min-width:0}
+    #screen-teacher .join-qr.teacher .qr-box img{width:200px}
+  }
+  @media (max-aspect-ratio:1/1), (max-width:760px){
+    /* 9:16 手機版：單欄直向堆疊 */
+    #screen-teacher .teacher-card{display:block;padding:18px 16px}
+    #screen-teacher .teacher-grid{grid-template-columns:1fr}
+    #screen-teacher .preview-grid{grid-template-columns:1fr}
+    #screen-teacher #teacherQuestionList{display:block}
+    #screen-teacher .teacher-chapter-row{flex-direction:column;align-items:stretch}
+    #screen-teacher .teacher-chapter-row label.f{flex:none;min-width:0;width:100%}
+    #screen-teacher .control-btns{flex-direction:column}
+    #screen-teacher .control-btns .btn{width:100%;min-width:0}
+    #screen-teacher .join-qr{flex-direction:column;text-align:center}
+    #screen-teacher .teacher-head h2{font-size:21px}
+  }
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
