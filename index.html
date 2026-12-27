@@ -925,6 +925,8 @@
     background:#3aa7e8;color:#fff;font-weight:900}
   .pm-opt.correct{border-color:#2ee06f;background:rgba(46,224,111,.18)}
   .pm-opt .pm-pct{margin-left:auto;flex:none;font-weight:900;color:#5ec8f2;white-space:nowrap}
+  .phone-mock{position:relative}
+  .pm-ans-count{position:absolute;top:14px;right:18px;font-weight:800;font-size:15.5px;color:#bfe3ff;z-index:2}
   .pm-banner{margin-top:12px;border-radius:14px;padding:12px 15px;font-weight:800;line-height:1.65;font-size:14.5px;
     background:rgba(94,200,242,.13);border:2px solid rgba(94,200,242,.6);color:#dff2ff}
   .pm-banner.good{background:rgba(46,224,111,.13);border-color:rgba(46,224,111,.65);color:#eafff1}
@@ -9535,10 +9537,8 @@ function renderStudentPreview(control){
     });
     html += '</div>';
     if (phase === "open") {
-      html += '<div class="pm-banner">教師已開放這一題，請在時間內作答！' +
-        '<br>已作答的學生看到：「已作答，等待教師公布。你選的是（自己選的選項），公布前不會顯示正解與全班百分比，請先聽教師講解。」' +
-        '<br>目前已作答 ' + answeredPids.length + ' / ' + pids.length + ' 人，尚未作答 ' +
-        Math.max(0, pids.length - answeredPids.length) + ' 人。</div>';
+      html += '<span class="pm-ans-count">目前已作答 ' + answeredPids.length + ' / ' + pids.length +
+        ' 人，尚未作答 ' + Math.max(0, pids.length - answeredPids.length) + ' 人</span>';
     } else if (phase === "waiting") {
       html += '<div class="pm-banner">作答已截止，等待教師公布答案。' +
         '<br>已作答的學生看到：「作答已截止，已作答，等待教師公布。你選的是（自己選的選項）。」' +
