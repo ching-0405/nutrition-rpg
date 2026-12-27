@@ -8018,6 +8018,32 @@ function showGoutWorse(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+function showTpnStop(onDone){
+  var ov = document.getElementById("tpnFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "tpnFull"; ov.className = "adime-full-angry";
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover"></video>' +
+      '<div class="afa-cap"><b>TPN突然中斷！<br>病人冒冷汗、意識模糊，<br>反彈性低血糖了！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/tpn-stop.mp4.part1.b64?parts=5&v=20261227tpnvid1";
+  ov.classList.add("show");
+  v.currentTime = 0;
+  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show"); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  v.onended = close;
+  setTimeout(close, 10000);
+}
 function isCalendarCycleQ(q){
   return !!(q && q.topic === "循環菜單週期" && q.opts &&
     q.opts.join(",") === "7天,10天,15天,30天");
@@ -8172,6 +8198,12 @@ function answer(choice){
   } else if (!isCorrect && choice >= 0 && state.chapter === 12 &&
       q.topic === "高尿酸血症與痛風") {
     showGoutWorse(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.chapter === 2 &&
+      q.topic === "全靜脈營養併發症") {
+    showTpnStop(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
