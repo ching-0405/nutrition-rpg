@@ -8034,7 +8034,15 @@ function showTpnStop(onDone){
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
-  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = false; v.play(); });
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
   var done = false;
   function close(){
     if (done) return; done = true;
