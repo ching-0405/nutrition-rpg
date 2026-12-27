@@ -6286,7 +6286,7 @@ var ACTIVITY_RULES = [
     "COPD病人進食減少主因呼吸急促、腸胃不適與液體限制等；吞嚥困難並非COPD的典型常見原因。") },
   { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("餐桌上的誘因",
     "同一張餐桌上擺著四個選項，點選作答。",
-    "table-options", { img:"assets/gout-table.jpg.b64?v=20261227gouttable1" },
+    "table-options", { img:"assets/gout-table.jpg.b64?v=20261227gouttable3" },
     "植物性普林食物如香菇、豆腐並非痛風發作的典型誘因；飢餓快速減重、含糖飲料與啤酒則可能誘發。") },
   { ch:12, match:/^骨質疏鬆檢查$/, act:imgOptAct(
     [ "assets/img-3099b52fa7.b64?v=20261219vid2", "assets/img-c319e988df.b64?v=20261219vid2",
@@ -7992,6 +7992,28 @@ function showHfSymptoms(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
+function showGoutWorse(onDone){
+  var ov = document.getElementById("goutFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "goutFull"; ov.className = "adime-full-angry";
+    ov.innerHTML = '<img alt="痛風病人腳趾關節紅腫劇痛">' +
+      '<div class="afa-cap"><b>痛風發作了！<br>腳趾又紅又腫，痛到不能走！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = GOUT_WORSE_IMG;
+  ov.classList.add("show");
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show"); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 function isCalendarCycleQ(q){
   return !!(q && q.topic === "循環菜單週期" && q.opts &&
     q.opts.join(",") === "7天,10天,15天,30天");
@@ -8140,6 +8162,12 @@ function answer(choice){
       q.topic === "心臟衰竭" && /stage C/.test(q.q || "")) {
     /* 心臟衰竭 stage C/D 題答錯：先全螢幕出現呼吸困難與水腫症狀 */
     showHfSymptoms(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.chapter === 12 &&
+      q.topic === "高尿酸血症與痛風") {
+    showGoutWorse(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
