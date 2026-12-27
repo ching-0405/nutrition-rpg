@@ -1846,11 +1846,11 @@
           <p>上課固定網址：用手機掃描 QR code，或輸入下方網址，填好姓名即可加入教師的課堂。</p>
           <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener">https://ching-0405.github.io/nutrition-rpg/</a>
           <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
+          <button class="btn btn-main" id="createClassBtn" type="button" style="width:auto;min-width:200px;padding:10px 26px;margin-left:12px;vertical-align:middle">開始／重置課堂</button>
         </div>
       </div>
-        <span class="class-state" id="bigRoomCode" aria-live="polite">尚未開始課堂</span>
+        <span class="class-state" id="bigRoomCode" aria-live="polite" style="display:none">尚未開始課堂</span>
         <div class="control-btns">
-          <button class="btn btn-main" id="createClassBtn" type="button">開始／重置課堂（學生進入等待畫面）</button>
           <button class="btn btn-sub" id="localModeBtn" type="button" style="display:none">連不上即時同步？改用本機課堂模式</button>
         </div>
         <p class="hint" id="localModeHint" style="display:none">本機課堂模式適用於預覽視窗擋住外部連線時：教師與學生在同一台裝置開不同分頁即可同步出題、作答與統計；正式上課連結連得上即時同步時，會自動使用全班同步，不需要本機模式。</p>
@@ -9875,8 +9875,8 @@ function renderTeacher(){
       (localMode ? "（本機模式：學生在同一台裝置開新分頁填姓名加入）" : "（學生填姓名自動加入）")
     : "尚未開始課堂（選章節後按「開始／重置課堂」）";
   if (!startingClass) $("createClassBtn").textContent = control && watchingRoom === room
-    ? "開始／重置課堂（清除上一堂，全班回等待畫面）"
-    : "開始／重置課堂（學生進入等待畫面）";
+    ? "開始／重置課堂"
+    : "開始／重置課堂";
 
   var statusEl = $("controlStatus");
   var canControl = !!control && watchingRoom === room;
