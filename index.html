@@ -864,8 +864,10 @@
     padding:10px 14px;font-size:16px;font-weight:700;color:var(--ink)}
   .preview-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
   .preview-head h3{flex:1;min-width:180px}
-  .preview-stage{position:relative;width:100%;aspect-ratio:16/9}
-  .preview-stage .phone-mock{height:100%;overflow:auto;box-sizing:border-box}
+  .preview-stage{position:relative;width:100%;background:linear-gradient(180deg,#16294d,#0d1830);border:3px solid #3c4f7d;border-radius:24px;box-sizing:border-box;padding-bottom:16px}
+  .preview-stage .phone-mock{background:transparent;border:none;border-radius:0}
+  .preview-stage .control-btns{margin:6px 22px 0}
+  .preview-stage .phone-mock{height:auto;overflow:visible;box-sizing:border-box}
   .join-qr.preview-qr{position:absolute;top:12px;left:12px;z-index:3;margin:0;padding:6px 6px 4px;
     flex-direction:column;gap:2px;background:#fff;border:2.5px solid var(--line);border-radius:14px;
     box-shadow:0 6px 16px rgba(13,24,48,.35)}
@@ -884,7 +886,7 @@
   /* 電腦版預覽：左圖右題，一屏看完整題不用捲動，字體放大 */
   @media (min-width:761px){
     .preview-stage .phone-mock{padding:18px 22px}
-    .preview-stage .pm-scene{float:left;width:42%;max-width:none;margin:104px 22px 12px 0}
+    .preview-stage .pm-scene{float:left;width:42%;max-width:none;margin:84px 22px 12px 0}
     .preview-stage .pm-staff,.preview-stage .pm-src,.preview-stage .pm-q,
     .preview-stage .pm-msg,.preview-stage .pm-opts,.preview-stage .pm-banner,
     .preview-stage .pm-explain,.preview-stage .pm-ans-range{margin-left:calc(42% + 22px)}
@@ -1878,15 +1880,15 @@
           <div class="preview-col">
             <div class="preview-stage">
               <div class="phone-mock" id="studentPreview" aria-live="polite"></div>
-            </div>
-          </div>
-        </div>
         <div class="control-btns">
           <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
           <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
           <button class="btn btn-blue" id="teacherNextBtn" type="button">下一題</button>
           <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
           <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
+        </div>
+            </div>
+          </div>
         </div>
       </div>
       <div class="teacher-step" id="teacherControlStep">
