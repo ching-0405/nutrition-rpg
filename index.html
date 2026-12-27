@@ -460,6 +460,18 @@
   .feed-operator{display:none;align-items:center;gap:8px}
   .feed-operator img{width:34px;height:34px;border-radius:50%;object-fit:cover;object-position:top;
     border:2px solid #ffd94d;background:#fff}
+  .monitor-chart{background:#0b1220;border:3px solid #2b3a55;border-radius:14px;padding:12px;box-shadow:0 6px 18px rgba(0,0,0,.45)}
+  .monitor-chart h4{margin:2px 0 8px;text-align:center;color:#7CFC9A;font-size:16px}
+  .monitor-chart.alarm{animation:monitorAlarm .45s ease-in-out 4}
+  @keyframes monitorAlarm{0%,100%{border-color:#2b3a55;box-shadow:0 6px 18px rgba(0,0,0,.45)}50%{border-color:#ff3b30;box-shadow:0 0 26px rgba(255,59,48,.9)}}
+  .monitor-ecg{width:100%;height:54px;display:block}
+  .monitor-ecg path{stroke:#39ff6a;stroke-width:2.5;fill:none;stroke-dasharray:600;stroke-dashoffset:600;animation:ecgDraw 2.2s linear infinite}
+  @keyframes ecgDraw{to{stroke-dashoffset:-600}}
+  .monitor-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}
+  .monitor-cell{background:#101c30;border:2px solid #2b3a55;border-radius:10px;padding:12px 8px;color:#e8f2ff;cursor:pointer;text-align:center;font-size:15px;line-height:1.5}
+  .monitor-cell b{display:block;color:#7CFC9A;font-size:17px;margin-bottom:4px}
+  .monitor-cell.chosen{border-color:#ffd94d;background:#3a3410;box-shadow:0 0 14px rgba(255,217,77,.7)}
+  .monitor-cell.correct{border-color:#ffd94d;background:#54400a;box-shadow:0 0 14px rgba(255,217,77,.8)}
   .table-chart{background:#fff8ec;border-radius:14px;padding:10px;box-shadow:0 6px 18px rgba(0,0,0,.35)}
   .table-chart h4{margin:2px 0 8px;text-align:center;color:#5b4326;font-size:16px}
   .table-wrap{position:relative;border-radius:12px;overflow:hidden}
@@ -6431,6 +6443,10 @@ var ACTIVITY_RULES = [
      "assets/copd-dyspnea.jpg.b64?v=20261227copd2","assets/copd-swallow.jpg.b64?v=20261227copd1"],
     ["餐桌上半杯水被推開，限制液體","抱著腹脹的肚子，腸胃不適","戴鼻導管急促喘氣，呼吸急促","吞嚥時嗆咳，吞嚥困難"],
     "COPD病人進食減少主因呼吸急促、腸胃不適與液體限制等；吞嚥困難並非COPD的典型常見原因。") },
+  { ch:9, match:/^SIRS判定$/, act:simAct("ICU監視器判讀",
+    "點選監視器上的數值格作答。",
+    "monitor-options", {},
+    "SIRS判定：體溫＞38℃或＜36℃、心跳＞90次/分、呼吸速率＞20次/分、白血球＞12,000或＜4,000/mm3，呼吸速率＜20並非判定條件，故C錯誤。") },
   { ch:12, match:/^高尿酸血症與痛風$/, act:simAct("餐桌上的誘因",
     "同一張餐桌上擺著四個選項，點選作答。",
     "table-options", { img:"assets/gout-table.jpg.b64?v=20261227gouttable3" },
@@ -6514,7 +6530,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
         return r.act;
       }
     }
@@ -6547,7 +6563,7 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options") break;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
         return r.act;
       }
     }
@@ -6616,6 +6632,11 @@ function renderActivity(){
   if (act.kind === "table-options") {
     panel.className = "activity";
     renderTableOptions(act);
+    return;
+  }
+  if (act.kind === "monitor-options") {
+    panel.className = "activity";
+    renderMonitorOptions(act);
     return;
   }
   panel.className = "activity show" + (act.type === "video" ? " is-video" : "");
@@ -7115,6 +7136,71 @@ function renderAdimeChart(act){
         var ang = $("adimeAngry");
         ang.className = "adime-angry"; void ang.offsetWidth; ang.className = "adime-angry show";
         $("adimeMsg").textContent = "放錯了！連續錯 1 次，再錯一次臨床營養師就要公布答案了，仔細想想這一項屬於 ADIME 哪一步。";
+      }
+    });
+  });
+}
+function playMonitorAlarm(){
+  if (!soundOn) return;
+  primeFlatlineAudio();
+  if (!flatlineCtx) return;
+  try {
+    var ctx = flatlineCtx, t0 = ctx.currentTime + 0.02;
+    for (var k = 0; k < 3; k++) {
+      var osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = "square"; osc.frequency.value = 880;
+      g.gain.setValueAtTime(0, t0 + k * 0.32);
+      g.gain.linearRampToValueAtTime(0.08, t0 + k * 0.32 + 0.02);
+      g.gain.linearRampToValueAtTime(0, t0 + k * 0.32 + 0.22);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(t0 + k * 0.32); osc.stop(t0 + k * 0.32 + 0.26);
+    }
+  } catch (e) {}
+}
+function renderMonitorOptions(act){
+  var box = $("adimeBox");
+  box.className = "adime-box show";
+  $("opts").style.display = "none";
+  document.querySelector(".vote-head").style.display = "none";
+  var q = QUESTIONS[state.qIndex];
+  var letters = ["A","B","C","D"];
+  var labels = ["🌡️ 體溫 TEMP","❤️ 心跳 HR","🫁 呼吸 RR","🩸 白血球 WBC"];
+  var html = '<div class="monitor-chart" id="sirsMonitor"><h4>🖥️ ICU 生命徵象監視器，點選數值格作答</h4>' +
+    '<svg class="monitor-ecg" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">' +
+    '<path d="M0,30 L60,30 L75,18 L90,44 L105,8 L120,30 L180,30 L195,18 L210,44 L225,8 L240,30 L300,30 L315,18 L330,44 L345,8 L360,30 L420,30 L435,18 L450,44 L465,8 L480,30 L540,30 L555,18 L570,44 L585,8 L600,30"/></svg>' +
+    '<div class="monitor-grid">';
+  labels.forEach(function(lb, i){
+    html += '<button type="button" class="monitor-cell" data-cell="' + i + '" aria-label="' + letters[i] + ' ' + esc(q.opts[i]) + '">' +
+      '<b>' + letters[i] + ' ' + lb + '</b>' + esc(q.opts[i]) + '</button>';
+  });
+  html += '</div></div>';
+  box.innerHTML = html;
+  var btns = box.querySelectorAll(".monitor-cell");
+  if (state.answered) {
+    btns.forEach(function(b, i){
+      b.disabled = true;
+      if (i === q.answer) b.classList.add("correct");
+    });
+    return;
+  }
+  var locked = false;
+  btns.forEach(function(b, i){
+    b.addEventListener("click", function(){
+      if (locked || state.answered) return;
+      locked = true;
+      btns.forEach(function(x){
+        x.disabled = true;
+        x.style.pointerEvents = "none";
+        if (x !== b) x.style.opacity = ".55";
+      });
+      b.classList.add("chosen");
+      if (i !== q.answer) {
+        var mon = document.getElementById("sirsMonitor");
+        if (mon) mon.classList.add("alarm");
+        playMonitorAlarm();
+        setTimeout(function(){ answer(i); }, 1500);
+      } else {
+        setTimeout(function(){ answer(i); }, 350);
       }
     });
   });
