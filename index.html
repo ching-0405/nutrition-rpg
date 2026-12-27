@@ -8373,6 +8373,49 @@ function showHhs(onDone){
   v.onended = close;
   setTimeout(close, 12000);
 }
+/* 第7章第5題 低鈉食品與鉀（101第二次#23，正解A鉀）答錯：
+   全螢幕播放低鈉鹽高鉀後果影片（直式9:16，contain完整顯示不裁切），
+   播完或點「點我看解析」後才顯示解析。課堂模式在教師公布後才播放。 */
+function showLowSodiumSalt(onDone){
+  var ov = document.getElementById("lowSaltFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "lowSaltFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，低鈉鹽含有高鉀，腎臟病人使用後高血鉀");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>' +
+      '<div class="afa-cap"><b>答錯了！低鈉鹽含有高鉀，<br>腎臟病人要謹慎使用！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
+  ov.classList.add("show");
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    ov.classList.remove("show"); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, 16000);
+}
 function isCalendarCycleQ(q){
   return !!(q && q.topic === "循環菜單週期" && q.opts &&
     q.opts.join(",") === "7天,10天,15天,30天");
@@ -8546,6 +8589,13 @@ function answer(choice){
   } else if (!isCorrect && choice >= 0 && state.chapter === 6 &&
       q.topic === "糖尿病急性併發症") {
     showHhs(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 7 && q.topic === "低鈉食品與鉀") {
+    /* 第7章第5題答錯：全螢幕播放低鈉鹽高鉀後果影片，播完才看解析 */
+    showLowSodiumSalt(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -8750,6 +8800,19 @@ function showClassReveal(){
     staffImgF.className = "staff sad";
     setTimeout(function(){ staffImgF.className = "staff idle"; }, 900);
     showHealthBureauFine(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 7 &&
+      q.topic === "低鈉食品與鉀" &&
+      state.lowSaltShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 第7章第5題課堂公布後才全螢幕播放低鈉鹽影片（公布前不洩漏對錯），同一題只跳一次 */
+    state.lowSaltShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    var staffImgL = $("staffImg");
+    staffImgL.className = "staff sad";
+    setTimeout(function(){ staffImgL.className = "staff idle"; }, 900);
+    showLowSodiumSalt(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
