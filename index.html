@@ -862,6 +862,27 @@
   .pw-change form{display:grid;gap:12px;margin-top:12px}
   .pw-change input{width:100%;min-height:48px;border:2.5px solid var(--line);border-radius:14px;background:#fff;
     padding:10px 14px;font-size:16px;font-weight:700;color:var(--ink)}
+  .preview-head{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+  .preview-head h3{flex:1;min-width:180px}
+  .preview-stage{position:relative}
+  .preview-stage .phone-mock{padding-top:116px}
+  .join-qr.preview-qr{position:absolute;top:12px;left:12px;z-index:3;margin:0;padding:6px 6px 4px;
+    flex-direction:column;gap:2px;background:#fff;border:2.5px solid var(--line);border-radius:14px;
+    box-shadow:0 6px 16px rgba(13,24,48,.35)}
+  .join-qr.preview-qr .qr-box{border:none;border-radius:8px;padding:0}
+  .join-qr.preview-qr .qr-box img{width:84px;max-width:none}
+  .join-qr.preview-qr span{font-size:12px;font-weight:900;color:var(--brown-d);line-height:1.3}
+  .merged-subhead{margin-top:22px;padding-top:18px;border-top:2.5px dashed var(--line)}
+  .join-link-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:14px;
+    font-weight:800;font-size:14px;color:var(--muted);line-height:1.6}
+  #studentPreviewStep:fullscreen{overflow:auto;background:#fff8ec;padding:24px 28px}
+  #studentPreviewStep:fullscreen .preview-grid{grid-template-columns:minmax(0,1.45fr) minmax(0,.55fr)}
+  #studentPreviewStep:fullscreen .preview-stage .phone-mock{padding-top:158px}
+  #studentPreviewStep:fullscreen .join-qr.preview-qr .qr-box img{width:124px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-title{font-size:27px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-q{font-size:19px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-opt{font-size:17px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-msg{font-size:16.5px}
   .preview-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:16px;margin-top:14px;align-items:start}
   .preview-col h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--brown-d)}
   .preview-col .preview-sub{margin:0 0 10px;color:var(--muted);font-weight:700;font-size:13px;line-height:1.6}
@@ -1240,14 +1261,14 @@
     #screen-teacher .teacher-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);
       column-gap:18px;align-items:start;padding:24px 28px 28px}
     #screen-teacher .teacher-card>*{grid-column:1/-1;min-width:0}
-    /* 步驟1（建立課堂）與學生畫面預覽左右並排，善用 16:9 寬度 */
+    /* 建立課堂與控制進度（合併面板）與學生畫面預覽左右並排，善用 16:9 寬度 */
     #screen-teacher .teacher-card>.teacher-step:nth-child(4){grid-column:1}
-    #screen-teacher #studentPreviewStep{grid-column:2}
+    #screen-teacher #studentPreviewStep{grid-column:2;position:sticky;top:14px}
     #screen-teacher .teacher-head h2{font-size:26px}
     #screen-teacher .teacher-step h3{font-size:18px}
     #screen-teacher .preview-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
     #screen-teacher .teacher-grid{grid-template-columns:1fr 1fr}
-    /* 步驟2題目清單雙欄，減少上下捲動 */
+    /* 題目清單雙欄，減少上下捲動 */
     #screen-teacher #teacherQuestionList{display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
     #screen-teacher .teacher-chapter-row label.f{flex:1;min-width:0}
     #screen-teacher .join-qr.teacher .qr-box img{width:200px}
@@ -1791,7 +1812,7 @@
       </div>
 
       <div class="teacher-step">
-        <h3>步驟 1 · 建立課堂</h3>
+        <h3>建立課堂與控制進度</h3>
         <p class="step-hint">選擇今天上課的考科科目、章節與起始題目，再按「開始／重置課堂」，學生加入後直接從起始題目開始作答。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
         <div class="teacher-chapter-row">
           <label class="f"><span>考科科目</span><select id="tSubject" aria-label="課堂考科科目"></select></label>
@@ -1802,15 +1823,11 @@
             <select id="tStartQ" aria-label="選擇起始題目"></select>
           </label>
         </div>
-      <div class="join-qr teacher">
-        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="180" height="180"></div>
-        <div class="join-qr-text">
-          <h4>學生掃描加入課堂</h4>
-          <p>上課固定網址：用手機掃描 QR code，或輸入下方網址，填好姓名即可加入教師的課堂。</p>
+      <div class="join-link-row">
+          <span>學生掃描預覽畫面左上角 QR code，或輸入網址填姓名加入：</span>
           <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener">https://ching-0405.github.io/nutrition-rpg/</a>
           <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
         </div>
-      </div>
         <span class="class-state" id="bigRoomCode" aria-live="polite">尚未開始課堂</span>
         <div class="control-btns">
           <button class="btn btn-main" id="createClassBtn" type="button">開始／重置課堂（學生進入等待畫面）</button>
@@ -1828,28 +1845,9 @@
           </div>
         </div>
         <div class="teacher-msg" id="teacherMsg" role="alert"></div>
-      </div>
-
-      <div class="teacher-step" id="studentPreviewStep">
-        <h3>學生畫面預覽（即時）</h3>
-        <p class="step-hint">左邊是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；右邊是教師專用的每位學生作答狀態，學生看不到。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
-        <div class="preview-grid">
-          <div class="preview-col">
-            <h4>學生目前看到的畫面</h4>
-            <div class="phone-mock" id="studentPreview" aria-live="polite"></div>
-          </div>
-          <div class="preview-col">
-            <h4>每位學生作答狀態（教師專用）</h4>
-            <p class="preview-sub" id="studentStatusSummary">尚無學生加入。</p>
-            <div class="stu-list" id="studentStatusList"></div>
-            <div class="preview-pcts" id="previewPcts" style="display:none"></div>
-          </div>
-        </div>
-      </div>
-      <div class="teacher-step">
-        <h3>步驟 2 · 控制進度（配合簡報）</h3>
+        <h3 class="merged-subhead">控制進度（配合簡報）</h3>
         <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
-        <div class="control-status" id="controlStatus">尚未建立課堂。完成步驟 1 後，這裡會顯示目前狀態。</div>
+        <div class="control-status" id="controlStatus">尚未建立課堂。開始課堂後，這裡會顯示目前狀態。</div>
         <div class="control-btns">
           <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
           <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
@@ -1862,7 +1860,31 @@
         <div id="teacherQuestionList"></div>
       </div>
 
-
+      <div class="teacher-step" id="studentPreviewStep">
+        <div class="preview-head">
+          <h3>學生畫面預覽（即時）</h3>
+          <button class="btn btn-sub" id="previewFsBtn" type="button" style="min-height:44px;padding:8px 18px">滿版顯示</button>
+        </div>
+        <p class="step-hint">左邊是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；右邊是教師專用的每位學生作答狀態，學生看不到。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
+        <div class="preview-grid">
+          <div class="preview-col">
+            <h4>學生目前看到的畫面</h4>
+            <div class="preview-stage">
+              <div class="phone-mock" id="studentPreview" aria-live="polite"></div>
+              <div class="join-qr preview-qr">
+                <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="學生掃描加入 QR code，點擊放大"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code" width="84" height="84"></div>
+                <span>掃描加入</span>
+              </div>
+            </div>
+          </div>
+          <div class="preview-col">
+            <h4>每位學生作答狀態（教師專用）</h4>
+            <p class="preview-sub" id="studentStatusSummary">尚無學生加入。</p>
+            <div class="stu-list" id="studentStatusList"></div>
+            <div class="preview-pcts" id="previewPcts" style="display:none"></div>
+          </div>
+        </div>
+      </div>
       <p class="hint" id="tSummary" style="margin-top:16px">連線中…</p>
       <div class="control-btns">
         <button class="btn btn-sub" id="csvBtn" type="button">下載成績 CSV</button>
@@ -9656,7 +9678,7 @@ function writeControl(phase, question, chapter, sessionHash, subjectId){
 function teacherSetPhase(phase, question){
   if (!isTeacherSessionUnlocked()) { showTeacherGate(); return; }
   var control = teacherControl();
-  if (!control) { toast("請先在步驟 1 開始課堂"); return; }
+  if (!control) { toast("請先開始課堂"); return; }
   writeControl(phase, question, control.chapter, control.keyHash, control.subject)
     .then(function(){ showTeacherMsg(""); showClassError(""); })
     .catch(function(){
@@ -10077,6 +10099,23 @@ document.querySelectorAll("[data-copy-join]").forEach(function(btn){
   zoom.addEventListener("click", closeQrZoom);
   document.addEventListener("keydown", function(e){
     if (e.key === "Escape" && !zoom.hidden) closeQrZoom();
+  });
+})();
+
+/* 學生畫面預覽滿版顯示，方便教師投影操作 */
+(function(){
+  var btn = document.getElementById("previewFsBtn");
+  var step = document.getElementById("studentPreviewStep");
+  if (!btn || !step) return;
+  btn.addEventListener("click", function(){
+    if (document.fullscreenElement) { document.exitFullscreen(); return; }
+    if (step.requestFullscreen) {
+      var pr = step.requestFullscreen();
+      if (pr && pr.catch) pr.catch(function(){});
+    }
+  });
+  document.addEventListener("fullscreenchange", function(){
+    btn.textContent = document.fullscreenElement === step ? "離開滿版" : "滿版顯示";
   });
 })();
 
