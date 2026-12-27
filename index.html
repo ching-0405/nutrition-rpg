@@ -7164,7 +7164,7 @@ function renderMonitorOptions(act){
   if (state.answered) {
     btns.forEach(function(b, i){
       b.disabled = true;
-      if (i === q.answer) b.classList.add("correct");
+      if (i === q.ans) b.classList.add("correct");
     });
     return;
   }
@@ -7179,10 +7179,11 @@ function renderMonitorOptions(act){
         if (x !== b) x.style.opacity = ".55";
       });
       b.classList.add("chosen");
-      if (i !== q.answer) {
+      if (i !== q.ans) {
         var mon = document.getElementById("sirsMonitor");
         if (mon) mon.classList.add("alarm");
         playMonitorAlarm();
+        primeFlatlineAudio();
         setTimeout(function(){ answer(i); }, 1500);
       } else {
         setTimeout(function(){ answer(i); }, 350);
@@ -8078,6 +8079,17 @@ function showDeathFull(out, opName){
   ov.onclick = close;
   setTimeout(close, 7000);
 }
+function showSepsisDeath(){
+  /* 第9章Q1 SIRS判定答錯：全螢幕敗血症死亡（沿用死亡全螢幕機制） */
+  playFlatlineSound();
+  showDeathFull({ img:"assets/death-grandpa.jpg.b64?v=20261226deathg1",
+    title:"敗血症，搶救無效",
+    line:"病人進展為敗血症，搶救無效死亡！" },
+    state.name || "實習營養師");
+  var ov = document.getElementById("deathFull");
+  if (ov) ov.querySelector(".afa-cap p").textContent =
+    "SIRS判定錯誤！病人進展為敗血症，搶救無效死亡！";
+}
 function showFeedBadFull(out, opName){
   var ov = document.getElementById("feedBadFull");
   if (!ov) {
@@ -8450,6 +8462,13 @@ function answer(choice){
   stopVideo();
   showActivityReveal();
   if (feeding) runFeeding(choice, isCorrect, fb);
+  else if (!isCorrect && choice >= 0 && state.chapter === 9 &&
+      q.topic === "SIRS判定") {
+    /* SIRS判定答錯：監視器警報後全螢幕敗血症死亡，點按後看解析 */
+    showSepsisDeath();
+    fb.classList.add("show");
+    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
   else if (!isCorrect && choice >= 0 && state.chapter === 4 &&
       q.topic === "心臟衰竭" && /stage C/.test(q.q || "")) {
     /* 心臟衰竭 stage C/D 題答錯：先全螢幕出現呼吸困難與水腫症狀 */
