@@ -5371,6 +5371,11 @@ function countAnswers(){
   return n;
 }
 function isClassroom(){ return state.mode === "class" && state.joined; }
+/* 課堂模式防誤觸：教師截止（waiting）/公布（revealed）前可更改答案 */
+function classCanChange(){
+  return isClassroom() && state.control && state.control.phase === "open" &&
+    state.qIndex === state.control.question && !state.revealedQs[state.qIndex];
+}
 
 /* ---------------- classroom sync ----------------
    Teacher control state is encoded in a special player record,
@@ -6211,8 +6216,8 @@ function beginAnswering(){
   }
   typeQuestion(c.q.q);
   clearInterval(state.timer);
-  if ((!c.cls && !c.already) || (c.phase === "open" && !c.already)) {
-    state.timeLeft = TIME_PER_Q;
+  if ((!c.cls && !c.already) || c.phase === "open") {
+    if (!c.already) state.timeLeft = TIME_PER_Q;
     startAnswerTimer();
   } else {
     $("timerFill").style.width = "0%";
@@ -6630,7 +6635,9 @@ function startAnswerTimer(){
   updateTimerUI();
   state.timer = setInterval(function(){
     state.timeLeft -= 0.25;
-    if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimerUI(); answer(-1); return; }
+    if (state.timeLeft <= 0) { state.timeLeft = 0; updateTimerUI();
+      if (!(classCanChange() && state.myAnswers[state.qIndex] >= 0)) answer(-1);
+      return; }
     updateTimerUI();
   }, 250);
 }
@@ -7118,6 +7125,7 @@ function renderAdimeChart(act){
     $("adimeAngry").className = "adime-angry";
     $("adimeMsg").textContent = "答案公布：身高體重與每日熱量需求 → A 評估；給予低鈉飲食 → I 介入；用 24 小時飲食回憶追蹤鈉攝取 → M 監測（放 E 評值也可以）。正確敘述是 C，這題算答錯，看完解析記起來！";
     var full = $("adimeFullAngry");
+    if (isClassroom()) { if (!state.answered || classCanChange()) setTimeout(function(){ answer(0); }, 300); return; }
     full.className = "adime-full-angry show";
     var dismissed = false;
     function dismiss(){
@@ -7165,7 +7173,7 @@ function renderAdimeChart(act){
         $("adimeMsg").textContent = done >= items.length
           ? "全部歸位正確！🎉 病歷完成，這題答對了！"
           : "放對了！還剩 " + (items.length - done) + " 個項目。";
-        if (done >= items.length && !state.answered) {
+        if (done >= items.length && (!state.answered || classCanChange())) {
           setTimeout(function(){ answer(2); }, 900);
         }
       } else {
@@ -7229,18 +7237,26 @@ function renderMonitorOptions(act){
   html += '</div></div>';
   box.innerHTML = html;
   var btns = box.querySelectorAll(".monitor-cell");
-  if (state.answered) {
+  if (state.answered && !classCanChange()) {
     btns.forEach(function(b, i){
       b.disabled = true;
-      if (i === q.ans) b.classList.add("correct");
+      if (i === q.ans && (!isClassroom() || state.revealedQs[state.qIndex])) b.classList.add("correct");
+      if (i === state.myAnswers[state.qIndex]) b.classList.add("chosen");
     });
-    if (state.myAnswers && state.myAnswers[state.qIndex] !== undefined &&
+    if ((!isClassroom() || state.revealedQs[state.qIndex]) &&
+        state.myAnswers && state.myAnswers[state.qIndex] !== undefined &&
         state.myAnswers[state.qIndex] !== q.ans) flatlineMonitor();
     return;
   }
+  if (classCanChange() && state.myAnswers[state.qIndex] >= 0)
+    btns[state.myAnswers[state.qIndex]].classList.add("chosen");
   var locked = false;
   btns.forEach(function(b, i){
     b.addEventListener("click", function(){
+      if (classCanChange()) {
+        btns.forEach(function(x){ x.classList.toggle("chosen", x === b); x.style.opacity = ""; });
+        answer(i); return;
+      }
       if (locked || state.answered) return;
       locked = true;
       btns.forEach(function(x){
@@ -7288,16 +7304,23 @@ function renderTableOptions(act){
   var img = box.querySelector("img");
   img.src = act.img;
   var btns = box.querySelectorAll(".table-spot");
-  if (state.answered) {
+  if (state.answered && !classCanChange()) {
     btns.forEach(function(b, i){
       b.disabled = true;
-      if (i === q.answer) b.classList.add("correct");
+      if (i === q.ans && (!isClassroom() || state.revealedQs[state.qIndex])) b.classList.add("correct");
+      if (i === state.myAnswers[state.qIndex]) b.classList.add("chosen");
     });
     return;
   }
+  if (classCanChange() && state.myAnswers[state.qIndex] >= 0)
+    btns[state.myAnswers[state.qIndex]].classList.add("chosen");
   var locked = false;
   btns.forEach(function(b, i){
     b.addEventListener("click", function(){
+      if (classCanChange()) {
+        btns.forEach(function(x){ x.classList.toggle("chosen", x === b); x.style.opacity = ""; });
+        answer(i); return;
+      }
       if (locked || state.answered) return;
       locked = true;
       btns.forEach(function(x){
@@ -7384,24 +7407,38 @@ function renderTubeRoute(act){
     }
     requestAnimationFrame(step);
   }
-  if (state.answered) {
+  if (state.answered && !classCanChange()) {
     done = true;
     document.querySelectorAll(".tube-opt").forEach(function(b){ b.disabled = true; });
-    drawRoute(2, false);
-    $("tubeMsg").textContent = "正確路徑：PEG，管尖位於 Stomach（胃）。";
+    if (!isClassroom() || state.revealedQs[state.qIndex]) {
+      drawRoute(2, false);
+      $("tubeMsg").textContent = "正確路徑：PEG，管尖位於 Stomach（胃）。";
+    } else if (state.myAnswers[state.qIndex] >= 0) {
+      drawRoute(state.myAnswers[state.qIndex], false);
+      $("tubeMsg").textContent = "已作答，等待教師公布。";
+    }
     return;
   }
+  var tubeToken = 0;
   document.querySelectorAll(".tube-opt").forEach(function(btn){
     btn.addEventListener("click", function(){
-      if (done || state.answered) return;
+      var canChange = classCanChange();
+      if (!canChange && (done || state.answered)) return;
       done = true;
+      var myToken = ++tubeToken;
       var i = parseInt(btn.getAttribute("data-route"), 10);
-      btn.classList.add("chosen");
-      document.querySelectorAll(".tube-opt").forEach(function(b){ b.disabled = true; });
+      document.querySelectorAll(".tube-opt").forEach(function(b){
+        b.classList.toggle("chosen", b === btn);
+        b.disabled = !canChange;
+      });
       $("tubeMsg").textContent = "管路插入中…管尖前往 " + routes[i].target + "…";
       drawRoute(i, true, function(){
-        $("tubeMsg").textContent = "管尖已到達 " + routes[i].target + "。";
-        setTimeout(function(){ if (!state.answered) answer(i); }, 650);
+        if (myToken !== tubeToken) return;
+        $("tubeMsg").textContent = "管尖已到達 " + routes[i].target + "。" +
+          (canChange ? "教師截止前可改選其他路徑。" : "");
+        setTimeout(function(){
+          if (myToken === tubeToken && (!state.answered || classCanChange())) answer(i);
+        }, 650);
       });
     });
   });
@@ -7497,7 +7534,14 @@ function renderLabChart(act){
     });
   });
   $("labSubmit").addEventListener("click", function(){
-    if (finished || state.answered) return;
+    if (finished || (state.answered && !classCanChange())) return;
+    if (classCanChange()) {
+      if (!pickedCount()) { $("labMsg").textContent = "還沒選任何項目喔！先點選你認為異常的項目。"; return; }
+      var okClass = items.every(function(it, i){ return !!picked[i] === !!it.ab; });
+      $("labMsg").textContent = "已送出判讀。教師截止作答前可重新點選項目、再次送出更改，公布後才顯示異常項目。";
+      answer(okClass ? 0 : 1);
+      return;
+    }
     if (!pickedCount()) {
       $("labMsg").textContent = "還沒選任何項目喔！先點選你認為異常的項目，這次不扣機會。";
       return;
@@ -7694,8 +7738,8 @@ function renderSimActivity(act, body){
 var ansSliderSel = null;
 function ansSliderLocked(){
   if (!state.answerSliderMode) return true;
+  if (isClassroom()) return !classCanChange();
   if (state.myAnswers[state.qIndex] !== undefined) return true;
-  if (isClassroom() && (!state.control || state.control.phase !== "open")) return true;
   if (!isClassroom() && state.answered) return true;
   return false;
 }
@@ -7766,7 +7810,7 @@ function paintAnswerSlider(){
   var revealed = cls ? (phase === "revealed" || !!state.revealedQs[state.qIndex]) : answered;
   var locked = ansSliderLocked();
   /* Submitted answer wins; after reveal with no answer, point at the correct stop. */
-  var disp = answered ? (mine >= 0 ? mine : null) : ansSliderSel;
+  var disp = (cls && !revealed && ansSliderSel !== null) ? ansSliderSel : (answered ? (mine >= 0 ? mine : null) : ansSliderSel);
   if (revealed && disp === null) disp = q.ans;
   if (locked || revealed) range.value = disp === null ? 1.5 : disp;
   range.disabled = locked;
@@ -7810,9 +7854,11 @@ function paintAnswerSlider(){
   if (revealed) {
     submit.disabled = true;
     submit.textContent = cls ? "教師已公布答案" : "已作答";
-  } else if (answered) {
-    submit.disabled = true;
-    submit.textContent = mine >= 0 ? "已送出，等待教師公布" : "未作答，等待教師公布";
+  } else if (answered && cls && phase === "open") {
+    submit.disabled = ansSliderSel === null;
+    submit.textContent = ansSliderSel === null ? "先拉動拉條選擇答案"
+      : (ansSliderSel === mine ? "已作答：" + LETTERS[mine] + "（截止前可更改）"
+         : "更改答案：" + LETTERS[ansSliderSel] + " · " + q.opts[ansSliderSel]);
   } else if (locked) {
     submit.disabled = true;
     submit.textContent = "作答已截止，等待教師公布";
@@ -7911,7 +7957,7 @@ function renderQuestion(){
   img.style.display = hideFgChars ? "none" : "";
   studentImg.style.display = hideFgChars ? "none" : "";
   if (hideFgChars && already && state.myAnswers[state.qIndex] >= 0 &&
-      state.myAnswers[state.qIndex] !== q.ans) {
+      state.myAnswers[state.qIndex] !== q.ans && (!cls || revealed)) {
     ward.setAttribute("data-src", "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1");
     ward.src = "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1";
     ward.alt = "敗血症死亡：長捲髮粉色蝴蝶結女子躺在病床，監視器平線";
@@ -8025,7 +8071,7 @@ function renderQuestion(){
     if (isDietitianLawQ(q)) {
       var preFine = new Image(); preFine.src = HEALTH_BUREAU_FINE_IMG;
     }
-    if (imgOpts && imgOpts.calendar && !already && !revealed) {
+    if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
     $("opts").innerHTML = optsHtml;
@@ -8046,12 +8092,14 @@ function renderQuestion(){
     if (calSubmitBtn) calSubmitBtn.addEventListener("click", function(){
       if (state.calChoice !== undefined) answer(state.calChoice);
     });
-    if (cls && (already || phase !== "open")) {
+    if (cls && already) {
       document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
         var i = parseInt(btn.getAttribute("data-i"), 10);
-        btn.disabled = true;
-        if (already && i === state.myAnswers[state.qIndex]) btn.classList.add("mine");
+        btn.disabled = phase !== "open";
+        if (i === state.myAnswers[state.qIndex]) btn.classList.add("mine");
       });
+    } else if (cls && phase !== "open") {
+      document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){ btn.disabled = true; });
     }
   }
   updateVoteUI();
@@ -8096,7 +8144,7 @@ function updateVoteUI(){
       var cv2=btn.querySelector(".cal-vote"); if(cv2) cv2.style.display="none";
     });
     $("voteTotal").textContent = state.myAnswers[state.qIndex] !== undefined
-      ? "已作答，等待教師公布" : "作答中，公布後顯示全班百分比";
+      ? "已作答，教師截止前可更改答案" : "作答中，公布後顯示全班百分比";
     paintAnswerSlider();
     return;
   }
@@ -8508,7 +8556,7 @@ function showHealthBureauFine(onDone){
   setTimeout(close, 6000);
 }
 function answer(choice){
-  if (state.answered) return;
+  if (state.answered && !(classCanChange() && choice >= 0)) return;
   if (state.answerLocked && choice >= 0) {
     toast("先看完情境影片，作答才會解鎖");
     return;
@@ -8686,7 +8734,8 @@ function setClassBanner(text){
   b.className = "class-banner show";
 }
 function recordClassAnswer(qi, choice){
-  if (state.myAnswers[qi] !== undefined) return;
+  if (state.applied[qi] || state.revealedQs[qi]) return;
+  if (state.myAnswers[qi] === choice) return;
   var q = QUESTIONS[qi];
   var isCorrect = choice === q.ans;
   state.myAnswers[qi] = choice;
@@ -8699,24 +8748,22 @@ function answerClassroom(choice){
      No correctness, score, hearts or percentages are shown until reveal. */
   if (!state.control || state.control.phase !== "open") return;
   if (state.qIndex !== state.control.question) return;
-  if (isFlatChoice(QUESTIONS[state.qIndex], choice)) primeFlatlineAudio();
+  if (choice >= 0 && isFlatChoice(QUESTIONS[state.qIndex], choice)) primeFlatlineAudio();
+  var wasAnswered = state.myAnswers[state.qIndex] !== undefined;
   state.answered = true;
-  clearInterval(state.timer);
   finishTyping();
   recordClassAnswer(state.qIndex, choice);
   document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
     var i = parseInt(btn.getAttribute("data-i"), 10);
-    btn.disabled = true;
-    if (i === choice) btn.classList.add("mine");
+    btn.disabled = false;
+    btn.classList.toggle("mine", i === choice);
   });
-  $("timerFill").style.width = "0%";
-  $("timerText").textContent = "—";
   buildPath();
   updateVoteUI();
-  lockCalendarSubmit();
   setClassBanner(choice === -1
     ? "時間到，已記錄為未作答。等待教師公布答案，公布前先聽教師講解。"
-    : "已作答，等待教師公布。你選的是 " + LETTERS[choice] + "，公布前不會顯示正解與全班百分比，請先聽教師講解。");
+    : (wasAnswered ? "已更改答案，你選的是 " : "已作答，你選的是 ") + LETTERS[choice] +
+      "。教師截止作答前可重新點選更改，公布前不會顯示正解與全班百分比。");
   setClassBannerScroll();
 }
 function setClassBannerScroll(){
@@ -8812,6 +8859,33 @@ function showClassReveal(){
     (q.consequence === "feeding" || isFlatChoice(q, choice));
   if (feeding) {
     runFeeding(choice, isCorrect, fb);
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.chapter === 9 && q.topic === "SIRS判定" &&
+      state.sepsisShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.sepsisShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showSepsisDeath();
+    fb.classList.add("show");
+    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.chapter === 4 && q.topic === "心臟衰竭" && /stage C/.test(q.q || "") &&
+      state.hfShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.hfShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showHfSymptoms(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.chapter === 12 && q.topic === "高尿酸血症與痛風" &&
+      state.goutShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.goutShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showGoutWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.chapter === 2 && q.topic === "全靜脈營養併發症" &&
+      state.tpnShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.tpnShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showTpnStop(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.chapter === 6 && q.topic === "糖尿病急性併發症" &&
+      state.hhsShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.hhsShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showHhs(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       isCalendarCycleQ(q) &&
       state.elderShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
@@ -8945,9 +9019,8 @@ function syncClassroom(force){
   }
   if (control.phase === "open") {
     if (state.myAnswers[qi] !== undefined) {
-      clearInterval(state.timer);
       setClassBanner(state.myAnswers[qi] >= 0
-        ? "已作答，等待教師公布。你選的是 " + LETTERS[state.myAnswers[qi]] + "，公布前不會顯示正解與全班百分比。"
+        ? "已作答，你選的是 " + LETTERS[state.myAnswers[qi]] + "。教師截止作答前可重新點選更改，公布前不會顯示正解與全班百分比。"
         : "已記錄為未作答，等待教師公布答案。");
     } else if (sameQuestionOnScreen) {
       /* Re-opened while already viewing it unanswered: restart the clock. */
