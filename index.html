@@ -8032,7 +8032,9 @@ function showTpnStop(onDone){
   v.src = "assets/tpn-stop.mp4.b64?parts=5&v=20261227tpnvid2";
   ov.classList.add("show");
   v.currentTime = 0;
-  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = false; v.play(); });
   var done = false;
   function close(){
     if (done) return; done = true;
@@ -8040,7 +8042,8 @@ function showTpnStop(onDone){
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
-  ov.onclick = close;
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
   v.onended = close;
   setTimeout(close, 10000);
 }
