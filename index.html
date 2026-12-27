@@ -2040,6 +2040,7 @@ var COPD_IMG = "assets/copd-scene.jpg.b64?v=20261227copdbg1";
 var TPN_WARD_IMG = "assets/tpn-ward.jpg.b64?v=20261227tpnbg1";
 var DKA_IMG = "assets/dka-scene.jpg.b64?v=20261227hhsbg1";
 var SOAP_IMG = "assets/soap-scene.jpg.b64?v=20261227soapbg1";
+var CHILD_OBESITY_IMG = "assets/child-obesity.jpg.b64?v=20261227childbg1";
 var CHAPTER_IMG_3B = "assets/img-7a813e81a1.b64?v=20261219vid2";
 var CHAPTER_IMG_14B = "assets/img-5ff2f837db.b64?v=20261219vid2";
 var CHAPTER_ALTS = [
@@ -2340,6 +2341,9 @@ function chapterScene(chapter, qIndex, topic){
   }
   if (chapter.n === 12 && t === "高尿酸血症與痛風") {
     return { src: GOUT_IMG, alt: "門診：中年男子腳趾關節紅腫痛風發作，醫師檢查腳部，營養師拿病歷，旁有啤酒與海鮮" };
+  }
+  if (chapter.n === 3 && t === "兒童及青少年肥胖管理") {
+    return { src: CHILD_OBESITY_IMG, alt: "小兒門診：兒童量身高體重，家長陪同看生長曲線" };
   }
   if (chapter.n === 1 && qIndex === 4) {
     return { src: SOAP_IMG, alt: "中風爺爺吃剁碎餐嗆咳，家屬拍背，營養師評估" };
