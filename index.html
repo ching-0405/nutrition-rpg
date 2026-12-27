@@ -884,7 +884,7 @@
   /* 電腦版預覽：左圖右題，一屏看完整題不用捲動，字體放大 */
   @media (min-width:761px){
     .preview-stage .phone-mock{padding:18px 22px}
-    .preview-stage .pm-scene{float:left;width:42%;max-width:none;margin:14px 22px 12px 0}
+    .preview-stage .pm-scene{float:left;width:42%;max-width:none;margin:58px 22px 12px 0}
     .preview-stage .pm-staff,.preview-stage .pm-src,.preview-stage .pm-q,
     .preview-stage .pm-msg,.preview-stage .pm-opts,.preview-stage .pm-banner,
     .preview-stage .pm-explain,.preview-stage .pm-ans-range{margin-left:calc(42% + 22px)}
@@ -1881,11 +1881,6 @@
             </div>
           </div>
         </div>
-      </div>
-      <div class="teacher-step" id="teacherControlStep">
-        <h3>控制進度（配合簡報）</h3>
-        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
-        <div class="control-status" id="controlStatus">尚未建立課堂。開始課堂後，這裡會顯示目前狀態。</div>
         <div class="control-btns">
           <button class="btn btn-blue" id="lockBtn" type="button">截止作答（先不公布）</button>
           <button class="btn btn-main" id="revealBtn" type="button">公布答案</button>
@@ -1893,6 +1888,11 @@
           <button class="btn btn-sub" id="backWaitingBtn" type="button">回等待畫面</button>
           <button class="btn btn-danger" id="finishClassBtn" type="button">結束本章</button>
         </div>
+      </div>
+      <div class="teacher-step" id="teacherControlStep">
+        <h3>控制進度（配合簡報）</h3>
+        <p class="step-hint">題目可依簡報順序任意開放，不必照號碼。你隨時看得到已加入人數、目前這題已作答人數與各選項百分比；學生在你公布前看不到。</p>
+        <div class="control-status" id="controlStatus">尚未建立課堂。開始課堂後，這裡會顯示目前狀態。</div>
         <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
         <div class="joined-list" id="joinedList"></div>
         <div id="teacherQuestionList"></div>
