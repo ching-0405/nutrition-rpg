@@ -1300,7 +1300,7 @@
     });
   }
   document.addEventListener('click',function(e){
-    if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#waitVideoBtn,#modePracticeBtn'))
+    if(e.target&&e.target.closest&&e.target.closest('#videoZoneBtn,.video-item,.chapter-video-btn,#fbVideoBtn,#modePracticeBtn'))
       window.__prefetchChapterVideo();
   },true);
   window.__unlockAudio=function(){try{var AC=window.AudioContext||window.webkitAudioContext;if(AC){if(!window.__ac)window.__ac=new AC();if(window.__ac.state==='suspended')window.__ac.resume();}}catch(e){}};
@@ -1590,7 +1590,6 @@
       </div>
       <div class="wait-dots" aria-hidden="true"><span>●</span><span>●</span><span>●</span></div>
       <div class="result-actions">
-        <button class="btn btn-blue" id="waitVideoBtn" type="button" hidden>▶ 觀看本章影片</button>
         <button class="btn btn-sub" id="waitLeaveBtn" type="button">離開課堂，回大廳</button>
       </div>
     </div>
@@ -8629,14 +8628,12 @@ function renderWaiting(){
   $("waitName").textContent = state.name + " · 實習營養師";
   $("waitJoined").textContent = "已加入 " + joinedCount() + " 位同學";
   if (!control) {
-    $("waitVideoBtn").hidden = true;
     $("waitTitle").textContent = "等待教師開始課堂";
     $("waitChapter").textContent = "課堂尚未開始";
     $("waitMsg").textContent = "你已加入，正在等待教師開始課堂。教師開始後這裡會自動顯示章節，請先專心聽教師講解，不需要重新整理。";
     return;
   }
   var ch = activeChapterObj();
-  $("waitVideoBtn").hidden = chapterVideos(state.chapter).length === 0;
   $("waitChapter").textContent = currentSubject().name + " 第 " + state.chapter + " 章 · " + ch.title;
   if (control.phase === "waiting" && control.question >= 0) {
     $("waitTitle").textContent = "作答已截止，等待教師公布";
@@ -10130,9 +10127,6 @@ $("chapterVideoBtn").addEventListener("click", function(){
   window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
 });
 $("fbVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
-});
-$("waitVideoBtn").addEventListener("click", function(){
   window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
 });
 $("videoCloseBtn").addEventListener("click", function(){ closeVideoModal(false); });
