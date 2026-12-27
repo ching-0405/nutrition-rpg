@@ -878,9 +878,28 @@
   #studentPreviewStep:fullscreen{overflow:auto;background:#fff8ec;padding:24px 28px}
   #studentPreviewStep:fullscreen .preview-stage{width:min(100%,calc((100vh - 240px)*16/9));margin:0 auto}
   #studentPreviewStep:fullscreen .phone-mock .pm-title{font-size:27px}
-  #studentPreviewStep:fullscreen .phone-mock .pm-q{font-size:19px}
-  #studentPreviewStep:fullscreen .phone-mock .pm-opt{font-size:17px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-q{font-size:22px}
+  #studentPreviewStep:fullscreen .phone-mock .pm-opt{font-size:19px}
   #studentPreviewStep:fullscreen .phone-mock .pm-msg{font-size:16.5px}
+  /* 電腦版預覽：左圖右題，一屏看完整題不用捲動，字體放大 */
+  @media (min-width:761px){
+    .preview-stage .phone-mock{padding:18px 22px}
+    .preview-stage .pm-scene{float:left;width:42%;max-width:none;margin:14px 22px 12px 0}
+    .preview-stage .pm-staff,.preview-stage .pm-src,.preview-stage .pm-q,
+    .preview-stage .pm-msg,.preview-stage .pm-opts,.preview-stage .pm-banner,
+    .preview-stage .pm-explain,.preview-stage .pm-ans-range{margin-left:calc(42% + 22px)}
+    .preview-stage .pm-phase{font-size:14px;padding:5px 16px}
+    .preview-stage .pm-meta span{font-size:13.5px;padding:5px 13px}
+    .preview-stage .pm-title{font-size:25px}
+    .preview-stage .pm-staff{font-size:16.5px;margin-top:14px}
+    .preview-stage .pm-src{font-size:13.5px}
+    .preview-stage .pm-q{font-size:20.5px;line-height:1.6;padding:14px 16px}
+    .preview-stage .pm-msg{font-size:15.5px;line-height:1.65}
+    .preview-stage .pm-opts{gap:8px;margin-top:10px}
+    .preview-stage .pm-opt{font-size:17px;line-height:1.55;padding:10px 13px}
+    .preview-stage .pm-banner{font-size:15.5px}
+    .preview-stage .pm-explain{font-size:16px;line-height:1.7}
+  }
   .preview-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;margin-top:14px;align-items:start}
   .preview-col h4{margin:0 0 8px;font-size:15px;font-weight:900;color:var(--brown-d)}
   .preview-col .preview-sub{margin:0 0 10px;color:var(--muted);font-weight:700;font-size:13px;line-height:1.6}
