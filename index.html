@@ -2323,9 +2323,11 @@ function chapterObjOf(subj, n){
 function questionsOf(subj, n){ return (subj.questions && subj.questions[n-1]) || []; }
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
-function chapterScene(chapter, qIndex, topic){
+function chapterScene(chapter, qIndex, topic, subjectId){
   var t = topic || "";
-  /* 2026-12-27 背景檢視★★以上修正：依章與平台題號對題場景 */
+  /* 以下頂部規則是膳食療養學專屬場景（依章與平台題號／主題對題），
+     只能套用在膳食療養學；其他科目同章同題號不得誤套（六科背景稽核 2026-12-27）。 */
+  if (subjectId === "diet-therapy") {
   if (chapter.n === 1 && (qIndex === 12)) return { src: SCENE_IMGS[1], alt: "DXA檢查室：病人躺在骨密度掃描床上，旁有身體組成測量儀器" };
   if (chapter.n === 2 && (qIndex === 0)) return { src: BG_EN_ROUTE_IMG, alt: "病房：高齡中風阿公臥床鼻胃管，營養師指著腹部造口位置說明路徑" };
   if (chapter.n === 3 && (qIndex === 12 || qIndex === 15 || qIndex === 19)) return { src: BG_EATING_DISORDER_IMG, alt: "諮商室：年輕女子與營養師溫和對談，桌上正常餐盤" };
@@ -2380,6 +2382,7 @@ function chapterScene(chapter, qIndex, topic){
   if (chapter.n === 13 && (qIndex === 11 || qIndex === 12 || qIndex === 13)) return { src: BG_METABOLIC_IMG, alt: "小兒門診：特殊配方奶粉與飲食衛教" };
   if (chapter.n === 13 && (qIndex === 14 || qIndex === 15)) return { src: BG_DOWN_PRADER_IMG, alt: "餐桌：孩童與家長用餐，餐盤定量" };
   if (chapter.n === 13 && (qIndex === 17)) return { src: BG_KETO_CHILD_IMG, alt: "餐桌：兒童高脂生酮餐，家長陪同" };
+  }
   if (chapter.imgIdx !== undefined) {
     /* 脂質章的 ω-3／脂肪酸題用鮭魚、亞麻籽、核桃、魚油場景，不用量血壓圖 */
     if (chapter.n === 6 && chapter.img && chapter.img.indexOf("nutri-") > -1 && /ω-3|ω-6|脂肪酸|魚油/.test(t)) {
@@ -2410,11 +2413,9 @@ function chapterScene(chapter, qIndex, topic){
       }
       return { src: NUTRITION_POLICY_IMG, alt: "營養政策會議室：營養師與同事討論，牆上有食物類別圖示與圖表，桌上有均衡餐盤模型" };
     }
-    if (qIndex % 2 === 0) {
-      return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
-    }
-    var nidx = chapter.scenes[1 % chapter.scenes.length];
-    return { src: SCENE_IMGS[nidx], alt: SCENES[nidx].alt };
+    /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
+       （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
+    return { src: chapter.img || CHAPTER_IMGS[chapter.imgIdx], alt: "第 " + chapter.n + " 章「" + chapter.title + "」場景" };
   }
   /* 主題專屬場景優先，避免背景與題目不符（不提示答案）：
      胃造口用胃造口灌食圖、靜脈營養用點滴病房、腸道/管灌用管灌圖、
@@ -7911,7 +7912,7 @@ function renderQuestion(){
       : state.qIndex === QUESTIONS.length - 1
         ? "第 " + state.chapter + " 章最後一題，醫療團隊全員為你加油！"
         : (!cls && state.subject !== "diet-therapy" ? "營養師團隊正在出題，請協助完成判斷！" : "醫療團隊正在討論這個情境，請協助完成判斷！");
-  var bgScene = chapterScene(chapter, state.qIndex, q.topic);
+  var bgScene = chapterScene(chapter, state.qIndex, q.topic, state.subject);
   $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + displayTopic;
   var ward = $("wardImg");
   ward.setAttribute("data-src", bgScene.src);
@@ -7925,7 +7926,7 @@ function renderQuestion(){
   if (!cls && state.qIndex + 1 < QUESTIONS.length) {
     var nq = QUESTIONS[state.qIndex + 1];
     var preBg = new Image();
-    preBg.src = chapterScene(chapter, state.qIndex + 1, nq.topic).src;
+    preBg.src = chapterScene(chapter, state.qIndex + 1, nq.topic, state.subject).src;
     var preStaff = new Image();
     preStaff.src = STAFF[nq.staff !== undefined ? nq.staff
       : (state.chapter + state.qIndex + 1) % STAFF.length].img;
@@ -9452,7 +9453,7 @@ function renderStudentPreview(control){
     var q = questions[qi];
     var act = activityFor(chapterNo, qi, subj.id);
     var staff = STAFF[q.staff !== undefined ? q.staff : (chapterNo + qi) % STAFF.length];
-    var scene = chapterScene(chapter, qi, q.topic);
+    var scene = chapterScene(chapter, qi, q.topic, subj.id);
     var st = questionStats(qi, chapterNo);
     var phaseLabel = phase === "open" ? "作答開放中 · 第 " + (qi + 1) + " / " + questions.length + " 題"
       : phase === "revealed" ? "已公布答案 · 第 " + (qi + 1) + " / " + questions.length + " 題"
