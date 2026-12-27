@@ -2069,6 +2069,7 @@ var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
+var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
 var BG_KIDNEY_STONE_IMG = "assets/bg-kidney-stone.jpg.b64?v=20261227bg1";
 var BG_GLOMERULONEPHRITIS_IMG = "assets/bg-glomerulonephritis.jpg.b64?v=20261227bg1";
@@ -2307,6 +2308,8 @@ function chapterScene(chapter, qIndex, topic){
   if (chapter.n === 6 && t === "胰島素醣類比計算") return { src: BG_TEEN_INSULIN_IMG, alt: "餐桌：青少年拿胰島素筆，面前早餐，家長陪同" };
   if (chapter.n === 6 && /妊娠糖尿病/.test(t)) return { src: BG_GDM_IMG, alt: "產科門診：孕婦量血糖，營養師衛教餐盤" };
   if (chapter.n === 6 && /運動/.test(t)) return { src: BG_DM_EXERCISE_IMG, alt: "公園：病人在公園快走運動，腰包有糖果與血糖機" };
+  /* 宋先生（血液透析與腹膜透析差異）用男性病人對照圖，不共用女性病人圖 */
+  if (chapter.n === 7 && t === "血液透析與腹膜透析差異") return { src: BG_DIALYSIS_COMPARE_MAN_IMG, alt: "對照：宋先生在透析室接受血液透析，與在家中接受腹膜透析" };
   if (chapter.n === 7 && /血液透析與腹膜透析.*差異/.test(t)) return { src: BG_DIALYSIS_COMPARE_IMG, alt: "對照：血液透析機與居家腹膜透析" };
   if (chapter.n === 7 && t === "透析病人維生素補充") return { src: BG_DIALYSIS_VITAMINS_IMG, alt: "透析室：病人透析中，桌上水溶性維生素補充品" };
   if (chapter.n === 7 && /腎臟移植/.test(t)) return { src: BG_TRANSPLANT_IMG, alt: "移植門診：病人看檢驗報告，牆上腎臟圖" };
