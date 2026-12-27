@@ -1853,19 +1853,13 @@
           <h3>學生畫面預覽（即時）</h3>
           <button class="btn btn-sub" id="previewFsBtn" type="button" style="min-height:44px;padding:8px 18px">滿版顯示</button>
         </div>
-        <p class="step-hint">上方 16:9 畫面是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；下方是教師專用的每位學生作答狀態，學生看不到。控制進度按鈕與題目清單在預覽下方。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
+        <p class="step-hint">上方 16:9 畫面是學生目前看到的畫面，會隨你開放、截止、公布與結束本章即時更新；控制進度按鈕與題目清單就在預覽畫面正下方；每位學生作答狀態在控制進度下方，學生看不到。預覽只讀取目前課堂狀態，不會影響學生作答。</p>
         <div class="preview-grid">
           <div class="preview-col">
             <h4>學生目前看到的畫面</h4>
             <div class="preview-stage">
               <div class="phone-mock" id="studentPreview" aria-live="polite"></div>
             </div>
-          </div>
-          <div class="preview-col">
-            <h4>每位學生作答狀態（教師專用）</h4>
-            <p class="preview-sub" id="studentStatusSummary">尚無學生加入。</p>
-            <div class="stu-list" id="studentStatusList"></div>
-            <div class="preview-pcts" id="previewPcts" style="display:none"></div>
           </div>
         </div>
       </div>
@@ -1883,6 +1877,12 @@
         <p class="hint" id="joinedSummary">已加入 0 位學生。</p>
         <div class="joined-list" id="joinedList"></div>
         <div id="teacherQuestionList"></div>
+      </div>
+      <div class="teacher-step" id="studentStatusStep">
+        <h3>每位學生作答狀態（教師專用）</h3>
+        <p class="preview-sub" id="studentStatusSummary">尚無學生加入。</p>
+        <div class="stu-list" id="studentStatusList"></div>
+        <div class="preview-pcts" id="previewPcts" style="display:none"></div>
       </div>
       <p class="hint" id="tSummary" style="margin-top:16px">連線中…</p>
       <div class="control-btns">
