@@ -7834,6 +7834,17 @@ function renderQuestion(){
   studentImg.src = internCutImg(state.gender);
   studentImg.alt = internAlt(state.gender);
   studentImg.className = "student-portrait enter";
+  /* 第9章Q1 SIRS判定：隱藏前景醫師/實習營養師疊圖，只留背景場景；
+     已答錯回看時背景維持敗血症死亡圖，下一題重新渲染自動恢復 */
+  var hideFgChars = state.chapter === 9 && state.qIndex === 0 && q.topic === "SIRS判定";
+  img.style.display = hideFgChars ? "none" : "";
+  studentImg.style.display = hideFgChars ? "none" : "";
+  if (hideFgChars && already && state.myAnswers[state.qIndex] >= 0 &&
+      state.myAnswers[state.qIndex] !== q.ans) {
+    ward.setAttribute("data-src", "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1");
+    ward.src = "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1";
+    ward.alt = "敗血症死亡：長捲髮粉色蝴蝶結女子躺在病床，監視器平線";
+  }
   if (talk) {
     var me = state.name || "實習營養師";
     var isNutri = !cls && state.subject !== "diet-therapy";
@@ -8080,7 +8091,14 @@ function showDeathFull(out, opName){
   setTimeout(close, 7000);
 }
 function showSepsisDeath(){
-  /* 第9章Q1 SIRS判定答錯：全螢幕敗血症死亡（沿用死亡全螢幕機制） */
+  /* 第9章Q1 SIRS判定答錯：全螢幕敗血症死亡（沿用死亡全螢幕機制），
+     題目背景同步換成死亡圖，關閉全螢幕看解析時維持死亡背景 */
+  var ward = document.getElementById("wardImg");
+  if (ward) {
+    ward.setAttribute("data-src", "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1");
+    ward.src = "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1";
+    ward.alt = "敗血症死亡：長捲髮粉色蝴蝶結女子躺在病床，監視器平線";
+  }
   playFlatlineSound();
   showDeathFull({ img:"assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1",
     title:"敗血症，搶救無效",
