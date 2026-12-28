@@ -2148,7 +2148,7 @@ var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
 var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
-var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg1"; /* staph-bg-yellow-v20261228 */
+var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
@@ -2458,9 +2458,9 @@ function chapterScene(chapter, qIndex, topic, subjectId){
       }
       return { src: NUTRITION_POLICY_IMG, alt: "營養政策會議室：營養師與同事討論，牆上有食物類別圖示與圖表，桌上有均衡餐盤模型" };
     }
-    /* 食安第4章第11題金黃色葡萄球菌病例：雞排攤對題背景（黃色球菌群聚標記） */
+    /* 食安第4章第11題金黃色葡萄球菌病例：雞排攤對題背景（不標示病原，避免洩題） */
     if (subjectId === "food-safety" && chapter.n === 4 && t === "金黃色葡萄球菌病例") {
-      return { src: STAPH_BG_IMG, alt: "雞排攤：學生吃炸雞排，廚師手部傷口貼著OK繃，托盤雞排放太久，黃色葡萄球菌群聚標記" };
+      return { src: STAPH_BG_IMG, alt: "雞排攤：學生吃炸雞排，廚師手部傷口貼著OK繃，托盤雞排放太久" };
     }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
