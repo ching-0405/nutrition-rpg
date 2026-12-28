@@ -2148,6 +2148,7 @@ var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
 var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
+var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweight1";
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
@@ -2374,6 +2375,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (subjectId === "diet-therapy") {
   if (chapter.n === 1 && (qIndex === 12)) return { src: SCENE_IMGS[1], alt: "DXA檢查室：病人躺在骨密度掃描床上，旁有身體組成測量儀器" };
   if (chapter.n === 2 && (qIndex === 0)) return { src: BG_EN_ROUTE_IMG, alt: "病房：高齡中風阿公臥床鼻胃管，營養師指著腹部造口位置說明路徑" };
+  if (chapter.n === 3 && t === "運動控制體重") return { src: EXERCISE_WEIGHT_IMG, alt: "運動指導室：中年婦女在跑步機上慢跑，營養師在旁指導鼓勵，旁有啞鈴與瑜珈墊" };
   if (chapter.n === 3 && (qIndex === 12 || qIndex === 15 || qIndex === 19)) return { src: BG_EATING_DISORDER_IMG, alt: "諮商室：年輕女子與營養師溫和對談，桌上正常餐盤" };
   if (chapter.n === 3 && (qIndex === 13 || qIndex === 16 || qIndex === 18)) return { src: BG_ANOREXIA_IMG, alt: "門診：消瘦少女坐著，營養師溫和衛教，背景心電圖監視" };
   if (chapter.n === 4 && (qIndex === 1)) return { src: BG_BP_CHECK_IMG, alt: "門診：護理師為長者量血壓，桌上血壓計" };
