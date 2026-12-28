@@ -2148,6 +2148,7 @@ var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
 var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
+var INSULIN_TIME_IMG = "assets/insulin-time-scene.jpg.b64?v=20261228insulin1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
@@ -2391,6 +2392,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 6 && /妊娠糖尿病/.test(t)) return { src: BG_GDM_IMG, alt: "產科門診：孕婦量血糖，營養師衛教餐盤" };
   if (chapter.n === 6 && /運動/.test(t)) return { src: BG_DM_EXERCISE_IMG, alt: "公園：病人在公園快走運動，腰包有糖果與血糖機" };
   if (chapter.n === 6 && t === "飲食甜味劑") return { src: SWEETENER_IMG, alt: "門診：營養師與糖尿病病人看甜味劑產品，桌上有代糖包、無糖飲料、甜菊葉與糖醇糖果" };
+  if (chapter.n === 6 && t === "胰島素作用時間") return { src: INSULIN_TIME_IMG, alt: "門診：營養師拿胰島素筆衛教，牆上作用時間曲線與時鐘，病人準備腹部注射" };
   /* 宋先生（血液透析與腹膜透析差異）用男性病人對照圖，不共用女性病人圖 */
   if (chapter.n === 7 && t === "血液透析與腹膜透析差異") return { src: BG_DIALYSIS_COMPARE_MAN_IMG, alt: "對照：宋先生在透析室接受血液透析，與在家中接受腹膜透析" };
   if (chapter.n === 7 && /血液透析與腹膜透析.*差異/.test(t)) return { src: BG_DIALYSIS_COMPARE_IMG, alt: "對照：血液透析機與居家腹膜透析" };
