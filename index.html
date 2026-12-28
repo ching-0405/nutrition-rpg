@@ -2147,6 +2147,7 @@ var BG_PANCREATITIS_IMG = "assets/bg-pancreatitis.jpg.b64?v=20261227bg1";
 var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
+var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
@@ -2389,6 +2390,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 6 && t === "胰島素醣類比計算") return { src: BG_TEEN_INSULIN_IMG, alt: "餐桌：青少年拿胰島素筆，面前早餐，家長陪同" };
   if (chapter.n === 6 && /妊娠糖尿病/.test(t)) return { src: BG_GDM_IMG, alt: "產科門診：孕婦量血糖，營養師衛教餐盤" };
   if (chapter.n === 6 && /運動/.test(t)) return { src: BG_DM_EXERCISE_IMG, alt: "公園：病人在公園快走運動，腰包有糖果與血糖機" };
+  if (chapter.n === 6 && t === "飲食甜味劑") return { src: SWEETENER_IMG, alt: "門診：營養師與糖尿病病人看甜味劑產品，桌上有代糖包、無糖飲料、甜菊葉與糖醇糖果" };
   /* 宋先生（血液透析與腹膜透析差異）用男性病人對照圖，不共用女性病人圖 */
   if (chapter.n === 7 && t === "血液透析與腹膜透析差異") return { src: BG_DIALYSIS_COMPARE_MAN_IMG, alt: "對照：宋先生在透析室接受血液透析，與在家中接受腹膜透析" };
   if (chapter.n === 7 && /血液透析與腹膜透析.*差異/.test(t)) return { src: BG_DIALYSIS_COMPARE_IMG, alt: "對照：血液透析機與居家腹膜透析" };
@@ -7530,9 +7532,9 @@ function renderTubeRoute(act){
   var html = '<div class="tube-chart"><h4>🧍 人體消化道圖</h4>' +
     '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
     '<div style="position:relative;max-width:380px;margin:0 auto">' +
-    '<img src="assets/tube-cute.jpg.b64?v=20261228tubecute2" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
+    '<img src="assets/tube-cute.jpg.b64?v=20261228tubecute1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
     '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
-    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L190,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M82,250 L150,254" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,282 L172,274" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,310 L158,306" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
+    '<text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
     '<text class="tube-organ-label" data-organ="Stomach" x="18" y="256" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
     '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="286" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
     '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="314" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
