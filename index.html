@@ -985,6 +985,8 @@
   .adime-item{border:2.5px solid #3c4f7d;background:#16233f;color:#eaf6ff;border-radius:999px;padding:9px 14px;font-weight:800;font-size:14.5px;cursor:pointer;font:inherit}
   .adime-item.picked{border-color:#ffd94d;background:#3d2f10;color:#ffd94d}
   .adime-item.placed{opacity:.35;pointer-events:none;text-decoration:line-through}
+  .soap-placed{background:#eef2ff;border:2px solid #8aa3d6;color:#22304d;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
+  .soap-placed.correct{background:#ffd94d;border-color:#e6a817;color:#4a3200;box-shadow:0 0 0 2px #fff3b0}
   .adime-placed{background:#e7f7ec;border:2px solid #22a55b;color:#14532d;border-radius:999px;padding:6px 12px;font-weight:800;font-size:14px}
   .adime-angry{display:none;align-items:center;gap:12px;margin-top:10px;background:#3a1420;border:2.5px solid #e23b3b;border-radius:14px;padding:10px 12px}
   .adime-angry.show{display:flex;animation:adimeShake .45s}
@@ -6537,6 +6539,10 @@ var ACTIVITY_RULES = [
     "不用選 A、B、C、D：先點一個項目，再點病歷上正確的欄位，把四個內容放進 ADIME，全部歸位即完成作答。連續放錯 2 次，臨床營養師會直接公布答案喔！",
     "adime-chart", {},
     "身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）；以 24 小時飲食回憶追蹤鈉攝取屬監測與評值（M、E），所以敘述正確的是 C。")},
+  { ch:1, match:/^SOAP紀錄$/, act:simAct("病歷歸位：SOAP",
+    "不用選 A、B、C、D：先點（或拖）一個敘述，再點病歷上正確的欄位，把四個內容放進 S、O、A、P。課堂作答未截止前可以更改歸位。",
+    "soap-chart", {},
+    "身高與體重屬客觀測量資料，應記錄於 O 而非評估的 A，所以錯誤敘述是 B。")},
   { ch:1, match:/^體脂肪測量方法$/, act:diagramAct("五種測量方法在測什麼",
     "點開卡片，確認每種方法的測量原理，再判斷哪些能測體脂肪含量。",
     "名稱相近的儀器，測量的生理量可能完全不同。",
@@ -6781,7 +6787,8 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
+        if (r.act.kind === "soap-chart" && qi !== 4) continue;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "soap-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
         return r.act;
       }
     }
@@ -6814,7 +6821,8 @@ function activityFor(ch, qi, subjectId){
            shown, see renderSimActivity). Image-options and scenario
            videos present only the case/options and are kept. */
         if (r.act.type === "image") break;
-        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
+        if (r.act.kind === "soap-chart" && qi !== 4) continue;
+        if (r.act.type === "interactive" && r.act.kind !== "plate" && r.act.kind !== "adime-chart" && r.act.kind !== "soap-chart" && r.act.kind !== "lab-chart" && r.act.kind !== "tube-route" && r.act.kind !== "table-options" && r.act.kind !== "monitor-options") break;
         return r.act;
       }
     }
@@ -6870,6 +6878,11 @@ function renderActivity(){
   if (act.kind === "adime-chart") {
     panel.className = "activity";
     renderAdimeChart(act);
+    return;
+  }
+  if (act.kind === "soap-chart") {
+    panel.className = "activity";
+    renderSoapChart(act);
     return;
   }
   if (act.kind === "lab-chart") {
@@ -7267,6 +7280,130 @@ function bindSlider(id, fn){
     fn(v);
   });
   fn(parseFloat(el.value));
+}
+
+function renderSoapChart(act){
+  var rows = [["S","Subjective"],["O","Objective"],["A","Assessment"],["P","Plan"]];
+  var items = [
+    { t:"吃飯嗆咳情況", ok:"S" },
+    { t:"身高 165 公分、體重 58→55 公斤", ok:"O" },
+    { t:"中風導致左半邊輕癱", ok:"O" },
+    { t:"家屬製備剁碎飲食", ok:"S" }
+  ];
+  var box = $("adimeBox");
+  if (!state._soap) state._soap = { placed:{}, wrongStreak:0, finished:false };
+  var st = state._soap;
+  var review = state.answered && !classCanChange();
+  var html = '<div class="adime-chart"><h4>📋 營養病歷（SOAP）</h4>' +
+    '<div class="adime-sub">王爺爺 · 中風左半邊輕癱 · 先點項目，再點正確欄位（也可拖放）</div>';
+  rows.forEach(function(r){
+    html += '<button class="adime-row" type="button" data-soaprow="' + r[0] + '">' +
+      '<span class="adime-letter"><b>' + r[0] + '</b><small>' + r[1] + '</small></span>' +
+      '<span class="adime-slot"><span class="adime-empty">點此放入項目…</span></span></button>';
+  });
+  html += '</div><div class="adime-items">';
+  items.forEach(function(it, i){
+    html += '<button class="adime-item" type="button" draggable="true" data-soapitem="' + i + '">' + esc(it.t) + '</button>';
+  });
+  html += '</div><p class="adime-msg" id="soapMsg"></p>';
+  $("opts").style.display = "none"; document.querySelector(".vote-head").style.display = "none";
+  box.innerHTML = html;
+  box.className = "adime-box show";
+  function msg(t){ $("soapMsg").textContent = t; }
+  function draw(){
+    box.querySelectorAll("[data-soaprow]").forEach(function(row){
+      var letter = row.getAttribute("data-soaprow");
+      var slot = row.querySelector(".adime-slot");
+      slot.innerHTML = "";
+      var any = false;
+      items.forEach(function(it, i){
+        var where = review ? it.ok : st.placed[i];
+        if (where !== letter) return;
+        any = true;
+        var chip = document.createElement("span");
+        var correctShown = review || (!isClassroom() && st.placed[i] === it.ok);
+        chip.className = "soap-placed" + (correctShown ? " correct" : "");
+        chip.textContent = (correctShown ? "✓ " : "") + it.t;
+        slot.appendChild(chip);
+      });
+      if (!any) slot.innerHTML = '<span class="adime-empty">點此放入項目…</span>';
+    });
+    box.querySelectorAll("[data-soapitem]").forEach(function(btn, i){
+      var placed = review || st.placed[i];
+      btn.classList.toggle("placed", !!placed && !classCanChange());
+      btn.disabled = review || st.finished;
+    });
+  }
+  if (review) {
+    draw();
+    msg("正確歸位（黃色）：吃飯嗆咳、家屬製備剁碎飲食 → S；身高體重、中風左半邊輕癱 → O。身高體重記在 A 是錯誤敘述，答案 B。");
+    return;
+  }
+  var picked = -1;
+  function allPlaced(){ return items.every(function(it,i){ return !!st.placed[i]; }); }
+  function allCorrect(){ return items.every(function(it,i){ return st.placed[i] === it.ok; }); }
+  function place(i, letter){
+    if (st.finished) return;
+    if (classCanChange()) {
+      st.placed[i] = letter; picked = -1; draw();
+      if (allPlaced()) { msg("四個項目都歸位了，答案已記錄；老師截止前還可以點項目改放其他欄位。"); answer(allCorrect() ? 1 : 0); }
+      else msg("已放入 " + letter + " 欄，繼續歸位其他項目（截止前可更改）。");
+      return;
+    }
+    if (st.placed[i]) return;
+    if (items[i].ok === letter) {
+      st.placed[i] = letter; picked = -1; st.wrongStreak = 0; draw();
+      if (allPlaced()) {
+        st.finished = true; draw();
+        msg("全部歸位正確！🎉 身高體重屬客觀資料記 O，錯誤敘述是 B，這題答對了！");
+        setTimeout(function(){ if (!state.answered) answer(1); }, 900);
+      } else msg("放對了（黃色）！還剩 " + items.filter(function(it,j){return !st.placed[j];}).length + " 個項目。");
+    } else {
+      var row = box.querySelector('[data-soaprow="' + letter + '"]');
+      row.classList.remove("wrong"); void row.offsetWidth; row.classList.add("wrong");
+      var oldX = row.querySelector(".adime-x"); if (oldX) oldX.remove();
+      var x = document.createElement("span"); x.className = "adime-x"; x.textContent = "✗";
+      row.appendChild(x); setTimeout(function(){ if (x.parentNode) x.remove(); }, 1600);
+      st.wrongStreak++;
+      if (st.wrongStreak >= 2) {
+        st.finished = true;
+        items.forEach(function(it,j){ st.placed[j] = it.ok; });
+        draw();
+        msg("連續放錯兩次，公布正確歸位（黃色）：嗆咳與剁碎飲食 → S；身高體重與左半邊輕癱 → O。錯誤敘述是 B，這題算答錯，看完解析記起來！");
+        setTimeout(function(){ if (!state.answered) answer(0); }, 1800);
+      } else msg("放錯了！連續錯 1 次，再錯一次就公布答案，想想這是主觀敘述還是客觀資料。");
+    }
+  }
+  box.querySelectorAll("[data-soapitem]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      if (st.finished) return;
+      box.querySelectorAll("[data-soapitem]").forEach(function(b){ b.classList.remove("picked"); });
+      btn.classList.add("picked");
+      picked = parseInt(btn.getAttribute("data-soapitem"), 10);
+      msg("已選「" + items[picked].t + "」，現在點病歷上正確的欄位。");
+    });
+    btn.addEventListener("dragstart", function(e){
+      picked = parseInt(btn.getAttribute("data-soapitem"), 10);
+      if (e.dataTransfer) e.dataTransfer.setData("text/plain", String(picked));
+    });
+  });
+  box.querySelectorAll("[data-soaprow]").forEach(function(row){
+    row.addEventListener("click", function(){
+      if (picked < 0) { msg("先點下面一個項目，再點欄位喔！"); return; }
+      place(picked, row.getAttribute("data-soaprow"));
+    });
+    row.addEventListener("dragover", function(e){ e.preventDefault(); });
+    row.addEventListener("drop", function(e){
+      e.preventDefault();
+      var i = picked;
+      if (e.dataTransfer) { var v = parseInt(e.dataTransfer.getData("text/plain"), 10); if (!isNaN(v)) i = v; }
+      if (i >= 0) place(i, row.getAttribute("data-soaprow"));
+    });
+  });
+  draw();
+  msg(classCanChange()
+    ? "把四個敘述放進 SOAP 病歷欄位吧！老師截止作答前可以更改，公布答案後才判定對錯。"
+    : "把四個敘述放進 SOAP 病歷欄位吧！全部歸位正確即完成作答，連續放錯 2 次會公布答案。");
 }
 
 function renderAdimeChart(act){
