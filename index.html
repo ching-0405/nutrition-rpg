@@ -1350,11 +1350,17 @@
   }
   function prefetchVideo(url){var us=videoParts(url); if(us)us.slice(0,6).forEach(function(u){fetchPart(u,2).catch(function(){});});}
   window.__prefetchVideoSrc=function(u){prefetchVideo(u);};
+  /* Wrong-answer short videos (3-6 parts): fetch every part and build
+     the blob while the student is still reading the question, so a
+     wrong tap plays instantly instead of a black screen. */
+  window.__prefetchWrongVideo=function(u){var us=videoParts(u);if(!us)return;
+    us.forEach(function(p){fetchPart(p,2).catch(function(){});});
+    blobUrl(u).catch(function(){});};/*20261228wrongvid1*/
   window.__prefetchChapterVideo=function(){}; /* no bulk warm-up: it starved the active video; next-slide prefetch covers swipe */
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
-      if(us){cache[url]=Promise.all(us.map(fetchPart)).then(function(arrs){
+      if(us){cache[url]=Promise.all(us.map(function(u){return fetchPart(u,0);})).then(function(arrs){
         return URL.createObjectURL(new Blob(arrs,{type:'video/mp4'}));});
       }else{
         cache[url]=fetch(url).then(function(r){if(!r.ok)throw new Error(r.status);return r.text();})
@@ -1534,7 +1540,9 @@
     get:function(){return vdesc.get.call(this);},
     set:function(v){
       if(typeof v==='string'&&v.indexOf('.b64')>-1){var self=this;self.dataset.pendingVideo=v;
-        if(!streamVideo(self,v))blobUrl(v).then(function(b){
+        var _pm=v.match(/\.mp4\.b64\?parts=(\d+)/);
+        var _small=_pm&&+_pm[1]<=8; /* short wrong-answer clips: prefetched blob plays instantly; MSE serial append showed black */
+        if(_small||!streamVideo(self,v))blobUrl(v).then(function(b){
           var ov=document.getElementById('videoOverlay');
           if(self.dataset.pendingVideo===v&&(!(self.classList&&self.classList.contains('feed-video'))||!ov||ov.classList.contains('show'))){
             vdesc.set.call(self,b); tryPlay(self);
@@ -8063,6 +8071,12 @@ function renderQuestion(){
   $("dialogue").classList.remove("talking");
   var q = QUESTIONS[state.qIndex];
   var chapter = activeChapterObj();
+  /* 進題就預載答錯影片（本題+下一題），答錯立即播放不黑屏 */
+  if (state.subject === "diet-therapy") {
+    prefetchWrongVideoFor(state.chapter, q.topic);
+    var _nq = QUESTIONS[state.qIndex + 1];
+    if (_nq) prefetchWrongVideoFor(state.chapter, _nq.topic);
+  }
   var act = activityFor(state.chapter, state.qIndex);
   /* Neutral display topic where the real subtopic would name the
      answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
@@ -8616,6 +8630,16 @@ function showStaphChicken(onDone){
   }
   ov.onclick = close;
   setTimeout(close, 7000);
+}
+function prefetchWrongVideoFor(chapter, topic){
+  if (!window.__prefetchWrongVideo) return;
+  var src = null;
+  if (chapter === 2 && topic === "全靜脈營養併發症") src = "assets/tpn-stop.mp4.b64?parts=5&v=20261227tpnvid2";
+  else if (chapter === 6 && topic === "糖尿病急性併發症") src = "assets/hhs.mp4.b64?parts=3&v=20261227hhsvid1";
+  else if (chapter === 5 && topic === "胃切除與傾食症候群") src = "assets/dumping-syndrome.mp4.b64?parts=4&v=20261228dumping1";
+  else if (chapter === 13 && topic === "兒童癲癇生酮飲食") src = "assets/keto-seizure.mp4.b64?parts=3&v=20261228keto2";
+  else if (chapter === 7 && topic === "低鈉食品與鉀") src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
+  if (src) window.__prefetchWrongVideo(src);
 }
 function showTpnStop(onDone){
   var ov = document.getElementById("tpnFull");
