@@ -8723,6 +8723,48 @@ function showDumping(onDone){
   v.onended = close;
   setTimeout(close, 14000);
 }
+
+/* 第13章第18題 兒童癲癇生酮飲食答錯：全螢幕影片，課堂公布後才播放 */
+function showKetoSeizure(onDone){
+  var ov = document.getElementById("ketoFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "ketoFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，生酮比例給錯，癲癇發作");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>' +
+      '<div class="afa-cap"><b>生酮比例給錯，<br>癲癇發作了！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/keto-seizure.mp4.b64?parts=3&v=20261228keto1";
+  showFullOverlay(ov);
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, 12000);
+}
 /* 第7章第5題 低鈉食品與鉀（101第二次#23，正解A鉀）答錯：
    全螢幕播放低鈉鹽高鉀後果影片（直式9:16，contain完整顯示不裁切），
    播完或點「點我看解析」後才顯示解析。課堂模式在教師公布後才播放。 */
@@ -8953,6 +8995,12 @@ function answer(choice){
       state.chapter === 5 && q.topic === "胃切除與傾食症候群") {
     /* 第5章第5題答錯：全螢幕播放飯後喝湯傾食症候群影片，播完才看解析 */
     showDumping(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 13 && q.topic === "兒童癲癇生酮飲食") {
+    showKetoSeizure(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -9204,6 +9252,12 @@ function showClassReveal(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 13 &&
+      q.topic === "兒童癲癇生酮飲食" &&
+      state.ketoShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.ketoShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showKetoSeizure(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "diet-therapy" && state.chapter === 7 &&
       q.topic === "低鈉食品與鉀" &&
