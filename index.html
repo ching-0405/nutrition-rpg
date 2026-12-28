@@ -8148,33 +8148,39 @@ function renderQuestion(){
   if (talk) {
     var me = state.name || "實習營養師";
     var isNutri = !cls && state.subject !== "diet-therapy";
-    var npcLines = isNutri ? [
-      me + "，這一題「" + displayTopic + "」交給你判斷，先想想本科目的原理！",
-      me + "，來到「" + displayTopic + "」了，仔細看題目條件再作答！",
-      me + "，實習營養師的功課來了：「" + displayTopic + "」，想清楚再選答案！"
-    ] : [
-      me + "，這位病人的「" + displayTopic + "」交給你判斷，先想想營養治療的重點！",
-      me + "，來到「" + displayTopic + "」了。先看清楚病人的狀況與生活型態，你會怎麼處置？",
-      me + "，實習營養師的功課來了：「" + displayTopic + "」，仔細看題目再作答！"
+    /* 對話多樣化 v20261228dlg1：舊版 li=(章+題號)%3 且只在每3題出現，
+       同章永遠同一句。改為8組輪替、依題目主題變化，實習生提問學習、
+       營養師專業指導，口吻區分。 */
+    var subjFlavor = {"diet-therapy":"病人的狀況與營養處置","nutrition":"營養素原理與證據","group-meal":"供餐流程與管理條件","biochem":"分子機制與代謝路徑","food-safety":"危害來源與管制措施","public-health":"族群資料與政策條件","physiology":"器官功能與調控方向"}[state.subject] || "題目條件與本科原則";
+    var npcLines = [
+      me + "，這題談「" + displayTopic + "」。先抓" + subjFlavor + "，再逐一排除選項。",
+      me + "，輪到「" + displayTopic + "」了。注意題幹的限定詞，常常就是分水嶺。",
+      me + "，「" + displayTopic + "」別急著選，先想它背後的原理，再對照每個選項。",
+      me + "，這一題「" + displayTopic + "」，把數字、單位與對象看清楚，陷阱通常藏在那裡。",
+      me + "，遇到「" + displayTopic + "」先問自己：這是在考定義、機制，還是臨床處置？",
+      me + "，「" + displayTopic + "」交給你。先排除明顯不合理的，再比較剩下的差異。",
+      me + "，這次是「" + displayTopic + "」。想想實務上你會怎麼做，再回頭看選項。",
+      me + "，「" + displayTopic + "」要連著本章脈絡想，單看一句敘述容易被誤導。"
     ];
-    var meLines = isNutri ? [
-      "交給我！我先把題目的重點想清楚，再選答案。",
-      "好的，我先把題目的條件與單位看清楚，再做判斷。",
-      "收到！我會依本科目的原則，一步一步推論。"
-    ] : [
-      "交給我！我先確認病人的狀況與營養需求，再選最合適的答案。",
-      "好的，我先把題目的條件看清楚，再做判斷。",
-      "收到！我會依膳食療養的原則，一步一步推論。"
+    var meLines = [
+      "老師，我先確認「" + displayTopic + "」的關鍵條件，再一步步推論，可以嗎？",
+      "收到！我先圈出題幹的限定詞，再逐項核對選項。",
+      "我先想原理、再看選項，不憑第一印象作答。",
+      "好的，我會特別檢查數字與單位，避免被相近選項騙到。",
+      "我先判斷這題考的是哪一層，再決定怎麼排除。",
+      "明白，我先刪掉不合理的，剩下的再仔細比較。",
+      "我試著代入實務情境想一遍，再選最合適的答案。",
+      "好，我把本章前後概念連起來想，再作答。"
     ];
-    var li = (state.chapter + state.qIndex) % 3;
+    var li = (state.chapter * 3 + Math.floor(state.qIndex / 3)) % npcLines.length;
     dlgSeq = [
       { who:"npc", role:staff.role, name:staff.name || staff.role, text:npcLines[li] },
-      { who:"me", role:"實習營養師", name:me, text:meLines[li] }
+      { who:"me", role:"實習營養師", name:me, text:meLines[(li + state.chapter) % meLines.length] }
     ];
     dlgStep = 0;
   }
   $("qSrc").textContent = q.src + "｜第 " + state.chapter + " 章 " + chapter.short + "・" + displayTopic;
-  $("speakLine").textContent = ((q.line || "實習營養師，仔細想想再作答喔！")
+  $("speakLine").textContent = ((["先想「"+displayTopic+"」的關鍵，再作答！","「"+displayTopic+"」這題，條件看清楚再選！","把「"+displayTopic+"」連著本章重點想一遍！"][state.qIndex % 3] + " " + (q.line || "實習營養師，仔細想想再作答喔！"))
       .split("投票").join(cls ? "投票" : "作答")) +
     (cls && phase !== "open" ? "" : "（答得越快，速度獎勵越高）");
   $("feedback").className = "feedback";
@@ -8929,8 +8935,8 @@ function answer(choice){
         ? "時間到！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>"
         : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
    $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
-    ? "太厲害了，實習營養師！就是這樣一路闖下去！"
-    : "沒關係，看完解析記起來，下一關討回來！");
+    ? ["判斷很準，實習營養師！這一題的關鍵你抓到了。","很好，推理有條理，繼續保持這個節奏！","答對了！把這個觀念記牢，臨床上用得上。","漂亮！先想原理再選答案，果然有效。"][state.qIndex % 4]
+    : ["沒關係，這題的陷阱在解析裡，記起來下一題討回來！","別灰心，回頭看題幹的限定詞，你就知道差在哪了。","這題容易混淆，看完解析把觀念對照清楚。","錯一次學一次，把正確原則寫進你的筆記裡。"][state.qIndex % 4]);
   if (q.consequence && choice === -1) {
      $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：時間到還沒做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
@@ -9161,8 +9167,8 @@ function showClassReveal(){
           ? "未作答，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>"
           : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
    $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
-    ? "太厲害了，實習營養師！聽教師講解完，等待下一題開放。"
-    : "沒關係，看完解析記起來，聽教師講解後下一題討回來！");
+    ? ["判斷很準！聽教師講解完，等待下一題開放。","很好，推理有條理！聽完講解準備下一題。","答對了，把觀念記牢，等待下一題。"][qi % 3]
+    : ["沒關係，看完解析記起來，聽教師講解後下一題討回來！","別灰心，聽教師說明陷阱在哪，下一題再來。","這題容易混淆，聽完講解把觀念對照清楚。"][qi % 3]);
   if (q.consequence && (choice === -1 || choice === undefined)) {
      $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：這一題沒有做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
