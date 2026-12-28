@@ -8725,6 +8725,31 @@ function showHfSymptoms(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct.jpg.b64?v=20261228mucocorrect1"; /*20261228mucocorrect1*/
+function showMucositisCorrect(onDone){
+  var ov = document.getElementById("mucositisCorrectFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "mucositisCorrectFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#fdf3e3";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答對了，康先生能吃下布丁，含淚比讚");
+    ov.innerHTML = '<img alt="康先生吃下軟質布丁，含淚向營養師比讚" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>軟質溫涼、少量多餐，<br>康先生吃下布丁了！<br>謝謝營養師！</b>' +
+      '<span style="background:#e8862e">點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = MUCOSITIS_CORRECT_IMG;
+  showFullOverlay(ov);
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
 function showGoutWorse(onDone){
   var ov = document.getElementById("goutFull");
@@ -9240,6 +9265,13 @@ function answer(choice){
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   } else if (isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 8 && q.topic === "放射治療口腔黏膜炎照護") {
+    /* 膳療第8章第11題答對：全螢幕康先生吃下布丁含淚比讚，點按後看解析 */
+    showMucositisCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
       state.chapter === 1 && state.qIndex === 4 && q.topic === "SOAP紀錄") {
     /* 第1章第5題答對：全螢幕王爺爺順利進食感謝影片，播完才看解析 */
     showSoapCorrect(function(){
@@ -9494,6 +9526,14 @@ function showClassReveal(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 8 &&
+      q.topic === "放射治療口腔黏膜炎照護" &&
+      state.mucositisCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 膳療第8章第11題課堂公布後才全螢幕答對好轉圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.mucositisCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showMucositisCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "diet-therapy" && state.chapter === 1 && qi === 4 &&
       q.topic === "SOAP紀錄" &&
