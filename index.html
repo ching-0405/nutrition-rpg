@@ -7304,12 +7304,13 @@ function renderAdimeChart(act){
     $("adimeMsg").textContent = "答案公布：身高體重與每日熱量需求 → A 評估；給予低鈉飲食 → I 介入；用 24 小時飲食回憶追蹤鈉攝取 → M 監測（放 E 評值也可以）。正確敘述是 C，這題算答錯，看完解析記起來！";
     var full = $("adimeFullAngry");
     if (isClassroom()) { if (!state.answered || classCanChange()) setTimeout(function(){ answer(0); }, 300); return; }
-    full.className = "adime-full-angry show";
+    full.className = "adime-full-angry"; showFullOverlay(full);
     var dismissed = false;
     function dismiss(){
       if (dismissed) return;
       dismissed = true;
-      full.className = "adime-full-angry";
+      hideFullOverlay(full);
+      if (full.parentNode === document.body) full.remove();
       if (!state.answered) setTimeout(function(){ answer(0); }, 1600);
     }
     full.addEventListener("click", dismiss);
@@ -7673,14 +7674,14 @@ function renderLabChart(act){
     clearInterval(state.timer); /* 罵人期間暫停倒數 */
     var ov = document.createElement("div");
     ov.id = "labFullAngry";
-    ov.className = "lab-full-angry show";
+    ov.className = "lab-full-angry";
     ov.setAttribute("role", "alertdialog");
     ov.setAttribute("aria-label", "林先生爆氣罵人");
     ov.innerHTML = '<img src="assets/angry-patient.jpg.b64?v=20261225lab1" alt="爆氣罵人的林先生">' +
       '<div class="afa-cap"><b></b><span></span></div>';
     ov.querySelector("b").textContent = text;
     ov.querySelector("span").textContent = pill;
-    document.body.appendChild(ov);
+    showFullOverlay(ov);
     var done = false;
     function dismiss(){
       if (done) return;
@@ -8348,6 +8349,26 @@ function spawnSparks(){
     setTimeout(function(el){ el.remove(); }, 1600, sp);
   }
 }
+/* 答錯全螢幕反應（死亡／罵人／症狀／影片）一律掛到 body 最上層並強制
+   fixed 滿版：電腦版版面（寬螢幕容器、捲動位置、教師預覽縮放）或
+   祖先元素的 transform/overflow 都不能把全螢幕層蓋住或裁掉。
+   marker: wrong-full-overlay-body-v20261228 */
+function showFullOverlay(ov){
+  if (!ov) return;
+  if (ov.parentNode !== document.body) document.body.appendChild(ov);
+  ov.style.position = "fixed";
+  ov.style.left = "0"; ov.style.top = "0"; ov.style.right = "0"; ov.style.bottom = "0";
+  ov.style.width = "100vw";
+  ov.style.height = "100vh"; ov.style.height = "100dvh";
+  ov.style.zIndex = "2147483000";
+  ov.style.display = "block";
+  ov.classList.add("show");
+}
+function hideFullOverlay(ov){
+  if (!ov) return;
+  ov.classList.remove("show");
+  ov.style.display = "none";
+}
 function showDeathFull(out, opName){
   var ov = document.getElementById("deathFull");
   if (!ov) {
@@ -8367,11 +8388,11 @@ function showDeathFull(out, opName){
   ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
   ov.querySelector(".afa-cap b").textContent = out.title;
   ov.querySelector(".afa-cap p").textContent = "處置把病人害死了！" + out.line;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show");
+    hideFullOverlay(ov);
     ov.onclick = null;
   }
   ov.onclick = close;
@@ -8413,11 +8434,11 @@ function showFeedBadFull(out, opName){
   ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人腹脹不適";
   ov.querySelector(".afa-cap b").textContent = out.title;
   ov.querySelector(".afa-cap p").textContent = out.line;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show");
+    hideFullOverlay(ov);
     ov.onclick = null;
   }
   ov.onclick = close;
@@ -8517,11 +8538,11 @@ function showHfSymptoms(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = HF_IMG;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show");
+    hideFullOverlay(ov);
     ov.onclick = null;
     if (onDone) onDone();
   }
@@ -8540,11 +8561,11 @@ function showGoutWorse(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = GOUT_WORSE_IMG;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show"); ov.onclick = null;
+    hideFullOverlay(ov); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
@@ -8562,7 +8583,7 @@ function showTpnStop(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/tpn-stop.mp4.b64?parts=5&v=20261227tpnvid2";
-  ov.classList.add("show");
+  showFullOverlay(ov);
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8578,7 +8599,7 @@ function showTpnStop(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show"); ov.onclick = null;
+    hideFullOverlay(ov); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8599,7 +8620,7 @@ function showHhs(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/hhs.mp4.b64?parts=3&v=20261227hhsvid1";
-  ov.classList.add("show");
+  showFullOverlay(ov);
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8615,7 +8636,7 @@ function showHhs(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show"); ov.onclick = null;
+    hideFullOverlay(ov); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8642,7 +8663,7 @@ function showLowSodiumSalt(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
-  ov.classList.add("show");
+  showFullOverlay(ov);
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8658,7 +8679,7 @@ function showLowSodiumSalt(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show"); ov.onclick = null;
+    hideFullOverlay(ov); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8684,11 +8705,11 @@ function showElderProtest(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = ELDER_PROTEST_IMG;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show");
+    hideFullOverlay(ov);
     ov.onclick = null;
     if (onDone) onDone();
   }
@@ -8712,11 +8733,11 @@ function showHealthBureauFine(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = HEALTH_BUREAU_FINE_IMG;
-  ov.classList.add("show");
+  showFullOverlay(ov);
   var done = false;
   function close(){
     if (done) return; done = true;
-    ov.classList.remove("show");
+    hideFullOverlay(ov);
     ov.onclick = null;
     if (onDone) onDone();
   }
