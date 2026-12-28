@@ -2148,6 +2148,7 @@ var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
 var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
 var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
+var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg1"; /* staph-bg-yellow-v20261228 */
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
@@ -2456,6 +2457,10 @@ function chapterScene(chapter, qIndex, topic, subjectId){
         return { src: NUTRITION_LABEL_IMG, alt: "超市貨架擺滿包裝食品，營養師拿起一盒包裝食品查看背面標示" };
       }
       return { src: NUTRITION_POLICY_IMG, alt: "營養政策會議室：營養師與同事討論，牆上有食物類別圖示與圖表，桌上有均衡餐盤模型" };
+    }
+    /* 食安第4章第11題金黃色葡萄球菌病例：雞排攤對題背景（黃色球菌群聚標記） */
+    if (subjectId === "food-safety" && chapter.n === 4 && t === "金黃色葡萄球菌病例") {
+      return { src: STAPH_BG_IMG, alt: "雞排攤：學生吃炸雞排，廚師手部傷口貼著OK繃，托盤雞排放太久，黃色葡萄球菌群聚標記" };
     }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
@@ -6268,6 +6273,11 @@ function showPracticeReview(){
   $("nextBtn").disabled = false;
   updateChapterVideoBtns();
   showActivityReveal();
+  if (!isCorrect && choice >= 0 && isStaphChickenQ(q) &&
+      state.staphShownFor !== state.subject + "-" + state.chapter + "-" + state.qIndex) {
+    state.staphShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
+    showStaphChicken(function(){});
+  }
 }
 function renderHearts(){
   var html = "";
@@ -8573,14 +8583,18 @@ function showGoutWorse(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
-var STAPH_CHICKEN_IMG = "assets/staph-chicken.jpg.b64?v=20261228staph1";
+var STAPH_CHICKEN_IMG = "assets/staph-chicken.jpg.b64?v=20261228staph2"; /* staph-fix-v20261228b */
+function isStaphChickenQ(q){
+  return state.subject === "food-safety" && state.chapter === 4 && !!q &&
+    (q.topic === "金黃色葡萄球菌病例" || /食用炸雞排3小時後/.test(q.q || ""));
+}
 function showStaphChicken(onDone){
   var ov = document.getElementById("staphFull");
   if (!ov) {
     ov = document.createElement("div");
     ov.id = "staphFull"; ov.className = "adime-full-angry";
     ov.innerHTML = '<img alt="學生吃放太久的炸雞排後集體嘔吐腹痛，廚師手部傷口特寫">' +
-      '<div class="afa-cap"><b>食物放太久了！<br>廚師手傷口的金黃色葡萄球菌<br>產生耐熱腸毒素，<br>學生集體嘔吐、腹痛！</b>' +
+      '<div class="afa-cap"><b>食物放太久了！<br>廚師手傷口的<span style="color:#ffd60a">金黃色葡萄球菌</span><br>產生耐熱腸毒素，<br>學生集體嘔吐、腹痛！</b>' +
       '<span>點我看解析</span></div>';
     document.body.appendChild(ov);
   }
@@ -8876,9 +8890,9 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-  } else if (!isCorrect && choice >= 0 && state.subject === "food-safety" &&
-      state.chapter === 4 && q.topic === "金黃色葡萄球菌病例") {
+  } else if (!isCorrect && choice >= 0 && isStaphChickenQ(q)) {
     /* 食安第4章第11題答錯：全螢幕集體食物中毒情境，點按後看解析 */
+    state.staphShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
     showStaphChicken(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -9097,8 +9111,7 @@ function showClassReveal(){
     state.goutShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showGoutWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
-      state.subject === "food-safety" && state.chapter === 4 &&
-      q.topic === "金黃色葡萄球菌病例" &&
+      isStaphChickenQ(q) &&
       state.staphShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     /* 課堂公布後才出現集體中毒圖（公布前不洩漏對錯），同一題只跳一次 */
     state.staphShownFor = state.subject + "-" + state.chapter + "-" + qi;
