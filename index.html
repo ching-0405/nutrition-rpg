@@ -1056,19 +1056,19 @@
   .elder-full-angry .afa-cap span{display:inline-block;margin-top:14px;background:#e23b3b;color:#fff;
     font-weight:900;font-size:17px;border-radius:999px;padding:11px 26px;box-shadow:0 6px 20px rgba(0,0,0,.5)}
   .adime-placed.revealed{background:#fff3d6;border-color:#f59e0b;color:#7a4a00}
-.tube-chart{background:linear-gradient(180deg,#16294d,#0e1c38);color:#f5e9c9;border:2px solid #d4a017;border-radius:16px;padding:14px 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,.5),inset 0 0 0 2px rgba(255,217,77,.15)}
+.tube-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 12px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #2e86ab}
   .tube-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
-  .tube-sub{text-align:center;font-size:13px;color:#a9c6e8;margin-bottom:6px}
+  .tube-sub{text-align:center;font-size:13px;color:#5b6b8c;margin-bottom:6px}
   .tube-svg{width:100%;max-width:380px;display:block;margin:0 auto}
   .tube-path{fill:none;stroke:#e74c3c;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-  .tube-organ-label{font-size:13px;font-weight:700;fill:#ffd94d}
-  .tube-organ-label.hit{fill:#ff6b6b}
+  .tube-organ-label{font-size:13px;font-weight:700;fill:#33507e}
+  .tube-organ-label.hit{fill:#c0392b}
   .tube-opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
-  .tube-opt{border:2px solid #3a5a8c;background:#1b3260;color:#eaf2ff;border-radius:12px;padding:10px 8px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
-  .tube-opt b{display:inline-block;background:#d4a017;color:#1a2a4d;border-radius:6px;padding:1px 7px;margin-right:6px}
+  .tube-opt{border:2px solid #b9c8e2;background:#eef3fb;color:#22304d;border-radius:12px;padding:10px 8px;font-size:14px;font-weight:700;cursor:pointer;text-align:left}
+  .tube-opt b{display:inline-block;background:#2e86ab;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
   .tube-opt:disabled{opacity:.75;cursor:default}
-  .tube-opt.chosen{border-color:#ffd94d;background:#3a2f10;color:#fff3b0;box-shadow:0 0 12px rgba(255,217,77,.45)}
-  .tube-msg{text-align:center;font-size:14px;font-weight:700;color:#ffd94d;min-height:20px;margin-top:8px}
+  .tube-opt.chosen{border-color:#e74c3c;background:#fdecea}
+  .tube-msg{text-align:center;font-size:14px;font-weight:700;color:#c0392b;min-height:20px;margin-top:8px}
   .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
   .lab-chart.wrong{animation:adimeShake .5s}
   .lab-chart h4{margin:0 0 2px;font-size:17px;letter-spacing:2px;text-align:center}
@@ -7304,13 +7304,12 @@ function renderAdimeChart(act){
     $("adimeMsg").textContent = "答案公布：身高體重與每日熱量需求 → A 評估；給予低鈉飲食 → I 介入；用 24 小時飲食回憶追蹤鈉攝取 → M 監測（放 E 評值也可以）。正確敘述是 C，這題算答錯，看完解析記起來！";
     var full = $("adimeFullAngry");
     if (isClassroom()) { if (!state.answered || classCanChange()) setTimeout(function(){ answer(0); }, 300); return; }
-    full.className = "adime-full-angry"; showFullOverlay(full);
+    full.className = "adime-full-angry show";
     var dismissed = false;
     function dismiss(){
       if (dismissed) return;
       dismissed = true;
-      hideFullOverlay(full);
-      if (full.parentNode === document.body) full.remove();
+      full.className = "adime-full-angry";
       if (!state.answered) setTimeout(function(){ answer(0); }, 1600);
     }
     full.addEventListener("click", dismiss);
@@ -7519,36 +7518,26 @@ function renderTubeRoute(act){
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
     { name:"nasoduodenal（ND）feeding", target:"Duodenum",
-      d:"M180,60 L180,148 C180,172 198,180 216,183 C242,187 250,206 237,226" },
+      d:"M180,182 L180,238 C180,258 168,266 158,276" },
     { name:"nasojejunal（NJ）feeding", target:"Jejunum",
-      d:"M180,60 L180,148 C180,172 198,180 216,183 C242,187 250,206 237,226 C226,244 206,250 192,264" },
+      d:"M180,182 L180,238 C180,258 168,266 158,276 C150,292 162,302 180,308" },
     { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach",
-      d:"M92,182 C122,182 144,184 170,188" },
+      d:"M104,252 C128,252 148,254 168,256" },
     { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum",
-      d:"M92,258 C126,258 154,262 184,266" }
+      d:"M104,308 C128,308 150,308 172,308" }
   ];
   var html = '<div class="tube-chart"><h4>🧍 人體消化道圖</h4>' +
     '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
-    '<svg class="tube-svg" viewBox="0 0 360 420" role="img" aria-label="人體消化道示意圖">' +
-    '<circle cx="180" cy="52" r="34" fill="#f2c79b" stroke="#d4a017" stroke-width="2"/>' +
-    '<circle cx="168" cy="48" r="3.5" fill="#22304d"/><circle cx="192" cy="48" r="3.5" fill="#22304d"/>' +
-    '<path d="M180,52 L176,62 L184,62" fill="none" stroke="#d9a066" stroke-width="2"/>' +
-    '<path d="M168,72 Q180,79 192,72" fill="none" stroke="#c0392b" stroke-width="2"/>' +
-    '<rect x="95" y="92" width="170" height="308" rx="58" fill="rgba(242,199,155,.28)" stroke="#d4a017" stroke-width="2"/>' +
-    '<path d="M180,86 L180,150" stroke="#e8a2b4" stroke-width="10" stroke-linecap="round"/>' +
-    '<path d="M168,148 C140,150 128,172 138,194 C148,216 182,222 204,208 C222,197 224,176 210,164 C198,154 184,146 168,148 Z" fill="#f6b8c1" stroke="#d96c85" stroke-width="2.5"/>' +
-    '<path d="M212,182 C242,186 252,206 238,228 C230,240 216,244 204,240" fill="none" stroke="#f0a35e" stroke-width="11" stroke-linecap="round"/>' +
-    '<g fill="none" stroke="#e58e6d" stroke-width="9" stroke-linecap="round">' +
-    '<path d="M140,252 C160,240 185,252 205,244 C225,236 238,250 228,264"/>' +
-    '<path d="M132,282 C155,270 180,284 202,274 C222,265 236,278 226,292"/>' +
-    '<path d="M142,312 C164,300 188,314 208,304 C224,296 234,308 226,320"/></g>' +
-    '<text class="tube-organ-label" data-organ="Esophagus" x="196" y="122">Esophagus</text>' +
-    '<text class="tube-organ-label" data-organ="Stomach" x="34" y="196">Stomach</text>' +
-    '<text class="tube-organ-label" data-organ="Duodenum" x="256" y="212">Duodenum</text>' +
-    '<text class="tube-organ-label" data-organ="Jejunum" x="36" y="292">Jejunum</text>' +
+    '<div style="position:relative;max-width:380px;margin:0 auto">' +
+    '<img src="assets/tube-cute.jpg.b64?v=20261228tubecute1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
+    '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
+    '<text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
+    '<text class="tube-organ-label" data-organ="Stomach" x="18" y="256" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
+    '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="286" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
+    '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="314" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
     '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
     '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>' +
-    '</svg><div class="tube-opts">';
+    '</svg></div><div class="tube-opts">';
   routes.forEach(function(r, i){
     html += '<button class="tube-opt" type="button" data-route="' + i + '"><b>' + LETTERS[i] + '</b>' + esc(r.name) + '</button>';
   });
@@ -7684,14 +7673,14 @@ function renderLabChart(act){
     clearInterval(state.timer); /* 罵人期間暫停倒數 */
     var ov = document.createElement("div");
     ov.id = "labFullAngry";
-    ov.className = "lab-full-angry";
+    ov.className = "lab-full-angry show";
     ov.setAttribute("role", "alertdialog");
     ov.setAttribute("aria-label", "林先生爆氣罵人");
     ov.innerHTML = '<img src="assets/angry-patient.jpg.b64?v=20261225lab1" alt="爆氣罵人的林先生">' +
       '<div class="afa-cap"><b></b><span></span></div>';
     ov.querySelector("b").textContent = text;
     ov.querySelector("span").textContent = pill;
-    showFullOverlay(ov);
+    document.body.appendChild(ov);
     var done = false;
     function dismiss(){
       if (done) return;
@@ -8359,26 +8348,6 @@ function spawnSparks(){
     setTimeout(function(el){ el.remove(); }, 1600, sp);
   }
 }
-/* 答錯全螢幕反應（死亡／罵人／症狀／影片）一律掛到 body 最上層並強制
-   fixed 滿版：電腦版版面（寬螢幕容器、捲動位置、教師預覽縮放）或
-   祖先元素的 transform/overflow 都不能把全螢幕層蓋住或裁掉。
-   marker: wrong-full-overlay-body-v20261228 */
-function showFullOverlay(ov){
-  if (!ov) return;
-  if (ov.parentNode !== document.body) document.body.appendChild(ov);
-  ov.style.position = "fixed";
-  ov.style.left = "0"; ov.style.top = "0"; ov.style.right = "0"; ov.style.bottom = "0";
-  ov.style.width = "100vw";
-  ov.style.height = "100vh"; ov.style.height = "100dvh";
-  ov.style.zIndex = "2147483000";
-  ov.style.display = "block";
-  ov.classList.add("show");
-}
-function hideFullOverlay(ov){
-  if (!ov) return;
-  ov.classList.remove("show");
-  ov.style.display = "none";
-}
 function showDeathFull(out, opName){
   var ov = document.getElementById("deathFull");
   if (!ov) {
@@ -8398,11 +8367,11 @@ function showDeathFull(out, opName){
   ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人死亡";
   ov.querySelector(".afa-cap b").textContent = out.title;
   ov.querySelector(".afa-cap p").textContent = "處置把病人害死了！" + out.line;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov);
+    ov.classList.remove("show");
     ov.onclick = null;
   }
   ov.onclick = close;
@@ -8444,11 +8413,11 @@ function showFeedBadFull(out, opName){
   ov.querySelector(".death-op span").innerHTML = "操作人員：<b>" + esc(opName) + "</b>　病人腹脹不適";
   ov.querySelector(".afa-cap b").textContent = out.title;
   ov.querySelector(".afa-cap p").textContent = out.line;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov);
+    ov.classList.remove("show");
     ov.onclick = null;
   }
   ov.onclick = close;
@@ -8548,11 +8517,11 @@ function showHfSymptoms(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = HF_IMG;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov);
+    ov.classList.remove("show");
     ov.onclick = null;
     if (onDone) onDone();
   }
@@ -8571,11 +8540,11 @@ function showGoutWorse(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = GOUT_WORSE_IMG;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    ov.classList.remove("show"); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
@@ -8593,7 +8562,7 @@ function showTpnStop(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/tpn-stop.mp4.b64?parts=5&v=20261227tpnvid2";
-  showFullOverlay(ov);
+  ov.classList.add("show");
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8609,7 +8578,7 @@ function showTpnStop(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    ov.classList.remove("show"); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8630,7 +8599,7 @@ function showHhs(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/hhs.mp4.b64?parts=3&v=20261227hhsvid1";
-  showFullOverlay(ov);
+  ov.classList.add("show");
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8646,7 +8615,7 @@ function showHhs(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    ov.classList.remove("show"); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8673,7 +8642,7 @@ function showLowSodiumSalt(onDone){
   }
   var v = ov.querySelector("video");
   v.src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
-  showFullOverlay(ov);
+  ov.classList.add("show");
   v.currentTime = 0;
   window.__videoSoundOn = true;
   v.muted = false; v.volume = 1;
@@ -8689,7 +8658,7 @@ function showLowSodiumSalt(onDone){
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    ov.classList.remove("show"); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
   }
@@ -8715,11 +8684,11 @@ function showElderProtest(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = ELDER_PROTEST_IMG;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov);
+    ov.classList.remove("show");
     ov.onclick = null;
     if (onDone) onDone();
   }
@@ -8743,11 +8712,11 @@ function showHealthBureauFine(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = HEALTH_BUREAU_FINE_IMG;
-  showFullOverlay(ov);
+  ov.classList.add("show");
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov);
+    ov.classList.remove("show");
     ov.onclick = null;
     if (onDone) onDone();
   }
