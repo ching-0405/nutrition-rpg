@@ -8210,9 +8210,9 @@ function renderQuestion(){
   var chapter = activeChapterObj();
   /* 進題就預載答錯影片（本題+下一題），答錯立即播放不黑屏 */
   if (state.subject === "diet-therapy") {
-    prefetchWrongVideoFor(state.chapter, q.topic);
+    prefetchWrongVideoFor(state.chapter, q.topic, state.qIndex);
     var _nq = QUESTIONS[state.qIndex + 1];
-    if (_nq) prefetchWrongVideoFor(state.chapter, _nq.topic);
+    if (_nq) prefetchWrongVideoFor(state.chapter, _nq.topic, state.qIndex + 1);
   }
   var act = activityFor(state.chapter, state.qIndex);
   /* Neutral display topic where the real subtopic would name the
@@ -8768,7 +8768,7 @@ function showStaphChicken(onDone){
   ov.onclick = close;
   setTimeout(close, 7000);
 }
-function prefetchWrongVideoFor(chapter, topic){
+function prefetchWrongVideoFor(chapter, topic, qIndex){
   if (!window.__prefetchWrongVideo) return;
   var src = null;
   if (chapter === 2 && topic === "全靜脈營養併發症") src = "assets/tpn-stop.mp4.b64?parts=5&v=20261227tpnvid2";
@@ -8776,6 +8776,7 @@ function prefetchWrongVideoFor(chapter, topic){
   else if (chapter === 5 && topic === "胃切除與傾食症候群") src = "assets/dumping-syndrome.mp4.b64?parts=4&v=20261228dumping1";
   else if (chapter === 13 && topic === "兒童癲癇生酮飲食") src = "assets/keto-seizure.mp4.b64?parts=3&v=20261228keto2";
   else if (chapter === 7 && topic === "低鈉食品與鉀") src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
+  else if (chapter === 1 && qIndex === 4 && topic === "SOAP紀錄") src = "assets/soap-correct.mp4.b64?parts=3&v=20261228soapcorrect1"; /*20261228soapcorrect1 答對影片預載*/
   if (src) window.__prefetchWrongVideo(src);
 }
 function showTpnStop(onDone){
@@ -8851,6 +8852,47 @@ function showHhs(onDone){
   ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
   v.onended = close;
   setTimeout(close, 12000);
+}
+/* 第1章第5題 SOAP答對：全螢幕王爺爺順利進食家屬感謝影片，課堂公布後才播放 */
+function showSoapCorrect(onDone){
+  var ov = document.getElementById("soapCorrectFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "soapCorrectFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答對了，王爺爺順利吃完一餐，謝謝營養師");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>' +
+      '<div class="afa-cap"><b>王爺爺順利吃完一餐，<br>謝謝營養師！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/soap-correct.mp4.b64?parts=3&v=20261228soapcorrect1";
+  showFullOverlay(ov);
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, 14000);
 }
 function showDumping(onDone){
   var ov = document.getElementById("dumpingFull");
@@ -9192,6 +9234,13 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 1 && state.qIndex === 4 && q.topic === "SOAP紀錄") {
+    /* 第1章第5題答對：全螢幕王爺爺順利進食感謝影片，播完才看解析 */
+    showSoapCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else {
     fb.classList.add("show");
     fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -9440,6 +9489,14 @@ function showClassReveal(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 1 && qi === 4 &&
+      q.topic === "SOAP紀錄" &&
+      state.soapCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 第1章第5題課堂公布後才全螢幕播放答對感謝影片（公布前不洩漏對錯），同一題只跳一次 */
+    state.soapCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showSoapCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else {
     var staffImg = $("staffImg");
     staffImg.className = "staff " + (isCorrect ? "happy" : "sad");
