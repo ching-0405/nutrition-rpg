@@ -8573,6 +8573,28 @@ function showGoutWorse(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+var STAPH_CHICKEN_IMG = "assets/staph-chicken.jpg.b64?v=20261228staph1";
+function showStaphChicken(onDone){
+  var ov = document.getElementById("staphFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "staphFull"; ov.className = "adime-full-angry";
+    ov.innerHTML = '<img alt="學生吃放太久的炸雞排後集體嘔吐腹痛，廚師手部傷口特寫">' +
+      '<div class="afa-cap"><b>食物放太久了！<br>廚師手傷口的金黃色葡萄球菌<br>產生耐熱腸毒素，<br>學生集體嘔吐、腹痛！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = STAPH_CHICKEN_IMG;
+  showFullOverlay(ov);
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
 function showTpnStop(onDone){
   var ov = document.getElementById("tpnFull");
   if (!ov) {
@@ -8854,6 +8876,13 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (!isCorrect && choice >= 0 && state.subject === "food-safety" &&
+      state.chapter === 4 && q.topic === "金黃色葡萄球菌病例") {
+    /* 食安第4章第11題答錯：全螢幕集體食物中毒情境，點按後看解析 */
+    showStaphChicken(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else if (!isCorrect && choice >= 0 && state.chapter === 2 &&
       q.topic === "全靜脈營養併發症") {
     showTpnStop(function(){
@@ -9067,6 +9096,13 @@ function showClassReveal(){
       state.goutShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     state.goutShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showGoutWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "food-safety" && state.chapter === 4 &&
+      q.topic === "金黃色葡萄球菌病例" &&
+      state.staphShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 課堂公布後才出現集體中毒圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.staphShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showStaphChicken(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       state.chapter === 2 && q.topic === "全靜脈營養併發症" &&
       state.tpnShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
