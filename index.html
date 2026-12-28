@@ -2161,6 +2161,7 @@ var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
 var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweight1";
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var PUBLIC_NEEDS_IMG = "assets/public-needs-scene.jpg.b64?v=20261228pubneeds1";
+var MNA_ELDERLY_IMG = "assets/mna-elderly-scene.jpg.b64?v=20261228mna1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
 var BG_TRANSPLANT_IMG = "assets/bg-transplant.jpg.b64?v=20261227bg1";
@@ -2384,6 +2385,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   /* 以下頂部規則是膳食療養學專屬場景（依章與平台題號／主題對題），
      只能套用在膳食療養學；其他科目同章同題號不得誤套（六科背景稽核 2026-12-27）。 */
   if (subjectId === "diet-therapy") {
+  if (chapter.n === 1 && qIndex === 7 && t === "迷你營養評估量表") return { src: MNA_ELDERLY_IMG, alt: "營養諮詢室：營養師為白髮老奶奶量小腿圍，老爺爺在旁拿著空白問卷，旁有體重計與均衡餐盤" };
   if (chapter.n === 1 && (qIndex === 12)) return { src: SCENE_IMGS[1], alt: "DXA檢查室：病人躺在骨密度掃描床上，旁有身體組成測量儀器" };
   if (chapter.n === 2 && (qIndex === 0)) return { src: BG_EN_ROUTE_IMG, alt: "病房：高齡中風阿公臥床鼻胃管，營養師指著腹部造口位置說明路徑" };
   if (chapter.n === 3 && t === "運動控制體重") return { src: EXERCISE_WEIGHT_IMG, alt: "運動指導室：中年婦女在跑步機上慢跑，營養師在旁指導鼓勵，旁有啞鈴與瑜珈墊" };
@@ -6295,11 +6297,6 @@ function showPracticeReview(){
     state.staphShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
     showStaphChicken(function(){});
   }
-  if (!isCorrect && choice >= 0 && isLabelFineQ(q) &&
-      state.labelFineShownFor !== state.subject + "-" + state.chapter + "-" + state.qIndex) {
-    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
-    showLabelFine(function(){});
-  }
 }
 function renderHearts(){
   var html = "";
@@ -8421,9 +8418,6 @@ function renderQuestion(){
     if (isDietitianLawQ(q)) {
       var preFine = new Image(); preFine.src = HEALTH_BUREAU_FINE_IMG;
     }
-    if (isLabelFineQ(q)) {
-      var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
-    }
     if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
@@ -8796,34 +8790,6 @@ function showStaphChicken(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = STAPH_CHICKEN_IMG;
-  showFullOverlay(ov);
-  var done = false;
-  function close(){
-    if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
-    if (onDone) onDone();
-  }
-  ov.onclick = close;
-  setTimeout(close, 7000);
-}
-var LABEL_FINE_IMG = "assets/label-fine.jpg.b64?v=20261228labelfine1"; /*20261228labelfine1*/
-function isLabelFineQ(q){
-  return state.subject === "public-health-nutrition" && state.chapter === 2 && !!q &&
-    /何種包裝食品可以不需要有營養標示/.test(q.q || "");
-}
-function showLabelFine(onDone){
-  var ov = document.getElementById("labelFineFull");
-  if (!ov) {
-    ov = document.createElement("div");
-    ov.id = "labelFineFull"; ov.className = "adime-full-angry";
-    ov.setAttribute("role","alertdialog");
-    ov.setAttribute("aria-label","答錯了，包裝食品要營養標示，違規下架開罰");
-    ov.innerHTML = '<img alt="超市稽查，未貼營養標示商品下架，衛生局人員開罰單">' +
-      '<div class="afa-cap"><b>包裝食品要營養標示，<br>違規下架開罰！</b>' +
-      '<span>點我看解析</span></div>';
-    document.body.appendChild(ov);
-  }
-  ov.querySelector("img").src = LABEL_FINE_IMG;
   showFullOverlay(ov);
   var done = false;
   function close(){
@@ -9288,13 +9254,6 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-  } else if (!isCorrect && choice >= 0 && isLabelFineQ(q)) {
-    /* 公衛第2章第3題答錯：全螢幕超市稽查下架開罰，點按後看解析 */
-    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
-    showLabelFine(function(){
-      fb.classList.add("show");
-      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
-    });
   } else if (!isCorrect && choice >= 0 && isCalendarCycleQ(q)) {
     /* 循環菜單週期題答錯：滿版住戶抗議圖，點按後才看解析 */
     showElderProtest(function(){
@@ -9526,12 +9485,6 @@ function showClassReveal(){
     /* 第5章第5題課堂公布後才全螢幕播放傾食影片（公布前不洩漏對錯），同一題只跳一次 */
     state.dumpingShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showDumping(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
-  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
-      isLabelFineQ(q) &&
-      state.labelFineShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
-    /* 課堂公布後才出現超市稽查下架開罰圖（公布前不洩漏對錯），同一題只跳一次 */
-    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + qi;
-    showLabelFine(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       isCalendarCycleQ(q) &&
       state.elderShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
