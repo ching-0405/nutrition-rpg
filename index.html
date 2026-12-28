@@ -8683,6 +8683,46 @@ function showHhs(onDone){
   v.onended = close;
   setTimeout(close, 12000);
 }
+function showDumping(onDone){
+  var ov = document.getElementById("dumpingFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "dumpingFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，飯後喝湯加速胃排空，傾食症候群發作");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#000"></video>' +
+      '<div class="afa-cap"><b>飯後喝湯幫助消化？<br>液體加速胃排空，<br>傾食症候群發作了！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var v = ov.querySelector("video");
+  v.src = "assets/dumping-syndrome.mp4.b64?parts=4&v=20261228dumping1";
+  showFullOverlay(ov);
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var unmute = function(){ window.__videoSoundOn = true; v.muted = false; v.volume = 1; };
+  v.addEventListener("loadeddata", unmute);
+  v.addEventListener("canplay", unmute);
+  v.addEventListener("playing", unmute);
+  var umTimer = setInterval(function(){
+    if (!ov.classList.contains("show")) { clearInterval(umTimer); return; }
+    if (v.muted) unmute();
+  }, 300);
+  var p = v.play(); if (p && p.catch) p.catch(function(){ unmute(); v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, 14000);
+}
 /* 第7章第5題 低鈉食品與鉀（101第二次#23，正解A鉀）答錯：
    全螢幕播放低鈉鹽高鉀後果影片（直式9:16，contain完整顯示不裁切），
    播完或點「點我看解析」後才顯示解析。課堂模式在教師公布後才播放。 */
@@ -8910,6 +8950,13 @@ function answer(choice){
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   } else if (!isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 5 && q.topic === "胃切除與傾食症候群") {
+    /* 第5章第5題答錯：全螢幕播放飯後喝湯傾食症候群影片，播完才看解析 */
+    showDumping(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
       state.chapter === 7 && q.topic === "低鈉食品與鉀") {
     /* 第7章第5題答錯：全螢幕播放低鈉鹽高鉀後果影片，播完才看解析 */
     showLowSodiumSalt(function(){
@@ -9126,6 +9173,13 @@ function showClassReveal(){
       state.hhsShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     state.hhsShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showHhs(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 5 &&
+      q.topic === "胃切除與傾食症候群" &&
+      state.dumpingShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 第5章第5題課堂公布後才全螢幕播放傾食影片（公布前不洩漏對錯），同一題只跳一次 */
+    state.dumpingShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showDumping(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       isCalendarCycleQ(q) &&
       state.elderShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
