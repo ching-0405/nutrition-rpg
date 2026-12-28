@@ -6295,6 +6295,11 @@ function showPracticeReview(){
     state.staphShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
     showStaphChicken(function(){});
   }
+  if (!isCorrect && choice >= 0 && isLabelFineQ(q) &&
+      state.labelFineShownFor !== state.subject + "-" + state.chapter + "-" + state.qIndex) {
+    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
+    showLabelFine(function(){});
+  }
 }
 function renderHearts(){
   var html = "";
@@ -8416,6 +8421,9 @@ function renderQuestion(){
     if (isDietitianLawQ(q)) {
       var preFine = new Image(); preFine.src = HEALTH_BUREAU_FINE_IMG;
     }
+    if (isLabelFineQ(q)) {
+      var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
+    }
     if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
@@ -8788,6 +8796,34 @@ function showStaphChicken(onDone){
     document.body.appendChild(ov);
   }
   ov.querySelector("img").src = STAPH_CHICKEN_IMG;
+  showFullOverlay(ov);
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
+var LABEL_FINE_IMG = "assets/label-fine.jpg.b64?v=20261228labelfine1"; /*20261228labelfine1*/
+function isLabelFineQ(q){
+  return state.subject === "public-health-nutrition" && state.chapter === 2 && !!q &&
+    /何種包裝食品可以不需要有營養標示/.test(q.q || "");
+}
+function showLabelFine(onDone){
+  var ov = document.getElementById("labelFineFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "labelFineFull"; ov.className = "adime-full-angry";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，包裝食品要營養標示，違規下架開罰");
+    ov.innerHTML = '<img alt="超市稽查，未貼營養標示商品下架，衛生局人員開罰單">' +
+      '<div class="afa-cap"><b>包裝食品要營養標示，<br>違規下架開罰！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = LABEL_FINE_IMG;
   showFullOverlay(ov);
   var done = false;
   function close(){
@@ -9252,6 +9288,13 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (!isCorrect && choice >= 0 && isLabelFineQ(q)) {
+    /* 公衛第2章第3題答錯：全螢幕超市稽查下架開罰，點按後看解析 */
+    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + state.qIndex;
+    showLabelFine(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else if (!isCorrect && choice >= 0 && isCalendarCycleQ(q)) {
     /* 循環菜單週期題答錯：滿版住戶抗議圖，點按後才看解析 */
     showElderProtest(function(){
@@ -9483,6 +9526,12 @@ function showClassReveal(){
     /* 第5章第5題課堂公布後才全螢幕播放傾食影片（公布前不洩漏對錯），同一題只跳一次 */
     state.dumpingShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showDumping(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      isLabelFineQ(q) &&
+      state.labelFineShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 課堂公布後才出現超市稽查下架開罰圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.labelFineShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showLabelFine(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       isCalendarCycleQ(q) &&
       state.elderShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
