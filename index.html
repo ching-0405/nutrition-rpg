@@ -683,10 +683,10 @@
     font-size:clamp(15px,2.6vw,19px);word-break:break-all;text-decoration:underline;
     text-underline-offset:3px}
   .join-qr .btn{margin-top:12px;min-height:48px}
-  .qr-zoom{position:fixed;inset:0;z-index:95;background:rgba(8,18,38,.88);display:flex;
+  .qr-zoom{position:fixed;inset:0;z-index:999;background:rgba(8,18,38,.88);display:flex;
     flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:24px;cursor:zoom-out}
   .qr-zoom[hidden]{display:none}
-  .qr-zoom img{width:min(82vw,520px);height:auto;background:#fff;border-radius:18px;padding:14px}
+  .qr-zoom img{width:min(88vw,76vh,760px);height:auto;background:#fff;border-radius:18px;padding:16px}
   .qr-zoom p{margin:0;color:#fff;font-weight:900;font-size:clamp(15px,2.6vw,20px);text-align:center;line-height:1.6;word-break:break-all}
   .qr-zoom-close{position:absolute;top:16px;right:16px;width:48px;height:48px;border-radius:50%;
     border:2.5px solid #fff;background:transparent;color:#fff;font-size:22px;font-weight:900;cursor:pointer}
@@ -10233,6 +10233,7 @@ document.querySelectorAll("[data-copy-join]").forEach(function(btn){
   var zoomImg = document.getElementById("qrZoomImg");
   if (!zoom || !zoomImg) return;
   function openQrZoom(img){
+    if (zoom.parentNode !== document.body) document.body.appendChild(zoom);
     zoomImg.src = img.src;
     zoom.hidden = false;
     document.getElementById("qrZoomClose").focus();
