@@ -2164,6 +2164,7 @@ var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
 var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweight1";
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var PUBLIC_NEEDS_IMG = "assets/public-needs-scene.jpg.b64?v=20261228pubneeds1";
+var PUBLIC_B12_IMG = "assets/public-b12-scene.jpg.b64?v=20261229b12lab1";
 var MNA_ELDERLY_IMG = "assets/mna-elderly-scene.jpg.b64?v=20261228mna1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
@@ -2483,6 +2484,10 @@ function chapterScene(chapter, qIndex, topic, subjectId){
     /* 公衛第6章第2題需求評估優先順序：里長與營養師看社區地圖討論長者健康問題（不標示考量重點，避免洩題） */
     if (subjectId === "public-health-nutrition" && chapter.n === 6 && qIndex === 1 && t === "需求評估優先順序") {
       return { src: PUBLIC_NEEDS_IMG, alt: "社區活動中心：里長與營養師看社區地圖與問卷，討論長者健康需求評估優先順序，長者們在旁參與" };
+    }
+    /* 公衛第3章第2題維生素B12生化指標：抽血檢驗與B12食物來源（不標示指標方向，避免洩題） */
+    if (subjectId === "public-health-nutrition" && chapter.n === 3 && qIndex === 1 && t === "社區營養狀況評估：由流行病學出發・營養狀況指標") {
+      return { src: PUBLIC_B12_IMG, alt: "檢驗室：護理師為受檢者抽血，營養師在旁說明，旁有檢體管、分析儀與肉蛋奶等食物" };
     }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
