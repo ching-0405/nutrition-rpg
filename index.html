@@ -9069,6 +9069,32 @@ function showGoutCorrect(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+var HHS_CORRECT_IMG = "assets/hhs-correct.jpg.b64?v=20261230hhscorrect1"; /*20261230hhscorrect1*/
+function showHhsCorrect(onDone){
+  var ov = document.getElementById("hhsCorrectFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "hhsCorrectFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#fdf3e3";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答對了，老奶奶意識清醒，握手感謝營養師");
+    ov.innerHTML = '<img alt="老奶奶補水後意識清醒，握著醫護的手道謝" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>HHS常見於高齡臥床、脫水更嚴重，<br>及時補水後老奶奶意識清醒了！<br>謝謝營養師！</b>' +
+      '<span style="background:#e8862e">點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = HHS_CORRECT_IMG;
+  showFullOverlay(ov);
+  if (typeof playCorrectMusic === "function") playCorrectMusic();
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 6000);
+}
 var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
 function showGoutWorse(onDone){
   var ov = document.getElementById("goutFull");
@@ -9626,6 +9652,13 @@ function answer(choice){
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   } else if (isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
+      state.chapter === 6 && q.topic === "糖尿病急性併發症") {
+    /* 膳療第6章第19題答對：全螢幕老奶奶意識清醒握手道謝，點按後看解析 */
+    showHhsCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "diet-therapy" &&
       state.chapter === 2 && q.topic === "脫離管灌吞嚥訓練") {
     /* 膳療第2章第14題答對：全螢幕拔鼻胃管自己吃第一口家屬道謝，點按後看解析 */
     showTubeWeanCorrect(function(){
@@ -9908,6 +9941,14 @@ function showClassReveal(){
     state.goutCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
     spawnSparks();
     showGoutCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "diet-therapy" && state.chapter === 6 &&
+      q.topic === "糖尿病急性併發症" &&
+      state.hhsCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 膳療第6章第19題課堂公布後才全螢幕答對好轉圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.hhsCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showHhsCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "diet-therapy" && state.chapter === 2 &&
       q.topic === "脫離管灌吞嚥訓練" &&
