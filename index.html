@@ -7883,23 +7883,23 @@ function renderTubeRoute(act){
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
     { name:"nasoduodenal（ND）feeding", target:"Duodenum",
-      d:"M180,182 L180,238 C180,258 168,266 158,276" },
+      d:"M180,182 L184,238 C188,258 176,270 162,277" },
     { name:"nasojejunal（NJ）feeding", target:"Jejunum",
-      d:"M180,182 L180,238 C180,258 168,266 158,276 C150,292 162,302 180,308" },
+      d:"M180,182 L184,238 C188,258 176,270 162,277 C155,292 165,305 180,313" },
     { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach",
-      d:"M104,252 C132,252 164,254 194,256" },
+      d:"M104,263 C132,263 164,263 195,263" },
     { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum",
-      d:"M104,308 C128,308 150,308 172,308" }
+      d:"M104,313 C128,313 150,313 172,313" }
   ];
   var html = '<div class="tube-chart">' +
     '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
     '<div style="position:relative;max-width:380px;margin:0 auto">' +
-    '<img src="assets/tube-cute.jpg.b64?v=20261230tubefix1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
+    '<img src="assets/tube-cute.jpg.b64?v=20261230tubenoliver1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
     '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
-    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L186,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,250 L218,252" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,282 L172,274" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,310 L165,306" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
-    '<text class="tube-organ-label" data-organ="Stomach" x="248" y="256" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
-    '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="286" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
-    '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="314" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
+    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L188,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,262 L214,262" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,284 L166,278" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,318 L168,314" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
+    '<text class="tube-organ-label" data-organ="Stomach" x="248" y="266" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
+    '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="288" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
+    '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="322" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
     '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
     '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>' +
     '</svg></div><div class="tube-opts">';
