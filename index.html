@@ -11746,14 +11746,21 @@ watchRoom(CLASSROOM_ROOM);
 #screen-slides .sl-opt.wrong{border-color:#d64545;background:#fdecec}
 #screen-slides .sl-result{margin-top:14px;border-radius:14px;padding:14px 16px;line-height:1.7;background:#e9eef5}
 #screen-slides .sl-result.good{background:#e3f5ec}#screen-slides .sl-result.bad{background:#fdecec}
+.sl-fs-btn{margin-top:10px}
+#slFsOverlay{position:fixed;inset:0;z-index:10001;background:#000;display:none;align-items:center;justify-content:center}
+#slFsOverlay.show{display:flex}
+#slFsOverlay img{max-width:100vw;max-height:100vh;width:100%;height:100%;object-fit:contain;background:#fff}
+#slFsBar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+#slFsBar button{border:0;border-radius:999px;padding:12px 22px;font-size:17px;font-weight:900;cursor:pointer;background:rgba(255,255,255,.94);color:#17325e}
+#slFsPage{color:#fff;font-weight:900;text-shadow:0 1px 4px #000}
 </style>
 <script>
-/* ===== 互動簡報整合進教師控制台（唯一教師端）20261230e =====
+/* ===== 互動簡報整合進教師控制台（唯一教師端）20261230fs1 全螢幕 =====
    上課方式下拉：互動簡報 / 題目模式。學生在遊戲內加入、選性別、同步作答。
    同步沿用 Firebase rooms/slides 的 players/__control__，control 編碼 S3|模式|章|頁|階段|session */
 (function(){
 "use strict";
-var V="20261230e",ROOM="slides",DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
+var V="20261230fs1",ROOM="slides",DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
 var LETTERS=["A","B","C","D"],COLORS=["#2b7bbb","#2e9e6b","#e8912d","#d6567f"];
 var TITLES=["營養照護流程與紀錄","目錄","壹、營養照護流程","貳、營養篩選","貳、營養篩選工具","貳、營養不良危險因子","參、營養評估","參、營養評估","肆、營養診斷","肆、營養診斷","肆、營養診斷 PES","練習題｜營養診斷 PES","伍、營養介入","伍、營養介入","陸、監測與評值","陸、監測評值資料","目錄","柒、營養照顧紀錄","柒、SOAP 紀錄","練習題｜SOAP 紀錄","柒、ADIME 紀錄","練習題｜ADIME 紀錄","柒、IER 紀錄","總結回顧：營養照護流程","營養照護流程與紀錄"];
 var QUIZZES={
@@ -11855,6 +11862,7 @@ function renderPanel(){
     '<div class="sl-controls"><button class="btn btn-sub" id="slPrev" '+(tPage<=1?"disabled":"")+'>← 上一頁</button>'+
     '<div class="sl-page">'+esc(TITLES[tPage-1])+(quiz?"（作答中）":"")+'<br><small>第 '+tPage+' 頁 · '+tPage+' / '+PAGES+'</small></div>'+
     '<button class="btn btn-main" id="slNext" '+(tPage>=PAGES?"disabled":"")+'>下一頁 →</button>'+
+    '<button class="btn btn-sub" id="slTeacherFs">⛶ 全螢幕</button>'+
     '<select id="slJump" aria-label="跳到指定頁">'+TITLES.map(function(t,i){
       return'<option value="'+(i+1)+'"'+(i+1===tPage?" selected":"")+'>第 '+(i+1)+' 頁'+(QUIZZES[i+1]?" 練習題":"")+'</option>'}).join("")+'</select></div>';
   if(quiz){
@@ -11876,8 +11884,9 @@ function renderPanel(){
     return'<div class="sl-row"><span>'+(final&&i===0?"👑 ":"")+'第 '+(i+1)+' 名</span><img data-hero="'+(p.hero===1?1:0)+'" alt=""><span>'+esc(p.name)+'</span><span>'+p.score+' 分</span></div>'}).join("")+'</div>';
   html+='<div class="control-btns" style="margin-top:14px"><button class="btn btn-danger" id="slRestart">重新開始（清除本場）</button></div>';
   panel.innerHTML=html;
-  slideImg(tPage,$("slTeacherSlide"));loadAvatars(panel);
+  slideImg(tPage,$("slTeacherSlide"));loadAvatars(panel);syncFs();
   $("slPrev").onclick=function(){tGo(tPage-1)};
+  $("slTeacherFs").onclick=function(){openFs(true)};
   $("slNext").onclick=function(){tGo(tPage+1)};
   $("slJump").onchange=function(){tGo(parseInt(this.value,10))};
   if(quiz){$("slReveal").onclick=tReveal;$("slReset").onclick=tReset}
@@ -11933,6 +11942,7 @@ function renderStudent(){
   }else if(!quiz){
     var s=scoreOf(myId),r=ranked(),rank=0;r.forEach(function(p,i){if(p.id===myId)rank=i+1});
     html+='<div class="sl-img"><img id="slStudentSlide" alt="簡報第 '+page+' 頁"></div>'+
+      '<button class="btn btn-sub sl-fs-btn" id="slStudentFs">⛶ 全螢幕</button>'+
       '<div class="sl-follow">跟著老師進度<br><b>第 '+page+' 頁 · '+esc(TITLES[page-1])+'</b><br>練習題出現時，這裡會變成遊戲作答畫面'+
       (c.mask?'<br><b>你目前第 '+rank+' 名 · 累計 '+s.score+' 分</b>':"")+'</div>';
   }else{
@@ -11962,11 +11972,54 @@ function renderStudent(){
   }
   html+='</div></div>';
   app.innerHTML=html;
-  if(c&&!quiz)slideImg(page,$("slStudentSlide"));
+  if(c&&!quiz){slideImg(page,$("slStudentSlide"));var fb=$("slStudentFs");if(fb)fb.onclick=function(){openFs(false)}}
+  syncFs();
   if(c&&quiz){loadB64("slides/ch01/game-bg.b64?v="+V,$("slGameBg"));heroImg(myGender,$("slGameChar"));
     Array.prototype.forEach.call(app.querySelectorAll(".sl-opt"),function(b){
       b.onclick=function(){pick(page,parseInt(b.getAttribute("data-k"),10))}})}
 }
+/* ---------- 全螢幕（教師投影/學生觀看） ---------- */
+var fsTeacher=false;
+function fsOverlay(){
+  var ov=$("slFsOverlay");
+  if(!ov){
+    ov=document.createElement("div");ov.id="slFsOverlay";
+    ov.innerHTML='<img id="slFsImg" alt="簡報全螢幕"><div id="slFsBar">'+
+      '<button id="slFsPrev">← 上一頁</button><span id="slFsPage"></span>'+
+      '<button id="slFsNext">下一頁 →</button><button id="slFsClose">✕ 退出</button></div>';
+    document.body.appendChild(ov);
+    $("slFsPrev").onclick=function(){if(fsTeacher)tGo(tPage-1)};
+    $("slFsNext").onclick=function(){if(fsTeacher)tGo(tPage+1)};
+    $("slFsClose").onclick=closeFs;
+    ov.addEventListener("click",function(e){if(e.target===ov||e.target===$("slFsImg")){if(fsTeacher)tGo(tPage+1)}});
+  }
+  return ov;
+}
+function syncFs(){
+  var ov=$("slFsOverlay");if(!ov||!ov.classList.contains("show"))return;
+  var page=fsTeacher?tPage:((control()||{}).page||1);
+  slideImg(page,$("slFsImg"));
+  $("slFsPage").textContent="第 "+page+" 頁 / "+PAGES;
+  $("slFsPrev").style.display=fsTeacher?"":"none";
+  $("slFsNext").style.display=fsTeacher?"":"none";
+}
+function openFs(teacher){
+  fsTeacher=!!teacher;var ov=fsOverlay();ov.classList.add("show");syncFs();
+  if(ov.requestFullscreen){var pr=ov.requestFullscreen();if(pr&&pr.catch)pr.catch(function(){})}
+}
+function closeFs(){
+  var ov=$("slFsOverlay");if(ov)ov.classList.remove("show");
+  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+}
+document.addEventListener("fullscreenchange",function(){
+  if(!document.fullscreenElement){var ov=$("slFsOverlay");if(ov)ov.classList.remove("show")}
+});
+document.addEventListener("keydown",function(e){
+  var ov=$("slFsOverlay");if(!ov||!ov.classList.contains("show"))return;
+  if(e.key==="Escape")closeFs();
+  else if(fsTeacher&&e.key==="ArrowRight")tGo(tPage+1);
+  else if(fsTeacher&&e.key==="ArrowLeft")tGo(tPage-1);
+});
 function poll(){
   var teacherOn=$("screen-teacher")&&$("screen-teacher").classList.contains("active");
   if(!inSlides&&!teacherOn)return;
