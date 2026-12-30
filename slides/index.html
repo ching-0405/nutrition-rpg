@@ -92,6 +92,13 @@ select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);backgro
 .result.none{background:var(--bg)}.result.none .verdict{color:var(--navy)}
 .score-line{margin-top:9px;padding-top:9px;border-top:1px dashed rgba(27,58,107,.3);font-weight:900;color:var(--navy)}
 .pick-note{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+.gender-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:6px}
+.gender-opt{border:2.5px solid var(--line);border-radius:16px;background:var(--panel);padding:10px;font-size:18px;font-weight:900;color:var(--navy)}
+.gender-opt img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:8px}
+.gender-opt:active{border-color:var(--green)}
+.leader-row{grid-template-columns:76px 38px minmax(0,1fr) auto;align-items:center}
+.leader-row .ava{width:38px;height:38px;border-radius:50%;object-fit:cover;border:2px solid var(--line);background:var(--bg)}
+.game-scene .char{width:44%;height:88%;object-fit:cover;object-position:top center;border-radius:14px 0 0 0;mix-blend-mode:normal}
 </style>
 </head>
 <body>
@@ -105,7 +112,7 @@ select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);backgro
 <script>
 (function(){
 "use strict";
-var VERSION="20261230c";
+var VERSION="20261230d";
 var ROOM="slides";
 var DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
 var LETTERS=["A","B","C","D"], COLORS=["var(--a)","var(--b)","var(--c)","var(--d)"];
@@ -151,7 +158,7 @@ function control(){
 }
 function players(){
   var out=[],ps=room.players||{};
-  Object.keys(ps).forEach(function(id){if(id!=="__control__")out.push({id:id,name:ps[id].name||"學生"})});
+  Object.keys(ps).forEach(function(id){if(id!=="__control__")out.push({id:id,name:ps[id].name||"學生",hero:ps[id].hero})});
   return out;
 }
 function quizAnswers(page){
@@ -180,7 +187,7 @@ function scoreOf(pid){
   return{score:score,correct:correct};
 }
 function ranked(){
-  return players().map(function(p){var s=scoreOf(p.id);return{id:p.id,name:p.name,score:s.score,correct:s.correct}})
+  return players().map(function(p){var s=scoreOf(p.id);return{id:p.id,name:p.name,hero:p.hero,score:s.score,correct:s.correct}})
     .sort(function(a,b){return b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name)});
 }
 
@@ -194,6 +201,19 @@ function loadImg(name,el){
   }).catch(function(){});
 }
 function slideName(page){return"slide-"+pad2(page)}
+var HERO_ASSETS=["../assets/img-872a07b319.b64","../assets/img-b4609b6799.b64"],heroCache={};
+function loadHero(g,el){
+  if(!el)return;
+  if(heroCache[g]){el.src=heroCache[g];return}
+  fetch(HERO_ASSETS[g]+"?v="+VERSION).then(function(r){return r.text()}).then(function(t){
+    heroCache[g]="data:image/jpeg;base64,"+t.trim();el.src=heroCache[g];
+  }).catch(function(){});
+}
+function loadAvatars(){
+  Array.prototype.forEach.call(document.querySelectorAll("img[data-hero]"),function(el){
+    loadHero(parseInt(el.getAttribute("data-hero"),10)||0,el);
+  });
+}
 function preload(page){
   [page,page+1].forEach(function(p){
     if(p>=1&&p<=curChapter.pages&&!imgCache[curChapter.id+"-"+slideName(p)]){
@@ -296,7 +316,7 @@ function renderTeacher(){
   if(!tMask)html+='<div class="empty">公布第一題後，這裡即時顯示全班前五名。</div>';
   else if(!r.length)html+='<div class="empty">尚無學生加入。</div>';
   else html+='<div class="leader-list">'+r.slice(0,5).map(function(p,i){
-    return'<div class="leader-row"><span class="rank">'+(final&&i===0?"👑 ":"")+'第 '+(i+1)+' 名</span><span>'+esc(p.name)+'</span><span>'+p.score+' 分</span></div>';
+    return'<div class="leader-row"><span class="rank">'+(final&&i===0?"👑 ":"")+'第 '+(i+1)+' 名</span><img class="ava" data-hero="'+(p.hero===1?1:0)+'" alt=""><span>'+esc(p.name)+'</span><span>'+p.score+' 分</span></div>';
   }).join("")+'</div>';
   html+='<div class="reveal-row"><button class="reset-btn" id="restartBtn">重新開始（清除本場）</button></div></div></div>';
   html+='<div class="card qr-box"><h2>學生加入</h2><div class="big-num">'+ps.length+' 人</div><div class="count">已加入課堂</div>'+
@@ -310,19 +330,21 @@ function renderTeacher(){
   if(quiz){$("revealBtn").onclick=teacherReveal;$("resetBtn").onclick=teacherResetQuiz}
   $("restartBtn").onclick=teacherRestart;
   $("chapterSel").onchange=function(){teacherChapter(this.value)};
+  loadAvatars();
   try{new QRCode($("qr"),{text:studentUrl,width:280,height:280,correctLevel:QRCode.CorrectLevel.M})}catch(e){}
 }
 
 /* ================= 學生端 ================= */
 var myId=localStorage.getItem("slides-id")||localStorage.getItem("slides-ch01-id")||"";
 var myName=new URLSearchParams(location.search).get("name")||localStorage.getItem("slides-name")||localStorage.getItem("slides-ch01-name")||"";
+var myGender=localStorage.getItem("slides-gender");myGender=(myGender==="0"||myGender==="1")?parseInt(myGender,10):null;
 var mySession="",myAnswers={},joined=!!(localStorage.getItem("slides-name")||localStorage.getItem("slides-ch01-name"))&&!new URLSearchParams(location.search).get("name");
 function pushMe(){
   if(!myId||!myName)return Promise.resolve();
   var s=scoreOf(myId);
   var answered=Object.keys(myAnswers).length;
   return write("rooms/"+ROOM+"/players/"+myId,
-    {name:myName.slice(0,12),hero:0,score:s.score,correct:s.correct,answered:answered,finished:false,updatedAt:Date.now()})
+    {name:myName.slice(0,12),hero:myGender===1?1:0,score:s.score,correct:s.correct,answered:answered,finished:false,updatedAt:Date.now()})
     .catch(function(){});
 }
 function join(name){
@@ -354,6 +376,23 @@ function renderStudent(){
     $("nameInput").onkeydown=function(e){if(e.key==="Enter")join(this.value)};
     return;
   }
+  if(myGender===null){
+    $("app").innerHTML='<div class="student"><div class="card join"><h2>選擇性別</h2>'+
+      '<p>'+esc(myName)+'，你已加入課堂<br>選性別生成你的實習營養師人物，練習題與排行榜會顯示這個人物</p>'+
+      '<div class="gender-opts">'+
+      '<button class="gender-opt" data-g="0"><img id="heroF" alt="女性實習營養師">女</button>'+
+      '<button class="gender-opt" data-g="1"><img id="heroM" alt="男性實習營養師">男</button>'+
+      '</div></div></div>';
+    loadHero(0,$("heroF"));loadHero(1,$("heroM"));
+    Array.prototype.forEach.call(document.querySelectorAll(".gender-opt"),function(b){
+      b.onclick=function(){
+        myGender=parseInt(b.getAttribute("data-g"),10);
+        localStorage.setItem("slides-gender",String(myGender));
+        pushMe().then(render);
+      };
+    });
+    return;
+  }
   var quiz=QUIZZES()[page];
   var html='<div class="student"><div class="card">'+
     '<div class="phone-head"><span class="live"></span>已同步 · 第 '+page+' 頁<span class="who">'+esc(myName)+'</span></div>';
@@ -371,7 +410,7 @@ function renderStudent(){
     var picked=mine?mine.choice:(page in myAnswers?myAnswers[page]:-1);
     html+='<div class="game-scene"><img class="bg" id="gameBg" alt="病房背景"><img class="char" id="gameChar" alt="臨床營養師">'+
       '<div class="progress"><i style="width:'+(page/curChapter.pages*100)+'%"></i></div>'+
-      '<div class="dialogue"><span class="nameplate">臨床營養師</span><div class="q">'+esc(quiz.q)+'</div></div></div>'+
+      '<div class="dialogue"><span class="nameplate">'+esc(myName)+' 實習營養師</span><div class="q">'+esc(quiz.q)+'</div></div></div>'+
       '<div class="opts">'+quiz.opts.map(function(text,k){
         var cls="opt",mark="";
         if(revealed){
@@ -400,7 +439,7 @@ function renderStudent(){
   $("app").innerHTML=html;
   if(c&&!quiz){loadImg(slideName(page),$("sSlide"));preload(page)}
   if(c&&quiz){
-    loadImg("game-bg",$("gameBg"));loadImg("game-char",$("gameChar"));
+    loadImg("game-bg",$("gameBg"));loadHero(myGender===1?1:0,$("gameChar"));
     Array.prototype.forEach.call(document.querySelectorAll(".opt"),function(b){
       b.onclick=function(){pick(page,parseInt(b.getAttribute("data-k"),10))};
     });

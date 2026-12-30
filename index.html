@@ -642,7 +642,7 @@
      切到自己練習、章節地圖出現時才在地圖上方顯示 */
   .subject-row{margin:18px auto 14px;max-width:520px}.subject-row label.f span{text-align:center}.subject-row select{width:100%;min-height:52px;border:2.5px solid var(--line);border-radius:14px;background:#fff;padding:10px 14px;font-size:16.5px;font-weight:900;color:var(--ink)}
   .subject-soon{grid-column:1/-1;text-align:center;background:#fffaf0;border:3px dashed var(--orange);border-radius:18px;padding:28px 18px;font-weight:900;color:var(--brown-d);line-height:1.8}
-  .lobby-card.mode-class .subject-row{display:none}
+  .lobby-card.mode-class .subject-row,.lobby-card.mode-class .gender-pick{display:none}
   .lobby-card.mode-class .chapter-head,.lobby-card.mode-class .chapter-hint,
   .lobby-card.mode-class .chapter-map,.lobby-card.mode-class .video-entry{display:none}
   /* 自己練習不需要掃描加入：隱藏大廳 QR／固定網址／複製連結卡片 */
@@ -677,7 +677,7 @@
   .join-qr .qr-box{flex:none;background:#fff;border:2.5px solid var(--line);border-radius:14px;cursor:zoom-in;
     padding:10px;line-height:0}
   .join-qr .qr-box img{display:block;height:auto}
-  .join-qr.lobby .qr-box img{width:136px;max-width:56vw}
+  .join-qr.lobby .qr-box img{width:220px;max-width:70vw}
   .join-qr.teacher .qr-box img{width:180px;max-width:64vw}
   .join-qr-text{min-width:0}
   .join-qr-text h4{margin:0;font-size:21px;font-weight:900;color:var(--brown-d)}
@@ -1633,9 +1633,9 @@
 
     <div class="card lobby-card mode-class" id="lobbyCard">
       <h2>實習營養師登入大廳</h2>
-      <p class="lead" id="lobbyLead">上課時選「加入課堂」：只要填好姓名，就會自動加入教師目前的課堂並進入等待畫面，跟著教師簡報進度作答；教師開放哪一題，你才能答哪一題。</p>
+      <p class="lead" id="lobbyLead">上課時選「加入課堂（互動簡報）」：填姓名加入後，跟著教師簡報同步翻頁；講到練習題會切成遊戲畫面作答，教師公布後看正解與排行榜。加入後再選性別生成你的實習營養師人物。</p>
       <div class="mode-toggle" role="radiogroup" aria-label="選擇模式">
-        <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>教師主控進度，配合簡報作答</small></button>
+        <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂（互動簡報）<small>跟著教師簡報同步作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
       <div class="subject-row"><label class="f"><span>考科科目</span>
@@ -1658,18 +1658,18 @@
       </div>
 
       <div class="join-qr lobby">
-        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA0MSA0MSIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLlrbjnlJ/mjoPmj4/liqDlhaUgUVIgY29kZe+8jOWbuuWumue2suWdgCBodHRwczovL2NoaW5nLTA0MDUuZ2l0aHViLmlvL251dHJpdGlvbi1ycGcvIj48dGl0bGU+5a2455Sf5o6D5o+P5Yqg5YWl77yaaHR0cHM6Ly9jaGluZy0wNDA1LmdpdGh1Yi5pby9udXRyaXRpb24tcnBnLzwvdGl0bGU+PHJlY3Qgd2lkdGg9IjQxIiBoZWlnaHQ9IjQxIiBmaWxsPSIjZmZmZmZmIi8+PHBhdGggZD0iTTQgNGg3djFoLTd6TTEyIDRoMnYxaC0yek0xNyA0aDJ2MWgtMnpNMjEgNGgxdjFoLTF6TTIzIDRoMnYxaC0yek0yNyA0aDJ2MWgtMnpNMzAgNGg3djFoLTd6TTQgNWgxdjFoLTF6TTEwIDVoMXYxaC0xek0xMyA1aDF2MWgtMXpNMTYgNWgxdjFoLTF6TTIxIDVoMXYxaC0xek0yNCA1aDF2MWgtMXpNMjYgNWgxdjFoLTF6TTMwIDVoMXYxaC0xek0zNiA1aDF2MWgtMXpNNCA2aDF2MWgtMXpNNiA2aDN2MWgtM3pNMTAgNmgxdjFoLTF6TTEzIDZoMXYxaC0xek0xNSA2aDF2MWgtMXpNMTggNmg1djFoLTV6TTI1IDZoM3YxaC0zek0zMCA2aDF2MWgtMXpNMzIgNmgzdjFoLTN6TTM2IDZoMXYxaC0xek00IDdoMXYxaC0xek02IDdoM3YxaC0zek0xMCA3aDF2MWgtMXpNMTggN2gxdjFoLTF6TTIwIDdoMXYxaC0xek0yMyA3aDF2MWgtMXpNMjYgN2gxdjFoLTF6TTI4IDdoMXYxaC0xek0zMCA3aDF2MWgtMXpNMzIgN2gzdjFoLTN6TTM2IDdoMXYxaC0xek00IDhoMXYxaC0xek02IDhoM3YxaC0zek0xMCA4aDF2MWgtMXpNMTIgOGgydjFoLTJ6TTE5IDhoMnYxaC0yek0yMiA4aDF2MWgtMXpNMjcgOGgxdjFoLTF6TTMwIDhoMXYxaC0xek0zMiA4aDN2MWgtM3pNMzYgOGgxdjFoLTF6TTQgOWgxdjFoLTF6TTEwIDloMXYxaC0xek0xMiA5aDJ2MWgtMnpNMTUgOWgxdjFoLTF6TTE3IDloMXYxaC0xek0xOSA5aDJ2MWgtMnpNMjUgOWgydjFoLTJ6TTMwIDloMXYxaC0xek0zNiA5aDF2MWgtMXpNNCAxMGg3djFoLTd6TTEyIDEwaDF2MWgtMXpNMTQgMTBoMXYxaC0xek0xNiAxMGgxdjFoLTF6TTE4IDEwaDF2MWgtMXpNMjAgMTBoMXYxaC0xek0yMiAxMGgxdjFoLTF6TTI0IDEwaDF2MWgtMXpNMjYgMTBoMXYxaC0xek0yOCAxMGgxdjFoLTF6TTMwIDEwaDd2MWgtN3pNMTMgMTFoMnYxaC0yek0xOSAxMWgydjFoLTJ6TTIyIDExaDF2MWgtMXpNMjUgMTFoMnYxaC0yek0yOCAxMWgxdjFoLTF6TTUgMTJoN3YxaC03ek0xMyAxMmgxdjFoLTF6TTE2IDEyaDR2MWgtNHpNMjEgMTJoMXYxaC0xek0yNyAxMmgydjFoLTJ6TTMxIDEyaDJ2MWgtMnpNMzYgMTJoMXYxaC0xek04IDEzaDJ2MWgtMnpNMTIgMTNoMXYxaC0xek0xNCAxM2gxdjFoLTF6TTE3IDEzaDF2MWgtMXpNMjAgMTNoMXYxaC0xek0yMiAxM2gzdjFoLTN6TTI2IDEzaDJ2MWgtMnpNMzAgMTNoMnYxaC0yek0zMyAxM2gydjFoLTJ6TTM2IDEzaDF2MWgtMXpNNCAxNGgxdjFoLTF6TTEwIDE0aDF2MWgtMXpNMTQgMTRoMXYxaC0xek0xNiAxNGgydjFoLTJ6TTE5IDE0aDF2MWgtMXpNMjIgMTRoMXYxaC0xek0yNCAxNGgxdjFoLTF6TTI2IDE0aDF2MWgtMXpNMjggMTRoMnYxaC0yek0zMiAxNGgxdjFoLTF6TTM0IDE0aDF2MWgtMXpNNCAxNWgxdjFoLTF6TTcgMTVoMXYxaC0xek05IDE1aDF2MWgtMXpNMTIgMTVoMXYxaC0xek0xNCAxNWgxdjFoLTF6TTE3IDE1aDJ2MWgtMnpNMjAgMTVoMXYxaC0xek0yMyAxNWgzdjFoLTN6TTI3IDE1aDF2MWgtMXpNMjkgMTVoMXYxaC0xek0zMiAxNWgzdjFoLTN6TTM2IDE1aDF2MWgtMXpNNSAxNmgxdjFoLTF6TTcgMTZoMXYxaC0xek0xMCAxNmgxdjFoLTF6TTEyIDE2aDR2MWgtNHpNMTcgMTZoMnYxaC0yek0yMCAxNmgxdjFoLTF6TTIyIDE2aDF2MWgtMXpNMjcgMTZoM3YxaC0zek0zMiAxNmgydjFoLTJ6TTQgMTdoMnYxaC0yek0xMSAxN2gydjFoLTJ6TTE0IDE3aDJ2MWgtMnpNMTggMTdoNHYxaC00ek0yNSAxN2gxdjFoLTF6TTI3IDE3aDF2MWgtMXpNMjkgMTdoMnYxaC0yek0zMyAxN2gxdjFoLTF6TTM1IDE3aDJ2MWgtMnpNNCAxOGgzdjFoLTN6TTggMThoM3YxaC0zek0xMiAxOGgxdjFoLTF6TTE0IDE4aDF2MWgtMXpNMTcgMThoMnYxaC0yek0yMCAxOGgydjFoLTJ6TTI0IDE4aDJ2MWgtMnpNMjggMThoNXYxaC01ek0zNSAxOGgxdjFoLTF6TTQgMTloMnYxaC0yek03IDE5aDJ2MWgtMnpNMTEgMTloMXYxaC0xek0xNCAxOWgzdjFoLTN6TTIwIDE5aDF2MWgtMXpNMjIgMTloNHYxaC00ek0yOSAxOWgydjFoLTJ6TTMyIDE5aDN2MWgtM3pNNSAyMGgxdjFoLTF6TTEwIDIwaDJ2MWgtMnpNMTMgMjBoMXYxaC0xek0xOCAyMGgzdjFoLTN6TTIyIDIwaDJ2MWgtMnpNMjggMjBoMnYxaC0yek0zMSAyMGgydjFoLTJ6TTM2IDIwaDF2MWgtMXpNNCAyMWgydjFoLTJ6TTggMjFoMnYxaC0yek0xNCAyMWgxdjFoLTF6TTE2IDIxaDF2MWgtMXpNMTggMjFoM3YxaC0zek0yMiAyMWgzdjFoLTN6TTI2IDIxaDJ2MWgtMnpNMzAgMjFoMnYxaC0yek0zMyAyMWgydjFoLTJ6TTM2IDIxaDF2MWgtMXpNNCAyMmgxdjFoLTF6TTYgMjJoN3YxaC03ek0xNiAyMmgzdjFoLTN6TTIyIDIyaDF2MWgtMXpNMjUgMjJoMnYxaC0yek0yOSAyMmgxdjFoLTF6TTMxIDIyaDJ2MWgtMnpNMzQgMjJoMnYxaC0yek01IDIzaDF2MWgtMXpNOCAyM2gxdjFoLTF6TTEyIDIzaDF2MWgtMXpNMTUgMjNoMXYxaC0xek0xNyAyM2gxdjFoLTF6TTE5IDIzaDJ2MWgtMnpNMjMgMjNoNHYxaC00ek0yOCAyM2gxdjFoLTF6TTMxIDIzaDV2MWgtNXpNNiAyNGgxdjFoLTF6TTEwIDI0aDN2MWgtM3pNMTYgMjRoMnYxaC0yek0xOSAyNGg1djFoLTV6TTI2IDI0aDJ2MWgtMnpNMjkgMjRoMXYxaC0xek0zMSAyNGgzdjFoLTN6TTM1IDI0aDF2MWgtMXpNNCAyNWgxdjFoLTF6TTExIDI1aDJ2MWgtMnpNMTUgMjVoMnYxaC0yek0xOCAyNWgzdjFoLTN6TTIzIDI1aDF2MWgtMXpNMjUgMjVoM3YxaC0zek0yOSAyNWgydjFoLTJ6TTM2IDI1aDF2MWgtMXpNNCAyNmgxdjFoLTF6TTggMjZoM3YxaC0zek0xMiAyNmg0djFoLTR6TTE3IDI2aDF2MWgtMXpNMjAgMjZoMXYxaC0xek0yMiAyNmgxdjFoLTF6TTI0IDI2aDN2MWgtM3pNMzIgMjZoNHYxaC00ek00IDI3aDF2MWgtMXpNNiAyN2gydjFoLTJ6TTkgMjdoMXYxaC0xek0xMSAyN2gxdjFoLTF6TTEzIDI3aDJ2MWgtMnpNMTYgMjdoNHYxaC00ek0yMyAyN2gzdjFoLTN6TTI4IDI3aDN2MWgtM3pNMzIgMjdoNXYxaC01ek00IDI4aDF2MWgtMXpNNiAyOGgxdjFoLTF6TTkgMjhoMnYxaC0yek0xMyAyOGgxdjFoLTF6TTE3IDI4aDJ2MWgtMnpNMjAgMjhoMXYxaC0xek0yNyAyOGg2djFoLTZ6TTM2IDI4aDF2MWgtMXpNMTIgMjloMXYxaC0xek0xNCAyOWgxdjFoLTF6TTE2IDI5aDJ2MWgtMnpNMTkgMjloMXYxaC0xek0yMyAyOWgxdjFoLTF6TTI1IDI5aDJ2MWgtMnpNMjggMjloMXYxaC0xek0zMiAyOWgxdjFoLTF6TTM0IDI5aDN2MWgtM3pNNCAzMGg3djFoLTd6TTEyIDMwaDJ2MWgtMnpNMTUgMzBoMXYxaC0xek0xNyAzMGgxdjFoLTF6TTE5IDMwaDF2MWgtMXpNMjQgMzBoMXYxaC0xek0yNyAzMGgydjFoLTJ6TTMwIDMwaDF2MWgtMXpNMzIgMzBoMXYxaC0xek0zNCAzMGgydjFoLTJ6TTQgMzFoMXYxaC0xek0xMCAzMWgxdjFoLTF6TTEyIDMxaDF2MWgtMXpNMTUgMzFoMXYxaC0xek0xNyAzMWgxdjFoLTF6TTE5IDMxaDJ2MWgtMnpNMjIgMzFoMXYxaC0xek0yNCAzMWgydjFoLTJ6TTI3IDMxaDJ2MWgtMnpNMzIgMzFoM3YxaC0zek00IDMyaDF2MWgtMXpNNiAzMmgzdjFoLTN6TTEwIDMyaDF2MWgtMXpNMTIgMzJoMXYxaC0xek0xNCAzMmgydjFoLTJ6TTE3IDMyaDF2MWgtMXpNMjAgMzJoMXYxaC0xek0yMiAzMmgxdjFoLTF6TTI2IDMyaDF2MWgtMXpNMjggMzJoNnYxaC02ek0zNiAzMmgxdjFoLTF6TTQgMzNoMXYxaC0xek02IDMzaDN2MWgtM3pNMTAgMzNoMXYxaC0xek0xMiAzM2gzdjFoLTN6TTIxIDMzaDZ2MWgtNnpNMjggMzNoMnYxaC0yek0zMiAzM2gydjFoLTJ6TTM2IDMzaDF2MWgtMXpNNCAzNGgxdjFoLTF6TTYgMzRoM3YxaC0zek0xMCAzNGgxdjFoLTF6TTEyIDM0aDZ2MWgtNnpNMjIgMzRoMXYxaC0xek0yNSAzNGgxdjFoLTF6TTMwIDM0aDJ2MWgtMnpNMzMgMzRoMXYxaC0xek00IDM1aDF2MWgtMXpNMTAgMzVoMXYxaC0xek0xMiAzNWgxdjFoLTF6TTE0IDM1aDJ2MWgtMnpNMTcgMzVoMXYxaC0xek0xOSAzNWgxdjFoLTF6TTIyIDM1aDF2MWgtMXpNMjUgMzVoMXYxaC0xek0zMiAzNWgxdjFoLTF6TTM0IDM1aDF2MWgtMXpNNCAzNmg3djFoLTd6TTEzIDM2aDF2MWgtMXpNMTUgMzZoMXYxaC0xek0xNyAzNmgxdjFoLTF6TTE5IDM2aDF2MWgtMXpNMjQgMzZoMXYxaC0xek0yNyAzNmgydjFoLTJ6TTMwIDM2aDJ2MWgtMnpNMzUgMzZoMXYxaC0xeiIgZmlsbD0iIzExMTExMSIvPjwvc3ZnPgo=" alt="學生掃描加入 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="136" height="136"></div>
+        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzExMSIgZD0iTTIgMi41aDdtNyAwaDJtMyAwaDFtMSAwaDRtMSAwaDdtLTMzIDFoMW01IDBoMW0yIDBoM20zIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgybTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDJtMyAwaDFtNCAwaDJtMiAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgxbTIgMGgybTUgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIzIDFoMW02IDBoMW0xIDBoM20tMjIgMWgxbTIgMGgxbTEgMGgybTEgMGgxbTQgMGg0bTIgMGgxbTEgMGg1bTEgMGgxbS0yOCAxaDNtMSAwaDJtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtNSAwaDFtMSAwaDFtMSAwaDRtMyAwaDJtLTMzIDFoMm0yIDBoM20xIDBoMW0xIDBoMW01IDBoMm0xIDBoMW00IDBoMW0yIDBoMm0xIDBoMW0xIDBoMW0tMzMgMWgzbTIgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgybTMgMGg0bTEgMGgxbTEgMGgybTEgMGgxbS0zMSAxaDFtMSAwaDFtMiAwaDFtMiAwaDFtNSAwaDFtNCAwaDJtMSAwaDFtMSAwaDJtMiAwaDFtMiAwaDFtLTMyIDFoNW0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm00IDBoMm0xIDBoOW0tMjcgMWgxbTQgMGgxbTEgMGgybTIgMGgybTMgMGgybTEgMGgybTMgMGgybS0zMSAxaDFtMSAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtLTMyIDFoMm0xIDBoMm0xIDBoMm0zIDBoNG0yIDBoMW0xIDBoM20xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzIgMWgxbTIgMGgzbTEgMGgxbTIgMGgybTEgMGgxbTIgMGgxbTEgMGgxbTIgMGg1bTEgMGgxbTEgMGgxbS0yNyAxaDJtMSAwaDFtMSAwaDFtOSAwaDFtMSAwaDFtNSAwaDFtMyAwaDNtLTMzIDFoNG0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMTFtMiAwaDJtLTIyIDFoMW0xIDBoMm0yIDBoMW0yIDBoNW0xIDBoMW0yIDBoMm01IDBoMW0tMzAgMWgybTYgMGgybTEgMGg3bTEgMGgxbTQgMGgxbTQgMGgybS0zMyAxaDVtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDFtMiAwaDRtMSAwaDFtMSAwaDFtLTMyIDFoMW0xIDBoMm01IDBoMm00IDBoMW0xIDBoMW0yIDBoMW0xIDBoMm0zIDBoMm0xIDBoMW0tMzIgMWgxbTIgMGgybTEgMGgxbTEgMGgybTIgMGgxbTIgMGgzbTEgMGg0bTEgMGg1bTMgMGgxbS0yNSAxaDNtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDJtLTMzIDFoN20zIDBoMm0xIDBoMW0yIDBoMW0zIDBoMW0zIDBoMW0xIDBoMW0xIDBoNG0tMzIgMWgxbTUgMGgxbTEgMGgxbTIgMGgxbTQgMGgxbTIgMGg0bTEgMGgxbTMgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDJtMSAwaDJtMiAwaDRtMSAwaDZtMiAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW00IDBoM20zIDBoMW0xIDBoMW0xIDBoMW0tMzEgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTIgMGgybTMgMGgxbTUgMGgzbTEgMGgxbS0zMyAxaDFtNSAwaDFtMiAwaDFtNCAwaDRtMSAwaDFtMSAwaDRtLTI1IDFoN20xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0zIDBoMm0xIDBoMSIvPjwvZz48L3N2Zz4K" alt="學生掃描加入互動簡報 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/slides/" width="220" height="220"></div>
         <div class="join-qr-text">
-          <h4>學生掃描加入</h4>
-          <p>上課固定網址：用手機掃描 QR code，或輸入下方網址，填好姓名即可加入教師的課堂。</p>
-          <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener">https://ching-0405.github.io/nutrition-rpg/</a>
+          <h4>學生掃描加入互動簡報</h4>
+          <p>每一章都同一個網址：掃描 QR code，或手打下方短網址，填姓名加入後跟著教師簡報同步翻頁作答。</p>
+          <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/slides/" target="_blank" rel="noopener" style="font-size:19px">ching-0405.github.io/nutrition-rpg/slides/</a>
           <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
         </div>
       </div>
       <div class="qr-zoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="放大 QR code">
         <button class="qr-zoom-close" id="qrZoomClose" type="button" aria-label="關閉放大 QR code">✕</button>
         <img id="qrZoomImg" alt="學生掃描加入 QR code（放大）">
-        <p>學生掃描加入<br>https://ching-0405.github.io/nutrition-rpg/</p>
+        <p>學生掃描加入互動簡報<br>ching-0405.github.io/nutrition-rpg/slides/</p>
       </div>
 
       <h3 class="chapter-head">章節地圖</h3>
@@ -5855,7 +5855,7 @@ function maybeActivateLocal(){
 }
 function updateLobbyLead(){
   $("lobbyLead").textContent = state.mode === "class"
-    ? "上課時選「加入課堂」：填好姓名、選好性別生成你的實習營養師角色，就會自動加入教師目前的課堂並進入等待畫面，跟著教師簡報進度作答；教師開放哪一題，你才能答哪一題。"
+    ? "上課時選「加入課堂（互動簡報）」：填姓名加入後，跟著教師簡報同步翻頁；講到練習題會切成遊戲畫面作答，教師公布後看正解與排行榜。加入後再選性別生成你的實習營養師人物。"
     : "自己練習時填好暱稱、選好性別，按開始後輸入學號驗證，再選章節依自己的進度作答，答完立刻看解析。練習成績不會送到教師的課堂統計。";
 }
 function restUrl(path){
@@ -6395,7 +6395,7 @@ $("startBtn").addEventListener("click", function(){
   }
   /* classroom: 互動簡報統一入口（學生永遠同一個網址），教師以簡報翻頁控場 */
   err.classList.remove("show");
-  location.href = "slides/?v=20261230c&name=" + encodeURIComponent(name);
+  location.href = "slides/?v=20261230d&name=" + encodeURIComponent(name);
   return;
   state.room = CLASSROOM_ROOM;
   state.joined = true;
@@ -11012,7 +11012,7 @@ document.addEventListener("dragstart",function(e){
   if(e.target.closest&&e.target.closest(".staff,.student-portrait,.gender-opt img,.wait-avatar,.result-avatar,.lb-avatar,.death-avatar"))e.preventDefault();
 });
 /* ---------------- student join QR / fixed URL ---------------- */
-var STUDENT_JOIN_URL = "https://ching-0405.github.io/nutrition-rpg/";
+var STUDENT_JOIN_URL = "https://ching-0405.github.io/nutrition-rpg/slides/";
 function copyStudentJoinUrl(){
   function done(){ toast("已複製學生連結：" + STUDENT_JOIN_URL); }
   function fallback(){
