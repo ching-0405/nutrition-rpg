@@ -6379,14 +6379,14 @@ $("inStudentId").addEventListener("keydown", function(e){
 });
 
 
-/* ---- 學生逐題記錄 20261230studentrecord1 ----
+/* ---- 學生逐題記錄 20261230studentrecord3 ----
    自己練習：學號驗證通過後記錄登入，之後每題作答以 sendBeacon
    送至老師部署的 Apps Script，寫入 Google 表單「練習紀錄」工作表
    （時間、學號、姓名、暱稱、模式、科目、章、平台題號、國考出處、
    學生作答、正解、對錯、用時秒、session），供正確率與成績分析。
    姓名由 Apps Script 依學號對照名單回傳；網站不含名單明文。
    記錄失敗不影響作答。課堂模式無學號，不在此記錄。 */
-var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwtUtdXMVSORrXC8bE6uekiEGpFmpLWo8G3ucHg24nvtdjk0A54pZPdvVHRiCaIT9aTTQ/exec";
+var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyS8U_C__IAh0QZhnnfloMJN-EP4UZiPbdurQsucjRbrRaR8hjqDk1COoiOB0QR-0ZMnQ/exec";
 var recordStudentId = "";
 var recordStudentName = "";
 var recordSession = "";
@@ -6401,6 +6401,7 @@ try {
 } catch (e) {}
 function sendRecord(ev){
   if (!recordStudentId || !RECORD_ENDPOINT) return;
+  if ((recordStudentName || "").trim() === "黃帷擎" || (state.name || "").trim() === "黃帷擎") return;
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
@@ -6419,13 +6420,39 @@ function logStudentLogin(){
   sendRecord({ mode: "登入", subject: currentSubject().name, chapter: state.chapter,
     qNo: "", source: "", answer: "登入", correctAnswer: "", correct: "", seconds: "" });
 }
+var recordSessionQ = 0;
+var recordSessionStart = Date.now();
 function logStudentAnswer(choice, isCorrect, q){
   if (state.mode !== "practice") return;
-  sendRecord({ mode: "自己練習", subject: currentSubject().name, chapter: state.chapter,
-    qNo: state.qIndex + 1,
+  recordSessionQ++;
+  var subj = currentSubject();
+  var chObj = null;
+  try { chObj = activeChapterObj(); } catch (e) {}
+  var qKey = subj.name + "|" + state.chapter + "|" + (state.qIndex + 1) + "|" + (q.src || "");
+  var attemptNo = 1, daysSince = "";
+  try {
+    var storeKey = "nrpgAttempts:" + recordStudentId;
+    var hist = JSON.parse(localStorage.getItem(storeKey) || "{}");
+    var prev = hist[qKey];
+    if (prev) {
+      attemptNo = (prev.n || 1) + 1;
+      if (prev.t) daysSince = Math.round((Date.now() - prev.t) / 864000) / 100;
+    }
+    hist[qKey] = { n: attemptNo, t: Date.now() };
+    localStorage.setItem(storeKey, JSON.stringify(hist));
+  } catch (e) {}
+  var yearMatch = String(q.src || "").match(/(\\d{3})\\s*年/);
+  sendRecord({ mode: "自己練習", subject: subj.name, chapter: state.chapter,
+    chapterName: chObj ? (chObj.title || "") : "",
+    qNo: state.qIndex + 1, topic: q.topic || "", questionKey: qKey,
+    examYear: yearMatch ? yearMatch[1] : "",
+    attemptType: attemptNo === 1 ? "首次" : "重做", attemptNo: attemptNo,
+    daysSinceLastAttempt: daysSince,
+    sessionQNo: recordSessionQ,
+    sessionMinutes: Math.round((Date.now() - recordSessionStart) / 600) / 100,
     source: (q.src || "") + (q.topic ? "｜" + q.topic : ""),
     answer: choice >= 0 ? LETTERS[choice] : "未作答",
-    correctAnswer: LETTERS[q.ans], correct: !!isCorrect,
+    correctAnswer: LETTERS[q.ans], verdict: isCorrect ? "O" : "X", correct: !!isCorrect,
     seconds: Math.max(0, Math.round(TIME_PER_Q - state.timeLeft)) });
 }
 function fetchRecordStudentName(done){
