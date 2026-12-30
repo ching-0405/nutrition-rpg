@@ -2165,6 +2165,14 @@ var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweig
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var PUBLIC_NEEDS_IMG = "assets/public-needs-scene.jpg.b64?v=20261228pubneeds1";
 var PUBLIC_B12_IMG = "assets/public-b12-scene.jpg.b64?v=20261229b12lab1";
+var GROUP3_METHODS_IMG = "assets/group3-methods.jpg.b64?v=20261230group3bg1";
+var GROUP3_EMERGENCY_IMG = "assets/group3-emergency.jpg.b64?v=20261230group3bg1";
+var GROUP3_BIDDING_IMG = "assets/group3-bidding.jpg.b64?v=20261230group3bg1";
+var GROUP3_SPEC_IMG = "assets/group3-spec.jpg.b64?v=20261230group3bg1";
+var GROUP3_RECEIVING_IMG = "assets/group3-receiving.jpg.b64?v=20261230group3bg1";
+var GROUP3_FLOW_IMG = "assets/group3-flow.jpg.b64?v=20261230group3bg1";
+var GROUP3_FRESH_IMG = "assets/group3-fresh.jpg.b64?v=20261230group3bg1";
+var GROUP3_COLDCHAIN_IMG = "assets/group3-coldchain.jpg.b64?v=20261230group3bg1";
 var MNA_ELDERLY_IMG = "assets/mna-elderly-scene.jpg.b64?v=20261228mna1";
 var BG_DIALYSIS_COMPARE_IMG = "assets/bg-dialysis-compare.jpg.b64?v=20261227bg1";
 var BG_DIALYSIS_COMPARE_MAN_IMG = "assets/bg-dialysis-compare-man.jpg.b64?v=20261227ckdw1";
@@ -2488,6 +2496,17 @@ function chapterScene(chapter, qIndex, topic, subjectId){
     /* 公衛第3章第2題維生素B12生化指標：抽血檢驗與B12食物來源（不標示指標方向，避免洩題） */
     if (subjectId === "public-health-nutrition" && chapter.n === 3 && qIndex === 1 && t === "社區營養狀況評估：由流行病學出發・營養狀況指標") {
       return { src: PUBLIC_B12_IMG, alt: "檢驗室：護理師為受檢者抽血，營養師在旁說明，旁有檢體管、分析儀與肉蛋奶等食物" };
+    }
+    /* 團膳第3章採購與驗收：35題依主題分8組背景，不再整章同一張章節圖（圖內無文字不洩題） */
+    if (subjectId === "group-meal" && chapter.n === 3) {
+      if ([0,13,17,18,24].indexOf(qIndex) > -1) return { src: GROUP3_METHODS_IMG, alt: "團膳辦公室：營養師與採購人員看文件與食材樣品討論採購方式" };
+      if ([1,5,21,22].indexOf(qIndex) > -1) return { src: GROUP3_EMERGENCY_IMG, alt: "傳統市場零售攤：廚師挑選蔬菜肉品，老闆協助裝箱" };
+      if ([2,3,6,20,23,30].indexOf(qIndex) > -1) return { src: GROUP3_BIDDING_IMG, alt: "會議室：多家供應商代表與營養師討論，桌上有信封與食材樣品" };
+      if ([4,15,19,26,33].indexOf(qIndex) > -1) return { src: GROUP3_SPEC_IMG, alt: "辦公桌：合約文件、肉品切割樣品與量尺，供應商與營養師握手" };
+      if ([7,9,10,14,16,28,29,34].indexOf(qIndex) > -1) return { src: GROUP3_RECEIVING_IMG, alt: "明亮驗收區：驗收員秤重檢查食材，送貨員推手推車，旁有冷藏櫃" };
+      if ([11,27].indexOf(qIndex) > -1) return { src: GROUP3_FLOW_IMG, alt: "驗收流程：核對送貨單、貼標籤、把食材箱推入庫房" };
+      if ([8,32].indexOf(qIndex) > -1) return { src: GROUP3_FRESH_IMG, alt: "市場攤位：營養師挑選雞蛋、鮮魚、蝦、豬肉與當季蔬菜" };
+      if ([12,25,31].indexOf(qIndex) > -1) return { src: GROUP3_COLDCHAIN_IMG, alt: "冷藏車卸貨鮮乳與冷凍箱，工作人員檢查溫度推入冷凍庫" };
     }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
