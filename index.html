@@ -1312,7 +1312,7 @@
     #screen-teacher .teacher-head h2{font-size:21px}
   }
 
-  /* 學號驗證（自己練習）20261230studentid1 */
+  /* 學號驗證（自己練習）20261230studentid2 */
   .sid-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(8,18,38,.72);padding:20px}
   .sid-overlay.show{display:flex}
   .sid-box{background:#fff;color:#17325e;border-radius:20px;max-width:380px;width:100%;padding:26px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
@@ -6211,13 +6211,66 @@ function resetProgress(){
   clearInterval(state.timer);
 }
 
-/* ---- 自己練習學號驗證 20261230studentid1 ----
-   流程：填暱稱 → 按「開始自己練習」→ 輸入學號 → 對照 Google 表單名單 → 進入練習。
-   名單即時讀取老師的 Google 試算表（需開放「知道連結的人可檢視」，
-   或之後改為雜湊名單內嵌）；學號欄自動偵測標題含「學號」者，
-   無標題時取第一欄。驗證通過後本分頁 session 內不需重複輸入。 */
-var STUDENT_SHEET_ID = "1yvkG_7TjlYmnvBKtFJd21lRqFu_y64K2JtA2cuAWl4w";
-var studentRoster = null;      // {ids:Set, names:{}} 僅存記憶體
+/* ---- 自己練習學號驗證 20261230studentid2 ----
+   流程：填暱稱 → 按「開始自己練習」→ 輸入學號 → 雜湊比對 → 進入練習。
+   名單來源為老師 Google 表單「密碼 password」欄（學號），已轉為
+   SHA-256 雜湊內嵌，網站不含學號/姓名明文、也不再即時讀取表單；
+   表單名單更新後需重新產生雜湊。驗證通過後本分頁 session 內不需重複輸入。 */
+var STUDENT_ID_HASHES = {
+  "008d88eaf15f967b19bf515df64f8cdeb2844c848354680be47e70fd2ef7876f": 1,
+  "010e6684c6d12b7658599ef79236676efd51a367cd119d71e6d417ca9c73b882": 1,
+  "02d0d6ca4d2281198cc2ea07485a49f15f20d7ca6b557f631ad07fb9ed3aee39": 1,
+  "09c6411a6e46f0707afd33677ae2fe4b486f1b5e5140d5ced98431c30f3a59cd": 1,
+  "0c072b3d2bf2b0bcb4b00087de0cb8fe94d6d84c89996c913025209d4c980305": 1,
+  "0ed7dbb1280cd2b4716fb0bdfa117c1c9389ea6534393a7c975cbfa64fc8080e": 1,
+  "15a093804e9a40e7dcc9a6d7bf7a28e1fc19e3aaf0b47af7b2468c1419ed0457": 1,
+  "1f327a84d6f5b946bbab327cac7d89d872a6535dc6a94ce8200e61daff2001d5": 1,
+  "2256bd6cf5ff5e00fa89713cc902fca2a69ec9fdd4e005102ee8f077e8ad6ff7": 1,
+  "268b170f335c463c02f551fcb5c6ae267b64c4611797b658911a9ae0c547507c": 1,
+  "2e0407f7f6fe31b9a49765a36ea6b1227ec448befcca7da3f0a863d3235890f5": 1,
+  "2fc5d44cd4faea31452908ed332db4847e2c6ac494898e56428d09d80e756264": 1,
+  "3144851672d92339a0de6452d2373d7455c1aecddf0ce532dec9ff7ceb7422fd": 1,
+  "406c6af5b34f3a30e802c42313cf0963a384ccc0c1d624aec47e5f8ab8171d60": 1,
+  "444c9be8299f0fa8c15764be951d85610af1a05916a87574b8f5d4586ce172e2": 1,
+  "46dfe7fe7beb5d1578485e57a1091ca1188bb3a5e7d308ff5457b15dc7666581": 1,
+  "4918fef26ad1e14a11ba0382287f60927985778ad566a3619db1be36a54b9d49": 1,
+  "580a0cc2bc6a9cd1775732ccadc722e76c8b80ce6db40a38eb8c14d6ba9151f1": 1,
+  "5853c9a78adceffda8051fd0481056d25a9762c41ef0eed468dcd8988d72d0f4": 1,
+  "585fc3a31fff7de85b0d576f271e651c5364ddfff9e38085d217e67b84c605bd": 1,
+  "5e6a8e402dc4483c867eb0db52c0bcdb3dbf4179a4f745e926ddfdd6a6ec2f57": 1,
+  "5fb3000178980875fcece816e5e255058f03a50ca71cf3bd3e0a4fd11b311f13": 1,
+  "6061fe420daead98aedbd03497e56f35bc9c66ccef309abf76c2b786b4faa806": 1,
+  "6f75a31aa5b10563671b9476f7d8caa282a34e4231f5570f8493a1da1e362b2b": 1,
+  "7007bb312b7583e83eecb493b04bb770cdfa14488d287e3ff03998993666141b": 1,
+  "7dcd424a722bab2a44935120449e3c1f588f6e4677187ea201385159a78576d1": 1,
+  "8b3e26037899400e0b15fc1fee92da186821c3a9aa145b211dfd393183fcd289": 1,
+  "9107a090e6b1d5e931363c98ebe344390861009ccd2982157031466083a776a2": 1,
+  "92b3385fbe0f66d3f48d7b732fd855bdb6df45162567af9bd4de3b5d4e646559": 1,
+  "934a6f7af665764c3ddb0b19f83b17ad7772cbf8a949f727ee50de8036d2c7a5": 1,
+  "93b19d2f4ebe894697585b13f8c698d003e53d2376b3983be2366e0f2a39ea25": 1,
+  "9406f09ce3d7dffa5c4543c0b80a7d923dd4a4f16b67ca26517d5557f89622ab": 1,
+  "96764711adb9b87f0cdce5b394f9859cedf36be67d7ac389153675f8e264fea6": 1,
+  "967ff9354dea9c9532f15a535f18ee178af18cc5551574d68dd2b86a86b9af85": 1,
+  "9748731252ac0d175d212c6f5726161dad41acd951510bc094891cc9d7d4427f": 1,
+  "a61c9662ecf4334d70ff1d22c78962a48afafeeadd888efe08796dc7b8463d09": 1,
+  "afddb94d058cc29a4ccbab881f4066733b187c97f1742ebe58668e392e0ecdb8": 1,
+  "b605bd45b7a45fe2458576869811f820aa88b0ce741142b82efaf6a90f697210": 1,
+  "b6289e1c4a69a7aa0278f9fc74908f4bbe3fbf094b525998953e128cde2c140d": 1,
+  "b7542136bdd9baaa79071e285e5de59e6c544b9177c79af427d157be19b32fdf": 1,
+  "c6b59c879e6b2e513f82bf3806b3271043d370468417bc7219b73224eecae5c8": 1,
+  "ca2ba3a01cb98e20d8e42036e15a80e02849567c25c35f9a2ca20598b4732f53": 1,
+  "cbc61edafe4a1cd151382db7ed226da60adbe821f81c7d6aa9449a57fd6ad4c2": 1,
+  "d006076bf3fd161c580b6834ecd63c72400a6a32b1df145f5cd370738b5ff450": 1,
+  "d15016d661eabd71c15dcc70e823d941730511dcaebb34ded2bc1313b0b78f0a": 1,
+  "d70787c3f27debe7c108dbf59a3408a8cd5341d36f6773091feac1e563805647": 1,
+  "d85c84263e724656922b71b3daa40b8ce00a51459133d04ce31dc4f019b58c2e": 1,
+  "e50137a02d0da6964b3b9081ad607e1aec35e502c6d9ae09672de2b474d1e970": 1,
+  "e529dc30bd9a1b24ae9df44a5368f46962194203349b7a0e594863c2aa10f183": 1,
+  "e95530f477b38d6c56c1e028894d935547390e4fd1b74593475b86977755be17": 1,
+  "ed1118579d92785171e46d2a02594575b5b061973226ff5fae006ce8c242a34e": 1,
+  "efa431321d2341d4ea5a2191ac33babb552f3899ed77d93c3c790ef6154562c5": 1,
+  "f683b4f31e037456685655de15706b042adeefe18350b756c338a9b5c9c1ad25": 1
+};
 var studentIdVerified = false;
 try { studentIdVerified = sessionStorage.getItem("nrpgStudentIdOk") === "1"; } catch (e) {}
 function normalizeStudentId(v){
@@ -6229,50 +6282,21 @@ function studentIdVariants(v){
   if (stripped !== n) out.push(stripped);
   return out;
 }
-function loadStudentRoster(){
-  if (studentRoster) return Promise.resolve(studentRoster);
-  return new Promise(function(resolve, reject){
-    var cb = "__nrpgSheetCb" + Date.now();
-    var script = document.createElement("script");
-    var done = false;
-    var timer = setTimeout(function(){ finish(new Error("timeout")); }, 9000);
-    function finish(err, data){
-      if (done) return; done = true; clearTimeout(timer);
-      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
-      if (script.parentNode) script.parentNode.removeChild(script);
-      if (err) reject(err); else resolve(data);
-    }
-    window[cb] = function(resp){
-      try {
-        if (!resp || resp.status !== "ok" || !resp.table) throw new Error("bad-sheet");
-        var cols = resp.table.cols || [], rows = resp.table.rows || [];
-        var idIdx = -1, nameIdx = -1;
-        cols.forEach(function(c, i){
-          var label = String((c && c.label) || "");
-          if (idIdx < 0 && /學號|student|編號/i.test(label)) idIdx = i;
-          if (nameIdx < 0 && /姓名|名字|name/i.test(label)) nameIdx = i;
-        });
-        if (idIdx < 0) idIdx = 0;
-        var ids = {}, names = {}, count = 0;
-        rows.forEach(function(r){
-          var cells = (r && r.c) || [];
-          var cell = cells[idIdx];
-          if (!cell || cell.v == null || cell.v === "") return;
-          var raw = normalizeStudentId(cell.f != null && String(cell.f).trim() !== "" ? cell.f : cell.v);
-          if (!raw || /學號|student/i.test(raw)) return;
-          studentIdVariants(raw).forEach(function(k){ ids[k] = true; });
-          count++;
-          if (nameIdx >= 0 && cells[nameIdx] && cells[nameIdx].v != null) names[raw] = String(cells[nameIdx].v);
-        });
-        if (!count) throw new Error("empty-sheet");
-        studentRoster = { ids: ids, names: names, count: count };
-        finish(null, studentRoster);
-      } catch (e) { finish(e); }
-    };
-    script.onerror = function(){ finish(new Error("load-failed")); };
-    script.src = "https://docs.google.com/spreadsheets/d/" + STUDENT_SHEET_ID +
-      "/gviz/tq?tqx=out:json;responseHandler:" + cb + "&headers=1&_=" + Date.now();
-    document.head.appendChild(script);
+function sha256Hex(text){
+  if (!window.crypto || !crypto.subtle || !crypto.subtle.digest) return Promise.reject(new Error("no-crypto"));
+  var bytes = new TextEncoder().encode(text);
+  return crypto.subtle.digest("SHA-256", bytes).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){
+      return ("0" + b.toString(16)).slice(-2);
+    }).join("");
+  });
+}
+function checkStudentId(entered){
+  var variants = studentIdVariants(entered);
+  return Promise.all(variants.map(function(k){
+    return sha256Hex("nrpg-student-id-v1:" + k);
+  })).then(function(hs){
+    return hs.some(function(h){ return !!STUDENT_ID_HASHES[h]; });
   });
 }
 var pendingPracticeStart = null;
@@ -6296,9 +6320,8 @@ function submitStudentId(){
     err.textContent = "請輸入學號。"; err.classList.add("show"); input.focus(); return;
   }
   btn.disabled = true; btn.textContent = "驗證中…";
-  loadStudentRoster().then(function(roster){
+  checkStudentId(entered).then(function(ok){
     btn.disabled = false; btn.textContent = "驗證並進入練習";
-    var ok = studentIdVariants(entered).some(function(k){ return !!roster.ids[k]; });
     if (!ok) {
       err.textContent = "查無此學號，請確認後重新輸入（需與班級名單一致）。";
       err.classList.add("show"); input.select(); return;
@@ -6310,7 +6333,7 @@ function submitStudentId(){
     if (cb) cb();
   }).catch(function(){
     btn.disabled = false; btn.textContent = "驗證並進入練習";
-    err.textContent = "學號名單讀取失敗，暫時無法驗證。請聯絡老師確認名單表單已開放讀取權限後再試。";
+    err.textContent = "學號驗證暫時無法進行，請重新整理頁面後再試。";
     err.classList.add("show");
   });
 }
@@ -7864,17 +7887,17 @@ function renderTubeRoute(act){
     { name:"nasojejunal（NJ）feeding", target:"Jejunum",
       d:"M180,182 L180,238 C180,258 168,266 158,276 C150,292 162,302 180,308" },
     { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach",
-      d:"M104,252 C132,252 164,254 194,256" },
+      d:"M104,252 C128,252 148,254 168,256" },
     { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum",
       d:"M104,308 C128,308 150,308 172,308" }
   ];
-  var html = '<div class="tube-chart">' +
+  var html = '<div class="tube-chart"><h4>🧍 人體消化道圖</h4>' +
     '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
     '<div style="position:relative;max-width:380px;margin:0 auto">' +
-    '<img src="assets/tube-cute.jpg.b64?v=20261230tubefix1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
+    '<img src="assets/tube-cute.jpg.b64?v=20261228tubecute2" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
     '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
-    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L186,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,250 L218,252" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,282 L172,274" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,310 L165,306" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
-    '<text class="tube-organ-label" data-organ="Stomach" x="248" y="256" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
+    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L190,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M82,250 L150,254" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,282 L172,274" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,310 L158,306" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
+    '<text class="tube-organ-label" data-organ="Stomach" x="18" y="256" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
     '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="286" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
     '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="314" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
     '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
