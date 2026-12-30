@@ -5633,10 +5633,10 @@ $("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   this.textContent = soundOn ? "音效：開" : "音效：關";
   this.setAttribute("aria-pressed", soundOn ? "true" : "false");
-  if (!soundOn) stopFlatlineSound();
+  if (!soundOn) { stopFlatlineSound(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.hidden) stopFlatlineSound();
+  if (document.hidden) { stopFlatlineSound(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
 });
 
 function showScreen(name){
@@ -8962,6 +8962,35 @@ function showHfSymptoms(onDone){
   ov.onclick = close;
   setTimeout(close, 6000);
 }
+
+/* 答對溫馨背景音樂：老師提供片段擷取，短片段循環、音量適中 20261230correctmusic1 */
+function stopCorrectMusic(){
+  if (window.__correctMusic) { try { window.__correctMusic.pause(); window.__correctMusic.currentTime = 0; } catch (e) {} }
+}
+function playCorrectMusic(){
+  if (!soundOn) return;
+  var start = function(){
+    try {
+      window.__correctMusic.loop = true;
+      window.__correctMusic.volume = 0.45;
+      window.__correctMusic.currentTime = 0;
+      var p = window.__correctMusic.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  };
+  if (window.__correctMusic) { start(); return; }
+  if (window.__correctMusicLoading) return;
+  window.__correctMusicLoading = true;
+  fetch("assets/correct-warm.mp3.b64?v=20261230correctmusic1").then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__correctMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__correctMusicLoading = false;
+      start();
+    }).catch(function(){ window.__correctMusicLoading = false; });
+}
 var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct.jpg.b64?v=20261228mucocorrect1"; /*20261228mucocorrect1*/
 function showMucositisCorrect(onDone){
   var ov = document.getElementById("mucositisCorrectFull");
@@ -8978,10 +9007,11 @@ function showMucositisCorrect(onDone){
   }
   ov.querySelector("img").src = MUCOSITIS_CORRECT_IMG;
   showFullOverlay(ov);
+  playCorrectMusic();
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    hideFullOverlay(ov); stopCorrectMusic(); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
@@ -9003,10 +9033,11 @@ function showTubeWeanCorrect(onDone){
   }
   ov.querySelector("img").src = TUBE_WEAN_CORRECT_IMG;
   showFullOverlay(ov);
+  playCorrectMusic();
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    hideFullOverlay(ov); stopCorrectMusic(); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
@@ -9028,10 +9059,11 @@ function showGoutCorrect(onDone){
   }
   ov.querySelector("img").src = GOUT_CORRECT_IMG;
   showFullOverlay(ov);
+  playCorrectMusic();
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    hideFullOverlay(ov); stopCorrectMusic(); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
