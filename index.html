@@ -1311,6 +1311,22 @@
     #screen-teacher .join-qr{flex-direction:column;text-align:center}
     #screen-teacher .teacher-head h2{font-size:21px}
   }
+
+  /* 學號驗證（自己練習）20261230studentid1 */
+  .sid-overlay{position:fixed;inset:0;z-index:9999;display:none;align-items:center;justify-content:center;background:rgba(8,18,38,.72);padding:20px}
+  .sid-overlay.show{display:flex}
+  .sid-box{background:#fff;color:#17325e;border-radius:20px;max-width:380px;width:100%;padding:26px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:center}
+  .sid-box h3{margin:0 0 8px;font-size:22px}
+  .sid-box p{margin:0 0 16px;color:#52698c;line-height:1.6}
+  .sid-box input{width:100%;box-sizing:border-box;font-size:20px;letter-spacing:2px;text-align:center;padding:13px;border:2px solid #b9cbe6;border-radius:12px;outline:none}
+  .sid-box input:focus{border-color:#f2b33d}
+  .sid-err{display:none;margin-top:12px;color:#c0392b;font-weight:700;line-height:1.5}
+  .sid-err.show{display:block}
+  .sid-actions{display:flex;gap:10px;margin-top:18px}
+  .sid-actions button{flex:1;padding:13px;border:0;border-radius:12px;font-size:17px;font-weight:800;cursor:pointer}
+  .sid-ok{background:#f2b33d;color:#17325e}
+  .sid-cancel{background:#e8eef7;color:#52698c}
+  .sid-actions button:disabled{opacity:.55;cursor:wait}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -1654,6 +1670,20 @@
       <button class="btn btn-sub" id="localModeBtnLobby" type="button" style="display:none;margin-top:10px">連不上即時同步？改用本機課堂模式</button>
     </div>
   </section>
+
+
+  <div class="sid-overlay" id="studentIdOverlay" role="dialog" aria-modal="true" aria-labelledby="studentIdTitle">
+    <div class="sid-box">
+      <h3 id="studentIdTitle">請輸入學號</h3>
+      <p>自己練習需驗證學號（登入密碼），<br>請輸入你在班級名單上的學號。</p>
+      <input id="inStudentId" type="password" inputmode="numeric" autocomplete="off" placeholder="學號" maxlength="30" aria-label="學號">
+      <div class="sid-err" id="studentIdErr" role="alert"></div>
+      <div class="sid-actions">
+        <button type="button" class="sid-cancel" id="studentIdCancel">取消</button>
+        <button type="button" class="sid-ok" id="studentIdOk">驗證並進入練習</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= VIDEO ZONE ================= -->
   <section class="screen" id="screen-videos">
@@ -5802,7 +5832,7 @@ function maybeActivateLocal(){
 function updateLobbyLead(){
   $("lobbyLead").textContent = state.mode === "class"
     ? "上課時選「加入課堂」：填好姓名、選好性別生成你的實習營養師角色，就會自動加入教師目前的課堂並進入等待畫面，跟著教師簡報進度作答；教師開放哪一題，你才能答哪一題。"
-    : "自己練習時填好姓名、選好性別生成你的實習營養師角色，再在下方章節地圖選一章，依自己的進度作答，答完立刻看解析。練習成績不會送到教師的課堂統計。";
+    : "自己練習時填好暱稱、選好性別，按開始後輸入學號驗證，再選章節依自己的進度作答，答完立刻看解析。練習成績不會送到教師的課堂統計。";
 }
 function restUrl(path){
   return FIREBASE_CONFIG.databaseURL.replace(/\/$/, "") + "/" +
@@ -6180,6 +6210,117 @@ function resetProgress(){
   state.applied = {}; state.revealedQs = {}; state.answered = false;
   clearInterval(state.timer);
 }
+
+/* ---- 自己練習學號驗證 20261230studentid1 ----
+   流程：填暱稱 → 按「開始自己練習」→ 輸入學號 → 對照 Google 表單名單 → 進入練習。
+   名單即時讀取老師的 Google 試算表（需開放「知道連結的人可檢視」，
+   或之後改為雜湊名單內嵌）；學號欄自動偵測標題含「學號」者，
+   無標題時取第一欄。驗證通過後本分頁 session 內不需重複輸入。 */
+var STUDENT_SHEET_ID = "1yvkG_7TjlYmnvBKtFJd21lRqFu_y64K2JtA2cuAWl4w";
+var studentRoster = null;      // {ids:Set, names:{}} 僅存記憶體
+var studentIdVerified = false;
+try { studentIdVerified = sessionStorage.getItem("nrpgStudentIdOk") === "1"; } catch (e) {}
+function normalizeStudentId(v){
+  return String(v == null ? "" : v).trim().toUpperCase().replace(/[\s\-]/g, "").replace(/\.0$/, "");
+}
+function studentIdVariants(v){
+  var n = normalizeStudentId(v), out = [n];
+  var stripped = n.replace(/^0+(?=\d)/, "");
+  if (stripped !== n) out.push(stripped);
+  return out;
+}
+function loadStudentRoster(){
+  if (studentRoster) return Promise.resolve(studentRoster);
+  return new Promise(function(resolve, reject){
+    var cb = "__nrpgSheetCb" + Date.now();
+    var script = document.createElement("script");
+    var done = false;
+    var timer = setTimeout(function(){ finish(new Error("timeout")); }, 9000);
+    function finish(err, data){
+      if (done) return; done = true; clearTimeout(timer);
+      try { delete window[cb]; } catch (e) { window[cb] = undefined; }
+      if (script.parentNode) script.parentNode.removeChild(script);
+      if (err) reject(err); else resolve(data);
+    }
+    window[cb] = function(resp){
+      try {
+        if (!resp || resp.status !== "ok" || !resp.table) throw new Error("bad-sheet");
+        var cols = resp.table.cols || [], rows = resp.table.rows || [];
+        var idIdx = -1, nameIdx = -1;
+        cols.forEach(function(c, i){
+          var label = String((c && c.label) || "");
+          if (idIdx < 0 && /學號|student|編號/i.test(label)) idIdx = i;
+          if (nameIdx < 0 && /姓名|名字|name/i.test(label)) nameIdx = i;
+        });
+        if (idIdx < 0) idIdx = 0;
+        var ids = {}, names = {}, count = 0;
+        rows.forEach(function(r){
+          var cells = (r && r.c) || [];
+          var cell = cells[idIdx];
+          if (!cell || cell.v == null || cell.v === "") return;
+          var raw = normalizeStudentId(cell.f != null && String(cell.f).trim() !== "" ? cell.f : cell.v);
+          if (!raw || /學號|student/i.test(raw)) return;
+          studentIdVariants(raw).forEach(function(k){ ids[k] = true; });
+          count++;
+          if (nameIdx >= 0 && cells[nameIdx] && cells[nameIdx].v != null) names[raw] = String(cells[nameIdx].v);
+        });
+        if (!count) throw new Error("empty-sheet");
+        studentRoster = { ids: ids, names: names, count: count };
+        finish(null, studentRoster);
+      } catch (e) { finish(e); }
+    };
+    script.onerror = function(){ finish(new Error("load-failed")); };
+    script.src = "https://docs.google.com/spreadsheets/d/" + STUDENT_SHEET_ID +
+      "/gviz/tq?tqx=out:json;responseHandler:" + cb + "&headers=1&_=" + Date.now();
+    document.head.appendChild(script);
+  });
+}
+var pendingPracticeStart = null;
+function requireStudentId(onOk){
+  if (studentIdVerified) { onOk(); return; }
+  pendingPracticeStart = onOk;
+  $("studentIdErr").classList.remove("show");
+  $("inStudentId").value = "";
+  $("studentIdOverlay").classList.add("show");
+  setTimeout(function(){ $("inStudentId").focus(); }, 60);
+}
+function closeStudentId(){
+  $("studentIdOverlay").classList.remove("show");
+  pendingPracticeStart = null;
+}
+function submitStudentId(){
+  var input = $("inStudentId"), err = $("studentIdErr"), btn = $("studentIdOk");
+  var entered = normalizeStudentId(input.value);
+  err.classList.remove("show");
+  if (!entered) {
+    err.textContent = "請輸入學號。"; err.classList.add("show"); input.focus(); return;
+  }
+  btn.disabled = true; btn.textContent = "驗證中…";
+  loadStudentRoster().then(function(roster){
+    btn.disabled = false; btn.textContent = "驗證並進入練習";
+    var ok = studentIdVariants(entered).some(function(k){ return !!roster.ids[k]; });
+    if (!ok) {
+      err.textContent = "查無此學號，請確認後重新輸入（需與班級名單一致）。";
+      err.classList.add("show"); input.select(); return;
+    }
+    studentIdVerified = true;
+    try { sessionStorage.setItem("nrpgStudentIdOk", "1"); } catch (e) {}
+    var cb = pendingPracticeStart;
+    closeStudentId();
+    if (cb) cb();
+  }).catch(function(){
+    btn.disabled = false; btn.textContent = "驗證並進入練習";
+    err.textContent = "學號名單讀取失敗，暫時無法驗證。請聯絡老師確認名單表單已開放讀取權限後再試。";
+    err.classList.add("show");
+  });
+}
+$("studentIdOk").addEventListener("click", submitStudentId);
+$("studentIdCancel").addEventListener("click", closeStudentId);
+$("inStudentId").addEventListener("keydown", function(e){
+  if (e.key === "Enter") submitStudentId();
+  if (e.key === "Escape") closeStudentId();
+});
+
 $("startBtn").addEventListener("click", function(){
   var name = $("inName").value.trim();
   var err = $("formErr");
@@ -6199,8 +6340,10 @@ $("startBtn").addEventListener("click", function(){
       err.classList.add("show"); return;
     }
     err.classList.remove("show");
-    state.joined = false;
-    startGame();
+    requireStudentId(function(){
+      state.joined = false;
+      startGame();
+    });
     return;
   }
   /* classroom: teacher-paced; name only, auto-join the single classroom */
