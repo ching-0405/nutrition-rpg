@@ -1073,6 +1073,16 @@
   .tube-opt b{display:inline-block;background:#2e86ab;color:#fff;border-radius:6px;padding:1px 7px;margin-right:6px}
   .tube-opt:disabled{opacity:.75;cursor:default}
   .tube-opt.chosen{border-color:#e74c3c;background:#fdecea}
+  .tube-organ-choice{cursor:pointer}
+  .tube-organ-choice .tube-hot{fill:rgba(46,134,171,0.001);stroke:none}
+  .tube-organ-choice .tube-badge{fill:#2e86ab;stroke:#fff;stroke-width:2}
+  .tube-organ-choice .tube-badge-letter{fill:#fff;font-size:13px;font-weight:800;text-anchor:middle;pointer-events:none}
+  .tube-organ-choice:hover .tube-badge,.tube-organ-choice:focus .tube-badge{fill:#e67e22}
+  .tube-organ-choice.chosen .tube-badge{fill:#e74c3c}
+  .tube-organ-choice.correct .tube-badge{fill:#f1c40f}
+  .tube-organ-choice.correct .tube-badge-letter{fill:#22304d}
+  .tube-organ-choice.disabled{cursor:default;pointer-events:none}
+  .tube-organ-label.clickable{cursor:pointer}
   .tube-msg{text-align:center;font-size:14px;font-weight:700;color:#c0392b;min-height:20px;margin-top:8px}
   .lab-chart{background:#fffef8;color:#22304d;border-radius:14px;padding:14px 12px 10px;box-shadow:0 6px 18px rgba(0,0,0,.35);border-top:10px solid #c0392b}
   .lab-chart.wrong{animation:adimeShake .5s}
@@ -6759,7 +6769,7 @@ var ACTIVITY_RULES = [
     "能測體脂肪的是 BIA、DXA 與 BOD-POD；間接能量測定測能量消耗，握力器測肌力。") },
   /* 第2章 營養支持 */
   { ch:2, match:/^腸道營養路徑$/, act:simAct("管路插到哪裡？",
-    "下方人體圖的器官標示英文名稱。點選你認為最佳的餵食路徑，管路會動畫插到該部位。",
+    "下方人體圖的器官標示英文名稱。直接點選器官（A–D）作答，管路會動畫插到該部位。",
     "tube-route", {},
     "預期管灌超過數週至半年且胃功能可使用者，經皮內視鏡胃造口（PEG）較鼻管舒適、不易脫落，是長期腸道營養的常用路徑。") },
   { ch:2, match:/^再餵食症候群$/, act:simAct("重新餵食起始量模擬",
@@ -7876,37 +7886,39 @@ function renderTableOptions(act){
     });
   });
 }
-function renderTubeRoute(act){
+function renderTubeRoute(act){ /* 20261230tubeorgan1 點器官作答 */
   var box = $("adimeBox");
   box.className = "adime-box show";
   $("opts").style.display = "none";
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
-    { name:"nasoduodenal（ND）feeding", target:"Duodenum",
+    { name:"nasoduodenal（ND）feeding", target:"Duodenum", bx:155, by:282,
       d:"M180,182 L184,238 C188,258 176,270 162,277" },
-    { name:"nasojejunal（NJ）feeding", target:"Jejunum",
+    { name:"nasojejunal（NJ）feeding", target:"Jejunum", bx:205, by:310,
       d:"M180,182 L184,238 C188,258 176,270 162,277 C155,292 165,305 180,313" },
-    { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach",
+    { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach", bx:198, by:248,
       d:"M104,263 C132,263 164,263 195,263" },
-    { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum",
+    { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum", bx:150, by:330,
       d:"M104,313 C128,313 150,313 172,313" }
   ];
   var html = '<div class="tube-chart">' +
-    '<div class="tube-sub">器官標示英文名稱，選擇餵食路徑，管路會插到該部位</div>' +
+    '<div class="tube-sub">直接點選器官作答（A 十二指腸・B 空腸・C 胃・D 空腸），管路會插到該部位</div>' +
     '<div style="position:relative;max-width:380px;margin:0 auto">' +
     '<img src="assets/tube-cute.jpg.b64?v=20261230tubenoliver1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
     '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
     '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M258,216 L188,214" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,262 L214,262" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M246,284 L166,278" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><path d="M84,318 L168,314" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="196" y="222" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
-    '<text class="tube-organ-label" data-organ="Stomach" x="248" y="266" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
-    '<text class="tube-organ-label" data-organ="Duodenum" x="248" y="288" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
-    '<text class="tube-organ-label" data-organ="Jejunum" x="18" y="322" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
+    '<text class="tube-organ-label clickable" data-organ="Stomach" data-route="2" x="248" y="266" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Stomach</text>' +
+    '<text class="tube-organ-label clickable" data-organ="Duodenum" data-route="0" x="248" y="288" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Duodenum</text>' +
+    '<text class="tube-organ-label clickable" data-organ="Jejunum" data-route="1" x="18" y="322" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Jejunum</text>' +
     '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
-    '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>' +
-    '</svg></div><div class="tube-opts">';
+    '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>';
   routes.forEach(function(r, i){
-    html += '<button class="tube-opt" type="button" data-route="' + i + '"><b>' + LETTERS[i] + '</b>' + esc(r.name) + '</button>';
+    html += '<g class="tube-organ-choice" data-route="' + i + '" role="button" tabindex="0" aria-label="' + LETTERS[i] + ' ' + esc(r.target) + '">' +
+      '<circle class="tube-hot" cx="' + r.bx + '" cy="' + r.by + '" r="30"/>' +
+      '<circle class="tube-badge" cx="' + r.bx + '" cy="' + r.by + '" r="12"/>' +
+      '<text class="tube-badge-letter" x="' + r.bx + '" y="' + (r.by + 4.5) + '">' + LETTERS[i] + '</text></g>';
   });
-  html += '</div><div class="tube-msg" id="tubeMsg"></div></div>';
+  html += '</svg></div><div class="tube-msg" id="tubeMsg"></div></div>';
   box.innerHTML = html;
   var done = false;
   function drawRoute(i, animate, cb){
@@ -7942,7 +7954,7 @@ function renderTubeRoute(act){
   }
   if (state.answered && !classCanChange()) {
     done = true;
-    document.querySelectorAll(".tube-opt").forEach(function(b){ b.disabled = true; });
+    document.querySelectorAll(".tube-organ-choice").forEach(function(b){ b.classList.add("disabled"); if (parseInt(b.getAttribute("data-route"),10)===2 && (!isClassroom() || state.revealedQs[state.qIndex])) b.classList.add("correct"); });
     if (!isClassroom() || state.revealedQs[state.qIndex]) {
       drawRoute(2, false);
       $("tubeMsg").textContent = "正確路徑：PEG，管尖位於 Stomach（胃）。";
@@ -7953,16 +7965,16 @@ function renderTubeRoute(act){
     return;
   }
   var tubeToken = 0;
-  document.querySelectorAll(".tube-opt").forEach(function(btn){
+  document.querySelectorAll(".tube-organ-choice,.tube-organ-label.clickable").forEach(function(btn){
     btn.addEventListener("click", function(){
       var canChange = classCanChange();
       if (!canChange && (done || state.answered)) return;
       done = true;
       var myToken = ++tubeToken;
       var i = parseInt(btn.getAttribute("data-route"), 10);
-      document.querySelectorAll(".tube-opt").forEach(function(b){
-        b.classList.toggle("chosen", b === btn);
-        b.disabled = !canChange;
+      document.querySelectorAll(".tube-organ-choice").forEach(function(b){
+        b.classList.toggle("chosen", parseInt(b.getAttribute("data-route"),10) === i);
+        b.classList.toggle("disabled", !canChange);
       });
       $("tubeMsg").textContent = "管路插入中…管尖前往 " + routes[i].target + "…";
       drawRoute(i, true, function(){
