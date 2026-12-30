@@ -1684,7 +1684,7 @@
 
 
       <div class="form-err" id="formErr" role="alert"></div>
-      <button class="btn btn-start" id="startBtn" type="button">加入課堂，等待教師出題</button>
+      <button class="btn btn-start" id="startBtn" type="button">加入課堂（互動簡報）</button>
       <p class="mode-note" id="modeNote"><b>連線中…</b>連上後，你的作答會同步到教師的統計與排行榜。</p>
       <button class="btn btn-sub" id="localModeBtnLobby" type="button" style="display:none;margin-top:10px">連不上即時同步？改用本機課堂模式</button>
     </div>
@@ -6182,7 +6182,7 @@ function updateStartBtn(){
     btn.disabled = true; btn.textContent = "題目建置中，敬請期待";
   } else {
     btn.disabled = false;
-    btn.textContent = state.mode === "class" ? "加入課堂，等待教師出題" : "開始自己練習";
+    btn.textContent = state.mode === "class" ? "加入課堂（互動簡報）" : "開始自己練習";
   }
 }
 function selectChapter(n, fromRoom, subjectId){
@@ -6393,8 +6393,10 @@ $("startBtn").addEventListener("click", function(){
     });
     return;
   }
-  /* classroom: teacher-paced; name only, auto-join the single classroom */
+  /* classroom: 互動簡報統一入口（學生永遠同一個網址），教師以簡報翻頁控場 */
   err.classList.remove("show");
+  location.href = "slides/?v=20261230c&name=" + encodeURIComponent(name);
+  return;
   state.room = CLASSROOM_ROOM;
   state.joined = true;
   state.playing = true;

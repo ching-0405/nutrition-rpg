@@ -105,7 +105,7 @@ select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);backgro
 <script>
 (function(){
 "use strict";
-var VERSION="20261230b";
+var VERSION="20261230c";
 var ROOM="slides";
 var DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
 var LETTERS=["A","B","C","D"], COLORS=["var(--a)","var(--b)","var(--c)","var(--d)"];
@@ -242,7 +242,7 @@ function teacherRestart(){
   if(tBusy)return;
   if(!confirm("重新開始？本場學生名單、作答與分數全部清除，學生需重新填姓名加入。"))return;
   tBusy=true;tPage=1;tPhase="open";tMask=0;
-  tSession=Math.random().toString(36).slice(2,10);
+  tSession=Math.random().toString(36).slice(2,8);
   write("rooms/"+ROOM,null).then(writeControl)
     .then(function(){tBusy=false;render()})
     .catch(function(){tBusy=false;alert("連線失敗，請再按一次")});
@@ -251,7 +251,7 @@ function teacherChapter(id){
   if(tBusy||id===tChapter)return;
   if(!confirm("切換章節？上一章作答與分數會清除，學生留在同一網址自動跟著切換。")){render();return}
   tBusy=true;tChapter=id;curChapter=chapterById(id);tPage=1;tPhase="open";tMask=0;
-  tSession=Math.random().toString(36).slice(2,10);
+  tSession=Math.random().toString(36).slice(2,8);
   write("rooms/"+ROOM+"/answers",null).then(writeControl)
     .then(function(){tBusy=false;render()})
     .catch(function(){tBusy=false;alert("連線失敗，請再切換一次")});
