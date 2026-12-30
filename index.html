@@ -7895,19 +7895,19 @@ function renderTableOptions(act){
     });
   });
 }
-function renderTubeRoute(act){ /* 20261230tubeorgantext1 點器官作答，選項文字對應器官 */
+function renderTubeRoute(act){ /* 20261230tubeorganen1 點器官作答，標籤牌只留英文選項文字 */
   var box = $("adimeBox");
   box.className = "adime-box show";
   $("opts").style.display = "none";
   document.querySelector(".vote-head").style.display = "none";
   var routes = [
-    { name:"nasoduodenal（ND）feeding", target:"Duodenum", organZh:"十二指腸", bx:155, by:282, px:2, py:246, pw:136, ph:40, lines:["A nasoduodenal (ND)","feeding \u2192 \u5341\u4e8c\u6307\u8178"],
+    { name:"nasoduodenal (ND) feeding", target:"Duodenum", bx:155, by:282, px:2, py:246, pw:136, ph:40, lines:["nasoduodenal (ND)","feeding"],
       d:"M180,182 L184,238 C188,258 176,270 162,277" },
-    { name:"nasojejunal（NJ）feeding", target:"Jejunum", organZh:"空腸", bx:205, by:310, px:222, py:292, pw:136, ph:40, lines:["B nasojejunal (NJ)","feeding \u2192 \u7a7a\u8178"],
+    { name:"nasojejunal (NJ) feeding", target:"Jejunum", bx:205, by:310, px:222, py:292, pw:136, ph:40, lines:["nasojejunal (NJ)","feeding"],
       d:"M180,182 L184,238 C188,258 176,270 162,277 C155,292 165,305 180,313" },
-    { name:"percutaneous endoscopic gastrostomy（PEG）feeding", target:"Stomach", organZh:"胃", bx:198, by:248, px:222, py:212, pw:136, ph:54, lines:["C percutaneous","endoscopic gastrostomy","(PEG) feeding \u2192 \u80c3"],
+    { name:"percutaneous endoscopic gastrostomy (PEG) feeding", target:"Stomach", bx:198, by:248, px:222, py:212, pw:136, ph:54, lines:["percutaneous","endoscopic gastrostomy","(PEG) feeding"],
       d:"M104,263 C132,263 164,263 195,263" },
-    { name:"percutaneous endoscopic jejunostomy（PEJ）feeding", target:"Jejunum", organZh:"空腸", bx:150, by:330, px:2, py:340, pw:136, ph:54, lines:["D percutaneous","endoscopic jejunostomy","(PEJ) feeding \u2192 \u7a7a\u8178"],
+    { name:"percutaneous endoscopic jejunostomy (PEJ) feeding", target:"Jejunum", bx:150, by:330, px:2, py:340, pw:136, ph:54, lines:["percutaneous","endoscopic jejunostomy","(PEJ) feeding"],
       d:"M104,313 C128,313 150,313 172,313" }
   ];
   var html = '<div class="tube-chart">' +
@@ -7915,7 +7915,7 @@ function renderTubeRoute(act){ /* 20261230tubeorgantext1 點器官作答，選�
     '<div style="position:relative;max-width:380px;margin:0 auto">' +
     '<img src="assets/tube-cute.jpg.b64?v=20261230tubenoliver1" alt="日系可愛人體消化道圖" style="width:100%;display:block;border-radius:14px">' +
     '<svg class="tube-svg" viewBox="0 0 360 450" preserveAspectRatio="none" role="img" aria-label="人體消化道示意圖" style="position:absolute;inset:0;width:100%;height:100%;max-width:none">' +
-    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M226,200 L190,212" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="230" y="204" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus \u98df\u9053</text>' +
+    '<defs><marker id="organArrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 Z" fill="#e74c3c"/></marker></defs><path d="M226,200 L190,212" stroke="#e74c3c" stroke-width="2.5" fill="none" marker-end="url(#organArrow)"/><text class="tube-organ-label" data-organ="Esophagus" x="230" y="204" style="paint-order:stroke;stroke:#fff8ec;stroke-width:4px">Esophagus</text>' +
     '<path id="tubePath" class="tube-path" d="" style="display:none"/>' +
     '<circle id="tubeTip" r="6" fill="#e74c3c" style="display:none"/>';
   routes.forEach(function(r, i){
@@ -7923,13 +7923,11 @@ function renderTubeRoute(act){ /* 20261230tubeorgantext1 點器官作答，選�
     var edgeY = Math.max(r.py + 8, Math.min(r.py + r.ph - 8, r.by));
     var lineH = r.lines.length > 2 ? 14 : 15;
     var firstY = r.py + r.ph / 2 - (r.lines.length - 1) * lineH / 2 + 3.5;
-    html += '<g class="tube-organ-choice" data-route="' + i + '" role="button" tabindex="0" aria-label="' + LETTERS[i] + ' ' + esc(r.name) + ' ' + esc(r.organZh) + '">' +
+    html += '<g class="tube-organ-choice" data-route="' + i + '" role="button" tabindex="0" aria-label="' + LETTERS[i] + ' ' + esc(r.name) + '">' +
       '<line class="tube-callout-line" x1="' + edgeX + '" y1="' + edgeY + '" x2="' + r.bx + '" y2="' + r.by + '"/>' +
       '<rect class="tube-callout" x="' + r.px + '" y="' + r.py + '" width="' + r.pw + '" height="' + r.ph + '" rx="9"/>';
     r.lines.forEach(function(ln, li){
-      var parts = ln.split("\u2192 ");
-      html += '<text class="tube-callout-text" x="' + (r.px + 7) + '" y="' + (firstY + li * lineH) + '">' + esc(parts[0]) +
-        (parts.length > 1 ? '\u2192 <tspan class="tube-callout-organ">' + esc(parts[1]) + '</tspan>' : '') + '</text>';
+      html += '<text class="tube-callout-text" x="' + (r.px + 7) + '" y="' + (firstY + li * lineH) + '">' + esc(ln) + '</text>';
     });
     html += '<circle class="tube-hot" cx="' + r.bx + '" cy="' + r.by + '" r="30"/>' +
       '<circle class="tube-badge" cx="' + r.bx + '" cy="' + r.by + '" r="12"/>' +
