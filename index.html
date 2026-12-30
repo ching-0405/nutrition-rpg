@@ -1633,9 +1633,9 @@
 
     <div class="card lobby-card mode-class" id="lobbyCard">
       <h2>實習營養師登入大廳</h2>
-      <p class="lead" id="lobbyLead">上課時選「加入課堂」：填姓名加入後，跟著教師簡報同步翻頁；講到練習題會切成遊戲畫面作答，教師公布後看正解與排行榜。加入後再選性別生成你的實習營養師人物。</p>
+      <p class="lead" id="lobbyLead">上課時選「加入課堂」：只填姓名加入，加入後選性別生成你的實習營養師人物，跟著教師進度同步看簡報與作答；教師公布後看正解與排行榜。</p>
       <div class="mode-toggle" role="radiogroup" aria-label="選擇模式">
-        <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>跟著教師簡報同步作答</small></button>
+        <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>跟著教師進度同步作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
       <div class="subject-row"><label class="f"><span>考科科目</span>
@@ -1658,18 +1658,18 @@
       </div>
 
       <div class="join-qr lobby">
-        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzExMSIgZD0iTTIgMi41aDdtNyAwaDJtMyAwaDFtMSAwaDRtMSAwaDdtLTMzIDFoMW01IDBoMW0yIDBoM20zIDBoMW0xIDBoMW0yIDBoMm0xIDBoMm0xIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTIgMGg0bTEgMGgybTEgMGgxbTQgMGgxbTMgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMiAwaDJtMSAwaDJtMyAwaDFtNCAwaDJtMiAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0yIDBoMW0yIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgxbTIgMGgybTUgMGgxbTEgMGgzbTEgMGgxbTEgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTIzIDFoMW02IDBoMW0xIDBoM20tMjIgMWgxbTIgMGgxbTEgMGgybTEgMGgxbTQgMGg0bTIgMGgxbTEgMGg1bTEgMGgxbS0yOCAxaDNtMSAwaDJtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDFtNSAwaDFtMSAwaDFtMSAwaDRtMyAwaDJtLTMzIDFoMm0yIDBoM20xIDBoMW0xIDBoMW01IDBoMm0xIDBoMW00IDBoMW0yIDBoMm0xIDBoMW0xIDBoMW0tMzMgMWgzbTIgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTEgMGgybTMgMGg0bTEgMGgxbTEgMGgybTEgMGgxbS0zMSAxaDFtMSAwaDFtMiAwaDFtMiAwaDFtNSAwaDFtNCAwaDJtMSAwaDFtMSAwaDJtMiAwaDFtMiAwaDFtLTMyIDFoNW0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMm00IDBoMm0xIDBoOW0tMjcgMWgxbTQgMGgxbTEgMGgybTIgMGgybTMgMGgybTEgMGgybTMgMGgybS0zMSAxaDFtMSAwaDFtMSAwaDFtNSAwaDNtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMiAwaDFtLTMyIDFoMm0xIDBoMm0xIDBoMm0zIDBoNG0yIDBoMW0xIDBoM20xIDBoMm0xIDBoMW0xIDBoMm0xIDBoMW0tMzIgMWgxbTIgMGgzbTEgMGgxbTIgMGgybTEgMGgxbTIgMGgxbTEgMGgxbTIgMGg1bTEgMGgxbTEgMGgxbS0yNyAxaDJtMSAwaDFtMSAwaDFtOSAwaDFtMSAwaDFtNSAwaDFtMyAwaDNtLTMzIDFoNG0xIDBoMW0yIDBoMW0xIDBoMm0xIDBoMTFtMiAwaDJtLTIyIDFoMW0xIDBoMm0yIDBoMW0yIDBoNW0xIDBoMW0yIDBoMm01IDBoMW0tMzAgMWgybTYgMGgybTEgMGg3bTEgMGgxbTQgMGgxbTQgMGgybS0zMyAxaDVtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMyAwaDFtMiAwaDFtMiAwaDRtMSAwaDFtMSAwaDFtLTMyIDFoMW0xIDBoMm01IDBoMm00IDBoMW0xIDBoMW0yIDBoMW0xIDBoMm0zIDBoMm0xIDBoMW0tMzIgMWgxbTIgMGgybTEgMGgxbTEgMGgybTIgMGgxbTIgMGgzbTEgMGg0bTEgMGg1bTMgMGgxbS0yNSAxaDNtMSAwaDFtMSAwaDFtNCAwaDFtMSAwaDFtMSAwaDJtMyAwaDJtMSAwaDJtLTMzIDFoN20zIDBoMm0xIDBoMW0yIDBoMW0zIDBoMW0zIDBoMW0xIDBoMW0xIDBoNG0tMzIgMWgxbTUgMGgxbTEgMGgxbTIgMGgxbTQgMGgxbTIgMGg0bTEgMGgxbTMgMGgxbS0yOSAxaDFtMSAwaDNtMSAwaDFtMyAwaDFtMSAwaDJtMSAwaDJtMiAwaDRtMSAwaDZtMiAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMW0yIDBoMW0xIDBoMW00IDBoM20zIDBoMW0xIDBoMW0xIDBoMW0tMzEgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgybTEgMGgxbTIgMGgybTMgMGgxbTUgMGgzbTEgMGgxbS0zMyAxaDFtNSAwaDFtMiAwaDFtNCAwaDRtMSAwaDFtMSAwaDRtLTI1IDFoN20xIDBoMm0xIDBoMm0xIDBoMW0xIDBoMW0xIDBoMW0xIDBoM20xIDBoMW0zIDBoMm0xIDBoMSIvPjwvZz48L3N2Zz4K" alt="學生掃描加入課堂 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/slides/" width="220" height="220"></div>
+        <div class="qr-box" role="button" tabindex="0" title="點擊放大 QR code" aria-label="點擊放大 QR code"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0idXRmLTgiPz4KPHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIyOTYiIGhlaWdodD0iMjk2IiBjbGFzcz0ic2Vnbm8iPjxnIHRyYW5zZm9ybT0ic2NhbGUoOCkiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0wIDBoMzd2MzdoLTM3eiIvPjxwYXRoIGNsYXNzPSJxcmxpbmUiIHN0cm9rZT0iIzExMSIgZD0iTTIgMi41aDdtMSAwaDJtMyAwaDJtMiAwaDFtMSAwaDJtMiAwaDJtMSAwaDdtLTMzIDFoMW01IDBoMW0yIDBoMW0yIDBoMW00IDBoMW0yIDBoMW0xIDBoMW0zIDBoMW01IDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGg1bTIgMGgzbTIgMGgxbTEgMGgzbTEgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtNyAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMSAwaDFtMSAwaDFtMSAwaDNtMSAwaDFtLTMzIDFoMW0xIDBoM20xIDBoMW0xIDBoMm01IDBoMm0xIDBoMW00IDBoMW0yIDBoMW0xIDBoM20xIDBoMW0tMzMgMWgxbTUgMGgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybTQgMGgybTMgMGgxbTUgMGgxbS0zMyAxaDdtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDFtMSAwaDdtLTI0IDFoMm00IDBoMm0xIDBoMW0yIDBoMm0xIDBoMW0tMjQgMWg3bTEgMGgxbTIgMGg0bTEgMGgxbTUgMGgybTIgMGgybTMgMGgxbS0yOSAxaDJtMiAwaDFtMSAwaDFtMiAwaDFtMiAwaDFtMSAwaDNtMSAwaDJtMiAwaDJtMSAwaDJtMSAwaDFtLTMzIDFoMW01IDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMW0tMzEgMWgxbTIgMGgxbTEgMGgxbTIgMGgxbTEgMGgxbTIgMGgybTEgMGgxbTIgMGgzbTEgMGgxbTEgMGgxbTIgMGgzbTEgMGgxbS0zMiAxaDFtMSAwaDFtMiAwaDFtMSAwaDRtMSAwaDJtMSAwaDFtMSAwaDFtNCAwaDNtMiAwaDJtLTMwIDFoMm01IDBoMm0xIDBoMm0yIDBoNG0zIDBoMW0xIDBoMW0xIDBoMm0yIDBoMW0xIDBoMm0tMzMgMWgzbTEgMGgzbTEgMGgxbTEgMGgxbTIgMGgybTEgMGgybTIgMGgybTIgMGg1bTIgMGgxbS0zMiAxaDJtMSAwaDJtMiAwaDFtMiAwaDNtMyAwaDFtMSAwaDRtMyAwaDJtMSAwaDNtLTMwIDFoMW00IDBoMm0xIDBoMW00IDBoM20xIDBoMm00IDBoMm0xIDBoMm0zIDBoMW0tMzMgMWgybTIgMGgybTQgMGgxbTEgMGgxbTEgMGgzbTEgMGgzbTEgMGgybTIgMGgybTEgMGgybTEgMGgxbS0zMyAxaDFtMSAwaDdtMyAwaDNtMyAwaDFtMiAwaDJtMiAwaDFtMSAwaDJtMSAwaDJtLTMxIDFoMW0yIDBoMW0zIDBoMW0yIDBoMW0xIDBoMW0xIDBoMm0yIDBoNG0xIDBoMW0yIDBoNW0tMzAgMWgxbTMgMGgzbTMgMGgybTEgMGg1bTIgMGgybTEgMGgxbTEgMGgzbTEgMGgxbS0zMiAxaDFtNiAwaDJtMiAwaDJtMSAwaDNtMiAwaDFtMSAwaDNtMSAwaDJtNSAwaDFtLTMzIDFoMW0zIDBoM20xIDBoNG0xIDBoMW0yIDBoMW0xIDBoMW0xIDBoM201IDBoNG0tMzIgMWgxbTEgMGgybTEgMGgxbTEgMGgxbTEgMGgybTEgMGg0bTMgMGgzbTIgMGgzbTEgMGg1bS0zMyAxaDFtMSAwaDFtMiAwaDJtMiAwaDFtMyAwaDJtMSAwaDFtNiAwaDZtMyAwaDFtLTI1IDFoMW0xIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoMm0xIDBoMW0zIDBoMW0xIDBoM20tMzMgMWg3bTEgMGgybTEgMGgxbTEgMGgxbTEgMGgxbTQgMGgxbTIgMGgybTEgMGgxbTEgMGgxbTEgMGgybS0zMiAxaDFtNSAwaDFtMSAwaDFtMiAwaDFtMSAwaDFtMSAwaDJtMSAwaDFtMSAwaDJtMSAwaDJtMyAwaDNtLTMxIDFoMW0xIDBoM20xIDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0yIDBoMW0xIDBoMW0zIDBoMW0xIDBoNm0yIDBoMW0tMzMgMWgxbTEgMGgzbTEgMGgxbTEgMGgzbTYgMGg2bTEgMGgybTIgMGgybTIgMGgxbS0zMyAxaDFtMSAwaDNtMSAwaDFtMSAwaDZtNCAwaDFtMiAwaDFtNCAwaDJtMSAwaDFtLTMwIDFoMW01IDBoMW0xIDBoMW0xIDBoMm0xIDBoMW0xIDBoMW0yIDBoMW0yIDBoMW02IDBoMW0xIDBoMW0tMzEgMWg3bTIgMGgxbTEgMGgxbTEgMGgxbTEgMGgxbTQgMGgxbTIgMGgybTEgMGgybTMgMGgxIi8+PC9nPjwvc3ZnPgo=" alt="學生掃描加入課堂 QR code，固定網址 https://ching-0405.github.io/nutrition-rpg/" width="220" height="220"></div>
         <div class="join-qr-text">
           <h4>學生掃描加入課堂</h4>
           <p>每一章都同一個網址：掃描 QR code，或手打下方短網址，填姓名加入後跟著教師簡報同步翻頁作答。</p>
-          <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/slides/" target="_blank" rel="noopener" style="font-size:19px">ching-0405.github.io/nutrition-rpg/slides/</a>
+          <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener" style="font-size:19px">ching-0405.github.io/nutrition-rpg/</a>
           <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
         </div>
       </div>
       <div class="qr-zoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="放大 QR code">
         <button class="qr-zoom-close" id="qrZoomClose" type="button" aria-label="關閉放大 QR code">✕</button>
         <img id="qrZoomImg" alt="學生掃描加入 QR code（放大）">
-        <p>學生掃描加入課堂<br>ching-0405.github.io/nutrition-rpg/slides/</p>
+        <p>學生掃描加入課堂<br>ching-0405.github.io/nutrition-rpg/</p>
       </div>
 
       <h3 class="chapter-head">章節地圖</h3>
@@ -1866,6 +1866,8 @@
   </section>
 
   <!-- ================= TEACHER ================= -->
+  <section class="screen" id="screen-slides"><div id="slidesStudentApp"></div></section>
+
   <section class="screen" id="screen-teacher">
     <div class="card teacher-card">
       <div class="teacher-head">
@@ -1895,8 +1897,9 @@
 
       <div class="teacher-step">
         <h3>建立課堂</h3>
-        <p class="step-hint">選擇今天上課的考科科目、章節與題目，再按「開始／重置課堂」，學生加入後直接從所選題目開始作答。學生填姓名即可自動加入，先進入等待畫面，不會自己往前作答。同一時間只有一個課堂：開始新章節會重置上一堂的學生與作答，請先下載成績 CSV 再重置。</p>
+        <p class="step-hint" id="tModeHint">互動簡報：學生在遊戲首頁填姓名加入，同步你的簡報頁；練習題切遊戲畫面作答。</p>
         <div class="teacher-chapter-row">
+          <label class="f"><span>上課方式</span><select id="tClassMode" aria-label="上課方式"><option value="slides" selected>互動簡報</option><option value="quiz">題目模式</option></select></label>
           <label class="f"><span>考科科目</span><select id="tSubject" aria-label="課堂考科科目"></select></label>
           <label class="f"><span>上課章節</span>
             <select id="tChapter" aria-label="選擇上課章節"></select>
@@ -1932,6 +1935,8 @@
         </div>
         <div class="teacher-msg" id="teacherMsg" role="alert"></div>
       </div>
+
+      <div class="teacher-step" id="slidesPanel"></div>
 
       <div class="teacher-step" id="studentPreviewStep">
         <div class="preview-head">
@@ -5645,7 +5650,7 @@ function showScreen(name){
   /* 教師開放題目時自動關閉短影片視窗，不擋住作答 */
   if (name === "game" && typeof closeVideoModal === "function") closeVideoModal(true);
   state.screen = name;
-  ["lobby","videos","waiting","game","result","teacher"].forEach(function(n){
+  ["lobby","videos","waiting","game","result","teacher","slides"].forEach(function(n){
     $("screen-" + n).classList.toggle("active", n === name);
   });
   window.scrollTo({ top: 0, behavior: "smooth" });
@@ -5855,7 +5860,7 @@ function maybeActivateLocal(){
 }
 function updateLobbyLead(){
   $("lobbyLead").textContent = state.mode === "class"
-    ? "上課時選「加入課堂」：填姓名加入後，跟著教師簡報同步翻頁；講到練習題會切成遊戲畫面作答，教師公布後看正解與排行榜。加入後再選性別生成你的實習營養師人物。"
+    ? "上課時選「加入課堂」：只填姓名加入，加入後選性別生成你的實習營養師人物，跟著教師進度同步看簡報與作答；教師公布後看正解與排行榜。"
     : "自己練習時填好暱稱、選好性別，按開始後輸入學號驗證，再選章節依自己的進度作答，答完立刻看解析。練習成績不會送到教師的課堂統計。";
 }
 function restUrl(path){
@@ -6374,14 +6379,14 @@ $("inStudentId").addEventListener("keydown", function(e){
 });
 
 
-/* ---- 學生逐題記錄 20261230studentrecord3 ----
+/* ---- 學生逐題記錄 20261230studentrecord1 ----
    自己練習：學號驗證通過後記錄登入，之後每題作答以 sendBeacon
    送至老師部署的 Apps Script，寫入 Google 表單「練習紀錄」工作表
    （時間、學號、姓名、暱稱、模式、科目、章、平台題號、國考出處、
    學生作答、正解、對錯、用時秒、session），供正確率與成績分析。
    姓名由 Apps Script 依學號對照名單回傳；網站不含名單明文。
    記錄失敗不影響作答。課堂模式無學號，不在此記錄。 */
-var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyS8U_C__IAh0QZhnnfloMJN-EP4UZiPbdurQsucjRbrRaR8hjqDk1COoiOB0QR-0ZMnQ/exec";
+var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwtUtdXMVSORrXC8bE6uekiEGpFmpLWo8G3ucHg24nvtdjk0A54pZPdvVHRiCaIT9aTTQ/exec";
 var recordStudentId = "";
 var recordStudentName = "";
 var recordSession = "";
@@ -6396,8 +6401,6 @@ try {
 } catch (e) {}
 function sendRecord(ev){
   if (!recordStudentId || !RECORD_ENDPOINT) return;
-  if ((recordStudentName || "").trim() === "黃帷擎" ||
-      (state.name || "").trim() === "黃帷擎") return;
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
@@ -6416,39 +6419,13 @@ function logStudentLogin(){
   sendRecord({ mode: "登入", subject: currentSubject().name, chapter: state.chapter,
     qNo: "", source: "", answer: "登入", correctAnswer: "", correct: "", seconds: "" });
 }
-var recordSessionQ = 0;
-var recordSessionStart = Date.now();
 function logStudentAnswer(choice, isCorrect, q){
   if (state.mode !== "practice") return;
-  recordSessionQ++;
-  var subj = currentSubject();
-  var chObj = null;
-  try { chObj = activeChapterObj(); } catch (e) {}
-  var qKey = subj.name + "|" + state.chapter + "|" + (state.qIndex + 1) + "|" + (q.src || "");
-  var attemptNo = 1, daysSince = "";
-  try {
-    var storeKey = "nrpgAttempts:" + recordStudentId;
-    var hist = JSON.parse(localStorage.getItem(storeKey) || "{}");
-    var prev = hist[qKey];
-    if (prev) {
-      attemptNo = (prev.n || 1) + 1;
-      if (prev.t) daysSince = Math.round((Date.now() - prev.t) / 864000) / 100;
-    }
-    hist[qKey] = { n: attemptNo, t: Date.now() };
-    localStorage.setItem(storeKey, JSON.stringify(hist));
-  } catch (e) {}
-  var yearMatch = String(q.src || "").match(/(\d{3})\s*年/);
-  sendRecord({ mode: "自己練習", subject: subj.name, chapter: state.chapter,
-    chapterName: chObj ? (chObj.title || "") : "",
-    qNo: state.qIndex + 1, topic: q.topic || "", questionKey: qKey,
-    examYear: yearMatch ? yearMatch[1] : "",
-    attemptType: attemptNo === 1 ? "首次" : "重做", attemptNo: attemptNo,
-    daysSinceLastAttempt: daysSince,
-    sessionQNo: recordSessionQ,
-    sessionMinutes: Math.round((Date.now() - recordSessionStart) / 600) / 100,
+  sendRecord({ mode: "自己練習", subject: currentSubject().name, chapter: state.chapter,
+    qNo: state.qIndex + 1,
     source: (q.src || "") + (q.topic ? "｜" + q.topic : ""),
     answer: choice >= 0 ? LETTERS[choice] : "未作答",
-    correctAnswer: LETTERS[q.ans], verdict: isCorrect ? "O" : "X", correct: !!isCorrect,
+    correctAnswer: LETTERS[q.ans], correct: !!isCorrect,
     seconds: Math.max(0, Math.round(TIME_PER_Q - state.timeLeft)) });
 }
 function fetchRecordStudentName(done){
@@ -6495,10 +6472,9 @@ $("startBtn").addEventListener("click", function(){
     });
     return;
   }
-  /* classroom: 課堂統一入口（學生永遠同一個網址），教師以簡報翻頁控場 */
+  /* classroom: 在遊戲內加入，教師控制台以互動簡報或題目模式控場 */
   err.classList.remove("show");
-  location.href = "slides/?v=20261230d&name=" + encodeURIComponent(name);
-  return;
+  if (window.__joinSlidesClass) { window.__joinSlidesClass(name); return; }
   state.room = CLASSROOM_ROOM;
   state.joined = true;
   state.playing = true;
@@ -11188,7 +11164,7 @@ document.addEventListener("dragstart",function(e){
   if(e.target.closest&&e.target.closest(".staff,.student-portrait,.gender-opt img,.wait-avatar,.result-avatar,.lb-avatar,.death-avatar"))e.preventDefault();
 });
 /* ---------------- student join QR / fixed URL ---------------- */
-var STUDENT_JOIN_URL = "https://ching-0405.github.io/nutrition-rpg/slides/";
+var STUDENT_JOIN_URL = "https://ching-0405.github.io/nutrition-rpg/";
 function copyStudentJoinUrl(){
   function done(){ toast("已複製學生連結：" + STUDENT_JOIN_URL); }
   function fallback(){
@@ -11450,5 +11426,293 @@ setMode("class");
 initFirebase(FIREBASE_CONFIG);
 watchRoom(CLASSROOM_ROOM);
 </script>
+<style>
+#slidesPanel .sl-slide{border-radius:12px;overflow:hidden;border:1px solid var(--line,#d7e0ec);background:#fff}
+#slidesPanel .sl-slide img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#slidesPanel .sl-controls{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:12px}
+#slidesPanel .sl-page{flex:1;text-align:center;font-weight:900;min-width:150px}
+#slidesPanel .sl-bars{display:grid;gap:8px;margin:12px 0}
+#slidesPanel .sl-bar{display:grid;grid-template-columns:30px 1fr 110px;gap:10px;align-items:center;font-weight:800}
+#slidesPanel .sl-track{height:24px;background:#e9eef5;border-radius:8px;overflow:hidden}
+#slidesPanel .sl-fill{height:100%}
+#slidesPanel .sl-leader{display:grid;gap:7px;margin-top:10px}
+#slidesPanel .sl-row{display:grid;grid-template-columns:76px 38px 1fr auto;gap:10px;align-items:center;background:#f6efe0;border-radius:11px;padding:8px 14px;font-weight:800}
+#slidesPanel .sl-row img{width:38px;height:38px;border-radius:50%;object-fit:cover}
+#screen-slides .sl-student{max-width:480px;margin:0 auto}
+#screen-slides .sl-card{background:#fff;border-radius:18px;padding:18px;box-shadow:0 10px 30px rgba(27,58,107,.10)}
+#screen-slides .sl-head{display:flex;gap:8px;align-items:center;font-weight:900;color:#1b3a6b;padding-bottom:12px}
+#screen-slides .sl-head .who{margin-left:auto;color:#5b6b82}
+#screen-slides .sl-img{border-radius:14px;overflow:hidden;border:1px solid #d7e0ec}
+#screen-slides .sl-img img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+#screen-slides .sl-follow{text-align:center;color:#5b6b82;line-height:1.8;padding:18px 8px}
+#screen-slides .gender-opts{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+#screen-slides .gender-opt{border:2.5px solid #d7e0ec;border-radius:16px;background:#fff;padding:10px;font-size:18px;font-weight:900;color:#1b3a6b;cursor:pointer}
+#screen-slides .gender-opt img{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:12px;margin-bottom:8px}
+#screen-slides .sl-scene{position:relative;border-radius:14px;overflow:hidden;aspect-ratio:4/3.4;background:#dcebf5}
+#screen-slides .sl-scene .bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left center}
+#screen-slides .sl-scene .char{position:absolute;right:0;bottom:0;width:44%;height:88%;object-fit:cover;object-position:top center;border-radius:14px 0 0 0}
+#screen-slides .sl-dialogue{position:absolute;left:8px;right:8px;bottom:8px;background:rgba(255,255,255,.95);border:2px solid #2b7bbb;border-radius:14px;padding:20px 13px 11px}
+#screen-slides .sl-nameplate{position:absolute;top:-13px;left:12px;background:#2b7bbb;color:#fff;font-size:13px;font-weight:900;padding:3px 14px;border-radius:8px}
+#screen-slides .sl-q{font-size:15px;font-weight:800;line-height:1.6}
+#screen-slides .sl-opts{display:grid;gap:10px;margin-top:14px}
+#screen-slides .sl-opt{display:flex;align-items:center;gap:12px;text-align:left;width:100%;min-height:56px;padding:10px 14px;border-radius:14px;border:2px solid #d7e0ec;background:#fff;font-size:16px;font-weight:800;cursor:pointer}
+#screen-slides .sl-opt .L{width:32px;height:32px;border-radius:10px;flex:none;display:grid;place-items:center;color:#fff;font-weight:900}
+#screen-slides .sl-opt.picked{border-color:#1b3a6b;background:#e9eef5}
+#screen-slides .sl-opt.correct{border-color:#1f9d63;background:#e3f5ec}
+#screen-slides .sl-opt.wrong{border-color:#d64545;background:#fdecec}
+#screen-slides .sl-result{margin-top:14px;border-radius:14px;padding:14px 16px;line-height:1.7;background:#e9eef5}
+#screen-slides .sl-result.good{background:#e3f5ec}#screen-slides .sl-result.bad{background:#fdecec}
+</style>
+<script>
+/* ===== 互動簡報整合進教師控制台（唯一教師端）20261230e =====
+   上課方式下拉：互動簡報 / 題目模式。學生在遊戲內加入、選性別、同步作答。
+   同步沿用 Firebase rooms/slides 的 players/__control__，control 編碼 S3|模式|章|頁|階段|session */
+(function(){
+"use strict";
+var V="20261230e",ROOM="slides",DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
+var LETTERS=["A","B","C","D"],COLORS=["#2b7bbb","#2e9e6b","#e8912d","#d6567f"];
+var TITLES=["營養照護流程與紀錄","目錄","壹、營養照護流程","貳、營養篩選","貳、營養篩選工具","貳、營養不良危險因子","參、營養評估","參、營養評估","肆、營養診斷","肆、營養診斷","肆、營養診斷 PES","練習題｜營養診斷 PES","伍、營養介入","伍、營養介入","陸、監測與評值","陸、監測評值資料","目錄","柒、營養照顧紀錄","柒、SOAP 紀錄","練習題｜SOAP 紀錄","柒、ADIME 紀錄","練習題｜ADIME 紀錄","柒、IER 紀錄","總結回顧：營養照護流程","營養照護流程與紀錄"];
+var QUIZZES={
+12:{q:"營養照顧程序中，營養診斷之「PES」敘述，下列何者錯誤？",opts:["P是problem","E是evaluation","S是signs","S是symptoms"],answer:1,explain:"PES的E是etiology（病因），不是evaluation；S則涵蓋signs與symptoms，故B錯誤。（114年第二次膳食療養學第3題）"},
+20:{q:"病人的血液生化數值例如：空腹血糖、膽固醇等，在SOAP紀錄法中應在下列那個部分？",opts:["subjective","objective","assessment","plan"],answer:1,explain:"血液生化數值屬客觀資料，應記錄於SOAP的objective（O）部分。（112年第二次膳食療養學第2題）"},
+22:{q:"陳女士66歲，住院時為心臟衰竭，其身高162公分，體重56公斤，營養照護流程以ADIME方式進行個案營養紀錄，下列敘述何者正確？",opts:["身高162公分體重56公斤應記錄在D的部分","給予低鈉飲食寫在A","可以用24小時飲食回憶法評估每天鈉的攝取量並記錄在M和E","每日熱量需求為1,600大卡應寫在E"],answer:2,explain:"以24小時飲食回憶追蹤鈉攝取量，屬於監測（M）與評值（E）介入成效的一環。身高體重與熱量需求屬評估（A），低鈉飲食屬介入（I）。（115年第一次膳食療養學第1題）"}};
+var QUIZ_PAGES=[12,20,22],PAGES=25;
+var $=function(id){return document.getElementById(id)};
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function pad2(n){return(n<10?"0":"")+n}
+function rest(method,path,value){
+  var o={method:method,cache:"no-store"};
+  if(value!==undefined){o.headers={"Content-Type":"application/json"};o.body=JSON.stringify(value)}
+  return fetch(DB+"/"+path.split("/").map(encodeURIComponent).join("/")+".json",o).then(function(r){
+    if(!r.ok)throw new Error("http-"+r.status);
+    return r.text().then(function(t){return t?JSON.parse(t):null});
+  });
+}
+function write(path,value){return rest(value===null?"DELETE":"PUT",path,value===null?undefined:value)}
+var room={},lastJson="";
+function control(){
+  var rec=room.players&&room.players.__control__;
+  if(!rec||typeof rec.name!=="string")return null;
+  var p=rec.name.split("|");
+  if(p[0]==="S3")return{mode:p[1]==="q"?"quiz":"slides",chapter:p[2]||"ch01",page:parseInt(p[3],10)||1,phase:p[4]==="r"?"revealed":"open",session:p[5]||"",mask:rec.correct||0};
+  if(p[0]==="S2")return{mode:"slides",chapter:p[1]||"ch01",page:parseInt(p[2],10)||1,phase:p[3]||"open",session:p[4]||"",mask:rec.correct||0};
+  if(p[0]==="S1")return{mode:"slides",chapter:"ch01",page:parseInt(p[1],10)||1,phase:p[2]||"open",session:p[3]||"",mask:rec.correct||0};
+  return null;
+}
+function players(){var out=[],ps=room.players||{};Object.keys(ps).forEach(function(id){if(id!=="__control__")out.push({id:id,name:ps[id].name||"學生",hero:ps[id].hero})});return out}
+function answers(page){var a=(room.answers&&room.answers["q"+page])||{},out={};Object.keys(a).forEach(function(id){if(id!=="__control__")out[id]=a[id]});return out}
+function openTs(page){var a=room.answers&&room.answers["q"+page]&&room.answers["q"+page].__control__;return a&&a.ts?a.ts:null}
+function points(choice,ans,secs){return choice!==ans?0:Math.max(500,Math.min(1000,Math.round(1000-20*Math.min(Math.max(secs,0),25))))}
+function scoreOf(pid){var c=control();if(!c)return{score:0,correct:0};var s=0,cor=0;
+  QUIZ_PAGES.forEach(function(page,idx){if(!(c.mask&(1<<idx)))return;var a=answers(page)[pid];if(!a)return;
+    var o=openTs(page),pts=points(a.choice,QUIZZES[page].answer,o?Math.max(0,(a.ts-o)/1000):25);s+=pts;if(pts>0)cor++});
+  return{score:s,correct:cor}}
+function ranked(){return players().map(function(p){var s=scoreOf(p.id);return{id:p.id,name:p.name,hero:p.hero,score:s.score,correct:s.correct}})
+  .sort(function(a,b){return b.score-a.score||b.correct-a.correct||a.name.localeCompare(b.name)})}
+var imgCache={};
+function loadB64(url,el){if(!el)return;if(imgCache[url]){el.src=imgCache[url];return}
+  fetch(url).then(function(r){return r.text()}).then(function(t){imgCache[url]="data:image/jpeg;base64,"+t.trim();el.src=imgCache[url]}).catch(function(){})}
+function slideImg(page,el){loadB64("slides/ch01/slide-"+pad2(page)+".b64?v="+V,el)}
+var HERO=["assets/img-872a07b319.b64","assets/img-b4609b6799.b64"];
+function heroImg(g,el){loadB64(HERO[g===1?1:0]+"?v="+V,el)}
+function loadAvatars(root){Array.prototype.forEach.call((root||document).querySelectorAll("img[data-hero]"),function(el){heroImg(parseInt(el.getAttribute("data-hero"),10)||0,el)})}
+
+/* ---------- 教師端（既有控制台內） ---------- */
+var tMode="slides",tPage=1,tPhase="open",tSession="",tMask=0,tBusy=false;
+function slidesAvailable(){return state.tSubject==="diet-therapy"&&state.tChapter===1}
+function writeControl(){
+  var rec={name:"S3|"+(tMode==="quiz"?"q":"s")+"|ch01|"+tPage+"|"+(tPhase==="revealed"?"r":"o")+"|"+tSession,
+    hero:1,score:tPage,correct:tMask,answered:tPhase==="revealed"?1:0,finished:false,updatedAt:Date.now()};
+  return write("rooms/"+ROOM+"/players/__control__",rec);
+}
+function ensureOpen(page){if(!QUIZZES[page]||openTs(page))return Promise.resolve();
+  return write("rooms/"+ROOM+"/answers/q"+page+"/__control__",{choice:0,correct:false,ts:Date.now()})}
+function tGo(page){if(tBusy||page<1||page>PAGES)return;tBusy=true;tPage=page;
+  var idx=QUIZ_PAGES.indexOf(page);tPhase=(idx>=0&&(tMask&(1<<idx)))?"revealed":"open";
+  ensureOpen(page).then(writeControl).then(function(){tBusy=false;renderPanel()}).catch(function(){tBusy=false;alert("連線失敗，請再按一次")});
+  renderPanel()}
+function tReveal(){var idx=QUIZ_PAGES.indexOf(tPage);if(idx<0||tBusy)return;tBusy=true;tMask|=(1<<idx);tPhase="revealed";
+  writeControl().then(function(){tBusy=false;renderPanel()}).catch(function(){tBusy=false;alert("連線失敗，請再按一次公布")})}
+function tReset(){if(tBusy||!QUIZZES[tPage])return;if(!confirm("重置本題？全班這一題的作答與分數會清除，重新作答。"))return;
+  tBusy=true;var idx=QUIZ_PAGES.indexOf(tPage);tMask&=~(1<<idx);tPhase="open";
+  write("rooms/"+ROOM+"/answers/q"+tPage,null)
+   .then(function(){return write("rooms/"+ROOM+"/answers/q"+tPage+"/__control__",{choice:0,correct:false,ts:Date.now()})})
+   .then(writeControl).then(function(){tBusy=false;renderPanel()}).catch(function(){tBusy=false;alert("連線失敗，請再按一次")})}
+function tRestart(){if(tBusy)return;if(!confirm("重新開始互動簡報？本場學生名單、作答與分數全部清除，學生需重新填姓名加入。"))return;
+  tBusy=true;tPage=1;tPhase="open";tMask=0;tSession=Math.random().toString(36).slice(2,8);
+  write("rooms/"+ROOM,null).then(writeControl).then(function(){tBusy=false;renderPanel()})
+   .catch(function(){tBusy=false;alert("連線失敗，請再按一次")})}
+function setModeUI(){
+  var sel=$("tClassMode");if(!sel)return;
+  tMode=sel.value;
+  var slides=tMode==="slides";
+  $("slidesPanel").style.display=slides?"":"none";
+  ["studentPreviewStep","teacherControlStep","studentStatusStep"].forEach(function(id){var el=$(id);if(el)el.style.display=slides?"none":""});
+  var grid=document.querySelector("#screen-teacher .teacher-grid");if(grid)grid.style.display=slides?"none":"";
+  var hint=$("tModeHint");
+  if(hint)hint.textContent=slides
+    ?(slidesAvailable()?"互動簡報：學生在遊戲首頁填姓名加入，同步你的簡報頁；練習題切遊戲畫面作答。切換到題目模式，學生會自動切到開放題目畫面。"
+      :"這一章還沒有互動簡報，請切換「題目模式」開放題目，或選膳食療養學第一章使用互動簡報。")
+    :"題目模式：維持原流程，選章節題目按「開始／重置課堂」開放作答。切換到互動簡報，學生會自動切到簡報同步畫面。";
+  renderPanel();
+}
+function renderPanel(){
+  var panel=$("slidesPanel");if(!panel||tMode!=="slides")return;
+  var c=control();
+  if(c&&!tBusy&&c.mode==="slides"){tPage=c.page;tPhase=c.phase;tSession=c.session;tMask=c.mask}
+  if(!slidesAvailable()){
+    panel.innerHTML='<h3>互動簡報</h3><p class="step-hint">這一章還沒有互動簡報。請在上方「上課方式」切換「題目模式」，或選膳食療養學第一章。</p>';
+    return;
+  }
+  var quiz=QUIZZES[tPage],ps=players(),revealed=tPhase==="revealed";
+  var html='<h3>互動簡報 · 第一章 營養照護流程</h3>'+
+    '<p class="step-hint">學生掃下方 QR 或開遊戲網址，填姓名加入課堂後同步這一頁；已加入 '+ps.length+' 人。學生只記遊戲網址一個 QR。</p>'+
+    '<div class="sl-slide"><img id="slTeacherSlide" alt="簡報第 '+tPage+' 頁"></div>'+
+    '<div class="sl-controls"><button class="btn btn-sub" id="slPrev" '+(tPage<=1?"disabled":"")+'>← 上一頁</button>'+
+    '<div class="sl-page">'+esc(TITLES[tPage-1])+(quiz?"（作答中）":"")+'<br><small>第 '+tPage+' 頁 · '+tPage+' / '+PAGES+'</small></div>'+
+    '<button class="btn btn-main" id="slNext" '+(tPage>=PAGES?"disabled":"")+'>下一頁 →</button>'+
+    '<select id="slJump" aria-label="跳到指定頁">'+TITLES.map(function(t,i){
+      return'<option value="'+(i+1)+'"'+(i+1===tPage?" selected":"")+'>第 '+(i+1)+' 頁'+(QUIZZES[i+1]?" 練習題":"")+'</option>'}).join("")+'</select></div>';
+  if(quiz){
+    var ans=answers(tPage),votes=[0,0,0,0],sum=0;
+    Object.keys(ans).forEach(function(id){var ch=ans[id].choice;if(ch>=0&&ch<4){votes[ch]++;sum++}});
+    html+='<h3 style="margin-top:16px">全班作答（已作答 '+sum+' / '+ps.length+' 人'+(revealed?"，已公布正解 "+LETTERS[quiz.answer]:"，公布前學生可改選")+'）</h3><div class="sl-bars">'+
+      LETTERS.map(function(L,k){var pct=sum?Math.round(votes[k]/sum*100):0;
+        return'<div class="sl-bar"><span style="background:'+COLORS[k]+';color:#fff;border-radius:8px;text-align:center;padding:4px 0">'+L+'</span>'+
+        '<div class="sl-track"><div class="sl-fill" style="width:'+pct+'%;background:'+COLORS[k]+';'+(revealed&&k!==quiz.answer?"opacity:.3":"")+'"></div></div>'+
+        '<span>'+(revealed&&k===quiz.answer?"✓ ":"")+pct+'% '+votes[k]+' 票</span></div>'}).join("")+'</div>'+
+      '<div class="control-btns"><button class="btn btn-main" id="slReveal" '+(revealed?"disabled":"")+'>'+(revealed?"已公布答案":"公布答案")+'</button>'+
+      '<button class="btn btn-sub" id="slReset">重置本題</button></div>';
+  }
+  var final=tMask===(1<<QUIZ_PAGES.length)-1,r=ranked();
+  html+='<h3 style="margin-top:16px">'+(final?"🏆 最終前五名":"前五名排行榜")+'</h3>';
+  if(!tMask)html+='<p class="step-hint">公布第一題後，這裡即時顯示全班前五名（答對 500–1000 分，越快越高）。</p>';
+  else if(!r.length)html+='<p class="step-hint">尚無學生加入。</p>';
+  else html+='<div class="sl-leader">'+r.slice(0,5).map(function(p,i){
+    return'<div class="sl-row"><span>'+(final&&i===0?"👑 ":"")+'第 '+(i+1)+' 名</span><img data-hero="'+(p.hero===1?1:0)+'" alt=""><span>'+esc(p.name)+'</span><span>'+p.score+' 分</span></div>'}).join("")+'</div>';
+  html+='<div class="control-btns" style="margin-top:14px"><button class="btn btn-danger" id="slRestart">重新開始（清除本場）</button></div>';
+  panel.innerHTML=html;
+  slideImg(tPage,$("slTeacherSlide"));loadAvatars(panel);
+  $("slPrev").onclick=function(){tGo(tPage-1)};
+  $("slNext").onclick=function(){tGo(tPage+1)};
+  $("slJump").onchange=function(){tGo(parseInt(this.value,10))};
+  if(quiz){$("slReveal").onclick=tReveal;$("slReset").onclick=tReset}
+  $("slRestart").onclick=tRestart;
+}
+
+/* ---------- 學生端（遊戲內） ---------- */
+var myId=localStorage.getItem("slides-id")||"",myName="",mySession="",myAnswers={},inSlides=false;
+var myGender=localStorage.getItem("slides-gender");myGender=(myGender==="0"||myGender==="1")?parseInt(myGender,10):null;
+function pushMe(){if(!myId||!myName)return Promise.resolve();var s=scoreOf(myId);
+  return write("rooms/"+ROOM+"/players/"+myId,{name:myName.slice(0,12),hero:myGender===1?1:0,score:s.score,
+    correct:s.correct,answered:Object.keys(myAnswers).length,finished:false,updatedAt:Date.now()}).catch(function(){})}
+window.__joinSlidesClass=function(name){
+  myName=name.trim().slice(0,12);if(!myName)return;
+  if(!myId){myId="s"+Date.now().toString(36)+Math.random().toString(36).slice(2,8);localStorage.setItem("slides-id",myId)}
+  localStorage.setItem("slides-name",myName);
+  state.name=myName;state.mode="class";state.joined=true;state.playing=true;
+  inSlides=true;showScreen("slides");pushMe();renderStudent();poll();
+};
+function toQuizMode(){
+  inSlides=false;state.gender=myGender===1?1:0;state.playerId=myId;state.room=CLASSROOM_ROOM;
+  state.control=null;state.sessionKey="";state.lastControlKey="";
+  watchRoom(CLASSROOM_ROOM);pushPlayer(false);renderWaiting();showScreen("waiting");
+  if(roomData&&watchingOwnRoom())syncClassroom(true);
+}
+function pick(page,choice){var c=control();if(!c||c.phase==="revealed")return;myAnswers[page]=choice;
+  write("rooms/"+ROOM+"/answers/q"+page+"/"+myId,{choice:choice,correct:choice===QUIZZES[page].answer,ts:Date.now()})
+   .then(pushMe).catch(function(){alert("作答送出失敗，請檢查網路再點一次")});
+  renderStudent()}
+function renderStudent(){
+  if(!inSlides)return;
+  var app=$("slidesStudentApp");if(!app)return;
+  var c=control();
+  if(c&&c.mode==="quiz"){toQuizMode();return}
+  if(c&&mySession&&c.session!==mySession){myAnswers={};mySession=c.session;pushMe()}
+  if(c&&!mySession)mySession=c.session;
+  if(myGender===null){
+    app.innerHTML='<div class="sl-student"><div class="sl-card"><h2 style="text-align:center;color:#1b3a6b">選擇性別</h2>'+
+      '<p style="text-align:center;color:#5b6b82;line-height:1.7;margin:10px 0 16px">'+esc(myName)+'，你已加入課堂<br>選性別生成你的實習營養師人物，練習題與排行榜會顯示這個人物</p>'+
+      '<div class="gender-opts"><button class="gender-opt" data-g="0"><img id="slHeroF" alt="女性實習營養師">女</button>'+
+      '<button class="gender-opt" data-g="1"><img id="slHeroM" alt="男性實習營養師">男</button></div></div></div>';
+    heroImg(0,$("slHeroF"));heroImg(1,$("slHeroM"));
+    Array.prototype.forEach.call(app.querySelectorAll(".gender-opt"),function(b){
+      b.onclick=function(){myGender=parseInt(b.getAttribute("data-g"),10);
+        localStorage.setItem("slides-gender",String(myGender));state.gender=myGender;pushMe().then(renderStudent)}});
+    return;
+  }
+  var page=c?c.page:1,quiz=c?QUIZZES[page]:null;
+  var html='<div class="sl-student"><div class="sl-card">'+
+    '<div class="sl-head"><span style="width:9px;height:9px;border-radius:50%;background:#1f9d63;display:inline-block"></span>已同步 · 第 '+page+' 頁<span class="who">'+esc(myName)+'</span></div>';
+  if(!c){
+    html+='<div class="sl-follow"><b>等待老師開始課堂</b><br>老師在教師控制台開始後，這裡會自動同步</div>';
+  }else if(!quiz){
+    var s=scoreOf(myId),r=ranked(),rank=0;r.forEach(function(p,i){if(p.id===myId)rank=i+1});
+    html+='<div class="sl-img"><img id="slStudentSlide" alt="簡報第 '+page+' 頁"></div>'+
+      '<div class="sl-follow">跟著老師進度<br><b>第 '+page+' 頁 · '+esc(TITLES[page-1])+'</b><br>練習題出現時，這裡會變成遊戲作答畫面'+
+      (c.mask?'<br><b>你目前第 '+rank+' 名 · 累計 '+s.score+' 分</b>':"")+'</div>';
+  }else{
+    var revealed=c.phase==="revealed",mine=answers(page)[myId];
+    var picked=mine?mine.choice:(page in myAnswers?myAnswers[page]:-1);
+    html+='<div class="sl-scene"><img class="bg" id="slGameBg" alt="病房背景"><img class="char" id="slGameChar" alt="你的實習營養師人物">'+
+      '<div class="sl-dialogue"><span class="sl-nameplate">'+esc(myName)+' 實習營養師</span><div class="sl-q">'+esc(quiz.q)+'</div></div></div>'+
+      '<div class="sl-opts">'+quiz.opts.map(function(text,k){
+        var cls="sl-opt",mark="";
+        if(revealed){if(k===quiz.answer){cls+=" correct";mark='<span style="margin-left:auto;color:#1f9d63">✓</span>'}
+          else if(k===picked){cls+=" wrong";mark='<span style="margin-left:auto;color:#d64545">✗</span>'}}
+        else if(k===picked){cls+=" picked";mark='<span style="margin-left:auto;color:#1b3a6b">●</span>'}
+        return'<button class="'+cls+'" data-k="'+k+'" '+(revealed?"disabled":"")+'>'+
+          '<span class="L" style="background:'+COLORS[k]+'">'+LETTERS[k]+'</span><span>'+esc(text)+'</span>'+mark+'</button>'}).join("")+'</div>';
+    if(revealed){
+      var o=openTs(page),secs=mine&&o?Math.max(0,(mine.ts-o)/1000):null;
+      var pts=mine?points(mine.choice,quiz.answer,secs===null?25:secs):0;
+      var sc=scoreOf(myId),rr=ranked(),rk=0;rr.forEach(function(p,i){if(p.id===myId)rk=i+1});
+      var vd=mine?(mine.choice===quiz.answer?["good","答對了！"]:["bad","答錯了"]):["","未作答"];
+      html+='<div class="sl-result '+vd[0]+'"><b style="font-size:18px">'+vd[1]+'</b><br>'+
+        (mine&&mine.choice!==quiz.answer?"你選 "+LETTERS[mine.choice]+"，":"")+'正解 '+LETTERS[quiz.answer]+'。'+esc(quiz.explain)+
+        '<div style="margin-top:9px;font-weight:900;color:#1b3a6b">本題 +'+pts+' 分'+(secs!==null?"（作答 "+secs.toFixed(1)+" 秒）":"")+
+        ' · 你目前第 '+rk+' 名 · 累計 '+sc.score+' 分</div></div>';
+    }else{
+      html+='<div class="sl-follow">'+(picked>=0?"已選 "+LETTERS[picked]+"，公布前可以改選":"點一個選項作答，公布前不顯示正解")+'</div>';
+    }
+  }
+  html+='</div></div>';
+  app.innerHTML=html;
+  if(c&&!quiz)slideImg(page,$("slStudentSlide"));
+  if(c&&quiz){loadB64("slides/ch01/game-bg.b64?v="+V,$("slGameBg"));heroImg(myGender,$("slGameChar"));
+    Array.prototype.forEach.call(app.querySelectorAll(".sl-opt"),function(b){
+      b.onclick=function(){pick(page,parseInt(b.getAttribute("data-k"),10))}})}
+}
+function poll(){
+  var teacherOn=$("screen-teacher")&&$("screen-teacher").classList.contains("active");
+  if(!inSlides&&!teacherOn)return;
+  rest("GET","rooms/"+ROOM).then(function(data){
+    room=data||{};var j=JSON.stringify(room);
+    if(j!==lastJson){lastJson=j;if(inSlides)renderStudent();if(teacherOn)renderPanel()}
+  }).catch(function(){});
+}
+setInterval(poll,1200);
+document.addEventListener("DOMContentLoaded",function(){
+  var sel=$("tClassMode");
+  if(sel){
+    sel.addEventListener("change",function(){
+      if(sel.value==="slides"&&!slidesAvailable()){
+        state.tSubject="diet-therapy";state.tChapter=1;state.tChapterManual=true;
+        if(typeof populateTeacherSubjects==="function")populateTeacherSubjects();
+        if(typeof populateTeacherChapters==="function")populateTeacherChapters();
+      }
+      setModeUI();
+      if(!tSession)tSession=Math.random().toString(36).slice(2,8);
+      writeControl().catch(function(){alert("模式切換連線失敗，請再切換一次")});
+      poll();
+    });
+    ["tSubject","tChapter"].forEach(function(id){var el=$(id);if(el)el.addEventListener("change",function(){setTimeout(setModeUI,50)})});
+    setModeUI();
+  }
+  var tb=$("teacherBtn");if(tb)tb.addEventListener("click",function(){setTimeout(function(){setModeUI();poll()},300)});
+});
+})();
+</script>
+
 </body>
 </html>

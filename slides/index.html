@@ -112,7 +112,7 @@ select{min-height:46px;border-radius:12px;border:1.5px solid var(--line);backgro
 <script>
 (function(){
 "use strict";
-var VERSION="20261230d";
+var VERSION="20261230e";
 var ROOM="slides";
 var DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
 var LETTERS=["A","B","C","D"], COLORS=["var(--a)","var(--b)","var(--c)","var(--d)"];
@@ -153,6 +153,7 @@ function control(){
   if(!rec||typeof rec.name!=="string")return null;
   var p=rec.name.split("|");
   if(p[0]==="S1")return{chapter:"ch01",page:parseInt(p[1],10)||1,phase:p[2]||"open",session:p[3]||"",mask:rec.correct||0};
+  if(p[0]==="S3")return{mode:p[1]==="q"?"quiz":"slides",chapter:p[2]||"ch01",page:parseInt(p[3],10)||1,phase:p[4]==="r"?"revealed":"open",session:p[5]||"",mask:rec.correct||0};
   if(p[0]!=="S2")return null;
   return{chapter:p[1]||"ch01",page:parseInt(p[2],10)||1,phase:p[3]||"open",session:p[4]||"",mask:rec.correct||0};
 }
@@ -364,6 +365,10 @@ function pick(page,choice){
 }
 function renderStudent(){
   var c=control(),page=c?c.page:1,phase=c?c.phase:"open";
+  if(c&&c.mode==="quiz"){
+    $("app").innerHTML='<div class="student"><div class="card join"><h2>加入課堂</h2><p>老師目前用題目模式上課<br>請回遊戲首頁填姓名加入課堂</p><button onclick="location.href=\'../?v='+V+'\'">回遊戲首頁加入課堂</button></div></div>';
+    return;
+  }
   if(c)curChapter=chapterById(c.chapter);
   if(c&&mySession&&c.session!==mySession){myAnswers={};mySession=c.session;pushMe()}
   if(c&&!mySession)mySession=c.session;
