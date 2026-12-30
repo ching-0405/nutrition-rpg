@@ -1346,6 +1346,42 @@
   .sid-ok{background:#f2b33d;color:#17325e}
   .sid-cancel{background:#e8eef7;color:#52698c}
   .sid-actions button:disabled{opacity:.55;cursor:wait}
+
+  /* 我的作答紀錄 20261230myrecords1 */
+  .my-records-entry{width:100%;margin:12px 0 4px;padding:13px 16px;border:2px solid #b9cbe6;border-radius:14px;background:#eef5ff;color:#17325e;font-size:17px;font-weight:800;cursor:pointer}
+  .my-records-entry:hover{border-color:#f2b33d;background:#fff7e6}
+  .mr-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(8,18,38,.74);padding:16px}
+  .mr-overlay.show{display:flex}
+  .mr-box{background:#fff;color:#17325e;border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
+  .mr-head{display:flex;align-items:flex-start;gap:12px;justify-content:space-between}
+  .mr-head h3{margin:0;font-size:24px}
+  .mr-head p{margin:6px 0 0;color:#52698c;line-height:1.6}
+  .mr-close{flex:0 0 auto;border:0;border-radius:999px;background:#e8eef7;color:#52698c;width:40px;height:40px;font-size:20px;font-weight:800;cursor:pointer}
+  .mr-query{display:flex;gap:10px;margin:18px 0 8px}
+  .mr-query input{flex:1;min-width:0;box-sizing:border-box;font-size:19px;letter-spacing:2px;text-align:center;padding:12px;border:2px solid #b9cbe6;border-radius:12px;outline:none}
+  .mr-query input:focus{border-color:#f2b33d}
+  .mr-query button{border:0;border-radius:12px;background:#f2b33d;color:#17325e;padding:12px 20px;font-size:17px;font-weight:800;cursor:pointer}
+  .mr-query button:disabled{opacity:.55;cursor:wait}
+  .mr-note{color:#52698c;line-height:1.6;font-size:14px}
+  .mr-status{display:none;margin:14px 0;padding:13px 15px;border-radius:12px;background:#eef5ff;color:#31527f;line-height:1.6;font-weight:700}
+  .mr-status.show{display:block}.mr-status.err{background:#fdecea;color:#a93226}
+  .mr-summary{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:16px 0}
+  .mr-card{background:#f4f8ff;border:1px solid #d7e4f5;border-radius:14px;padding:13px;text-align:center}
+  .mr-card b{display:block;font-size:24px;color:#17325e}.mr-card span{color:#52698c;font-size:14px;font-weight:700}
+  .mr-section{margin-top:22px}.mr-section h4{margin:0 0 10px;font-size:19px}
+  .mr-list{display:grid;gap:9px}
+  .mr-row{display:flex;gap:12px;align-items:center;justify-content:space-between;border:1px solid #d7e4f5;border-radius:13px;padding:12px 14px;background:#fff}
+  .mr-row.weak{border-color:#f0b4ac;background:#fff7f6}
+  .mr-main{min-width:0}.mr-title{font-weight:800;line-height:1.45}.mr-meta{color:#52698c;font-size:14px;line-height:1.55;margin-top:2px;word-break:break-word}
+  .mr-rate{flex:0 0 auto;text-align:right;font-weight:900;font-size:19px}.mr-rate small{display:block;color:#52698c;font-size:12px;font-weight:700}
+  .mr-bar{height:8px;background:#e8eef7;border-radius:999px;overflow:hidden;margin-top:8px;min-width:180px}
+  .mr-bar i{display:block;height:100%;background:#37a86b;border-radius:999px}.mr-row.weak .mr-bar i{background:#d95d4e}
+  .mr-retry{flex:0 0 auto;border:0;border-radius:11px;background:#17325e;color:#fff;padding:10px 14px;font-weight:800;cursor:pointer}
+  .mr-empty{border:1px dashed #b9cbe6;border-radius:13px;padding:16px;color:#52698c;line-height:1.7;background:#fbfdff}
+  .mr-recent{margin-top:22px}.mr-recent summary{cursor:pointer;font-weight:800;font-size:17px;margin-bottom:10px}
+  .mr-verdict{display:inline-block;min-width:24px;text-align:center;border-radius:999px;padding:1px 7px;font-weight:900}
+  .mr-verdict.ok{background:#e5f6ec;color:#177245}.mr-verdict.bad{background:#fdecea;color:#b03a2e}
+  @media(max-width:640px){.mr-box{padding:18px 14px}.mr-summary{grid-template-columns:repeat(2,1fr)}.mr-query{flex-direction:column}.mr-row{align-items:flex-start}.mr-bar{min-width:130px}.mr-retry{padding:9px 11px}}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -1638,6 +1674,7 @@
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>跟著教師進度同步作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
+      <button class="my-records-entry" id="myRecordsBtn" type="button">我的作答紀錄<small style="display:block;font-weight:700;color:#52698c;margin-top:3px">輸入學號，查看已練章節、正確率、弱項與錯題重練</small></button>
       <div class="subject-row"><label class="f"><span>考科科目</span>
         <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <div class="form-grid">
@@ -1701,6 +1738,25 @@
         <button type="button" class="sid-cancel" id="studentIdCancel">取消</button>
         <button type="button" class="sid-ok" id="studentIdOk">驗證並進入練習</button>
       </div>
+    </div>
+  </div>
+
+  <div class="mr-overlay" id="myRecordsOverlay" role="dialog" aria-modal="true" aria-labelledby="myRecordsTitle">
+    <div class="mr-box">
+      <div class="mr-head">
+        <div>
+          <h3 id="myRecordsTitle">我的作答紀錄</h3>
+          <p>輸入你的學號，只會顯示你自己的練習紀錄。</p>
+        </div>
+        <button class="mr-close" id="myRecordsClose" type="button" aria-label="關閉我的作答紀錄">✕</button>
+      </div>
+      <div class="mr-query">
+        <input id="myRecordsStudentId" type="password" inputmode="numeric" autocomplete="off" placeholder="請輸入學號" maxlength="30" aria-label="學號">
+        <button id="myRecordsQuery" type="button">查詢紀錄</button>
+      </div>
+      <div class="mr-note" id="myRecordsNote">紀錄來自自己練習的逐題作答；同一題重做後若答對，就不會再列在錯題重練。</div>
+      <div class="mr-status" id="myRecordsStatus" role="alert"></div>
+      <div id="myRecordsResult"></div>
     </div>
   </div>
 
@@ -6474,6 +6530,204 @@ function fetchRecordStudentName(done){
   } catch (e) { finish(); }
 }
 
+
+/* ---- 我的作答紀錄 20261230myrecords1 ----
+   學生輸入學號後向 Apps Script history 查詢；伺服器先驗證名單，
+   且只回傳該學號自己的彙總、章節、弱項與最新仍答錯題目。 */
+var myRecordsData = null;
+var myRecordsLoading = false;
+function mrStatus(msg, isErr){
+  var el = $("myRecordsStatus");
+  el.textContent = msg || "";
+  el.className = "mr-status" + (msg ? " show" : "") + (isErr ? " err" : "");
+}
+function mrDate(v){
+  if (!v) return "—";
+  var d = new Date(v);
+  if (isNaN(d.getTime())) return String(v);
+  return d.toLocaleString("zh-TW", { month:"numeric", day:"numeric", hour:"2-digit", minute:"2-digit", hour12:false });
+}
+function mrPct(v){ return v === null || v === undefined || v === "" ? "—" : (Math.round(Number(v) * 10) / 10) + "%"; }
+function openMyRecords(){
+  $("myRecordsOverlay").classList.add("show");
+  var input = $("myRecordsStudentId");
+  if (studentIdVerified && recordStudentId) {
+    input.value = "";
+    input.placeholder = "已驗證學號，可直接查詢";
+    $("myRecordsNote").textContent = "本分頁已驗證學號，可直接查詢；若要查另一位，請輸入該學號。紀錄只顯示查詢學號自己的資料。";
+    queryMyRecords(recordStudentId);
+  } else {
+    input.placeholder = "請輸入學號";
+    setTimeout(function(){ input.focus(); }, 60);
+  }
+}
+function closeMyRecords(){ $("myRecordsOverlay").classList.remove("show"); }
+function renderMyRecords(d){
+  myRecordsData = d;
+  var box = $("myRecordsResult");
+  if (d.excluded) {
+    box.innerHTML = '<div class="mr-empty">此帳號不記錄練習資料，所以沒有作答紀錄。</div>';
+    return;
+  }
+  var s = d.summary || {};
+  if (!s.attempts) {
+    box.innerHTML = '<div class="mr-empty"><b>' + esc(d.name || "同學") + '</b>，目前還沒有自己練習的作答紀錄。先選一章練習，作答後再回來查看已練章節與弱項。</div>';
+    return;
+  }
+  var html = '<div class="mr-summary">' +
+    '<div class="mr-card"><b>' + esc(s.attempts) + '</b><span>累計作答</span></div>' +
+    '<div class="mr-card"><b>' + esc(mrPct(s.accuracy)) + '</b><span>整體正確率</span></div>' +
+    '<div class="mr-card"><b>' + esc(s.uniqueQuestions || 0) + '</b><span>練過題數</span></div>' +
+    '<div class="mr-card"><b>' + esc(s.practicedChapters || 0) + '</b><span>已練章節</span></div></div>' +
+    '<div class="mr-note">' + esc(d.name || "同學") + '｜最近練習：' + esc(mrDate(s.lastPracticeAt)) +
+    '｜登入練習 ' + esc(s.loginCount || 0) + ' 次</div>';
+
+  var weak = d.weakChapters || [];
+  html += '<div class="mr-section"><h4>弱項章節</h4>';
+  if (weak.length) {
+    html += '<div class="mr-list">' + weak.map(function(c){
+      return '<div class="mr-row weak"><div class="mr-main"><div class="mr-title">' +
+        esc(c.subject) + ' 第' + esc(c.chapter) + '章' + (c.chapterName ? '｜' + esc(c.chapterName) : '') +
+        '</div><div class="mr-meta">作答 ' + esc(c.attempts) + ' 題次，答對 ' + esc(c.correct) +
+        '，練過 ' + esc(c.uniqueQuestions) + ' 題；建議優先重練本章錯題。</div>' +
+        '<div class="mr-bar"><i style="width:' + Math.max(0, Math.min(100, Number(c.accuracy) || 0)) + '%"></i></div></div>' +
+        '<div class="mr-rate">' + esc(mrPct(c.accuracy)) + '<small>正確率</small></div></div>';
+    }).join("") + '</div>';
+  } else {
+    html += '<div class="mr-empty">目前沒有明顯弱項（以作答至少 3 題次、正確率低於 70% 的章節判定）。</div>';
+  }
+  html += '</div>';
+
+  var chapters = d.chapters || [];
+  html += '<div class="mr-section"><h4>已練章節與正確率</h4><div class="mr-list">' +
+    chapters.map(function(c){
+      var isWeak = weak.some(function(w){ return w.subject === c.subject && String(w.chapter) === String(c.chapter); });
+      return '<div class="mr-row' + (isWeak ? ' weak' : '') + '"><div class="mr-main"><div class="mr-title">' +
+        esc(c.subject) + ' 第' + esc(c.chapter) + '章' + (c.chapterName ? '｜' + esc(c.chapterName) : '') +
+        '</div><div class="mr-meta">作答 ' + esc(c.attempts) + ' 題次，答對 ' + esc(c.correct) +
+        '，練過 ' + esc(c.uniqueQuestions) + ' 題；最近 ' + esc(mrDate(c.lastAt)) + '</div>' +
+        '<div class="mr-bar"><i style="width:' + Math.max(0, Math.min(100, Number(c.accuracy) || 0)) + '%"></i></div></div>' +
+        '<div class="mr-rate">' + esc(mrPct(c.accuracy)) + '<small>正確率</small></div></div>';
+    }).join("") + '</div></div>';
+
+  var wrong = d.wrongQuestions || [];
+  html += '<div class="mr-section"><h4>錯題重練（' + wrong.length + ' 題）</h4>';
+  if (wrong.length) {
+    html += '<div class="mr-list">' + wrong.map(function(q, i){
+      return '<div class="mr-row"><div class="mr-main"><div class="mr-title">' +
+        esc(q.subject) + ' 第' + esc(q.chapter) + '章 第' + esc(q.qNo) + '題' +
+        (q.topic ? '｜' + esc(q.topic) : '') + '</div><div class="mr-meta">' +
+        esc(q.source || q.chapterName || '') + '<br>最近作答 ' + esc(q.lastAnswer || '未作答') +
+        '，正解 ' + esc(q.correctAnswer || '—') + '；共作答 ' + esc(q.attempts) +
+        ' 次，答錯 ' + esc(q.wrong) + ' 次；最近 ' + esc(mrDate(q.lastAt)) + '</div></div>' +
+        '<button class="mr-retry" type="button" data-mr-retry="' + i + '">重練這一題</button></div>';
+    }).join("") + '</div>';
+  } else {
+    html += '<div class="mr-empty">目前沒有最新仍答錯的題目，太好了！</div>';
+  }
+  html += '</div>';
+
+  var recent = d.recent || [];
+  if (recent.length) {
+    html += '<details class="mr-recent"><summary>最近作答紀錄（' + Math.min(recent.length, 20) + ' 筆）</summary><div class="mr-list">' +
+      recent.slice(0, 20).map(function(r){
+        var ok = r.verdict === "O";
+        return '<div class="mr-row"><div class="mr-main"><div class="mr-title">' +
+          '<span class="mr-verdict ' + (ok ? 'ok' : 'bad') + '">' + esc(r.verdict) + '</span> ' +
+          esc(r.subject) + ' 第' + esc(r.chapter) + '章 第' + esc(r.qNo) + '題' +
+          (r.topic ? '｜' + esc(r.topic) : '') + '</div><div class="mr-meta">' +
+          esc(mrDate(r.at)) + '｜作答 ' + esc(r.answer || '未作答') + '，正解 ' +
+          esc(r.correctAnswer || '—') + (r.seconds === "" || r.seconds == null ? '' : '｜用時 ' + esc(r.seconds) + ' 秒') +
+          '</div></div></div>';
+      }).join("") + '</div></details>';
+  }
+  box.innerHTML = html;
+  box.querySelectorAll("[data-mr-retry]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var q = (myRecordsData.wrongQuestions || [])[parseInt(btn.getAttribute("data-mr-retry"), 10)];
+      if (q) retryWrongQuestion(q);
+    });
+  });
+}
+function queryMyRecords(entered){
+  if (myRecordsLoading) return;
+  entered = normalizeStudentId(entered || $("myRecordsStudentId").value);
+  if (!entered && studentIdVerified && recordStudentId) entered = recordStudentId;
+  if (!entered) { mrStatus("請先輸入學號。", true); $("myRecordsStudentId").focus(); return; }
+  myRecordsLoading = true;
+  var btn = $("myRecordsQuery");
+  btn.disabled = true; btn.textContent = "查詢中…";
+  mrStatus("正在查詢你的作答紀錄…", false);
+  checkStudentId(entered).then(function(localOk){
+    if (!localOk) throw new Error("student-not-found");
+    return fetch(RECORD_ENDPOINT, { method:"POST",
+      headers:{ "Content-Type":"text/plain;charset=utf-8" },
+      body:JSON.stringify({ action:"history", studentId:entered }) });
+  }).then(function(r){ return r.json(); }).then(function(d){
+    if (!d || d.error === "unknown action" || (d.version && d.version < 5)) {
+      throw new Error("history-not-enabled");
+    }
+    if (!d.ok) throw new Error(d.error || "student-not-found");
+    studentIdVerified = true;
+    recordStudentId = entered;
+    recordStudentName = d.name || recordStudentName || "";
+    try {
+      sessionStorage.setItem("nrpgStudentIdOk", "1");
+      sessionStorage.setItem("nrpgStudentId", entered);
+      if (recordStudentName) sessionStorage.setItem("nrpgStudentName", recordStudentName);
+    } catch (e) {}
+    mrStatus("", false);
+    renderMyRecords(d);
+  }).catch(function(err){
+    var msg = err && err.message;
+    if (msg === "history-not-enabled") {
+      mrStatus("作答紀錄查詢尚未啟用：請老師將 Apps Script 更新為 v5 後再查詢。", true);
+    } else if (msg === "student-not-found") {
+      mrStatus("查無此學號，請確認後重新輸入（需與班級名單一致）。", true);
+    } else {
+      mrStatus("紀錄查詢暫時無法進行，請確認網路後再試。", true);
+    }
+  }).then(function(){
+    myRecordsLoading = false;
+    btn.disabled = false; btn.textContent = "查詢紀錄";
+  });
+}
+function retryWrongQuestion(q){
+  var subj = null;
+  for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].name === q.subject) subj = SUBJECTS[i];
+  var chapter = parseInt(q.chapter, 10), qIndex = parseInt(q.qNo, 10) - 1;
+  if (!subj || !subj.questions || !subj.questions[chapter - 1] ||
+      qIndex < 0 || qIndex >= subj.questions[chapter - 1].length) {
+    mrStatus("這一題目前無法定位，請回大廳選章節練習。", true);
+    return;
+  }
+  setMode("practice");
+  state.subject = subj.id;
+  var sel = $("subjectSelect"); if (sel) sel.value = subj.id;
+  if (typeof updateVideoEntryCount === "function") updateVideoEntryCount();
+  renderChapterMap();
+  selectChapter(chapter, false);
+  var enteredName = $("inName").value.trim();
+  var name = (enteredName && enteredName !== "黃帷擎") ? enteredName : (recordStudentName || state.name || "同學");
+  state.name = name;
+  $("inName").value = name;
+  state.playerId = sanitizeKey(name) + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+  state.joined = false;
+  closeMyRecords();
+  logStudentLogin();
+  startGame(qIndex);
+}
+$("myRecordsBtn").addEventListener("click", openMyRecords);
+$("myRecordsClose").addEventListener("click", closeMyRecords);
+$("myRecordsQuery").addEventListener("click", function(){ queryMyRecords(); });
+$("myRecordsStudentId").addEventListener("keydown", function(e){
+  if (e.key === "Enter") queryMyRecords();
+  if (e.key === "Escape") closeMyRecords();
+});
+$("myRecordsOverlay").addEventListener("click", function(e){
+  if (e.target === this) closeMyRecords();
+});
+
 $("startBtn").addEventListener("click", function(){
   var name = $("inName").value.trim();
   var err = $("formErr");
@@ -6634,10 +6888,13 @@ function renderHearts(){
   }
   $("hudHearts").innerHTML = html;
 }
-function startGame(){
+function startGame(startQIndex){
   /* Solo practice only. Classroom students are driven by syncClassroom(). */
   QUESTIONS = currentSubject().questions[state.chapter - 1];
   resetProgress();
+  if (typeof startQIndex === "number" && QUESTIONS && QUESTIONS.length) {
+    state.qIndex = Math.max(0, Math.min(QUESTIONS.length - 1, startQIndex));
+  }
   state.playing = true;
   showScreen("game");
   renderQuestion();
