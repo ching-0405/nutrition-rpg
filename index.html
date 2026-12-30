@@ -6380,10 +6380,8 @@ $("inStudentId").addEventListener("keydown", function(e){
    （時間、學號、姓名、暱稱、模式、科目、章、平台題號、國考出處、
    學生作答、正解、對錯、用時秒、session），供正確率與成績分析。
    姓名由 Apps Script 依學號對照名單回傳；網站不含名單明文。
-   黃帷擎登入與作答不記錄；對錯欄以 O／X 記錄。
    記錄失敗不影響作答。課堂模式無學號，不在此記錄。 */
-var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbwtUtdXMVSORrXC8bE6uekiEGpFmpLWo8G3ucHg24nvtdjk0A54pZPdvVHRiCaIT9aTTQ/exec";
-var RECORD_EXCLUDED_NAME = "黃帷擎";
+var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyS8U_C__IAh0QZhnnfloMJN-EP4UZiPbdurQsucjRbrRaR8hjqDk1COoiOB0QR-0ZMnQ/exec";
 var recordStudentId = "";
 var recordStudentName = "";
 var recordSession = "";
@@ -6396,12 +6394,10 @@ try {
     sessionStorage.setItem("nrpgRecordSession", recordSession);
   }
 } catch (e) {}
-function isRecordExcluded(){
-  return String(recordStudentName || "").trim() === RECORD_EXCLUDED_NAME ||
-    String(state.name || "").trim() === RECORD_EXCLUDED_NAME;
-}
 function sendRecord(ev){
-  if (!recordStudentId || !RECORD_ENDPOINT || isRecordExcluded()) return;
+  if (!recordStudentId || !RECORD_ENDPOINT) return;
+  if ((recordStudentName || "").trim() === "黃帷擎" ||
+      (state.name || "").trim() === "黃帷擎") return;
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
@@ -6418,7 +6414,7 @@ function sendRecord(ev){
 }
 function logStudentLogin(){
   sendRecord({ mode: "登入", subject: currentSubject().name, chapter: state.chapter,
-    qNo: "", source: "", answer: "登入", correctAnswer: "", correct: "", verdict: "", seconds: "" });
+    qNo: "", source: "", answer: "登入", correctAnswer: "", correct: "", seconds: "" });
 }
 function logStudentAnswer(choice, isCorrect, q){
   if (state.mode !== "practice") return;
@@ -6426,7 +6422,7 @@ function logStudentAnswer(choice, isCorrect, q){
     qNo: state.qIndex + 1,
     source: (q.src || "") + (q.topic ? "｜" + q.topic : ""),
     answer: choice >= 0 ? LETTERS[choice] : "未作答",
-    correctAnswer: LETTERS[q.ans], correct: !!isCorrect, verdict: isCorrect ? "O" : "X",
+    correctAnswer: LETTERS[q.ans], verdict: isCorrect ? "O" : "X", correct: !!isCorrect,
     seconds: Math.max(0, Math.round(TIME_PER_Q - state.timeLeft)) });
 }
 function fetchRecordStudentName(done){
