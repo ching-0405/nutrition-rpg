@@ -1684,7 +1684,7 @@
 
 
       <div class="form-err" id="formErr" role="alert"></div>
-      <button class="btn btn-start" id="startBtn" type="button">加入課堂（互動簡報）</button>
+      <button class="btn btn-start" id="startBtn" type="button">加入課堂，等待教師出題</button>
       <p class="mode-note" id="modeNote"><b>連線中…</b>連上後，你的作答會同步到教師的統計與排行榜。</p>
       <button class="btn btn-sub" id="localModeBtnLobby" type="button" style="display:none;margin-top:10px">連不上即時同步？改用本機課堂模式</button>
     </div>
@@ -2214,6 +2214,7 @@ var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweig
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
 var PUBLIC_NEEDS_IMG = "assets/public-needs-scene.jpg.b64?v=20261228pubneeds1";
 var PUBLIC_B12_IMG = "assets/public-b12-scene.jpg.b64?v=20261229b12lab1";
+var FIPRONIL_IMG = "assets/fipronil-eggs.jpg.b64?v=20261230fipronil1";
 var GROUP3_METHODS_IMG = "assets/group3-methods.jpg.b64?v=20261230group3bg1";
 var GROUP3_EMERGENCY_IMG = "assets/group3-emergency.jpg.b64?v=20261230group3bg2";
 var GROUP3_BIDDING_IMG = "assets/group3-bidding.jpg.b64?v=20261230group3bg1";
@@ -2545,6 +2546,10 @@ function chapterScene(chapter, qIndex, topic, subjectId){
     /* 公衛第3章第2題維生素B12生化指標：抽血檢驗與B12食物來源（不標示指標方向，避免洩題） */
     if (subjectId === "public-health-nutrition" && chapter.n === 3 && qIndex === 1 && t === "社區營養狀況評估：由流行病學出發・營養狀況指標") {
       return { src: PUBLIC_B12_IMG, alt: "檢驗室：護理師為受檢者抽血，營養師在旁說明，旁有檢體管、分析儀與肉蛋奶等食物" };
+    }
+    /* 食安第10章第6題芬普尼使用規定：養雞場雞蛋稽查封存（不顯示犬貓除蚤/甘藍/雞隻消毒等選項意象，避免洩題） */
+    if (subjectId === "food-safety" && chapter.n === 10 && qIndex === 5 && t === "芬普尼使用規定") {
+      return { src: FIPRONIL_IMG, alt: "養雞場：稽查人員與營養師檢查蛋盤雞蛋，旁有封存待檢驗的蛋箱與蛋雞" };
     }
     /* 團膳第3章採購與驗收：35題依主題分8組背景，不再整章同一張章節圖（圖內無文字不洩題） */
     if (subjectId === "group-meal" && chapter.n === 3) {
@@ -6177,7 +6182,7 @@ function updateStartBtn(){
     btn.disabled = true; btn.textContent = "題目建置中，敬請期待";
   } else {
     btn.disabled = false;
-    btn.textContent = state.mode === "class" ? "加入課堂（互動簡報）" : "開始自己練習";
+    btn.textContent = state.mode === "class" ? "加入課堂，等待教師出題" : "開始自己練習";
   }
 }
 function selectChapter(n, fromRoom, subjectId){
@@ -6388,10 +6393,8 @@ $("startBtn").addEventListener("click", function(){
     });
     return;
   }
-  /* classroom: 互動簡報統一入口（學生永遠同一個網址），教師以簡報翻頁控場 */
+  /* classroom: teacher-paced; name only, auto-join the single classroom */
   err.classList.remove("show");
-  location.href = "slides/?v=20261230b&name=" + encodeURIComponent(name);
-  return;
   state.room = CLASSROOM_ROOM;
   state.joined = true;
   state.playing = true;
