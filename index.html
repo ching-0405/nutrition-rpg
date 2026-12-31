@@ -11126,8 +11126,7 @@ function populateTeacherChapters(){
   var subj = subjectById(state.tSubject);
   var html = "";
   subj.chapters.forEach(function(ch){
-    html += '<option value="' + ch.n + '">第 ' + ch.n + ' 章 · ' + esc(ch.title) +
-      '（' + questionsOf(subj, ch.n).length + ' 題）</option>';
+    html += '<option value="' + ch.n + '">第 ' + ch.n + ' 章 · ' + esc(ch.title) + '</option>'; /* 20261231noqcount1 章節選單不顯示題數 */
   });
   $("tChapter").innerHTML = html;
   $("tChapter").value = String(state.tChapter);
