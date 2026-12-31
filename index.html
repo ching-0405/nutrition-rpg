@@ -1347,9 +1347,21 @@
   .sid-cancel{background:#e8eef7;color:#52698c}
   .sid-actions button:disabled{opacity:.55;cursor:wait}
 
-  /* 我的作答紀錄 20261230myrecords1 */
-  .my-records-entry{width:100%;margin:12px 0 4px;padding:13px 16px;border:2px solid #b9cbe6;border-radius:14px;background:#eef5ff;color:#17325e;font-size:17px;font-weight:800;cursor:pointer}
-  .my-records-entry:hover{border-color:#f2b33d;background:#fff7e6}
+  /* 我的作答紀錄 20261230myrecords1；20261231myrecords2 移到複製學生連結右邊，
+     改用站內 .btn/.btn-blue 膠囊樣式與複製連結並排 */
+  .join-actions{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+  .join-actions .btn{margin-top:12px}
+  .my-records-entry:hover{filter:brightness(1.06)}
+  /* 自己練習不顯示 QR／複製連結，但作答紀錄要留著：卡片縮成一列按鈕 */
+  .lobby-card.mode-practice .join-qr.lobby{display:block;padding:12px 14px;text-align:center}
+  .lobby-card.mode-practice .join-qr.lobby .qr-box,
+  .lobby-card.mode-practice .join-qr.lobby .join-qr-text h4,
+  .lobby-card.mode-practice .join-qr.lobby .join-qr-text p,
+  .lobby-card.mode-practice .join-qr.lobby .join-url,
+  .lobby-card.mode-practice .join-qr.lobby [data-copy-join]{display:none}
+  .lobby-card.mode-practice .join-qr.lobby .join-actions{justify-content:center}
+  .lobby-card.mode-practice .join-qr.lobby .join-actions .btn{margin-top:0}
+  @media(max-width:640px){.join-qr.lobby .join-actions{justify-content:center}}
   .mr-overlay{position:fixed;inset:0;z-index:10000;display:none;align-items:center;justify-content:center;background:rgba(8,18,38,.74);padding:16px}
   .mr-overlay.show{display:flex}
   .mr-box{background:#fff;color:#17325e;border-radius:20px;max-width:880px;width:100%;max-height:92vh;overflow:auto;padding:24px;box-shadow:0 18px 50px rgba(0,0,0,.35);text-align:left}
@@ -1674,7 +1686,6 @@
         <button type="button" role="radio" aria-checked="true" id="modeClassBtn">加入課堂<small>跟著教師進度同步作答</small></button>
         <button type="button" role="radio" aria-checked="false" id="modePracticeBtn">自己練習<small>自選章節，掌握進度</small></button>
       </div>
-      <button class="my-records-entry" id="myRecordsBtn" type="button">我的作答紀錄<small style="display:block;font-weight:700;color:#52698c;margin-top:3px">輸入學號，查看已練章節、正確率、弱項與錯題重練</small></button>
       <div class="subject-row"><label class="f"><span>考科科目</span>
         <select id="subjectSelect" aria-label="選擇考科科目"></select></label></div>
       <div class="form-grid">
@@ -1700,7 +1711,10 @@
           <h4>學生掃描加入課堂</h4>
           <p>每一章都同一個網址：掃描 QR code，或手打下方短網址，填姓名加入後跟著教師簡報同步翻頁作答。</p>
           <a class="join-url" href="https://ching-0405.github.io/nutrition-rpg/" target="_blank" rel="noopener" style="font-size:19px">ching-0405.github.io/nutrition-rpg/</a>
-          <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
+          <div class="join-actions">
+            <button class="btn btn-sub" type="button" data-copy-join>複製學生連結</button>
+            <button class="btn btn-blue my-records-entry" id="myRecordsBtn" type="button">我的作答紀錄</button>
+          </div>
         </div>
       </div>
       <div class="qr-zoom" id="qrZoom" hidden role="dialog" aria-modal="true" aria-label="放大 QR code">
