@@ -2400,6 +2400,7 @@ var BG_CANCER_PREVENTION_IMG = "assets/bg-cancer-prevention.jpg.b64?v=20261227bg
 var BG_PROCESSED_MEAT_IMG = "assets/bg-processed-meat.jpg.b64?v=20261227bg1";
 var BG_LUNG_CACHEXIA_IMG = "assets/bg-lung-cachexia.jpg.b64?v=20261227bg1";
 var BG_MUCOSITIS_IMG = "assets/bg-mucositis.jpg.b64?v=20261227bg1";
+var BG_MUCOSITIS_MAN_IMG = "assets/bg-mucositis-man.jpg.b64?v=20270101mucoman1"; /*20270101mucoman1 康先生男性背景，與答對圖同一人*/
 var BG_OVARIAN_SNACK_IMG = "assets/bg-ovarian-snack.jpg.b64?v=20261227bg1";
 var BG_TRANSPLANT_FOOD_IMG = "assets/bg-transplant-food.jpg.b64?v=20261227bg1";
 var BG_BURN_IMG = "assets/bg-burn.jpg.b64?v=20261227bg1";
@@ -2648,7 +2649,8 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 8 && (qIndex === 0 || qIndex === 2 || qIndex === 3)) return { src: BG_CANCER_PREVENTION_IMG, alt: "市場：健康民眾選蔬果，背景晨間運動" };
   if (chapter.n === 8 && (qIndex === 1)) return { src: BG_PROCESSED_MEAT_IMG, alt: "廚房：烤加工肉品冒煙" };
   if (chapter.n === 8 && (qIndex === 7)) return { src: BG_LUNG_CACHEXIA_IMG, alt: "病房：消瘦肺癌病人坐病床，營養師遞營養飲" };
-  if (chapter.n === 8 && (qIndex === 10 || qIndex === 16)) return { src: BG_MUCOSITIS_IMG, alt: "病人張口疼痛，桌上溫涼軟質食物" };
+  if (chapter.n === 8 && qIndex === 10) return { src: BG_MUCOSITIS_MAN_IMG, alt: "病房：康先生坐在病床上摸著臉頰，口腔黏膜炎疼痛，營養師拿著紀錄板在床邊" };
+  if (chapter.n === 8 && qIndex === 16) return { src: BG_MUCOSITIS_IMG, alt: "病人張口疼痛，桌上溫涼軟質食物" };
   if (chapter.n === 8 && (qIndex === 12)) return { src: BG_OVARIAN_SNACK_IMG, alt: "病房：年輕女子吃小點心，營養師陪同" };
   if (chapter.n === 8 && (qIndex === 14)) return { src: BG_TRANSPLANT_FOOD_IMG, alt: "隔離病房：病人床邊熟食餐盤，護理師量體溫" };
   if (chapter.n === 9 && (qIndex === 16 || qIndex === 17 || qIndex === 18 || qIndex === 19)) return { src: BG_BURN_IMG, alt: "燒傷病房：病人包紮傷口點滴輸液，營養師評估" };
@@ -2916,6 +2918,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 2 && t.indexOf("靜脈") > -1) {
     return { src: TPN_WARD_IMG, alt: "病房：病人臥床接受全靜脈營養，乳白色三合一營養袋掛在點滴架上，經輸液幫浦連接胸口中央靜脈導管，營養師在旁查看營養袋" };
   }
+  if (chapter.n === 2 && t === "脫離管灌吞嚥訓練") return { src: SWALLOW_IMG, alt: "照護室：阿嬤坐在輪椅上練習吞嚥，照護人員在旁協助，與答對畫面同一位阿嬤" };
   if (chapter.n === 2 && /腸道|管灌|灌食|再餵食|吞嚥/.test(t)) {
     return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
   }
@@ -9787,7 +9790,7 @@ function playCorrectMusic(){
       start();
     }).catch(function(){ window.__correctMusicLoading = false; });
 }
-var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct.jpg.b64?v=20261228mucocorrect1"; /*20261228mucocorrect1*/
+var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct-v.jpg.b64?v=20270101mucov1"; /*20270101mucov1 9:16直式滿版*/
 function showMucositisCorrect(onDone){
   var ov = document.getElementById("mucositisCorrectFull");
   if (!ov) {
@@ -9796,7 +9799,7 @@ function showMucositisCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，康先生能吃下布丁，含淚比讚");
-    ov.innerHTML = '<img alt="康先生吃下軟質布丁，含淚向營養師比讚" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="康先生吃下軟質布丁，含淚向營養師比讚" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>軟質溫涼、少量多餐，<br>康先生吃下布丁了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9813,7 +9816,7 @@ function showMucositisCorrect(onDone){
   ov.onclick = close;
   setTimeout(close, 9000);
 }
-var TUBE_WEAN_CORRECT_IMG = "assets/tube-wean-correct.jpg.b64?v=20261228tubeweancorrect1"; /*20261228tubeweancorrect1*/
+var TUBE_WEAN_CORRECT_IMG = "assets/tube-wean-correct-v.jpg.b64?v=20270101tubev1"; /*20270101tubev1 9:16直式滿版*/
 function showTubeWeanCorrect(onDone){
   var ov = document.getElementById("tubeWeanCorrectFull");
   if (!ov) {
@@ -9822,7 +9825,7 @@ function showTubeWeanCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，阿嬤拔除鼻胃管，自己吃下第一口，家屬落淚道謝");
-    ov.innerHTML = '<img alt="阿嬤拔除鼻胃管後自己拿湯匙吃糊狀食物，家屬含淚合掌道謝" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="阿嬤拔除鼻胃管後自己拿湯匙吃糊狀食物，家屬含淚合掌道謝" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>有稠度的糊狀食物較好控制吞嚥，<br>阿嬤自己吃下第一口了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9848,7 +9851,7 @@ function showGoutCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，痛風病人腳趾消腫站起來走路，感謝營養師");
-    ov.innerHTML = '<img alt="痛風病人腳趾消腫站著走路，合掌感謝營養師，桌上有清淡香菇豆腐餐與白開水" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="痛風病人腳趾消腫站著走路，合掌感謝營養師，桌上有清淡香菇豆腐餐與白開水" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>香菇豆腐不是誘因，<br>避開啤酒、含糖飲料與快速減重，<br>腳趾消腫，終於可以走路了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9874,7 +9877,7 @@ function showHhsCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，老奶奶意識清醒，握手感謝營養師");
-    ov.innerHTML = '<img alt="老奶奶補水後意識清醒，握著醫護的手道謝" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="老奶奶補水後意識清醒，握著醫護的手道謝" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>HHS常見於高齡臥床、脫水更嚴重，<br>及時補水後老奶奶意識清醒了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
