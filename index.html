@@ -2643,6 +2643,16 @@ var NUTRITION_VIDEO_ASSETS = {
       poster: "assets/nitrogen-balance-poster.jpg.b64?v=20261224nitro1" }
   ]
 };
+/* 生物化學影片專區：第 13 章「醣類代謝」Cori cycle。 */
+var BIOCHEM_VIDEO_ASSETS = {
+  13: [
+    { title: "Cori cycle 介紹",
+      desc: "劇烈運動時肌肉來不及用氧氣，先快速產生能量，同時產生乳酸；乳酸搭血液到肝臟，肝臟花力氣把乳酸重新做成葡萄糖，再送回肌肉，讓肌肉繼續有力氣。乳酸去肝臟，葡萄糖回肌肉，這就是 Cori cycle。",
+      duration: "約 40 秒",
+      src: "assets/cori-cycle-intro-v1.mp4.b64?parts=52&v=20270101cori1",
+      poster: "assets/cori-cycle-poster.jpg.b64?v=20270101cori1" }
+  ]
+};
 function chapterVideos(n, subj){
   var videos = (subj || currentSubject()).videos || {};
   return videos[n] || [];
@@ -5626,6 +5636,7 @@ BIOCHEM_CHAPTERS.forEach(function(ch){
 });
 SUBJECTS[2].questions = GROUP_QUESTIONS;
 SUBJECTS[6].chapters = BIOCHEM_CHAPTERS;
+SUBJECTS[6].videos = BIOCHEM_VIDEO_ASSETS; /*20270101corivid1*/
 SUBJECTS[6].questions = BIOCHEM_QUESTIONS;
 /* 食品衛生與安全：依《新編食品衛生與安全》八版分類，共 15 章 268 題。
    全部取自營養師國考「食品衛生與安全」考科真題，不足20題照實、沒題省略。 */
