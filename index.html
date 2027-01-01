@@ -6869,12 +6869,12 @@ function playFlatlineSound(){
 /* ---------------- ICU ambience (critical-care case questions) ----------------
    Teacher-supplied mix v4: second-video ward ambience + beep every 6s.
    Low-volume loop only on 9-1/9-3/9-4/9-11 and ch2 case questions
-   2-1/2-11/2-20 (2-12/2-16 removed 20270101: teacher said ICU
-   ambience feels wrong on those calculation questions); lazy-loaded
+   2-1/2-20 (2-11/2-12/2-16 removed 20270101: teacher said those
+   are not critical-care questions, ICU ambience feels wrong); lazy-loaded
    so the first screen stays fast. Marker: icuamb-ch2 */
 var ICU_AMBIENCE_QS = {
   9: {0:true, 2:true, 3:true, 10:true},      /* 9-1,9-3,9-4,9-11 */
-  2: {0:true, 10:true, 19:true} /* 2-1,2-11,2-20 */
+  2: {0:true, 19:true} /* 2-1,2-20 */
 };
 function icuAmbienceWanted(){
   var qs = ICU_AMBIENCE_QS[state.chapter];
