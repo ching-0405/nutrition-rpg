@@ -6633,7 +6633,7 @@ try {
 } catch (e) {}
 function sendRecord(ev){
   if (!recordStudentId || !RECORD_ENDPOINT) return;
-  if ((recordStudentName || "").trim() === "黃帷擎" || (state.name || "").trim() === "黃帷擎") return;
+  if (["黃帷擎","黃小擎"].indexOf((recordStudentName || "").trim()) >= 0 || ["黃帷擎","黃小擎"].indexOf((state.name || "").trim()) >= 0) return; /*20270101excludehuangxiaoqing1*/
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
@@ -6884,7 +6884,7 @@ function retryWrongQuestion(q){
   renderChapterMap();
   selectChapter(chapter, false);
   var enteredName = $("inName").value.trim();
-  var name = (enteredName && enteredName !== "黃帷擎") ? enteredName : (recordStudentName || state.name || "同學");
+  var name = (enteredName && enteredName !== "黃帷擎" && enteredName !== "黃小擎") ? enteredName : (recordStudentName || state.name || "同學");
   state.name = name;
   $("inName").value = name;
   state.playerId = sanitizeKey(name) + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
@@ -6908,10 +6908,8 @@ $("startBtn").addEventListener("click", function(){
   var name = $("inName").value.trim();
   var err = $("formErr");
   if (!name) {
-    /* 20270101namehint1: 不顯示填姓名提示句，只聚焦姓名欄 */
-    err.textContent = "";
-    err.classList.remove("show");
-    $("inName").scrollIntoView({behavior:"smooth", block:"center"});
+    err.textContent = "實習營養師，請先填好姓名，教師才能依分數幫你加分喔！";
+    err.classList.add("show");
     $("inName").focus();
     return;
   }
