@@ -1453,6 +1453,7 @@
 .tr-tools input{flex:1;min-width:200px;padding:11px 14px;border:2px solid #b9cadd;border-radius:10px;font-size:16px}
 .tr-btn{background:#1f5fa8;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap;flex:0 1 auto}
 .tr-btn.sub{background:#e6eef6;color:#144a86}
+.tr-filter{display:flex;gap:10px;align-items:center;margin:14px 0 0;font-weight:900;color:#144a86}.tr-filter select{flex:1;max-width:420px;padding:11px 14px;border:2px solid #b9cadd;border-radius:10px;font-size:16px;font-weight:800;color:#144a86;background:#f2f7fd}/*20270101trsubj1*/
 .tr-status{font-weight:800;color:#8a5a12;margin:10px 0;line-height:1.7}
 .tr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
 .tr-card{background:linear-gradient(160deg,#f2f7fd,#e2edf9);border:1px solid #c4d8ee;border-radius:14px;padding:14px;text-align:center}
@@ -1470,7 +1471,7 @@
 .tr-table tr:nth-child(even) td{background:#f5f9fd}
 .tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
 @media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-tools{gap:8px}.tr-btn{flex:1 1 0;padding:11px 6px;font-size:15px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
-@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-noprint{display:none!important}.tr-sec{page-break-inside:avoid}}
+@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint{display:none!important}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -13941,6 +13942,9 @@ document.addEventListener("DOMContentLoaded",function(){
   <div class="tr-head"><h2 id="trTitle">營養師養成物語 統整分析報告</h2>
   <p>輔英保健營養系 · 學生練習與短影音觀看統整（供學校報告）</p>
   <p id="trUpdated"></p></div>
+  <div class="tr-filter"><label for="trSubject">科目</label><select id="trSubject">
+   <option value="">全部科目</option><option value="膳食療養學">膳食療養學</option><option value="營養學">營養學</option><option value="團體膳食設計與管理">團體膳食設計與管理</option><option value="公共衛生營養學">公共衛生營養學</option><option value="食品衛生與安全">食品衛生與安全</option><option value="生理學">生理學</option><option value="生物化學">生物化學</option>
+  </select></div>
   <div class="tr-tools">
    <button class="tr-btn" id="trLoad" type="button">載入報告</button>
    <button class="tr-btn sub" id="trPrint" type="button">列印 / PDF</button>
@@ -13951,7 +13955,7 @@ document.addEventListener("DOMContentLoaded",function(){
  </div>
 </div>
 <script>
-/* 20270101teacherreport1 20270101nokey1 */
+/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 科目下拉篩選 */
 (function(){
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -13962,27 +13966,64 @@ function bars(rows,labelFn,valFn,max,weak){
  return rows.map(function(r){var v=valFn(r)||0;var w=max?Math.max(2,Math.min(100,v/max*100)):2;
   return '<div class="tr-bar-row"><div>'+esc(labelFn(r))+'</div><div class="tr-bar'+(weak?" weak":"")+'"><i style="width:'+w+'%"></i></div><div>'+esc(r._label)+'</div></div>';}).join("");
 }
+var trData=null;
 function render(d){
+ trData=d;
+ var sel=g("trSubject")?g("trSubject").value:"";
  var o=d.overview;
- var cards=[["名單學生",o.rosterCount],["已練習",o.active],["未練習",o.inactive],["總作答",o.attempts],
-  ["整體正確率",pct(o.accuracy)],["近7天作答",o.last7Attempts],["近30天作答",o.last30Attempts],
-  ["短影音總分鐘",o.videoMinutes],["短影音觀看次數",o.videoViews],["觀看學生數",o.videoStudents]];
+ var bySubj=function(rows){return sel?rows.filter(function(x){return x.subject===sel;}):rows;};
+ var subjRow=sel?(d.subjects.filter(function(x){return x.subject===sel;})[0]||null):null;
+ var chapters=bySubj(d.chapters), weakCh=bySubj(d.weakChapters), weakQ=bySubj(d.weakQuestions), vidsAll=bySubj(d.videos);
+ var vidMin=vidsAll.reduce(function(a,x){return a+(x.minutes||0);},0);
+ var vidViews=vidsAll.reduce(function(a,x){return a+(x.views||0);},0);
+ var cards;
+ if(!sel){
+  cards=[["名單學生",o.rosterCount],["已練習",o.active],["未練習",o.inactive],["總作答",o.attempts],
+   ["整體正確率",pct(o.accuracy)],["近7天作答",o.last7Attempts],["近30天作答",o.last30Attempts],
+   ["短影音總分鐘",o.videoMinutes],["短影音觀看次數",o.videoViews],["觀看學生數",o.videoStudents]];
+ }else{
+  var att=subjRow?subjRow.attempts:0, act=subjRow?subjRow.students:0;
+  cards=[["名單學生",o.rosterCount],["已練習",act],["未練習",Math.max(0,o.rosterCount-act)],["總作答",att],
+   ["整體正確率",subjRow?pct(subjRow.accuracy):"—"],["練習章節",chapters.length],["弱項章節",weakCh.length],
+   ["短影音總分鐘",Math.round(vidMin*10)/10],["短影音觀看次數",vidViews],["短影音支數",vidsAll.length]];
+ }
  var h='<div class="tr-cards">'+cards.map(function(c){return '<div class="tr-card"><b>'+esc(c[1])+'</b><span>'+esc(c[0])+'</span></div>';}).join("")+'</div>';
- h+='<p class="tr-note">本報告統整學生自己練習逐題作答與短影音實際播放時間；近 7 天有 '+o.last7Students+' 位、近 30 天有 '+o.last30Students+' 位學生練習。</p>';
- var subs=d.subjects.map(function(x){x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
- h+='<div class="tr-sec"><h3>各科目正確率</h3>'+bars(subs,function(x){return x.subject;},function(x){return x.accuracy;},100,false)+'</div>';
- var weak=d.weakChapters.map(function(x){x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
+ if(!sel){
+  h+='<p class="tr-note">本報告統整學生自己練習逐題作答與短影音實際播放時間；近 7 天有 '+o.last7Students+' 位、近 30 天有 '+o.last30Students+' 位學生練習。</p>';
+ }else{
+  h+='<p class="tr-note">目前顯示科目：'+esc(sel)+'。總作答 '+ (subjRow?subjRow.attempts:0) +' 題、練習學生 '+(subjRow?subjRow.students:0)+' 位；各科目作答合計與全部科目總作答一致時可互相核對。</p>';
+ }
+ var subs=bySubj(d.subjects).map(function(x){x=Object.assign({},x);x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
+ h+='<div class="tr-sec"><h3>'+(sel?esc(sel)+" 正確率":"各科目正確率")+'</h3>'+bars(subs,function(x){return x.subject;},function(x){return x.accuracy;},100,false)+'</div>';
+ var weak=weakCh.map(function(x){x=Object.assign({},x);x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
  h+='<div class="tr-sec"><h3>弱項章節（作答≥5次、正確率&lt;70%）</h3>'+bars(weak,function(x){return x.subject+" 第"+x.chapter+"章 "+(x.chapterName||"");},function(x){return x.accuracy;},100,true)+'</div>';
- var top=d.students.slice(0,10).map(function(x){x._label=x.attempts+"題 / "+pct(x.accuracy);return x;});
- h+='<div class="tr-sec"><h3>學生練習量前 10 名</h3>'+bars(top,function(x){return x.name;},function(x){return x.attempts;},top.length?top[0].attempts:0,false)+'</div>';
- var vids=d.videos.slice(0,10).map(function(x){x._label=x.minutes+"分鐘 / "+x.students+"人";return x;});
+ /* 學生列：後台若提供 studentSubjects 則依科目拆；單一科目有資料或該科零作答時現有學生列即為精確值 */
+ var students=null, studentNote="";
+ if(!sel){students=d.students;}
+ else if(d.studentSubjects){
+  var m={};d.studentSubjects.filter(function(x){return x.subject===sel;}).forEach(function(x){m[x.name]=x;});
+  students=d.students.map(function(x){var y=m[x.name];return y?Object.assign({},x,y):Object.assign({},x,{attempts:0,correct:0,accuracy:null,last7:0,last30:0,lastAt:null,videoMinutes:0});});
+ }else if(!subjRow||subjRow.attempts===0){
+  students=d.students.map(function(x){return Object.assign({},x,{attempts:0,correct:0,accuracy:null,last7:0,last30:0,lastAt:null,videoMinutes:0});});
+ }else if(subjRow.attempts===o.attempts){students=d.students;}
+ else{studentNote="後台目前只提供全科目學生彙總，尚無學生×科目明細；此科目學生列待後台更新後顯示，避免誤報。";}
+ if(students){
+  var sorted=students.slice().sort(function(a,b){return b.attempts-a.attempts;});
+  var top=sorted.slice(0,10).map(function(x){x=Object.assign({},x);x._label=x.attempts+"題 / "+pct(x.accuracy);return x;});
+  h+='<div class="tr-sec"><h3>學生練習量前 10 名</h3>'+bars(top,function(x){return x.name;},function(x){return x.attempts;},top.length?top[0].attempts:0,false)+'</div>';
+ }else{
+  h+='<div class="tr-sec"><h3>學生練習量前 10 名</h3><p class="tr-note">'+esc(studentNote)+'</p></div>';
+ }
+ var vids=vidsAll.slice(0,10).map(function(x){x=Object.assign({},x);x._label=x.minutes+"分鐘 / "+x.students+"人";return x;});
  h+='<div class="tr-sec"><h3>短影音觀看分鐘前 10 支</h3>'+bars(vids,function(x){return x.title||x.chapterName;},function(x){return x.minutes;},vids.length?vids[0].minutes:0,false)+'</div>';
- h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3><table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
-  d.weakQuestions.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table></div>';
- h+='<div class="tr-sec"><h3>學生統整</h3><table class="tr-table"><tr><th>姓名</th><th>作答</th><th>正確率</th><th>近7天</th><th>近30天</th><th>最後練習</th><th>影片分鐘</th></tr>'+
-  d.students.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
- h+='<div class="tr-sec"><h3>章節統整</h3><table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
-  d.chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table></div>';
+ h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3>'+(weakQ.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
+  weakQ.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
+ if(students){
+  h+='<div class="tr-sec"><h3>學生統整</h3><table class="tr-table"><tr><th>姓名</th><th>作答</th><th>正確率</th><th>近7天</th><th>近30天</th><th>最後練習</th><th>影片分鐘</th></tr>'+
+   students.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
+ }
+ h+='<div class="tr-sec"><h3>章節統整</h3>'+(chapters.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
+  chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
  g("trBody").innerHTML=h;
  g("trUpdated").textContent="資料更新時間："+fmtDate(d.generatedAt)+" "+(d.generatedAt?new Date(d.generatedAt).toLocaleTimeString("zh-TW",{hour12:false}):"");
 }
@@ -13997,6 +14038,7 @@ function load(){
   g("trStatus").textContent="";render(d);
  }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v15 已部署。";});
 }
+if(g("trSubject"))g("trSubject").addEventListener("change",function(){if(trData)render(trData);});
 var btn=g("teacherReportBtn");
 if(btn)btn.addEventListener("click",function(){
  g("teacherReport").classList.add("show");
