@@ -10622,7 +10622,7 @@ function showHfSymptoms(onDone){
   setTimeout(close, 6000);
 }
 
-/* 答對溫馨背景音樂：老師提供片段擷取，剪除開頭無聲、15.6秒循環、畫面停留9秒、音量適中 20261230correctmusic2 */
+/* 答對輕快背景音樂：Joyful Background（331music，Pixabay Content License）副歌10秒、頭尾淡入淡出、不循環 20270101joyful1 */
 function stopCorrectMusic(){
   if (window.__correctMusic) { try { window.__correctMusic.pause(); window.__correctMusic.currentTime = 0; } catch (e) {} }
 }
@@ -10630,7 +10630,7 @@ function playCorrectMusic(){
   if (!soundOn) return;
   var start = function(){
     try {
-      window.__correctMusic.loop = true;
+      window.__correctMusic.loop = false;
       window.__correctMusic.volume = 0.45;
       window.__correctMusic.currentTime = 0;
       var p = window.__correctMusic.play();
@@ -10640,7 +10640,7 @@ function playCorrectMusic(){
   if (window.__correctMusic) { start(); return; }
   if (window.__correctMusicLoading) return;
   window.__correctMusicLoading = true;
-  fetch("assets/correct-warm.mp3.b64?v=20261230correctmusic2").then(function(r){ return r.text(); })
+  fetch("assets/correct-joyful.mp3.b64?v=20270101joyful1").then(function(r){ return r.text(); })
     .then(function(b64){
       var bin = atob(b64.trim());
       var bytes = new Uint8Array(bin.length);
