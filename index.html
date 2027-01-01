@@ -3581,6 +3581,7 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
     }
     /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
        （20270101bioch13bg1；圖內無文字、不標示答案） */
+    if (subjectId === "biochem" && chapter.n === 22 && qIndex === 2 && t === "痛風治療機制") return { src: GOUT_IMG, alt: "門診：中年男子大腳趾紅腫痛風發作，醫師檢查腳部，營養師衛教，桌上有四瓶藥" }; /*20270101biochemgout1*/
     if (subjectId === "biochem" && chapter.n === 13) {
       if (/五碳糖磷酸途徑/.test(t)) return { src: "assets/biochem-ch13-ppp.jpg.b64?v=20270101bioch13bg1", alt: "紅血球場景：血管中紅血球舉著保護盾，旁有蠶豆與五碳糖分子" };
       if (/半乳糖/.test(t)) return { src: NUTRI5_GALACTOSE_IMG, alt: "嬰幼兒營養：母親抱著嬰兒，桌上有奶瓶與無標籤奶粉罐" };
@@ -8637,6 +8638,18 @@ function activityFor(ch, qi, subjectId){
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
   }
+  if ((subjectId || state.subject) === "biochem" && ch === 22) {
+    var gq22 = BIOCHEM_QUESTIONS[21] && BIOCHEM_QUESTIONS[21][qi];
+    if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
+      /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
+      return imgOptAct(
+        ["assets/biochem-gout-bottle-a.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-b.jpg.b64?v=20270101biochemgout1",
+         "assets/biochem-gout-bottle-c.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-d.jpg.b64?v=20270101biochemgout1"],
+        ["酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖"],
+        "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
+        "痛風治療機制");
+    }
+  }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
     var bq = BIOCHEM_QUESTIONS[12] && BIOCHEM_QUESTIONS[12][qi];
     if (bq && bq.topic === "糖質新生" && bq.opts.join(",") === "脾臟,胃,肺,大腦") {
@@ -8725,6 +8738,18 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "group-meal" && ch === 2) {
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
+  if ((subjectId || state.subject) === "biochem" && ch === 22) {
+    var gq22 = BIOCHEM_QUESTIONS[21] && BIOCHEM_QUESTIONS[21][qi];
+    if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
+      /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
+      return imgOptAct(
+        ["assets/biochem-gout-bottle-a.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-b.jpg.b64?v=20270101biochemgout1",
+         "assets/biochem-gout-bottle-c.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-d.jpg.b64?v=20270101biochemgout1"],
+        ["酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖"],
+        "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
+        "痛風治療機制");
+    }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
     var bq = BIOCHEM_QUESTIONS[12] && BIOCHEM_QUESTIONS[12][qi];
@@ -10526,6 +10551,10 @@ function renderQuestion(){
     if (isLabelFineQ(q)) {
       var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
     }
+    if (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制") {
+      var preGoutC = new Image(); preGoutC.src = GOUT_CORRECT_IMG;
+      var preGoutW = new Image(); preGoutW.src = GOUT_WORSE_IMG;
+    } /*20270101biochemgout1*/
     if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
@@ -10968,7 +10997,8 @@ function showTubeWeanCorrect(onDone){
 }
 var GOUT_CORRECT_IMG = "assets/gout-correct.jpg.b64?v=20261230goutcorrect1"; /*20261230goutcorrect1*/
 function showGoutCorrect(onDone){
-  var ov = document.getElementById("goutCorrectFull");
+  var oldOv = document.getElementById("goutCorrectFull"); if (oldOv) oldOv.remove(); /*20270101biochemgout1 字幕依科目重建*/
+  var ov = null;
   if (!ov) {
     ov = document.createElement("div");
     ov.id = "goutCorrectFull"; ov.className = "adime-full-angry";
@@ -10976,7 +11006,7 @@ function showGoutCorrect(onDone){
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，痛風病人腳趾消腫站起來走路，感謝營養師");
     ov.innerHTML = '<img alt="痛風病人腳趾消腫站著走路，合掌感謝營養師，桌上有清淡香菇豆腐餐與白開水" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
-      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>香菇豆腐不是誘因，<br>避開啤酒、含糖飲料與快速減重，<br>腳趾消腫，終於可以走路了！<br>謝謝營養師！</b>' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>' + ((typeof state!=="undefined"&&state.subject==="biochem") ? '尿酸結晶減少了，<br>腳趾消腫，終於可以走路了！<br>謝謝營養師！' : '香菇豆腐不是誘因，<br>避開啤酒、含糖飲料與快速減重，<br>腳趾消腫，終於可以走路了！<br>謝謝營養師！') + '</b>' + /*20270101biochemgout1*/
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
   }
@@ -11108,12 +11138,13 @@ function showFolateNtdWorse(onDone){
 }
 var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
 function showGoutWorse(onDone){
-  var ov = document.getElementById("goutFull");
+  var oldOv2 = document.getElementById("goutFull"); if (oldOv2) oldOv2.remove();
+  var ov = null;
   if (!ov) {
     ov = document.createElement("div");
     ov.id = "goutFull"; ov.className = "adime-full-angry";
     ov.innerHTML = '<img alt="痛風病人腳趾關節紅腫劇痛">' +
-      '<div class="afa-cap"><b>痛風發作了！<br>腳趾又紅又腫，痛到不能走！</b>' +
+      '<div class="afa-cap"><b>' + ((typeof state!=="undefined"&&state.subject==="biochem") ? '尿酸還在堆積，<br>痛風發作了！' : '痛風發作了！<br>腳趾又紅又腫，痛到不能走！') + '</b>' + /*20270101biochemgout1*/
       '<span>點我看解析</span></div>';
     document.body.appendChild(ov);
   }
@@ -11602,8 +11633,10 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
-  } else if (!isCorrect && choice >= 0 && state.chapter === 12 &&
-      q.topic === "高尿酸血症與痛風") {
+  } else if (!isCorrect && choice >= 0 && ((state.chapter === 12 &&
+      q.topic === "高尿酸血症與痛風") || (state.subject === "biochem" &&
+      state.chapter === 22 && q.topic === "痛風治療機制"))) {
+    /*20270101biochemgout1 生化22-3答錯尿酸堆積惡化滿版*/
     showGoutWorse(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -11670,6 +11703,13 @@ function answer(choice){
       state.chapter === 13 && q.topic === "葉酸與神經管發育") {
     /* 營養學第13章第17題答對：全螢幕超音波正常準媽媽含淚道謝，點按後看解析 */
     showFolateNtdCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "biochem" &&
+      state.chapter === 22 && q.topic === "痛風治療機制") {
+    /*20270101biochemgout1 生化22-3答對腳趾消腫感謝營養師滿版*/
+    showGoutCorrect(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -11895,7 +11935,8 @@ function showClassReveal(){
     state.folateNtdShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showFolateNtdWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
-      state.chapter === 12 && q.topic === "高尿酸血症與痛風" &&
+      ((state.chapter === 12 && q.topic === "高尿酸血症與痛風") ||
+       (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制")) &&
       state.goutShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     state.goutShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showGoutWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
@@ -11979,6 +12020,13 @@ function showClassReveal(){
     state.folateNtdCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
     spawnSparks();
     showFolateNtdCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "biochem" && state.chapter === 22 &&
+      q.topic === "痛風治療機制" &&
+      state.goutCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    state.goutCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showGoutCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "diet-therapy" && state.chapter === 12 &&
       q.topic === "高尿酸血症與痛風" &&
