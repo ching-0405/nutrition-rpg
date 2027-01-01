@@ -985,6 +985,9 @@
   .vn.gi-merged .activity.show{margin-top:0;border:3px solid #d9a92c;border-top:none;border-top-left-radius:0;border-top-right-radius:0;background:rgba(7,13,30,.98);padding-top:10px}
   .vn.gi-merged .speak-line,.vn.gi-merged .activity-hint{display:none}
   .vn.gi-merged.dlg-pending .dialogue{border-bottom:3px solid #d9a92c;border-bottom-left-radius:18px;border-bottom-right-radius:18px;padding-bottom:20px}
+  .vn.gi-merged .activity.show{border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:6px}
+  .vn.gi-merged .vote-head{margin:0;background:rgba(7,13,30,.98);border-left:3px solid #d9a92c;border-right:3px solid #d9a92c;padding:14px 16px 0}
+  .vn.gi-merged .ans-slider.show{margin-top:0;border:3px solid #d9a92c;border-top:none;border-top-left-radius:0;border-top-right-radius:0;background:rgba(7,13,30,.98)}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
 
   .adime-box{display:none;margin:14px 0 4px}
@@ -9948,12 +9951,12 @@ function setAnsSliderSel(i, snap){
   paintAnswerSlider();
 }
 function ansOptLabel(q, i){
-  var act = state.activity;
+  var act = activityFor(state.chapter, state.qIndex);
   return (act && act.kind === "gi-gauge") ? "GI " + q.opts[i] : q.opts[i];
 }
 function renderAnswerSlider(q){
   var box = $("ansSlider");
-  var gi = !!(state.activity && state.activity.kind === "gi-gauge");
+  var gi = activityFor(state.chapter, state.qIndex).kind === "gi-gauge";
   var mine = state.myAnswers[state.qIndex];
   ansSliderSel = (mine !== undefined && mine >= 0) ? mine : null;
   var stops = "";
@@ -10025,7 +10028,7 @@ function paintAnswerSlider(){
     cur.removeAttribute("data-sel");
     cur.innerHTML = answered
       ? '<span class="big">未作答</span>作答已截止，等待教師公布答案'
-      : '<span class="big">尚未選擇</span>' + ((state.activity && state.activity.kind === "gi-gauge")
+      : '<span class="big">尚未選擇</span>' + ((activityFor(state.chapter, state.qIndex).kind === "gi-gauge")
           ? "左右拉動 GI 儀表，預測冷藏後的 GI 值"
           : "左右拉動拉條，選出建議注射的胰島素單位");
   } else {
