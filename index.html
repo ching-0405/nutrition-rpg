@@ -1395,19 +1395,6 @@
   .mr-verdict.ok{background:#e5f6ec;color:#177245}.mr-verdict.bad{background:#fdecea;color:#b03a2e}
   @media(max-width:640px){.mr-box{padding:18px 14px}.mr-summary{grid-template-columns:repeat(2,1fr)}.mr-query{flex-direction:column}.mr-row{align-items:flex-start}.mr-bar{min-width:130px}.mr-retry{padding:9px 11px}}
 
-  /* 教師統整分析 20270101teacheranalysis1 */
-  .ta-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:12px 0 6px}
-  .ta-controls label{display:grid;gap:5px;font-weight:800;color:var(--brown-d);font-size:13.5px}
-  .ta-controls input,.ta-controls select{box-sizing:border-box;padding:11px 12px;border:2px solid #b9cbe6;border-radius:12px;font-size:16px;background:#fff;color:#17325e}
-  .ta-controls input:focus,.ta-controls select:focus{border-color:#f2b33d;outline:none}
-  .ta-table-wrap{overflow:auto;border:1px solid #d7e4f5;border-radius:13px;margin-top:10px;max-height:520px}
-  .ta-table{width:100%;border-collapse:collapse;min-width:640px;background:#fff}
-  .ta-table th,.ta-table td{padding:10px 12px;border-bottom:1px solid #e3ecf7;text-align:left;white-space:nowrap}
-  .ta-table th{background:#eef5ff;color:#31527f;position:sticky;top:0;z-index:1}
-  .ta-table td.num,.ta-table th.num{text-align:right}
-  .ta-low{color:#b03a2e;font-weight:900}.ta-ok{color:#1e8449;font-weight:900}
-  .ta-subjects{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-  .ta-subject{border:1px solid #d7e4f5;background:#f4f8ff;border-radius:999px;padding:7px 12px;font-weight:800;color:#31527f}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -2062,19 +2049,6 @@
         <div class="preview-pcts" id="previewPcts" style="display:none"></div>
       </div>
 
-      <div class="teacher-step" id="teacherAnalysisStep" data-version="20270101teacheranalysis1">
-        <h3>學生練習統整分析（教師專用）</h3>
-        <p class="step-hint">直接彙整 Google 表單的自己練習紀錄：各章正確率、弱項章節與每位學生練習量，不用再開 Excel。查詢需輸入分析密碼；第一次查詢會以輸入的密碼設定（至少 6 個字元），請在部署 Apps Script v8 後立即設定。</p>
-        <div class="ta-controls">
-          <label>分析密碼<input id="taPassword" type="password" autocomplete="current-password" placeholder="第一次查詢即設定"></label>
-          <button class="btn btn-main" id="taQueryBtn" type="button" style="width:auto;padding:11px 22px">查詢分析</button>
-          <label>科目<select id="taSubject"><option value="">全部科目</option></select></label>
-          <label>搜尋學生<input id="taSearch" type="search" placeholder="姓名或學號"></label>
-          <label>學生排序<select id="taSort"><option value="attempts">練習量高到低</option><option value="accuracyLow">正確率低到高</option><option value="accuracyHigh">正確率高到低</option><option value="recent">最近練習</option><option value="name">姓名</option></select></label>
-        </div>
-        <div class="mr-status" id="taStatus" role="alert"></div>
-        <div id="taResult"><p class="hint">輸入分析密碼後按「查詢分析」。</p></div>
-      </div>
       <p class="hint" id="tSummary" style="margin-top:16px">連線中…</p>
       <div class="control-btns">
         <button class="btn btn-sub" id="csvBtn" type="button">下載成績 CSV</button>
@@ -7005,105 +6979,6 @@ function queryMyRecords(entered){
   });
 }
 
-/* ---- 教師統整分析 20270101teacheranalysis1 ----
-   只在教師控制台顯示；Apps Script 以分析密碼驗證後才回傳全班彙整。
-   密碼不儲存於網站，重新整理後需再輸入。 */
-var taData = null, taLoading = false;
-function taStatus(msg,isErr){
-  var el=$("taStatus"); if(!el)return;
-  el.textContent=msg||""; el.className="mr-status"+(msg?" show":"")+(isErr?" err":"");
-}
-function taRateClass(v){ return v===null||v===undefined?"":(Number(v)<70?"ta-low":"ta-ok"); }
-function taStudentView(st,subject){
-  if(!subject) return st;
-  var b=(st.bySubject||{})[subject]||{attempts:0,correct:0,accuracy:null,uniqueQuestions:0,practicedChapters:0,lastAt:""};
-  return {studentId:st.studentId,name:st.name,attempts:b.attempts,correct:b.correct,accuracy:b.accuracy,
-    uniqueQuestions:b.uniqueQuestions,practicedChapters:b.practicedChapters,loginCount:st.loginCount,lastAt:b.lastAt};
-}
-function renderTeacherAnalysis(){
-  var box=$("taResult"); if(!box||!taData)return;
-  var d=taData,s=d.summary||{},subject=$("taSubject").value,kw=$("taSearch").value.trim().toLowerCase(),sort=$("taSort").value;
-  var html='<div class="mr-summary">'+
-    '<div class="mr-card"><b>'+esc(s.attempts||0)+'</b><span>全班累計作答</span></div>'+
-    '<div class="mr-card"><b>'+esc(mrPct(s.accuracy))+'</b><span>整體正確率</span></div>'+
-    '<div class="mr-card"><b>'+esc(s.activeStudents||0)+' / '+esc(s.rosterStudents||0)+'</b><span>已練習學生</span></div>'+
-    '<div class="mr-card"><b>'+esc(s.last7Attempts||0)+'</b><span>近 7 天作答（'+esc(s.last7Students||0)+' 人）</span></div></div>'+
-    '<div class="mr-note">尚未練習 '+esc(s.inactiveStudents||0)+' 人｜近 30 天作答 '+esc(s.last30Attempts||0)+' 題次（'+esc(s.last30Students||0)+' 人）｜更新時間 '+esc(mrDate(d.generatedAt))+'</div>';
-  var subjects=(d.subjects||[]).filter(function(x){return !subject||x.subject===subject;});
-  if(subjects.length) html+='<div class="ta-subjects">'+subjects.map(function(x){
-    return '<span class="ta-subject">'+esc(x.subject)+'：'+esc(x.attempts)+' 題次・'+esc(mrPct(x.accuracy))+'・'+esc(x.students)+' 人</span>';
-  }).join("")+'</div>';
-  var weak=(d.weakChapters||[]).filter(function(c){return !subject||c.subject===subject;});
-  html+='<div class="mr-section"><h4>弱項章節（作答至少 5 題次、正確率低於 70%）</h4>';
-  html+=weak.length?'<div class="mr-list">'+weak.map(function(c){
-    return '<div class="mr-row weak"><div class="mr-main"><div class="mr-title">'+esc(c.subject)+' 第'+esc(c.chapter)+'章'+(c.chapterName?'｜'+esc(c.chapterName):'')+
-      '</div><div class="mr-meta">作答 '+esc(c.attempts)+' 題次，答對 '+esc(c.correct)+'，'+esc(c.students)+' 位學生練過 '+esc(c.uniqueQuestions)+' 題</div>'+
-      '<div class="mr-bar"><i style="width:'+Math.max(0,Math.min(100,Number(c.accuracy)||0))+'%"></i></div></div>'+
-      '<div class="mr-rate">'+esc(mrPct(c.accuracy))+'<small>正確率</small></div></div>';
-  }).join("")+'</div>':'<div class="mr-empty">目前沒有達到弱項門檻的章節。</div>';
-  html+='</div>';
-  var chapters=(d.chapters||[]).filter(function(c){return !subject||c.subject===subject;});
-  html+='<div class="mr-section"><h4>各章正確率</h4>';
-  html+=chapters.length?'<div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>科目</th><th>章節</th><th class="num">作答</th><th class="num">答對</th><th class="num">正確率</th><th class="num">練習學生</th><th class="num">練過題數</th><th>最近練習</th></tr></thead><tbody>'+
-    chapters.map(function(c){return '<tr><td>'+esc(c.subject)+'</td><td>第'+esc(c.chapter)+'章'+(c.chapterName?'｜'+esc(c.chapterName):'')+'</td><td class="num">'+esc(c.attempts)+'</td><td class="num">'+esc(c.correct)+'</td><td class="num '+taRateClass(c.accuracy)+'">'+esc(mrPct(c.accuracy))+'</td><td class="num">'+esc(c.students)+'</td><td class="num">'+esc(c.uniqueQuestions)+'</td><td>'+esc(mrDate(c.lastAt))+'</td></tr>';}).join("")+
-    '</tbody></table></div>':'<div class="mr-empty">尚無章節練習紀錄。</div>';
-  html+='</div>';
-  var wq=(d.weakQuestions||[]).filter(function(q){return !subject||q.subject===subject;});
-  if(wq.length){
-    html+='<div class="mr-section"><h4>最弱題目（作答至少 3 題次）</h4><div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>題目</th><th class="num">作答</th><th class="num">正確率</th><th class="num">作答學生</th></tr></thead><tbody>'+
-      wq.map(function(q){return '<tr><td>'+esc(q.subject)+' 第'+esc(q.chapter)+'章 第'+esc(q.qNo)+'題'+(q.topic?'｜'+esc(q.topic):'')+'</td><td class="num">'+esc(q.attempts)+'</td><td class="num '+taRateClass(q.accuracy)+'">'+esc(mrPct(q.accuracy))+'</td><td class="num">'+esc(q.students)+'</td></tr>';}).join("")+
-      '</tbody></table></div></div>';
-  }
-  var students=(d.students||[]).map(function(st){return taStudentView(st,subject);})
-    .filter(function(st){return !kw||String(st.name).toLowerCase().indexOf(kw)>=0||String(st.studentId).toLowerCase().indexOf(kw)>=0;});
-  students.sort(function(a,b){
-    if(sort==="accuracyLow")return (a.accuracy===null?999:a.accuracy)-(b.accuracy===null?999:b.accuracy)||b.attempts-a.attempts;
-    if(sort==="accuracyHigh")return (b.accuracy===null?-1:b.accuracy)-(a.accuracy===null?-1:a.accuracy)||b.attempts-a.attempts;
-    if(sort==="recent")return String(b.lastAt||"").localeCompare(String(a.lastAt||""));
-    if(sort==="name")return String(a.name).localeCompare(String(b.name),"zh-Hant");
-    return b.attempts-a.attempts||String(a.studentId).localeCompare(String(b.studentId));
-  });
-  html+='<div class="mr-section"><h4>學生練習量（'+students.length+' 人'+(subject?'，'+esc(subject):'')+'）</h4>'+
-    '<div class="ta-table-wrap"><table class="ta-table"><thead><tr><th>姓名</th><th>學號</th><th class="num">作答</th><th class="num">答對</th><th class="num">正確率</th><th class="num">練過題數</th><th class="num">已練章節</th><th>最近練習</th></tr></thead><tbody>'+
-    students.map(function(st){return '<tr><td>'+esc(st.name)+'</td><td>'+esc(st.studentId)+'</td><td class="num">'+esc(st.attempts)+'</td><td class="num">'+esc(st.correct)+'</td><td class="num '+taRateClass(st.accuracy)+'">'+esc(mrPct(st.accuracy))+'</td><td class="num">'+esc(st.uniqueQuestions)+'</td><td class="num">'+esc(st.practicedChapters)+'</td><td>'+esc(mrDate(st.lastAt))+'</td></tr>';}).join("")+
-    '</tbody></table></div></div>';
-  box.innerHTML=html;
-}
-function queryTeacherAnalysis(){
-  if(taLoading)return;
-  var pw=$("taPassword").value;
-  if(!pw){taStatus("請輸入分析密碼（第一次查詢會以此密碼設定，至少 6 個字元）。",true);$("taPassword").focus();return;}
-  taLoading=true;var btn=$("taQueryBtn");btn.disabled=true;btn.textContent="查詢中…";
-  taStatus("正在彙整全班練習紀錄…",false);
-  fetch(RECORD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-    body:JSON.stringify({action:"teacherAnalysis",password:pw})})
-  .then(function(r){return r.json();}).then(function(d){
-    if(!d||d.error==="unknown action"||(d.version&&d.version<8))throw new Error("analysis-not-enabled");
-    if(!d.ok)throw new Error(d.error||"unauthorized");
-    taData=d;
-    var sel=$("taSubject"),cur=sel.value;
-    sel.innerHTML='<option value="">全部科目</option>'+(d.subjects||[]).map(function(x){
-      return '<option value="'+esc(x.subject)+'">'+esc(x.subject)+'</option>';}).join("");
-    sel.value=cur;
-    taStatus(d.setup?"分析密碼已設定完成，之後查詢請用同一組密碼。":"",false);
-    btn.textContent="重新整理分析";
-    renderTeacherAnalysis();
-  }).catch(function(err){
-    var msg=err&&err.message;
-    if(msg==="analysis-not-enabled")taStatus("統整分析尚未啟用：請先將 Apps Script 更新為 v8，部署後立即回來設定分析密碼。",true);
-    else if(msg==="unauthorized")taStatus("分析密碼不正確，請重新輸入。",true);
-    else if(msg==="password-too-short")taStatus("第一次設定分析密碼至少需要 6 個字元。",true);
-    else if(msg==="locked")taStatus("密碼連續輸錯多次，已暫時鎖定，請 10 分鐘後再試。",true);
-    else taStatus("分析查詢暫時無法進行，請確認網路後再試。",true);
-  }).then(function(){taLoading=false;btn.disabled=false;if(btn.textContent==="查詢中…")btn.textContent=taData?"重新整理分析":"查詢分析";});
-}
-document.addEventListener("DOMContentLoaded",function(){
-  var btn=$("taQueryBtn");if(!btn)return;
-  btn.addEventListener("click",queryTeacherAnalysis);
-  $("taPassword").addEventListener("keydown",function(e){if(e.key==="Enter")queryTeacherAnalysis();});
-  ["taSubject","taSort"].forEach(function(id){$(id).addEventListener("change",renderTeacherAnalysis);});
-  $("taSearch").addEventListener("input",renderTeacherAnalysis);
-});
 function retryWrongQuestion(q){
   var subj = null;
   for (var i = 0; i < SUBJECTS.length; i++) if (SUBJECTS[i].name === q.subject) subj = SUBJECTS[i];
