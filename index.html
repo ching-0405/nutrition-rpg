@@ -13595,17 +13595,16 @@ document.addEventListener("DOMContentLoaded",function(){
   <p>輔英保健營養系 · 學生練習與短影音觀看統整（供學校報告）</p>
   <p id="trUpdated"></p></div>
   <div class="tr-tools">
-   <input id="trKey" type="password" placeholder="請輸入報告金鑰（Apps Script 設定的 TEACHER_REPORT_KEY）" aria-label="報告金鑰" autocomplete="off">
    <button class="tr-btn" id="trLoad" type="button">載入報告</button>
    <button class="tr-btn sub" id="trPrint" type="button">列印 / 存 PDF</button>
    <button class="tr-btn sub" id="trClose" type="button">關閉</button>
   </div>
-  <div class="tr-status" id="trStatus">輸入報告金鑰後按「載入報告」，資料即時來自 Google Sheet 後台。</div>
+  <div class="tr-status" id="trStatus">資料即時來自 Google Sheet 後台。</div>
   <div id="trBody"></div>
  </div>
 </div>
 <script>
-/* 20270101teacherreport1 */
+/* 20270101teacherreport1 20270101nokey1 */
 (function(){
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -13641,31 +13640,24 @@ function render(d){
  g("trUpdated").textContent="資料更新時間："+fmtDate(d.generatedAt)+" "+(d.generatedAt?new Date(d.generatedAt).toLocaleTimeString("zh-TW",{hour12:false}):"");
 }
 function load(){
- var key=g("trKey").value.trim();
- if(!key){g("trStatus").textContent="請先輸入報告金鑰。";return;}
- try{sessionStorage.setItem("nrpgReportKey",key);}catch(e){}
  g("trStatus").textContent="載入中…";
  fetch(RECORD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({action:"analysis",key:key})})
+  body:JSON.stringify({action:"analysis"})})
  .then(function(r){return r.json();}).then(function(d){
-  if(!d||d.error==="unknown action"||(d.version&&d.version<14)){
-   g("trStatus").textContent="後台尚未部署 Apps Script v14，請先更新 script 並部署新版本後再載入。";return;}
-  if(d.error==="key-not-set"){g("trStatus").textContent="Apps Script 尚未設定報告金鑰：請在 Apps Script「專案設定 → 指令碼屬性」新增 TEACHER_REPORT_KEY，值自訂一組密碼，再回來輸入同一組。";return;}
-  if(d.error==="unauthorized"){g("trStatus").textContent="報告金鑰不正確，請確認與 Apps Script 設定的 TEACHER_REPORT_KEY 相同。";return;}
+  if(!d||d.error==="unknown action"||(d.version&&d.version<15)){
+   g("trStatus").textContent="後台尚未部署 Apps Script v15，請先更新 script 並部署新版本後再載入。";return;}
   if(!d.ok){g("trStatus").textContent="載入失敗："+(d.error||"未知錯誤");return;}
   g("trStatus").textContent="";render(d);
- }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v14 已部署。";});
+ }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v15 已部署。";});
 }
 var btn=g("teacherReportBtn");
 if(btn)btn.addEventListener("click",function(){
  g("teacherReport").classList.add("show");
- try{g("trKey").value=sessionStorage.getItem("nrpgReportKey")||"";}catch(e){}
- if(g("trKey").value)load();
+ load();
 });
 g("trLoad").addEventListener("click",load);
 g("trClose").addEventListener("click",function(){g("teacherReport").classList.remove("show");});
 g("trPrint").addEventListener("click",function(){window.print();});
-g("trKey").addEventListener("keydown",function(e){if(e.key==="Enter")load();});
 })();
 
 </script>
