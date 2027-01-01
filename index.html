@@ -2400,7 +2400,6 @@ var BG_CANCER_PREVENTION_IMG = "assets/bg-cancer-prevention.jpg.b64?v=20261227bg
 var BG_PROCESSED_MEAT_IMG = "assets/bg-processed-meat.jpg.b64?v=20261227bg1";
 var BG_LUNG_CACHEXIA_IMG = "assets/bg-lung-cachexia.jpg.b64?v=20261227bg1";
 var BG_MUCOSITIS_IMG = "assets/bg-mucositis.jpg.b64?v=20261227bg1";
-var BG_MUCOSITIS_MAN_IMG = "assets/bg-mucositis-man.jpg.b64?v=20270101mucoman1"; /*20270101mucoman1 康先生男性背景，與答對圖同一人*/
 var BG_OVARIAN_SNACK_IMG = "assets/bg-ovarian-snack.jpg.b64?v=20261227bg1";
 var BG_TRANSPLANT_FOOD_IMG = "assets/bg-transplant-food.jpg.b64?v=20261227bg1";
 var BG_BURN_IMG = "assets/bg-burn.jpg.b64?v=20261227bg1";
@@ -2649,8 +2648,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 8 && (qIndex === 0 || qIndex === 2 || qIndex === 3)) return { src: BG_CANCER_PREVENTION_IMG, alt: "市場：健康民眾選蔬果，背景晨間運動" };
   if (chapter.n === 8 && (qIndex === 1)) return { src: BG_PROCESSED_MEAT_IMG, alt: "廚房：烤加工肉品冒煙" };
   if (chapter.n === 8 && (qIndex === 7)) return { src: BG_LUNG_CACHEXIA_IMG, alt: "病房：消瘦肺癌病人坐病床，營養師遞營養飲" };
-  if (chapter.n === 8 && qIndex === 10) return { src: BG_MUCOSITIS_MAN_IMG, alt: "病房：康先生坐在病床上摸著臉頰，口腔黏膜炎疼痛，營養師拿著紀錄板在床邊" };
-  if (chapter.n === 8 && qIndex === 16) return { src: BG_MUCOSITIS_IMG, alt: "病人張口疼痛，桌上溫涼軟質食物" };
+  if (chapter.n === 8 && (qIndex === 10 || qIndex === 16)) return { src: BG_MUCOSITIS_IMG, alt: "病人張口疼痛，桌上溫涼軟質食物" };
   if (chapter.n === 8 && (qIndex === 12)) return { src: BG_OVARIAN_SNACK_IMG, alt: "病房：年輕女子吃小點心，營養師陪同" };
   if (chapter.n === 8 && (qIndex === 14)) return { src: BG_TRANSPLANT_FOOD_IMG, alt: "隔離病房：病人床邊熟食餐盤，護理師量體溫" };
   if (chapter.n === 9 && (qIndex === 16 || qIndex === 17 || qIndex === 18 || qIndex === 19)) return { src: BG_BURN_IMG, alt: "燒傷病房：病人包紮傷口點滴輸液，營養師評估" };
@@ -2918,7 +2916,6 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 2 && t.indexOf("靜脈") > -1) {
     return { src: TPN_WARD_IMG, alt: "病房：病人臥床接受全靜脈營養，乳白色三合一營養袋掛在點滴架上，經輸液幫浦連接胸口中央靜脈導管，營養師在旁查看營養袋" };
   }
-  if (chapter.n === 2 && t === "脫離管灌吞嚥訓練") return { src: SWALLOW_IMG, alt: "照護室：阿嬤坐在輪椅上練習吞嚥，照護人員在旁協助，與答對畫面同一位阿嬤" };
   if (chapter.n === 2 && /腸道|管灌|灌食|再餵食|吞嚥/.test(t)) {
     return { src: CHAPTER_IMGS[1], alt: CHAPTER_ALTS[1] };
   }
@@ -6681,6 +6678,8 @@ function checkStudentId(entered){
 var pendingPracticeStart = null;
 function requireStudentId(onOk){
   if (studentIdVerified) { logStudentLogin(); onOk(); return; }
+  var _note = document.querySelector("#studentIdOverlay p");
+  if (_note && _note.innerHTML.indexOf("短影音") >= 0) _note.innerHTML = "自己練習需驗證學號（登入密碼），<br>請輸入你在班級名單上的學號。"; /*20270101videotime1*/
   pendingPracticeStart = onOk;
   $("studentIdErr").classList.remove("show");
   $("inStudentId").value = "";
@@ -6861,17 +6860,18 @@ function renderMyRecords(d){
     return;
   }
   var s = d.summary || {};
-  if (!s.attempts) {
+  if (!s.attempts && !s.videoSeconds) {
     box.innerHTML = '<div class="mr-empty"><b>' + esc(d.name || "同學") + '</b>，目前還沒有自己練習的作答紀錄。先選一章練習，作答後再回來查看已練章節與弱項。</div>';
     return;
-  }
+  } /*20270101videotime1*/
   var html = '<div class="mr-summary">' +
     '<div class="mr-card"><b>' + esc(s.attempts) + '</b><span>累計作答</span></div>' +
     '<div class="mr-card"><b>' + esc(mrPct(s.accuracy)) + '</b><span>整體正確率</span></div>' +
     '<div class="mr-card"><b>' + esc(s.uniqueQuestions || 0) + '</b><span>練過題數</span></div>' +
     '<div class="mr-card"><b>' + esc(s.practicedChapters || 0) + '</b><span>已練章節</span></div></div>' +
     '<div class="mr-note">' + esc(d.name || "同學") + '｜最近練習：' + esc(mrDate(s.lastPracticeAt)) +
-    '｜登入練習 ' + esc(s.loginCount || 0) + ' 次</div>';
+    '｜登入練習 ' + esc(s.loginCount || 0) + ' 次' +
+    (s.videoSeconds ? '｜短影音觀看 ' + esc(Math.round(s.videoSeconds / 6) / 10) + ' 分鐘（' + esc(s.videoViews || 0) + ' 次）' : '') + '</div>'; /*20270101videotime1*/
 
   var weak = d.weakChapters || [];
   html += '<div class="mr-section"><h4>弱項章節</h4>';
@@ -9790,7 +9790,7 @@ function playCorrectMusic(){
       start();
     }).catch(function(){ window.__correctMusicLoading = false; });
 }
-var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct-v.jpg.b64?v=20270101mucov1"; /*20270101mucov1 9:16直式滿版*/
+var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct.jpg.b64?v=20261228mucocorrect1"; /*20261228mucocorrect1*/
 function showMucositisCorrect(onDone){
   var ov = document.getElementById("mucositisCorrectFull");
   if (!ov) {
@@ -9799,7 +9799,7 @@ function showMucositisCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，康先生能吃下布丁，含淚比讚");
-    ov.innerHTML = '<img alt="康先生吃下軟質布丁，含淚向營養師比讚" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="康先生吃下軟質布丁，含淚向營養師比讚" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>軟質溫涼、少量多餐，<br>康先生吃下布丁了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9816,7 +9816,7 @@ function showMucositisCorrect(onDone){
   ov.onclick = close;
   setTimeout(close, 9000);
 }
-var TUBE_WEAN_CORRECT_IMG = "assets/tube-wean-correct-v.jpg.b64?v=20270101tubev1"; /*20270101tubev1 9:16直式滿版*/
+var TUBE_WEAN_CORRECT_IMG = "assets/tube-wean-correct.jpg.b64?v=20261228tubeweancorrect1"; /*20261228tubeweancorrect1*/
 function showTubeWeanCorrect(onDone){
   var ov = document.getElementById("tubeWeanCorrectFull");
   if (!ov) {
@@ -9825,7 +9825,7 @@ function showTubeWeanCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，阿嬤拔除鼻胃管，自己吃下第一口，家屬落淚道謝");
-    ov.innerHTML = '<img alt="阿嬤拔除鼻胃管後自己拿湯匙吃糊狀食物，家屬含淚合掌道謝" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="阿嬤拔除鼻胃管後自己拿湯匙吃糊狀食物，家屬含淚合掌道謝" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>有稠度的糊狀食物較好控制吞嚥，<br>阿嬤自己吃下第一口了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9851,7 +9851,7 @@ function showGoutCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，痛風病人腳趾消腫站起來走路，感謝營養師");
-    ov.innerHTML = '<img alt="痛風病人腳趾消腫站著走路，合掌感謝營養師，桌上有清淡香菇豆腐餐與白開水" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="痛風病人腳趾消腫站著走路，合掌感謝營養師，桌上有清淡香菇豆腐餐與白開水" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>香菇豆腐不是誘因，<br>避開啤酒、含糖飲料與快速減重，<br>腳趾消腫，終於可以走路了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -9877,7 +9877,7 @@ function showHhsCorrect(onDone){
     ov.style.background = "#fdf3e3";
     ov.setAttribute("role","alertdialog");
     ov.setAttribute("aria-label","答對了，老奶奶意識清醒，握手感謝營養師");
-    ov.innerHTML = '<img alt="老奶奶補水後意識清醒，握著醫護的手道謝" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
+    ov.innerHTML = '<img alt="老奶奶補水後意識清醒，握著醫護的手道謝" style="object-fit:contain;object-position:center;background:#fdf3e3">' +
       '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>HHS常見於高齡臥床、脫水更嚴重，<br>及時補水後老奶奶意識清醒了！<br>謝謝營養師！</b>' +
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
@@ -11972,9 +11972,63 @@ var feedSlides = []; /* [{chapter, idx, v}] + end card */
 var feedSubjectId = "";
 var feedObserver = null;
 var feedActive = -1;
+
+/* ---- 短影音觀看時間紀錄 20270101videotime1 ----
+   實際播放中（未暫停、頁面可見）才累計秒數；每累計滿 15 秒送出一次，
+   切換影片、暫停、關閉專區、切到背景或離開頁面時送出剩餘秒數。
+   觀看前需驗證學號才能歸戶；黃帷擎、黃小擎由 sendRecord 排除。 */
+var videoWatch = {}; /* feedIdx -> {seconds, subject, chapter, chapterName, title} */
+var videoWatchTimer = null;
+function videoWatchMeta(i){
+  var sl = feedSlides[i]; if (!sl) return null;
+  return { subject: currentSubject().name, chapter: sl.chapter,
+    chapterName: sl.chapterShort || "", title: (sl.v && sl.v.title) || "" };
+}
+function flushVideoWatch(i){
+  var w = videoWatch[i];
+  if (!w || w.seconds < 1) { if (w) w.seconds = 0; return; }
+  var sec = Math.round(w.seconds);
+  w.seconds = 0;
+  if (sec < 1) return;
+  sendRecord({ mode: "短影音觀看", subject: w.subject, chapter: w.chapter,
+    chapterName: w.chapterName, qNo: "", topic: w.title,
+    source: w.title, answer: "", correctAnswer: "", correct: "", seconds: sec });
+}
+function flushAllVideoWatch(){ Object.keys(videoWatch).forEach(function(k){ flushVideoWatch(k); }); }
+function tickVideoWatch(){
+  if (document.visibilityState && document.visibilityState !== "visible") return;
+  if (!$("videoOverlay").classList.contains("show")) return;
+  var i = feedActive; if (i < 0) return;
+  var slide = document.querySelector('[data-feed-idx="' + i + '"]');
+  var v = slide && slide.querySelector(".feed-video");
+  if (!v || v.paused || v.ended || v.readyState < 2) return;
+  if (!videoWatch[i]) { var m = videoWatchMeta(i); if (!m) return; m.seconds = 0; videoWatch[i] = m; }
+  videoWatch[i].seconds += 1;
+  if (videoWatch[i].seconds >= 15) flushVideoWatch(i);
+}
+function startVideoWatchTimer(){
+  if (videoWatchTimer) return;
+  videoWatchTimer = setInterval(tickVideoWatch, 1000);
+}
+document.addEventListener("visibilitychange", function(){
+  if (document.visibilityState !== "visible") flushAllVideoWatch();
+});
+window.addEventListener("pagehide", flushAllVideoWatch);
+function requireStudentIdForVideo(onOk){
+  if ((studentIdVerified && recordStudentId) || (typeof isClassroom === "function" && isClassroom())) { onOk(); return; }
+  var note = document.querySelector("#studentIdOverlay p");
+  if (note) note.innerHTML = "觀看短影音需驗證學號，<br>觀看時間會記錄到你的學習紀錄。";
+  var btn = $("studentIdOk"); if (btn) btn.textContent = "驗證並觀看影片";
+  requireStudentId(function(){
+    if (note) note.innerHTML = "自己練習需驗證學號（登入密碼），<br>請輸入你在班級名單上的學號。";
+    if (btn) btn.textContent = "驗證並進入練習";
+    onOk();
+  });
+}
 function buildFeed(){
   var subj = currentSubject();
   if (feedSlides.length && feedSubjectId === subj.id) return;
+  flushAllVideoWatch(); videoWatch = {}; /*20270101videotime1*/
   if (feedObserver) feedObserver.disconnect();
   feedSlides = [];
   feedActive = -1;
@@ -12006,7 +12060,7 @@ function buildFeed(){
       window.__videoSoundOn = true; syncFeedSoundBtn();
       document.querySelectorAll(".feed-video").forEach(function(v){ v.muted = (v!==el); if(v!==el)v.pause(); });
 if (b) b.hidden = true;
-      if (el.paused) { el.dataset.userPaused=''; var p = el.play(); if (p && p.catch) p.catch(function(){}); } else { el.dataset.userPaused='1'; el.pause(); }
+      if (el.paused) { el.dataset.userPaused=''; var p = el.play(); if (p && p.catch) p.catch(function(){}); } else { el.dataset.userPaused='1'; el.pause(); flushAllVideoWatch(); } /*20270101videotime1*/
     });
   });
   feedObserver = new IntersectionObserver(function(entries){
@@ -12022,6 +12076,7 @@ function syncFeedSoundBtn(){
 }
 function activateFeedSlide(i){
   if (i === feedActive) return;
+  if (feedActive >= 0) flushVideoWatch(feedActive); /*20270101videotime1*/
   feedActive = i;
   window.__feedActiveIdx = i;
   $("feedCount").textContent = (Math.min(i + 1, feedSlides.length)) + " / " + feedSlides.length;
@@ -12073,6 +12128,7 @@ function openVideoModal(chapter, idx){
     if (counting) clearInterval(state.timer);
   }
   videoModalChapter = chapter || (feedSlides[target] && feedSlides[target].chapter) || 0;
+  startVideoWatchTimer(); /*20270101videotime1*/
   $("videoOverlay").classList.add("show");
   syncFeedSoundBtn();
   feedActive = -1;
@@ -12084,6 +12140,7 @@ function openVideoModal(chapter, idx){
 function closeVideoModal(skipResume){
   var overlay = $("videoOverlay");
   if (!overlay.classList.contains("show")) return;
+  flushAllVideoWatch(); /*20270101videotime1*/
   overlay.classList.remove("show");
   document.querySelectorAll(".feed-video").forEach(function(v){ v.pause(); v.muted = true; });
   feedActive = -1;
@@ -12100,7 +12157,7 @@ function closeVideoModal(skipResume){
 }
 $("videoZoneBtn").addEventListener("click", function(){
   window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); /* 點入口即手勢，之後自動播放有聲 */
-  openVideoModal(0, 0);
+  requireStudentIdForVideo(function(){ openVideoModal(0, 0); }); /*20270101videotime1*/
 });
 $("feedSoundBtn").addEventListener("click", function(){
   window.__videoSoundOn = !window.__videoSoundOn;
@@ -12109,10 +12166,12 @@ $("feedSoundBtn").addEventListener("click", function(){
 });
 $("videosBackBtn").addEventListener("click", function(){ showScreen("lobby"); });
 $("chapterVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio();
+  requireStudentIdForVideo(function(){ openVideoModal(state.chapter, 0); }); /*20270101videotime1*/
 });
 $("fbVideoBtn").addEventListener("click", function(){
-  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio(); openVideoModal(state.chapter, 0);
+  window.__videoSoundOn = true; if(window.__unlockAudio)window.__unlockAudio();
+  requireStudentIdForVideo(function(){ openVideoModal(state.chapter, 0); }); /*20270101videotime1*/
 });
 $("videoCloseBtn").addEventListener("click", function(){ closeVideoModal(false); });
 document.addEventListener("keydown", function(e){
