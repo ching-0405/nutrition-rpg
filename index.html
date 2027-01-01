@@ -993,13 +993,14 @@
 
   /* Cori cycle interactive (biochem ch13 Q6) */
   .cori-wrap{padding:4px 2px 2px}
-  .cori-stage{display:grid;grid-template-columns:86px 1fr 86px;align-items:center;gap:6px}
+  .cori-stage{display:grid;grid-template-columns:80px 1fr 80px;align-items:center;gap:6px}
   .cori-organ{text-align:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 4px;color:#fff;font-weight:900}
   .cori-organ img{width:100%;border-radius:12px;display:block;margin-bottom:6px}
   .cori-organ small{display:block;color:#cfe0ff;font-weight:700;font-size:12px;margin-top:2px}
   .cori-arrows{display:flex;flex-direction:column;gap:14px}
-  .cori-slot{position:relative;min-height:52px;border:2.5px dashed rgba(255,217,77,.65);border-radius:14px;background:rgba(255,217,77,.06);color:#ffe9a8;font-weight:800;font-size:13px;cursor:pointer;padding:6px 26px 6px 8px;text-align:center}
-  .cori-slot .dir{position:absolute;right:8px;top:50%;transform:translateY(-50%);font-size:20px;color:#ffd94d}
+  .cori-slot{position:relative;min-height:52px;border:2.5px dashed rgba(255,217,77,.65);border-radius:14px;background:rgba(255,217,77,.06);color:#ffe9a8;font-weight:800;font-size:12.5px;cursor:pointer;padding:6px 34px 6px 8px;text-align:center;white-space:nowrap}
+  .cori-slot[data-slot="1"]{padding:6px 8px 6px 34px}
+  .cori-slot .dir{position:absolute;right:7px;top:50%;transform:translateY(-50%);font-size:19px;color:#ffd94d;line-height:1;pointer-events:none}
   .cori-slot.filled{border-style:solid;background:rgba(94,200,242,.14);color:#fff}
   .cori-slot .chip-in{display:inline-block;background:#ffd94d;color:#5b4300;border-radius:99px;padding:5px 14px;font-size:16px;font-weight:900}
   .cori-slot.correct{border-color:#4ade80;background:rgba(74,222,128,.16)}
@@ -1008,8 +1009,8 @@
   .cori-chip.sel{outline:3px solid #5ec8f2;outline-offset:2px}
   .cori-chip.used{opacity:.35;box-shadow:none}
   .cori-note{text-align:center;color:#cfe0ff;font-size:13.5px;margin-top:10px;font-weight:700}
-  .cori-slot .dir.left{right:auto;left:8px}
-  @keyframes coriFlow{0%{transform:translateX(-6px);opacity:.4}50%{opacity:1}100%{transform:translateX(6px);opacity:.4}}
+  .cori-slot .dir.left{right:auto;left:7px}
+  @keyframes coriFlow{0%{transform:translate(-6px,-50%);opacity:.4}50%{opacity:1}100%{transform:translate(6px,-50%);opacity:.4}}
   .cori-slot.correct .dir{animation:coriFlow 1.1s ease-in-out infinite}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
 
@@ -2641,6 +2642,16 @@ var NUTRITION_VIDEO_ASSETS = {
       duration: "約 75 秒",
       src: "assets/nitrogen-balance.mp4.b64?parts=45&v=20261224nitro1",
       poster: "assets/nitrogen-balance-poster.jpg.b64?v=20261224nitro1" }
+  ]
+};
+/* 生物化學影片專區：第 13 章「醣類代謝」Cori cycle。 */
+var BIOCHEM_VIDEO_ASSETS = {
+  13: [
+    { title: "Cori cycle 介紹",
+      desc: "劇烈運動時肌肉來不及用氧氣，先快速產生能量，同時產生乳酸；乳酸搭血液到肝臟，肝臟花力氣把乳酸重新做成葡萄糖，再送回肌肉，讓肌肉繼續有力氣。乳酸去肝臟，葡萄糖回肌肉，這就是 Cori cycle。",
+      duration: "約 40 秒",
+      src: "assets/cori-cycle-intro-v1.mp4.b64?parts=52&v=20270101cori1",
+      poster: "assets/cori-cycle-poster.jpg.b64?v=20270101cori1" }
   ]
 };
 function chapterVideos(n, subj){
@@ -5637,6 +5648,7 @@ BIOCHEM_CHAPTERS.forEach(function(ch){
 });
 SUBJECTS[2].questions = GROUP_QUESTIONS;
 SUBJECTS[6].chapters = BIOCHEM_CHAPTERS;
+SUBJECTS[6].videos = BIOCHEM_VIDEO_ASSETS; /*20270101corivid1*/
 SUBJECTS[6].questions = BIOCHEM_QUESTIONS;
 /* 食品衛生與安全：依《新編食品衛生與安全》八版分類，共 15 章 268 題。
    全部取自營養師國考「食品衛生與安全」考科真題，不足20題照實、沒題省略。 */
