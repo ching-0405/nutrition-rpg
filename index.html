@@ -1449,9 +1449,9 @@
 .tr-head{border-bottom:4px solid #1f5fa8;padding-bottom:14px;margin-bottom:16px}
 .tr-head h2{margin:0;font-size:28px;color:#144a86}
 .tr-head p{margin:6px 0 0;color:#5a6b7c;font-weight:700}
-.tr-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.tr-tools{display:flex;gap:10px;flex-wrap:nowrap;align-items:center;margin:14px 0}/*20270101trbtn1*/
 .tr-tools input{flex:1;min-width:200px;padding:11px 14px;border:2px solid #b9cadd;border-radius:10px;font-size:16px}
-.tr-btn{background:#1f5fa8;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer}
+.tr-btn{background:#1f5fa8;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer;white-space:nowrap;flex:0 1 auto}
 .tr-btn.sub{background:#e6eef6;color:#144a86}
 .tr-status{font-weight:800;color:#8a5a12;margin:10px 0;line-height:1.7}
 .tr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
@@ -1469,7 +1469,7 @@
 .tr-table td{padding:7px 8px;border-bottom:1px solid #dbe6f2}
 .tr-table tr:nth-child(even) td{background:#f5f9fd}
 .tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
-@media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
+@media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-tools{gap:8px}.tr-btn{flex:1 1 0;padding:11px 6px;font-size:15px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
 @media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-noprint{display:none!important}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
@@ -8645,11 +8645,11 @@ function activityFor(ch, qi, subjectId){
     if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
       /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
       return imgOptAct(
-        ["assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2","assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2",
-         "assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2","assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2"],
-        ["去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖"],
+        ["assets/biochem-gout-option-a.webp.b64?v=20270101goutpill3","assets/biochem-gout-option-b.webp.b64?v=20270101goutpill3",
+         "assets/biochem-gout-option-c.webp.b64?v=20270101goutpill3","assets/biochem-gout-option-d.webp.b64?v=20270101goutpill3"],
+        ["去背藥瓶與粉紅圓形雙凸藥錠卡通插圖","去背藥瓶與桃紅橢圓雙凸藥錠卡通插圖","去背藥瓶與綠蓋粉紅身膠囊卡通插圖","去背藥瓶與亮黃橢圓雙凸藥錠卡通插圖"],
         "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
-        "痛風治療機制", true); /*20270101goutpill2 依台灣 allopurinol 粉紅圓形雙凸錠卡通化去背*/
+        "痛風治療機制", true); /*20270101goutpill3 依選項酵素代表抑制劑台灣藥錠外觀卡通化去背 A allopurinol粉紅圓錠 B capecitabine桃紅橢圓錠 C hydroxyurea綠粉膠囊 D febuxostat亮黃橢圓錠*/
     }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
@@ -8746,11 +8746,11 @@ function activityFor(ch, qi, subjectId){
     if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
       /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
       return imgOptAct(
-        ["assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2","assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2",
-         "assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2","assets/biochem-gout-pill-real.webp.b64?v=20270101goutpill2"],
-        ["去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖","去背藥瓶與粉紅圓形雙凸 allopurinol 藥錠卡通插圖"],
+        ["assets/biochem-gout-option-a.webp.b64?v=20270101goutpill3","assets/biochem-gout-option-b.webp.b64?v=20270101goutpill3",
+         "assets/biochem-gout-option-c.webp.b64?v=20270101goutpill3","assets/biochem-gout-option-d.webp.b64?v=20270101goutpill3"],
+        ["去背藥瓶與粉紅圓形雙凸藥錠卡通插圖","去背藥瓶與桃紅橢圓雙凸藥錠卡通插圖","去背藥瓶與綠蓋粉紅身膠囊卡通插圖","去背藥瓶與亮黃橢圓雙凸藥錠卡通插圖"],
         "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
-        "痛風治療機制", true); /*20270101goutpill2 依台灣 allopurinol 粉紅圓形雙凸錠卡通化去背*/
+        "痛風治療機制", true); /*20270101goutpill3 依選項酵素代表抑制劑台灣藥錠外觀卡通化去背 A allopurinol粉紅圓錠 B capecitabine桃紅橢圓錠 C hydroxyurea綠粉膠囊 D febuxostat亮黃橢圓錠*/
     }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
@@ -13943,7 +13943,7 @@ document.addEventListener("DOMContentLoaded",function(){
   <p id="trUpdated"></p></div>
   <div class="tr-tools">
    <button class="tr-btn" id="trLoad" type="button">載入報告</button>
-   <button class="tr-btn sub" id="trPrint" type="button">列印 / 存 PDF</button>
+   <button class="tr-btn sub" id="trPrint" type="button">列印 / PDF</button>
    <button class="tr-btn sub" id="trClose" type="button">關閉</button>
   </div>
   <div class="tr-status" id="trStatus">資料即時來自 Google Sheet 後台。</div>
