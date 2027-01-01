@@ -1416,6 +1416,35 @@
   .mr-verdict.ok{background:#e5f6ec;color:#177245}.mr-verdict.bad{background:#fdecea;color:#b03a2e}
   @media(max-width:640px){.mr-box{padding:18px 14px}.mr-summary{grid-template-columns:repeat(2,1fr)}.mr-query{flex-direction:column}.mr-row{align-items:flex-start}.mr-bar{min-width:130px}.mr-retry{padding:9px 11px}}
 
+/* 20270101teacherreport1 統整分析報告 */
+.tr-overlay{display:none;position:fixed;inset:0;z-index:90;background:#eef3f8;overflow:auto;padding:18px}
+.tr-overlay.show{display:block}
+.tr-wrap{max-width:1080px;margin:0 auto;background:#fff;color:#1c2b3a;border-radius:16px;box-shadow:0 8px 30px rgba(20,40,70,.18);padding:28px 30px 36px;font-family:"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif}
+.tr-head{border-bottom:4px solid #1f5fa8;padding-bottom:14px;margin-bottom:16px}
+.tr-head h2{margin:0;font-size:28px;color:#144a86}
+.tr-head p{margin:6px 0 0;color:#5a6b7c;font-weight:700}
+.tr-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.tr-tools input{flex:1;min-width:200px;padding:11px 14px;border:2px solid #b9cadd;border-radius:10px;font-size:16px}
+.tr-btn{background:#1f5fa8;color:#fff;border:0;border-radius:10px;padding:11px 20px;font-size:16px;font-weight:800;cursor:pointer}
+.tr-btn.sub{background:#e6eef6;color:#144a86}
+.tr-status{font-weight:800;color:#8a5a12;margin:10px 0;line-height:1.7}
+.tr-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:16px 0}
+.tr-card{background:linear-gradient(160deg,#f2f7fd,#e2edf9);border:1px solid #c4d8ee;border-radius:14px;padding:14px;text-align:center}
+.tr-card b{display:block;font-size:28px;color:#144a86}
+.tr-card span{font-weight:800;color:#5a6b7c;font-size:14px}
+.tr-sec{margin:26px 0;page-break-inside:avoid}
+.tr-sec h3{font-size:20px;color:#144a86;border-left:6px solid #f0a13c;padding-left:10px;margin:0 0 12px}
+.tr-bar-row{display:grid;grid-template-columns:minmax(120px,240px) 1fr 110px;gap:10px;align-items:center;margin:7px 0;font-weight:700}
+.tr-bar{background:#e6eef6;border-radius:99px;height:20px;overflow:hidden}
+.tr-bar i{display:block;height:100%;background:linear-gradient(90deg,#2e86d8,#57b26a);border-radius:99px}
+.tr-bar.weak i{background:linear-gradient(90deg,#e2574c,#f0a13c)}
+.tr-table{width:100%;border-collapse:collapse;font-size:14.5px}
+.tr-table th{background:#1f5fa8;color:#fff;padding:8px;text-align:left}
+.tr-table td{padding:7px 8px;border-bottom:1px solid #dbe6f2}
+.tr-table tr:nth-child(even) td{background:#f5f9fd}
+.tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
+@media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
+@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-noprint{display:none!important}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -1972,7 +2001,7 @@
         <span class="pill" style="background:var(--sky-soft);color:#12567f;border-color:#9fd3f5">
           <span class="dot" id="tDot"></span><span id="tConnText">連線中…</span>
         </span>
-        <button class="btn btn-sub" id="changePwBtn" type="button" style="min-height:44px;padding:8px 18px">修改密碼</button>
+        <button class="btn btn-main" id="teacherReportBtn" type="button" style="min-height:44px;padding:8px 18px">數據分析</button><button class="btn btn-sub" id="changePwBtn" type="button" style="min-height:44px;padding:8px 18px">修改密碼</button>
         <button class="btn btn-sub" id="lockTeacherBtn" type="button" style="min-height:44px;padding:8px 18px">鎖定控制台</button>
         <button class="btn btn-sub" id="teacherBackBtn" type="button" style="min-height:44px;padding:8px 18px">回大廳</button>
       </div>
@@ -13560,5 +13589,85 @@ document.addEventListener("DOMContentLoaded",function(){
 })();
 </script>
 
+<div class="tr-overlay" id="teacherReport" role="dialog" aria-modal="true" aria-labelledby="trTitle">
+ <div class="tr-wrap">
+  <div class="tr-head"><h2 id="trTitle">營養師養成物語 統整分析報告</h2>
+  <p>輔英保健營養系 · 學生練習與短影音觀看統整（供學校報告）</p>
+  <p id="trUpdated"></p></div>
+  <div class="tr-tools">
+   <input id="trKey" type="password" placeholder="請輸入報告金鑰（Apps Script 設定的 TEACHER_REPORT_KEY）" aria-label="報告金鑰" autocomplete="off">
+   <button class="tr-btn" id="trLoad" type="button">載入報告</button>
+   <button class="tr-btn sub" id="trPrint" type="button">列印 / 存 PDF</button>
+   <button class="tr-btn sub" id="trClose" type="button">關閉</button>
+  </div>
+  <div class="tr-status" id="trStatus">輸入報告金鑰後按「載入報告」，資料即時來自 Google Sheet 後台。</div>
+  <div id="trBody"></div>
+ </div>
+</div>
+<script>
+/* 20270101teacherreport1 */
+(function(){
+function g(id){return document.getElementById(id);}
+function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+function pct(v){return v==null?"—":v+"%";}
+function fmtDate(v){if(!v)return "—";var d=new Date(v);return isNaN(d.getTime())?"—":d.getFullYear()+"/"+(d.getMonth()+1)+"/"+d.getDate();}
+function bars(rows,labelFn,valFn,max,weak){
+ if(!rows.length)return '<p class="tr-note">尚無資料</p>';
+ return rows.map(function(r){var v=valFn(r)||0;var w=max?Math.max(2,Math.min(100,v/max*100)):2;
+  return '<div class="tr-bar-row"><div>'+esc(labelFn(r))+'</div><div class="tr-bar'+(weak?" weak":"")+'"><i style="width:'+w+'%"></i></div><div>'+esc(r._label)+'</div></div>';}).join("");
+}
+function render(d){
+ var o=d.overview;
+ var cards=[["名單學生",o.rosterCount],["已練習",o.active],["未練習",o.inactive],["總作答",o.attempts],
+  ["整體正確率",pct(o.accuracy)],["近7天作答",o.last7Attempts],["近30天作答",o.last30Attempts],
+  ["短影音總分鐘",o.videoMinutes],["短影音觀看次數",o.videoViews],["觀看學生數",o.videoStudents]];
+ var h='<div class="tr-cards">'+cards.map(function(c){return '<div class="tr-card"><b>'+esc(c[1])+'</b><span>'+esc(c[0])+'</span></div>';}).join("")+'</div>';
+ h+='<p class="tr-note">本報告統整學生自己練習逐題作答與短影音實際播放時間；近 7 天有 '+o.last7Students+' 位、近 30 天有 '+o.last30Students+' 位學生練習。</p>';
+ var subs=d.subjects.map(function(x){x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
+ h+='<div class="tr-sec"><h3>各科目正確率</h3>'+bars(subs,function(x){return x.subject;},function(x){return x.accuracy;},100,false)+'</div>';
+ var weak=d.weakChapters.map(function(x){x._label=pct(x.accuracy)+"（"+x.attempts+"題）";return x;});
+ h+='<div class="tr-sec"><h3>弱項章節（作答≥5次、正確率&lt;70%）</h3>'+bars(weak,function(x){return x.subject+" 第"+x.chapter+"章 "+(x.chapterName||"");},function(x){return x.accuracy;},100,true)+'</div>';
+ var top=d.students.slice(0,10).map(function(x){x._label=x.attempts+"題 / "+pct(x.accuracy);return x;});
+ h+='<div class="tr-sec"><h3>學生練習量前 10 名</h3>'+bars(top,function(x){return x.name;},function(x){return x.attempts;},top.length?top[0].attempts:0,false)+'</div>';
+ var vids=d.videos.slice(0,10).map(function(x){x._label=x.minutes+"分鐘 / "+x.students+"人";return x;});
+ h+='<div class="tr-sec"><h3>短影音觀看分鐘前 10 支</h3>'+bars(vids,function(x){return x.title||x.chapterName;},function(x){return x.minutes;},vids.length?vids[0].minutes:0,false)+'</div>';
+ h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3><table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
+  d.weakQuestions.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table></div>';
+ h+='<div class="tr-sec"><h3>學生統整</h3><table class="tr-table"><tr><th>姓名</th><th>作答</th><th>正確率</th><th>近7天</th><th>近30天</th><th>最後練習</th><th>影片分鐘</th></tr>'+
+  d.students.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
+ h+='<div class="tr-sec"><h3>章節統整</h3><table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
+  d.chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table></div>';
+ g("trBody").innerHTML=h;
+ g("trUpdated").textContent="資料更新時間："+fmtDate(d.generatedAt)+" "+(d.generatedAt?new Date(d.generatedAt).toLocaleTimeString("zh-TW",{hour12:false}):"");
+}
+function load(){
+ var key=g("trKey").value.trim();
+ if(!key){g("trStatus").textContent="請先輸入報告金鑰。";return;}
+ try{sessionStorage.setItem("nrpgReportKey",key);}catch(e){}
+ g("trStatus").textContent="載入中…";
+ fetch(RECORD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
+  body:JSON.stringify({action:"analysis",key:key})})
+ .then(function(r){return r.json();}).then(function(d){
+  if(!d||d.error==="unknown action"||(d.version&&d.version<14)){
+   g("trStatus").textContent="後台尚未部署 Apps Script v14，請先更新 script 並部署新版本後再載入。";return;}
+  if(d.error==="key-not-set"){g("trStatus").textContent="Apps Script 尚未設定報告金鑰：請在 Apps Script「專案設定 → 指令碼屬性」新增 TEACHER_REPORT_KEY，值自訂一組密碼，再回來輸入同一組。";return;}
+  if(d.error==="unauthorized"){g("trStatus").textContent="報告金鑰不正確，請確認與 Apps Script 設定的 TEACHER_REPORT_KEY 相同。";return;}
+  if(!d.ok){g("trStatus").textContent="載入失敗："+(d.error||"未知錯誤");return;}
+  g("trStatus").textContent="";render(d);
+ }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v14 已部署。";});
+}
+var btn=g("teacherReportBtn");
+if(btn)btn.addEventListener("click",function(){
+ g("teacherReport").classList.add("show");
+ try{g("trKey").value=sessionStorage.getItem("nrpgReportKey")||"";}catch(e){}
+ if(g("trKey").value)load();
+});
+g("trLoad").addEventListener("click",load);
+g("trClose").addEventListener("click",function(){g("teacherReport").classList.remove("show");});
+g("trPrint").addEventListener("click",function(){window.print();});
+g("trKey").addEventListener("keydown",function(e){if(e.key==="Enter")load();});
+})();
+
+</script>
 </body>
 </html>
