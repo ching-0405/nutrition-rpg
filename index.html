@@ -995,7 +995,7 @@
   .cori-wrap{padding:4px 2px 2px}
   .cori-stage{display:grid;grid-template-columns:86px 1fr 86px;align-items:center;gap:6px}
   .cori-organ{text-align:center;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:10px 4px;color:#fff;font-weight:900}
-  .cori-organ .ico{font-size:34px;line-height:1.1}
+  .cori-organ img{width:100%;border-radius:12px;display:block;margin-bottom:6px}
   .cori-organ small{display:block;color:#cfe0ff;font-weight:700;font-size:12px;margin-top:2px}
   .cori-arrows{display:flex;flex-direction:column;gap:14px}
   .cori-slot{position:relative;min-height:52px;border:2.5px dashed rgba(255,217,77,.65);border-radius:14px;background:rgba(255,217,77,.06);color:#ffe9a8;font-weight:800;font-size:13px;cursor:pointer;padding:6px 26px 6px 8px;text-align:center}
@@ -1008,6 +1008,7 @@
   .cori-chip.sel{outline:3px solid #5ec8f2;outline-offset:2px}
   .cori-chip.used{opacity:.35;box-shadow:none}
   .cori-note{text-align:center;color:#cfe0ff;font-size:13.5px;margin-top:10px;font-weight:700}
+  .cori-slot .dir.left{right:auto;left:8px}
   @keyframes coriFlow{0%{transform:translateX(-6px);opacity:.4}50%{opacity:1}100%{transform:translateX(6px);opacity:.4}}
   .cori-slot.correct .dir{animation:coriFlow 1.1s ease-in-out infinite}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
@@ -8901,12 +8902,12 @@ function renderCoriCycle(){
   coriState = { sel:null, slots:[null,null], revealed:false };
   $("activityBody").innerHTML =
     '<div class="cori-wrap"><div class="cori-stage">' +
-    '<div class="cori-organ"><div class="ico">💪</div>肌肉</div>' +
+    '<div class="cori-organ"><img src="assets/biochem-cori-muscle.jpg.b64?v=20270101cori2" alt="肌肉吉祥物插圖">肌肉</div>' +
     '<div class="cori-arrows">' +
     '<button class="cori-slot" type="button" data-slot="0">肌肉 → 肝臟<span class="dir">➜</span></button>' +
-    '<button class="cori-slot" type="button" data-slot="1">肝臟 → 肌肉<span class="dir">➜</span></button>' +
+    '<button class="cori-slot" type="button" data-slot="1">肝臟 → 肌肉<span class="dir left">⬅</span></button>' +
     '</div>' +
-    '<div class="cori-organ"><div class="ico">🟤</div>肝臟</div>' +
+    '<div class="cori-organ"><img src="assets/biochem-cori-liver.jpg.b64?v=20270101cori2" alt="肝臟吉祥物插圖">肝臟</div>' +
     '</div>' +
     '<div class="cori-chips">' +
     '<button class="cori-chip" type="button" data-chip="乳酸">乳酸</button>' +
@@ -8942,7 +8943,7 @@ function paintCori(){
     var v = coriState.slots[i];
     btn.classList.toggle("filled", !!v);
     btn.innerHTML = (v ? '<span class="chip-in">' + v + '</span>' : labels[i]) +
-      '<span class="dir">➜</span>';
+      (i === 0 ? '<span class="dir">➜</span>' : '<span class="dir left">⬅</span>');
   });
   document.querySelectorAll(".cori-chip").forEach(function(btn){
     var v = btn.getAttribute("data-chip");
