@@ -359,8 +359,9 @@
   .fb-explain{margin:8px 0 0;font-weight:700;line-height:1.75;font-size:calc(15px * var(--qfs,1));color:#dbe7ff;overflow-wrap:anywhere}
   .fb-src{margin:9px 0 0;font-size:calc(13px * var(--qfs,1));font-weight:800}
   .fb-src a{color:#5ec8f2}
-  .next-row{display:flex;justify-content:flex-end;gap:10px;flex-wrap:wrap;margin-top:16px}
-  .next-row .fb-video-btn{margin-right:auto}
+  /* 解析區按鈕水平對齊：同一排、等寬等高，不因手機寬度錯行 20270101btnrow1 */
+  .next-row{display:flex;justify-content:space-between;align-items:stretch;gap:10px;flex-wrap:nowrap;margin-top:16px}
+  .next-row .btn{flex:1 1 0;min-width:0;min-height:52px;padding:12px 10px;white-space:nowrap}
   /* 自己練習：題目下方返回章節選擇（課堂模式由 JS 隱藏） */
   .practice-back-btn{width:100%;margin-top:30px;min-height:56px;font-size:16.5px;letter-spacing:.04em}
   /* 對話階段不顯示返回鈕，避免點對話框時誤觸；題目選項出現後才在題目下方顯示 */
