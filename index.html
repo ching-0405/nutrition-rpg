@@ -9712,6 +9712,7 @@ function showMucositisCorrect(onDone){
   setTimeout(close, 9000);
 }
 var TUBE_WEAN_THANK_SRC = "assets/tube-wean-thank-v1.mp4.b64?parts=12&v=20270101tubethank1"; /*20270101tubethank1 阿嬤感謝影片9:16*/
+var TUBE_WEAN_THANK_MAN_SRC = "assets/tube-wean-thank-man-v1.mp4.b64?parts=7&v=20270101tubethankman1"; /*20270101tubethankman1 膳療2-14男生版阿嬤感謝影片9:16*/
 function showTubeWeanCorrect(onDone){
   var ov = document.getElementById("tubeWeanCorrectFull");
   if (!ov) {
@@ -9726,7 +9727,9 @@ function showTubeWeanCorrect(onDone){
     document.body.appendChild(ov);
   }
   var v = ov.querySelector("video");
-  v.src = TUBE_WEAN_THANK_SRC;
+  var manVer = (typeof state !== "undefined" && state.gender === 1); /*20270101tubethankman1 選男播男生版、選女播女生版*/
+  v.poster = manVer ? "assets/tube-wean-thank-man-poster.jpg.b64?v=20270101tubethankman1" : "assets/tube-wean-thank-poster.jpg.b64?v=20270101tubethank1";
+  v.src = manVer ? TUBE_WEAN_THANK_MAN_SRC : TUBE_WEAN_THANK_SRC;
   showFullOverlay(ov);
   v.currentTime = 0;
   window.__videoSoundOn = true;
@@ -9889,7 +9892,7 @@ function prefetchWrongVideoFor(chapter, topic, qIndex){
   else if (chapter === 13 && topic === "兒童癲癇生酮飲食") src = "assets/keto-seizure.mp4.b64?parts=3&v=20261228keto2";
   else if (chapter === 7 && topic === "低鈉食品與鉀") src = "assets/low-sodium-salt-hyperkalemia.mp4.b64?parts=6&v=20261227lowsalt1";
   else if (chapter === 1 && qIndex === 4 && topic === "SOAP紀錄") src = "assets/soap-correct.mp4.b64?parts=3&v=20261228soapcorrect1"; /*20261228soapcorrect1 答對影片預載*/
-  else if (chapter === 2 && topic === "脫離管灌吞嚥訓練") src = "assets/tube-wean-thank-v1.mp4.b64?parts=12&v=20270101tubethank1"; /*20270101tubethank1 答對感謝影片預載*/
+  else if (chapter === 2 && topic === "脫離管灌吞嚥訓練") src = (typeof state !== "undefined" && state.gender === 1) ? "assets/tube-wean-thank-man-v1.mp4.b64?parts=7&v=20270101tubethankman1" : "assets/tube-wean-thank-v1.mp4.b64?parts=12&v=20270101tubethank1"; /*20270101tubethankman1 答對感謝影片依性別預載*/
   if (src) window.__prefetchWrongVideo(src);
 }
 function showTpnStop(onDone){
