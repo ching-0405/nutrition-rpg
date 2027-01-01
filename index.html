@@ -429,6 +429,8 @@
   .cal-vote .vote-count{font-weight:700;opacity:.85;margin-left:2px}
   .img-wrap{position:relative;display:block;width:100%;aspect-ratio:1/1;border-radius:12px;overflow:hidden;background:#bcd9ea}
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
+  .opt.visual.cutout .img-wrap{background:radial-gradient(circle at 50% 42%,rgba(94,200,242,.20),rgba(8,18,38,.55) 72%)} /*20270101goutpill1 去背藥物深色卡底*/
+  .opt.visual.cutout .opt-img{object-fit:contain}
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
     background:rgba(255,255,255,.75);filter:blur(7px);opacity:0;pointer-events:none;
     animation:steamUp 2.6s ease-in-out infinite}
@@ -8352,7 +8354,7 @@ var OUTCOME_IMGS = [
   "assets/img-e66eadca70.b64?v=20261219vid2",
   "assets/img-a150148099.b64?v=20261219vid2"
 ];
-function imgOptAct(images, alts, reveal, topicLabel){
+function imgOptAct(images, alts, reveal, topicLabel, cutout){
   /* 圖片選項 (2026-12-14 redesign): the four options THEMSELVES are
      image answer cards in a 2x2 grid — tap the image to answer. There
      is NO auxiliary hint image, hotspot or explanatory caption before
@@ -8362,7 +8364,7 @@ function imgOptAct(images, alts, reveal, topicLabel){
      correct option. Stem, option text and answer are unchanged. */
   return { type:"image-options", label:"圖片選項", title:"點圖片作答",
     hint:"四張圖片分別是 A、B、C、D 四個選項，點圖片（或選項文字）作答。",
-    images:images, alts:alts, reveal:reveal, topicLabel:topicLabel || "" };
+    images:images, alts:alts, reveal:reveal, topicLabel:topicLabel || "", cutout:!!cutout };
 }
 function diagramAct(title, hint, caption, cards, reveal){
   /* Concept-card diagram: used where a stock scene photo would not
@@ -8643,11 +8645,11 @@ function activityFor(ch, qi, subjectId){
     if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
       /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
       return imgOptAct(
-        ["assets/biochem-gout-bottle-a.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-b.jpg.b64?v=20270101biochemgout1",
-         "assets/biochem-gout-bottle-c.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-d.jpg.b64?v=20270101biochemgout1"],
-        ["酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖"],
+        ["assets/biochem-gout-pill-a.webp.b64?v=20270101goutpill1","assets/biochem-gout-pill-b.webp.b64?v=20270101goutpill1",
+         "assets/biochem-gout-pill-c.webp.b64?v=20270101goutpill1","assets/biochem-gout-pill-d.webp.b64?v=20270101goutpill1"],
+        ["去背藥瓶與粉紅圓形藥丸插圖","去背藥瓶與藍色橢圓藥丸插圖","去背藥瓶與綠白膠囊插圖","去背藥瓶與紫色三角形藥丸插圖"],
         "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
-        "痛風治療機制");
+        "痛風治療機制", true); /*20270101goutpill1 藥物去背＋藥丸顏色形狀*/
     }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
@@ -8744,11 +8746,11 @@ function activityFor(ch, qi, subjectId){
     if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
       /* 生化22-3痛風：四瓶酵素抑制劑藥瓶點選作答 20270101biochemgout1 */
       return imgOptAct(
-        ["assets/biochem-gout-bottle-a.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-b.jpg.b64?v=20270101biochemgout1",
-         "assets/biochem-gout-bottle-c.jpg.b64?v=20270101biochemgout1","assets/biochem-gout-bottle-d.jpg.b64?v=20270101biochemgout1"],
-        ["酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖","酵素抑制劑藥瓶插圖"],
+        ["assets/biochem-gout-pill-a.webp.b64?v=20270101goutpill1","assets/biochem-gout-pill-b.webp.b64?v=20270101goutpill1",
+         "assets/biochem-gout-pill-c.webp.b64?v=20270101goutpill1","assets/biochem-gout-pill-d.webp.b64?v=20270101goutpill1"],
+        ["去背藥瓶與粉紅圓形藥丸插圖","去背藥瓶與藍色橢圓藥丸插圖","去背藥瓶與綠白膠囊插圖","去背藥瓶與紫色三角形藥丸插圖"],
         "Allopurinol 是次黃嘌呤類似物，抑制 xanthine oxidase（黃嘌呤氧化酶），減少尿酸生成，故答案為 A。",
-        "痛風治療機制");
+        "痛風治療機制", true); /*20270101goutpill1 藥物去背＋藥丸顏色形狀*/
     }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 13) {
@@ -10518,7 +10520,7 @@ function renderQuestion(){
         /* The option itself is an image card: image + letter + the
            authentic option text. Tapping anywhere on the card answers.
            Images load lazily, only when this question is shown. */
-        optsHtml += '<button class="opt visual' + (imgOpts.calendar ? " cal-chip" : "") +
+        optsHtml += '<button class="opt visual' + (imgOpts.cutout ? " cutout" : "") + (imgOpts.calendar ? " cal-chip" : "") +
           (imgOpts.calendar && state.calChoice === i ? " sel" : "") +
           '" type="button" data-i="' + i + '"' +
           (imgOpts.calendar ? ' aria-label="' + LETTERS[i] + " " + esc(text) + '"' : "") + '>' +
