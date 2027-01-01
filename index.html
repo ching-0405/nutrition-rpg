@@ -6594,7 +6594,7 @@ try {
 } catch (e) {}
 function sendRecord(ev){
   if (!recordStudentId || !RECORD_ENDPOINT) return;
-  if ((recordStudentName || "").trim() === "黃帷擎" || (state.name || "").trim() === "黃帷擎") return;
+  if (["黃帷擎","黃小擎"].indexOf((recordStudentName || "").trim()) >= 0 || ["黃帷擎","黃小擎"].indexOf((state.name || "").trim()) >= 0) return; /*20270101excludehuangxiaoqing1*/
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
@@ -6845,7 +6845,7 @@ function retryWrongQuestion(q){
   renderChapterMap();
   selectChapter(chapter, false);
   var enteredName = $("inName").value.trim();
-  var name = (enteredName && enteredName !== "黃帷擎") ? enteredName : (recordStudentName || state.name || "同學");
+  var name = (enteredName && enteredName !== "黃帷擎" && enteredName !== "黃小擎") ? enteredName : (recordStudentName || state.name || "同學");
   state.name = name;
   $("inName").value = name;
   state.playerId = sanitizeKey(name) + "-" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
