@@ -343,6 +343,18 @@
     background:linear-gradient(180deg,#ff7a45,#e83a3a);color:#fff;font-weight:900;font-size:calc(17px * var(--qfs,1));
     padding:12px 20px}
   .ans-submit[disabled]{opacity:.5;cursor:default}
+  /* GI gauge (nutrition ch5 q7): hot vs refrigerated scene + zone track */
+  .gi-scene img{width:100%;display:block;border-radius:14px;border:2.5px solid #3c4f7d}
+  .gi-caps{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:9px}
+  .gi-cap{text-align:center;font-weight:900;font-size:calc(15px * var(--qfs,1));
+    border-radius:12px;padding:8px 4px;line-height:1.4}
+  .gi-cap.hot{background:#fff1e0;color:#9a4a00;border:2px solid #f0b26b}
+  .gi-cap.cold{background:#e3f0ff;color:#17507e;border:2px solid #8fc1ee}
+  .ans-slider.gi .ans-range::-webkit-slider-runnable-track{
+    background:linear-gradient(90deg,#22a55b,#a8d94e 30%,#f5c542 55%,#f59e0b 78%,#e83a3a)}
+  .ans-slider.gi .ans-range::-moz-range-track{
+    background:linear-gradient(90deg,#22a55b,#a8d94e 30%,#f5c542 55%,#f59e0b 78%,#e83a3a)}
+  .ans-slider.gi .ans-range::-moz-range-progress{background:transparent}
   .pm-ans-range{width:100%;min-height:36px;accent-color:#f59e0b;margin-top:10px}
   .pm-opts.slider-stops{grid-template-columns:repeat(4,1fr)}
   .pm-opts.slider-stops .pm-opt{flex-direction:column;align-items:center;text-align:center;gap:5px}
@@ -8540,6 +8552,17 @@ function activityFor(ch, qi, subjectId){
         "糖質新生");
     }
   }
+  if ((subjectId || state.subject) === "nutrition" && ch === 5) {
+    var gq5 = NUTRITION_QUESTIONS[4] && NUTRITION_QUESTIONS[4][qi];
+    if (gq5 && gq5.topic === "抗性澱粉與升糖" && gq5.opts.join(",") === "30,60,80,95") {
+      /* 營養學第5章第7題：GI儀表拉條，左熱食右冷藏情境圖 20270101gigauge1 */
+      return { type:"interactive", kind:"gi-gauge", answerSlider:true,
+        label:"GI 儀表", title:"拉動儀表預測冷藏後的 GI",
+        hint:"左邊是熱食水煮馬鈴薯（GI 80），右邊是同一碗冷藏後。拉動下方 GI 儀表，停在你預測的數值再送出答案。",
+        reveal:"冷藏使部分澱粉回凝形成抗性澱粉，消化變慢，GI 由約 80 降至約 60；趁熱食用則較易快速升糖。",
+        topicLabel:"抗性澱粉與升糖" };
+    }
+  }
   if ((subjectId || state.subject) === "nutrition" && ch === 7) {
     var nq = NUTRITION_QUESTIONS[6] && NUTRITION_QUESTIONS[6][qi];
     if (nq && nq.topic === "完全與不完全蛋白" && nq.opts.join(",") === "藜麥,豆腐,豬皮,牛奶") {
@@ -8595,6 +8618,17 @@ function activityFor(ch, qi, subjectId){
         ["脾臟器官插圖","胃器官插圖","肺器官插圖","大腦器官插圖"],
         "肝臟與腎臟糖質新生合成的葡萄糖，主要供應紅血球與大腦等高度依賴葡萄糖的組織，故答案為 D 大腦。",
         "糖質新生");
+    }
+  }
+  if ((subjectId || state.subject) === "nutrition" && ch === 5) {
+    var gq5 = NUTRITION_QUESTIONS[4] && NUTRITION_QUESTIONS[4][qi];
+    if (gq5 && gq5.topic === "抗性澱粉與升糖" && gq5.opts.join(",") === "30,60,80,95") {
+      /* 營養學第5章第7題：GI儀表拉條，左熱食右冷藏情境圖 20270101gigauge1 */
+      return { type:"interactive", kind:"gi-gauge", answerSlider:true,
+        label:"GI 儀表", title:"拉動儀表預測冷藏後的 GI",
+        hint:"左邊是熱食水煮馬鈴薯（GI 80），右邊是同一碗冷藏後。拉動下方 GI 儀表，停在你預測的數值再送出答案。",
+        reveal:"冷藏使部分澱粉回凝形成抗性澱粉，消化變慢，GI 由約 80 降至約 60；趁熱食用則較易快速升糖。",
+        topicLabel:"抗性澱粉與升糖" };
     }
   }
   if ((subjectId || state.subject) === "nutrition" && ch === 7) {
@@ -8681,6 +8715,19 @@ function renderActivity(){
     $("activityTitle").textContent = act.title;
     $("activityHint").textContent = act.hint;
     $("activityBody").innerHTML = "";
+    return;
+  }
+  if (act.kind === "gi-gauge") {
+    panel.className = "activity show";
+    $("activityType").textContent = act.label;
+    $("activityType").className = "activity-type interactive";
+    $("activityTitle").textContent = act.title;
+    $("activityHint").textContent = act.hint;
+    $("activityBody").innerHTML =
+      '<div class="gi-scene"><img src="assets/nutri-ch05-gi-potato.jpg.b64?v=20270101gigauge1" ' +
+      'alt="左邊熱騰騰的水煮紅皮馬鈴薯，右邊同一碗馬鈴薯放在冰箱裡冷藏"></div>' +
+      '<div class="gi-caps"><div class="gi-cap hot">熱食<br>GI 80</div>' +
+      '<div class="gi-cap cold">冷藏後<br>GI ？</div></div>';
     return;
   }
   if (act.kind === "adime-chart") {
@@ -9894,25 +9941,30 @@ function setAnsSliderSel(i, snap){
   if (range && snap) range.value = ansSliderSel;
   paintAnswerSlider();
 }
+function ansOptLabel(q, i){
+  var act = state.activity;
+  return (act && act.kind === "gi-gauge") ? "GI " + q.opts[i] : q.opts[i];
+}
 function renderAnswerSlider(q){
   var box = $("ansSlider");
+  var gi = !!(state.activity && state.activity.kind === "gi-gauge");
   var mine = state.myAnswers[state.qIndex];
   ansSliderSel = (mine !== undefined && mine >= 0) ? mine : null;
   var stops = "";
   q.opts.forEach(function(text, i){
     stops += '<button class="ans-stop" type="button" data-stop="' + i +
       '" aria-pressed="false" aria-label="選項 ' + LETTERS[i] + '：' + esc(text) + '">' +
-      '<span class="letter">' + LETTERS[i] + "</span>" + esc(text) +
+      '<span class="letter">' + LETTERS[i] + "</span>" + esc(ansOptLabel(q, i)) +
       '<span class="pct"></span></button>';
   });
   box.innerHTML =
     '<div class="ans-current" id="ansCurrent"></div>' +
     '<input class="ans-range" id="ansRange" type="range" min="0" max="3" step="any" value="' +
       (ansSliderSel === null ? "1.5" : ansSliderSel) +
-      '" aria-label="答案拉條：左右拉動選擇建議注射的胰島素單位">' +
+      '" aria-label="' + (gi ? "GI 儀表拉條：左右拉動預測冷藏後的 GI 值" : "答案拉條：左右拉動選擇建議注射的胰島素單位") + '">' +
     '<div class="ans-stops">' + stops + "</div>" +
     '<button class="ans-submit" id="ansSubmit" type="button"></button>';
-  box.className = "ans-slider show";
+  box.className = "ans-slider show" + (gi ? " gi" : "");
   var range = $("ansRange");
   range.addEventListener("input", function(){
     setAnsSliderSel(Math.round(parseFloat(this.value)), false);
@@ -9960,19 +10012,21 @@ function paintAnswerSlider(){
   range.disabled = locked;
   range.style.setProperty("--fill", (parseFloat(range.value) / 3 * 100) + "%");
   range.setAttribute("aria-valuetext",
-    disp === null ? "尚未選擇" : LETTERS[disp] + "，" + q.opts[disp]);
+    disp === null ? "尚未選擇" : LETTERS[disp] + "，" + ansOptLabel(q, disp));
   cur.className = "ans-current" +
     (revealed && answered && mine >= 0 ? (mine === q.ans ? " good" : " bad") : "");
   if (disp === null) {
     cur.removeAttribute("data-sel");
     cur.innerHTML = answered
       ? '<span class="big">未作答</span>作答已截止，等待教師公布答案'
-      : '<span class="big">尚未選擇</span>左右拉動拉條，選出建議注射的胰島素單位';
+      : '<span class="big">尚未選擇</span>' + ((state.activity && state.activity.kind === "gi-gauge")
+          ? "左右拉動 GI 儀表，預測冷藏後的 GI 值"
+          : "左右拉動拉條，選出建議注射的胰島素單位");
   } else {
     cur.setAttribute("data-sel", disp);
     var label = (revealed && (!answered || mine === -1)) ? "正確答案" : "你選的是";
     cur.innerHTML = label + '<span class="big"><span class="letter">' + LETTERS[disp] +
-      "</span>" + esc(q.opts[disp]) +
+      "</span>" + esc(ansOptLabel(q, disp)) +
       (revealed && answered && mine >= 0 ? (mine === q.ans ? " ✓" : " ✕") : "") + "</span>";
   }
   /* Percentages only after reveal, mirroring the option buttons. */
@@ -10002,7 +10056,7 @@ function paintAnswerSlider(){
     submit.disabled = ansSliderSel === null;
     submit.textContent = ansSliderSel === null ? "先拉動拉條選擇答案"
       : (ansSliderSel === mine ? "已作答：" + LETTERS[mine] + "（截止前可更改）"
-         : "更改答案：" + LETTERS[ansSliderSel] + " · " + q.opts[ansSliderSel]);
+         : "更改答案：" + LETTERS[ansSliderSel] + " · " + ansOptLabel(q, ansSliderSel));
   } else if (locked) {
     submit.disabled = true;
     submit.textContent = "作答已截止，等待教師公布";
@@ -10011,7 +10065,7 @@ function paintAnswerSlider(){
     submit.textContent = "先拉動拉條選擇答案";
   } else {
     submit.disabled = false;
-    submit.textContent = "送出答案：" + LETTERS[ansSliderSel] + " · " + q.opts[ansSliderSel];
+    submit.textContent = "送出答案：" + LETTERS[ansSliderSel] + " · " + ansOptLabel(q, ansSliderSel);
   }
 }
 
