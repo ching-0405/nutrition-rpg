@@ -13257,6 +13257,34 @@ watchRoom(CLASSROOM_ROOM);
 .sl-result{margin-top:14px;border-radius:14px;padding:14px 16px;line-height:1.7;background:#e9eef5}
 .sl-result.good{background:#fff3b0}.sl-result.bad{background:#fdecec}
 .sl-fs-btn{margin-top:10px}
+/* 互動簡報題目與練習區同一介面：深藍底、金框對話框、深色選項卡 20270101slquizvn1 */
+#screen-slides .sl-card{background:linear-gradient(180deg,#0d1830,#101f3d 55%,#0d1830);border:3px solid #26355c;color:#eef4ff}
+#screen-slides .sl-head{color:#eef4ff}
+#screen-slides .sl-head .who{color:#a9bde0}
+.sl-scene{aspect-ratio:16/8.4;overflow:visible;border:2px solid rgba(255,255,255,.25);border-radius:18px;margin-bottom:14px}
+.sl-scene .bg{border-radius:16px}
+.sl-scene .char{right:2%;width:29%;height:96%;border-radius:14px;box-shadow:0 10px 18px rgba(10,30,60,.35)}
+.sl-dialogue{position:relative;left:auto;right:auto;bottom:auto;z-index:4;margin:-54px 8px 0;
+  background:linear-gradient(180deg,rgba(13,24,48,.97),rgba(7,13,30,.98));border:3px solid #d9a92c;border-radius:18px;
+  padding:28px 20px 18px;box-shadow:0 14px 30px rgba(4,10,28,.55),inset 0 0 0 2px rgba(246,196,83,.22)}
+.sl-nameplate{top:-20px;left:20px;background:#0d1830;color:#ffd94d;border:2.5px solid #d9a92c;border-radius:12px;
+  padding:6px 18px;font-size:16px;letter-spacing:.04em;box-shadow:0 5px 14px rgba(4,10,28,.5)}
+.sl-q{color:#fff;font-size:19px;line-height:1.7}
+.sl-opts{gap:11px;margin-top:16px}
+.sl-opt{background:#16233f;border:2px solid #3c4f7d;border-radius:16px;color:#eef4ff;min-height:62px;padding:14px 16px}
+.sl-opt .L{min-width:52px;width:auto;height:40px;border-radius:11px;border:1.5px solid rgba(255,255,255,.4);padding:0 10px}
+.sl-opt.picked{border-color:#5ec8f2;background:#1b2c4d;box-shadow:0 0 0 2.5px #5ec8f2 inset}
+.sl-opt.correct{border-color:#2ee06f;background:linear-gradient(180deg,#14532d,#0f3d22);box-shadow:0 0 0 2px rgba(46,224,111,.35)}
+.sl-opt.wrong{border-color:#ff6b6b;background:#3d1620}
+.sl-result{background:rgba(9,17,38,.92);border:2px solid #3c4f7d;color:#eef4ff}
+.sl-result.good{background:linear-gradient(180deg,#14532d,#0f3d22);border-color:#2ee06f}
+.sl-result.bad{background:#3d1620;border-color:#ff6b6b}
+#screen-slides .sl-follow{color:#a9bde0}
+.sl-fs-quiz{background:linear-gradient(180deg,#0d1830,#101f3d 55%,#0d1830);border:3px solid #26355c;color:#eef4ff}
+.sl-fs-quiz .sl-scene{aspect-ratio:16/8.4}
+.sl-fs-stat{color:#fff}
+#slFsOverlay{background:#0d1830}
+@media(max-width:640px){.sl-fs-quiz .sl-scene{aspect-ratio:16/10}.sl-dialogue{margin:-44px 4px 0;padding:24px 15px 15px}.sl-q{font-size:17px}}
 @media(max-width:640px){body:has(#screen-slides.active) .wrap{padding-left:6px;padding-right:6px}#screen-slides .sl-student{max-width:none}#screen-slides .sl-card{padding:12px 8px;border-radius:14px}#screen-slides .sl-head{padding-bottom:8px}#screen-slides .sl-follow{padding:12px 6px}}
 #slFsOverlay{position:fixed;inset:0;z-index:10001;background:#fff;display:none;align-items:flex-start;justify-content:center}/*20261231slidehd1 20261231slidecenter1*/
 #slFsOverlay.show{display:flex}
@@ -13264,7 +13292,7 @@ watchRoom(CLASSROOM_ROOM);
 #slFsBar{position:absolute;left:0;right:0;bottom:0;display:flex;gap:10px;align-items:center;justify-content:center;padding:14px;background:linear-gradient(transparent,rgba(0,0,0,.55))}
 #slFsBar button{border:0;border-radius:999px;padding:11px 18px;font-size:16px;font-weight:900;cursor:pointer;background:rgba(255,255,255,.94);color:#17325e;white-space:nowrap;flex:none}
 #slFsPage{white-space:nowrap;flex:none}
-@media(max-width:640px){.sl-fs-quiz{padding:10px}.sl-fs-quiz .sl-scene{aspect-ratio:4/3.6}.sl-fs-quiz .sl-q{font-size:16px}.sl-fs-quiz .sl-opt{font-size:15px;min-height:52px}#slFsBar{gap:7px;padding:10px 8px}#slFsBar button{padding:10px 13px;font-size:15px}}
+@media(max-width:640px){.sl-fs-quiz{padding:10px}.sl-fs-quiz .sl-scene{aspect-ratio:16/10}.sl-fs-quiz .sl-q{font-size:17px}.sl-fs-quiz .sl-opt{font-size:15px;min-height:52px}#slFsBar{gap:7px;padding:10px 8px}#slFsBar button{padding:10px 13px;font-size:15px}}
 #slFsPage{color:#fff;font-weight:900;text-shadow:0 1px 4px #000}
 </style>
 <script>
@@ -13274,7 +13302,7 @@ watchRoom(CLASSROOM_ROOM);
 (function(){
 "use strict";
 var V="20261231slidecenter1",ROOM="slides",DB="https://nutrition-rpg-default-rtdb.asia-southeast1.firebasedatabase.app";
-var LETTERS=["A","B","C","D"],COLORS=["#2b7bbb","#2e9e6b","#e8912d","#d6567f"];
+var LETTERS=["A","B","C","D"],COLORS=["#ec5f9e","#3aa7e8","#22a55b","#f59e0b"];
 var TITLES=["營養照護流程與紀錄","目錄","壹、營養照護流程","貳、營養篩選","貳、營養篩選工具","貳、營養不良危險因子","參、營養評估","參、營養評估","肆、營養診斷","肆、營養診斷","肆、營養診斷 PES","練習題｜營養診斷 PES","伍、營養介入","伍、營養介入","陸、監測與評值","陸、監測評值資料","目錄","柒、營養照顧紀錄","柒、SOAP 紀錄","練習題｜SOAP 紀錄","柒、ADIME 紀錄","練習題｜ADIME 紀錄","柒、IER 紀錄","總結回顧：營養照護流程","營養照護流程與紀錄"];
 var QUIZZES={
 12:{q:"營養照顧程序中，營養診斷之「PES」敘述，下列何者錯誤？",opts:["P是problem","E是evaluation","S是signs","S是symptoms"],answer:1,explain:"PES的E是etiology（病因），不是evaluation；S則涵蓋signs與symptoms，故B錯誤。（114年第二次膳食療養學第3題）"},
@@ -13468,7 +13496,7 @@ function renderStudent(){
         var cls="sl-opt",mark="";
         if(revealed){if(k===quiz.answer){cls+=" correct";mark='<span style="margin-left:auto;color:#1f9d63">✓</span>'}
           else if(k===picked){cls+=" wrong";mark='<span style="margin-left:auto;color:#d64545">✗</span>'}}
-        else if(k===picked){cls+=" picked";mark='<span style="margin-left:auto;color:#1b3a6b">●</span>'}
+        else if(k===picked){cls+=" picked";mark='<span style="margin-left:auto;color:#5ec8f2;font-weight:900;white-space:nowrap">●</span>'}
         return'<button class="'+cls+'" data-k="'+k+'" '+(revealed?"disabled":"")+'>'+
           '<span class="L" style="background:'+COLORS[k]+'">'+LETTERS[k]+'</span><span>'+esc(text)+'</span>'+mark+'</button>'}).join("")+'</div>';
     if(revealed){
@@ -13532,7 +13560,7 @@ function syncFs(){
       var pct=sum?Math.round(votes[k]/sum*100):0;
       var cls="sl-opt"+(revealed&&k===quiz.answer?" correct":"");
       return '<div class="'+cls+'"><span class="L" style="background:'+COLORS[k]+'">'+LETTERS[k]+'</span><span>'+esc(text)+'</span>'+
-        '<span style="margin-left:auto;color:#1b3a6b">'+(revealed&&k===quiz.answer?"✓ ":"")+pct+'% · '+votes[k]+' 票</span></div>'}).join("")+'</div>'+
+        '<span style="margin-left:auto;color:#5ec8f2;font-weight:900;white-space:nowrap">'+(revealed&&k===quiz.answer?"✓ ":"")+pct+'% · '+votes[k]+' 票</span></div>'}).join("")+'</div>'+
     '<div class="sl-fs-stat">全班作答：已作答 '+sum+' / '+ps+' 人'+(revealed?"，已公布正解 "+LETTERS[quiz.answer]:"，公布前學生可改選")+'</div>'+
     (revealed?'<div class="sl-result good"><b>正解 '+LETTERS[quiz.answer]+'。</b>'+esc(quiz.explain)+'</div>':"")+
     (fsTeacher?'<div class="control-btns" style="margin-top:12px"><button class="btn btn-main" id="slFsReveal" '+(revealed?"disabled":"")+'>'+(revealed?"已公布答案":"公布答案")+'</button>'+
