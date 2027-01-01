@@ -3083,11 +3083,11 @@ var NUTRITION_BG = {
   "10:能量平衡基本概念": ["assets/nutri-ch10-g2.jpg.b64?v=20270101nutriallbg1", "女子提著蔬菜在公園散步，旁有自行車與野餐均衡餐點"],
   "10:每日能量消耗組成": ["assets/nutri-ch10-g2.jpg.b64?v=20270101nutriallbg1", "女子提著蔬菜在公園散步，旁有自行車與野餐均衡餐點"],
   "10:能量盈餘與脂肪堆積": ["assets/nutri-ch10-g2.jpg.b64?v=20270101nutriallbg1", "女子提著蔬菜在公園散步，旁有自行車與野餐均衡餐點"],
-  "10:減重能量缺口換算": ["assets/nutri-ch10-g2.jpg.b64?v=20270101nutriallbg1", "女子提著蔬菜在公園散步，旁有自行車與野餐均衡餐點"],
+  "10:減重能量缺口換算": ["assets/nutri-ch10-weight-bg.jpg.b64?v=20270101weightbg1", "年輕男子站在體重計上，旁有空白月曆、均衡餐點與空白計算機"],
   "10:食物產熱效應估算": ["assets/nutri-ch10-g3.jpg.b64?v=20270101nutriallbg1", "男子享用冒著熱氣的均衡餐點"],
   "10:三大營養素產熱效應": ["assets/nutri-ch10-g3.jpg.b64?v=20270101nutriallbg1", "男子享用冒著熱氣的均衡餐點"],
   "10:食物產熱效應": ["assets/nutri-ch10-g3.jpg.b64?v=20270101nutriallbg1", "男子享用冒著熱氣的均衡餐點"],
-  "10:飢餓訊號與食慾調控": ["assets/nutri-ch10-g4.jpg.b64?v=20270101nutriallbg1", "年輕女子清晨醒來伸展，旁有均衡早餐"],
+  "10:飢餓訊號與食慾調控": ["assets/nutri-ch10-ghrelin-bg.jpg.b64?v=20270101ghrelinbg1", "女子餐前肚子餓想著食物，旁有胃釋放飢餓訊號往大腦的示意圖"],
   "10:脂肪細胞分泌訊號": ["assets/nutri-ch10-g4.jpg.b64?v=20270101nutriallbg1", "年輕女子清晨醒來伸展，旁有均衡早餐"],
   "10:睡眠與食慾荷爾蒙": ["assets/nutri-ch10-g4.jpg.b64?v=20270101nutriallbg1", "年輕女子清晨醒來伸展，旁有均衡早餐"],
   "10:瘦素與體脂肪": ["assets/nutri-ch10-g4.jpg.b64?v=20270101nutriallbg1", "年輕女子清晨醒來伸展，旁有均衡早餐"],
@@ -8604,6 +8604,19 @@ function activityFor(ch, qi, subjectId){
         topicLabel:"抗性澱粉與升糖" };
     }
   }
+  if ((subjectId || state.subject) === "nutrition" && ch === 10) {
+    var bq10 = NUTRITION_QUESTIONS[9] && NUTRITION_QUESTIONS[9][qi];
+    if (bq10 && bq10.topic === "基礎代謝率影響因素" &&
+        bq10.opts.join(",") === "處在炎熱環境會降低基礎代謝率,處在寒冷環境會增加基礎代謝率,飢餓會降低基礎代謝率,運動會增加基礎代謝率") {
+      /* 營養學第10章第1題：四個選項改圖片卡 20270101nutri10img1 */
+      return imgOptAct(
+        ["assets/nutri-ch10-opt-hot.jpg.b64?v=20270101nutri10img1","assets/nutri-ch10-opt-cold.jpg.b64?v=20270101nutri10img1",
+         "assets/nutri-ch10-opt-hungry.jpg.b64?v=20270101nutri10img1","assets/nutri-ch10-opt-exercise.jpg.b64?v=20270101nutri10img1"],
+        ["炎熱環境下滿身汗搧扇子的男子插圖","寒冷雪地裡發抖的男子插圖","肚子餓看著空盤子的男子插圖","在健身房舉啞鈴運動的男子插圖"],
+        "炎熱環境需增加血液循環與排汗散熱，基礎代謝率不會降低，反而可能上升，故 A 錯誤；寒冷產熱與運動會提高代謝，飢餓則啟動適應性節能而降低。",
+        "基礎代謝率影響因素");
+    }
+  }
   if ((subjectId || state.subject) === "nutrition" && ch === 7) {
     var nq = NUTRITION_QUESTIONS[6] && NUTRITION_QUESTIONS[6][qi];
     if (nq && nq.topic === "完全與不完全蛋白" && nq.opts.join(",") === "藜麥,豆腐,豬皮,牛奶") {
@@ -8670,6 +8683,19 @@ function activityFor(ch, qi, subjectId){
         hint:"",
         reveal:"冷藏使部分澱粉回凝形成抗性澱粉，消化變慢，GI 由約 80 降至約 60；趁熱食用則較易快速升糖。",
         topicLabel:"抗性澱粉與升糖" };
+    }
+  }
+  if ((subjectId || state.subject) === "nutrition" && ch === 10) {
+    var bq10 = NUTRITION_QUESTIONS[9] && NUTRITION_QUESTIONS[9][qi];
+    if (bq10 && bq10.topic === "基礎代謝率影響因素" &&
+        bq10.opts.join(",") === "處在炎熱環境會降低基礎代謝率,處在寒冷環境會增加基礎代謝率,飢餓會降低基礎代謝率,運動會增加基礎代謝率") {
+      /* 營養學第10章第1題：四個選項改圖片卡 20270101nutri10img1 */
+      return imgOptAct(
+        ["assets/nutri-ch10-opt-hot.jpg.b64?v=20270101nutri10img1","assets/nutri-ch10-opt-cold.jpg.b64?v=20270101nutri10img1",
+         "assets/nutri-ch10-opt-hungry.jpg.b64?v=20270101nutri10img1","assets/nutri-ch10-opt-exercise.jpg.b64?v=20270101nutri10img1"],
+        ["炎熱環境下滿身汗搧扇子的男子插圖","寒冷雪地裡發抖的男子插圖","肚子餓看著空盤子的男子插圖","在健身房舉啞鈴運動的男子插圖"],
+        "炎熱環境需增加血液循環與排汗散熱，基礎代謝率不會降低，反而可能上升，故 A 錯誤；寒冷產熱與運動會提高代謝，飢餓則啟動適應性節能而降低。",
+        "基礎代謝率影響因素");
     }
   }
   if ((subjectId || state.subject) === "nutrition" && ch === 7) {
