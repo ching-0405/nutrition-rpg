@@ -6621,16 +6621,10 @@ $("inStudentId").addEventListener("keydown", function(e){
 var RECORD_ENDPOINT = "https://script.google.com/macros/s/AKfycbyS8U_C__IAh0QZhnnfloMJN-EP4UZiPbdurQsucjRbrRaR8hjqDk1COoiOB0QR-0ZMnQ/exec";
 var recordStudentId = "";
 var recordStudentName = "";
-var recordSession = "";
 try {
   recordStudentId = sessionStorage.getItem("nrpgStudentId") || "";
   recordStudentName = sessionStorage.getItem("nrpgStudentName") || "";
-  recordSession = sessionStorage.getItem("nrpgRecordSession") || "";
-  if (!recordSession) {
-    recordSession = Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
-    sessionStorage.setItem("nrpgRecordSession", recordSession);
-  }
-} catch (e) {}
+} catch (e) {} /*20270101nosession1*/
 function sendRecord(ev){
   if (!recordStudentId || !RECORD_ENDPOINT) return;
   var _exNames = [recordStudentName, state.name, ($("inName") ? $("inName").value : "")];
@@ -6641,7 +6635,6 @@ function sendRecord(ev){
   ev.studentId = recordStudentId;
   ev.name = recordStudentName || "";
   ev.nickname = state.name || "";
-  ev.session = recordSession;
   var body = JSON.stringify({ action: "log", events: [ev] });
   try {
     if (navigator.sendBeacon &&
