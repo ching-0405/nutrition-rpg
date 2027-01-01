@@ -6908,8 +6908,10 @@ $("startBtn").addEventListener("click", function(){
   var name = $("inName").value.trim();
   var err = $("formErr");
   if (!name) {
-    err.textContent = "實習營養師，請先填好姓名，教師才能依分數幫你加分喔！";
-    err.classList.add("show");
+    /* 20270101namehint1: 不顯示填姓名提示句，只聚焦姓名欄 */
+    err.textContent = "";
+    err.classList.remove("show");
+    $("inName").scrollIntoView({behavior:"smooth", block:"center"});
     $("inName").focus();
     return;
   }
