@@ -10625,33 +10625,40 @@ function showHfSymptoms(onDone){
   setTimeout(close, 6000);
 }
 
-/* 答對輕快背景音樂：Joyful Background（331music，Pixabay Content License）副歌10秒、頭尾淡入淡出、不循環 20270101joyful1 */
+/* 答對背景音樂：膳食療養學維持原溫馨音樂（15.6秒循環）；營養學葉酸題改輕快音樂
+   Joyful Background（331music，Pixabay Content License）副歌10秒、不循環 20270101joyful2 */
 function stopCorrectMusic(){
-  if (window.__correctMusic) { try { window.__correctMusic.pause(); window.__correctMusic.currentTime = 0; } catch (e) {} }
+  ["__correctMusicWarm","__correctMusicJoyful"].forEach(function(k){
+    if (window[k]) { try { window[k].pause(); window[k].currentTime = 0; } catch (e) {} }
+  });
 }
-function playCorrectMusic(){
+function playCorrectMusic(kind){
   if (!soundOn) return;
+  var joyful = kind === "joyful";
+  var key = joyful ? "__correctMusicJoyful" : "__correctMusicWarm";
   var start = function(){
     try {
-      window.__correctMusic.loop = false;
-      window.__correctMusic.volume = 0.45;
-      window.__correctMusic.currentTime = 0;
-      var p = window.__correctMusic.play();
+      window[key].loop = !joyful;
+      window[key].volume = 0.45;
+      window[key].currentTime = 0;
+      var p = window[key].play();
       if (p && p.catch) p.catch(function(){});
     } catch (e) {}
   };
-  if (window.__correctMusic) { start(); return; }
-  if (window.__correctMusicLoading) return;
-  window.__correctMusicLoading = true;
-  fetch("assets/correct-joyful.mp3.b64?v=20270101joyful1").then(function(r){ return r.text(); })
+  if (window[key]) { start(); return; }
+  if (window[key + "Loading"]) return;
+  window[key + "Loading"] = true;
+  fetch(joyful ? "assets/correct-joyful.mp3.b64?v=20270101joyful1"
+               : "assets/correct-warm.mp3.b64?v=20261230correctmusic2")
+    .then(function(r){ return r.text(); })
     .then(function(b64){
       var bin = atob(b64.trim());
       var bytes = new Uint8Array(bin.length);
       for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      window.__correctMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
-      window.__correctMusicLoading = false;
+      window[key] = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window[key + "Loading"] = false;
       start();
-    }).catch(function(){ window.__correctMusicLoading = false; });
+    }).catch(function(){ window[key + "Loading"] = false; });
 }
 var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct-v.jpg.b64?v=20270101mucov1"; /*20270101mucov1 9:16直式滿版*/
 function showMucositisCorrect(onDone){
@@ -10799,7 +10806,7 @@ function showFolateNtdCorrect(onDone){
   }
   ov.querySelector("img").src = FOLATE_NTD_CORRECT_IMG;
   showFullOverlay(ov);
-  playCorrectMusic();
+  playCorrectMusic("joyful");
   var done = false;
   function close(){
     if (done) return; done = true;
