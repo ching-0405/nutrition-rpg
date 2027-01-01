@@ -8037,6 +8037,18 @@ function activityFor(ch, qi, subjectId){
         "糖質新生");
     }
   }
+  if ((subjectId || state.subject) === "nutrition" && ch === 7) {
+    var nq = NUTRITION_QUESTIONS[6] && NUTRITION_QUESTIONS[6][qi];
+    if (nq && nq.topic === "完全與不完全蛋白" && nq.opts.join(",") === "藜麥,豆腐,豬皮,牛奶") {
+      /* 營養學第7章平台第1題（115第二次#20）：四個選項改圖片卡 20270101nutri7img1 */
+      return imgOptAct(
+        ["assets/nutri-ch07-opt-quinoa.jpg.b64?v=20270101nutri7img1","assets/nutri-ch07-opt-tofu.jpg.b64?v=20270101nutri7img1",
+         "assets/nutri-ch07-opt-porkskin.jpg.b64?v=20270101nutri7img1","assets/nutri-ch07-opt-milk.jpg.b64?v=20270101nutri7img1"],
+        ["一碗藜麥插圖","一塊豆腐插圖","一盤豬皮插圖","一杯牛奶插圖"],
+        "豬皮主要為膠原蛋白，缺乏色胺酸等必需胺基酸，屬不完全蛋白質；藜麥、豆腐與牛奶的必需胺基酸組成較完整，故正解為 C 豬皮。",
+        "完全與不完全蛋白");
+    }
+  }
   if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
@@ -8080,6 +8092,18 @@ function activityFor(ch, qi, subjectId){
         ["脾臟器官插圖","胃器官插圖","肺器官插圖","大腦器官插圖"],
         "肝臟與腎臟糖質新生合成的葡萄糖，主要供應紅血球與大腦等高度依賴葡萄糖的組織，故答案為 D 大腦。",
         "糖質新生");
+    }
+  }
+  if ((subjectId || state.subject) === "nutrition" && ch === 7) {
+    var nq = NUTRITION_QUESTIONS[6] && NUTRITION_QUESTIONS[6][qi];
+    if (nq && nq.topic === "完全與不完全蛋白" && nq.opts.join(",") === "藜麥,豆腐,豬皮,牛奶") {
+      /* 營養學第7章平台第1題（115第二次#20）：四個選項改圖片卡 20270101nutri7img1 */
+      return imgOptAct(
+        ["assets/nutri-ch07-opt-quinoa.jpg.b64?v=20270101nutri7img1","assets/nutri-ch07-opt-tofu.jpg.b64?v=20270101nutri7img1",
+         "assets/nutri-ch07-opt-porkskin.jpg.b64?v=20270101nutri7img1","assets/nutri-ch07-opt-milk.jpg.b64?v=20270101nutri7img1"],
+        ["一碗藜麥插圖","一塊豆腐插圖","一盤豬皮插圖","一杯牛奶插圖"],
+        "豬皮主要為膠原蛋白，缺乏色胺酸等必需胺基酸，屬不完全蛋白質；藜麥、豆腐與牛奶的必需胺基酸組成較完整，故正解為 C 豬皮。",
+        "完全與不完全蛋白");
     }
   }
   if ((subjectId || state.subject) !== "diet-therapy") {
