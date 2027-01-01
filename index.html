@@ -2323,6 +2323,10 @@ var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-nol
 var PUBLIC_NEEDS_IMG = "assets/public-needs-scene.jpg.b64?v=20261228pubneeds1";
 var PUBLIC_B12_IMG = "assets/public-b12-scene.jpg.b64?v=20261229b12lab1";
 var FIPRONIL_IMG = "assets/fipronil-eggs.jpg.b64?v=20261230fipronil1";
+var BIOCH9_CHITIN_IMG = "assets/biochem-ch09-chitin.jpg.b64?v=20270101bioch9bg1";
+var BIOCH9_PEPTIDO_IMG = "assets/biochem-ch09-peptidoglycan.jpg.b64?v=20270101bioch9bg1";
+var BIOCH9_POLY_IMG = "assets/biochem-ch09-polysaccharide.jpg.b64?v=20270101bioch9bg1";
+var BIOCH9_GAG_IMG = "assets/biochem-ch09-gag.jpg.b64?v=20270101bioch9bg1";
 var GROUP3_METHODS_IMG = "assets/group3-methods.jpg.b64?v=20261230group3bg1";
 var GROUP3_EMERGENCY_IMG = "assets/group3-emergency.jpg.b64?v=20261230group3bg2";
 var GROUP3_BIDDING_IMG = "assets/group3-bidding.jpg.b64?v=20261230group3bg1";
@@ -2783,6 +2787,18 @@ function chapterScene(chapter, qIndex, topic, subjectId){
       if ([11,27].indexOf(qIndex) > -1) return { src: GROUP3_FLOW_IMG, alt: "驗收流程：核對送貨單、貼標籤、把食材箱推入庫房" };
       if ([8,32].indexOf(qIndex) > -1) return { src: GROUP3_FRESH_IMG, alt: "市場攤位：營養師挑選雞蛋、鮮魚、蝦、豬肉與當季蔬菜" };
       if ([12,25,31].indexOf(qIndex) > -1) return { src: GROUP3_COLDCHAIN_IMG, alt: "冷藏車卸貨鮮乳與冷凍箱，工作人員檢查溫度推入冷凍庫" };
+    }
+    /* 生化第9章醣類：20題依主題分8組背景，不再整章同一張章節圖
+       （20270101bioch9bg1；圖內無文字、不標示答案） */
+    if (subjectId === "biochem" && chapter.n === 9) {
+      if ([1].indexOf(qIndex) > -1) return { src: BIOCH9_CHITIN_IMG, alt: "幾丁質場景：螃蟹、蝦與菇類，旁有甲殼層狀結構與醣環鏈放大圖" };
+      if ([2].indexOf(qIndex) > -1) return { src: BIOCH9_PEPTIDO_IMG, alt: "細菌細胞壁場景：兩種桿菌與肽聚醣網狀結構放大圖" };
+      if ([4,14].indexOf(qIndex) > -1 || t === "醣蛋白與醣脂質") return { src: "assets/biochem-ch10.b64?v=20261224biochem1", alt: "細胞膜場景：磷脂雙層與膜蛋白" };
+      if ([6,10,19].indexOf(qIndex) > -1) return { src: BIOCH9_GAG_IMG, alt: "糖胺聚醣場景：膝關節軟骨與潤滑液、眼球玻璃體，醣環長鏈抱著水滴" };
+      if ([11].indexOf(qIndex) > -1) return { src: "assets/biochem-ch13.b64?v=20261224biochem1", alt: "肝醣場景：分支醣鏈與肝臟" };
+      if ([17].indexOf(qIndex) > -1) return { src: "assets/biochem-ch11.b64?v=20261224biochem1", alt: "酵素場景：酵素活性部位與受質分子" };
+      if ([0,5,7,13,16].indexOf(qIndex) > -1) return { src: BIOCH9_POLY_IMG, alt: "多醣場景：直鏈與分支醣環長鏈，旁有馬鈴薯、稻米與植物葉" };
+      return { src: chapter.img, alt: "單醣場景：水果、蜂蜜與醣環分子模型" };
     }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
@@ -7733,6 +7749,17 @@ function activityFor(ch, qi, subjectId){
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
   }
+  if ((subjectId || state.subject) === "biochem" && ch === 13) {
+    var bq = BIOCHEM_QUESTIONS[12] && BIOCHEM_QUESTIONS[12][qi];
+    if (bq && bq.topic === "糖質新生" && bq.opts.join(",") === "脾臟,胃,肺,大腦") {
+      return imgOptAct(
+        ["assets/gluconeogenesis-organ-spleen.jpg.b64?v=20270101organ1","assets/gluconeogenesis-organ-stomach.jpg.b64?v=20270101organ1",
+         "assets/gluconeogenesis-organ-lungs.jpg.b64?v=20270101organ1","assets/gluconeogenesis-organ-brain.jpg.b64?v=20270101organ1"],
+        ["脾臟器官插圖","胃器官插圖","肺器官插圖","大腦器官插圖"],
+        "肝臟與腎臟糖質新生合成的葡萄糖，主要供應紅血球與大腦等高度依賴葡萄糖的組織，故答案為 D 大腦。",
+        "糖質新生");
+    }
+  }
   if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
   }
@@ -7766,6 +7793,17 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "group-meal" && ch === 2) {
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
+  if ((subjectId || state.subject) === "biochem" && ch === 13) {
+    var bq = BIOCHEM_QUESTIONS[12] && BIOCHEM_QUESTIONS[12][qi];
+    if (bq && bq.topic === "糖質新生" && bq.opts.join(",") === "脾臟,胃,肺,大腦") {
+      return imgOptAct(
+        ["assets/gluconeogenesis-organ-spleen.jpg.b64?v=20270101organ1","assets/gluconeogenesis-organ-stomach.jpg.b64?v=20270101organ1",
+         "assets/gluconeogenesis-organ-lungs.jpg.b64?v=20270101organ1","assets/gluconeogenesis-organ-brain.jpg.b64?v=20270101organ1"],
+        ["脾臟器官插圖","胃器官插圖","肺器官插圖","大腦器官插圖"],
+        "肝臟與腎臟糖質新生合成的葡萄糖，主要供應紅血球與大腦等高度依賴葡萄糖的組織，故答案為 D 大腦。",
+        "糖質新生");
+    }
   }
   if ((subjectId || state.subject) !== "diet-therapy") {
     return { type:"dialogue", label:"對話題", title:"", hint:"", reveal:"", topicLabel:"" };
