@@ -5921,18 +5921,57 @@ function playFlatlineSound(){
     }, 11000)
   };
 }
+
+/* ---------------- ICU ambience (ch9 critical-care questions) ----------------
+   Teacher-supplied mix v4: second-video ward ambience + beep every 6s.
+   Low-volume loop only on 9-1/9-3/9-4/9-11; lazy-loaded on entering
+   those questions so the first screen stays fast. */
+var ICU_AMBIENCE_QS = {0:true, 2:true, 3:true, 10:true}; /* qIndex: 9-1,9-3,9-4,9-11 */
+function icuAmbienceWanted(){
+  return state.subject === "diet-therapy" && state.chapter === 9 &&
+    !!ICU_AMBIENCE_QS[state.qIndex] && state.screen === "game" && !state.answered;
+}
+function stopIcuAmbience(){
+  if (window.__icuAudio) { try { window.__icuAudio.pause(); } catch(e){} }
+}
+function playIcuAmbience(){
+  if (!soundOn || !icuAmbienceWanted()) return;
+  var start = function(){
+    if (!soundOn || !icuAmbienceWanted() || !window.__icuAudio) return;
+    window.__icuAudio.loop = true;
+    window.__icuAudio.volume = 0.45;
+    var pr = window.__icuAudio.play();
+    if (pr && pr.catch) pr.catch(function(){ /* autoplay blocked: retry on tap */ });
+  };
+  if (window.__icuAudio) { start(); return; }
+  if (window.__icuLoading) return;
+  window.__icuLoading = true;
+  fetch("assets/icu-ambience-v4.mp3.b64?v=20270101icuamb1").then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__icuAudio = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__icuAudio.preload = "auto";
+      window.__icuLoading = false;
+      start();
+    }).catch(function(){ window.__icuLoading = false; });
+}
+document.addEventListener("pointerdown", function(){ playIcuAmbience(); }, true);
 $("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   this.textContent = soundOn ? "音效：開" : "音效：關";
   this.setAttribute("aria-pressed", soundOn ? "true" : "false");
-  if (!soundOn) { stopFlatlineSound(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
+  if (!soundOn) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
+  else playIcuAmbience();
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.hidden) { stopFlatlineSound(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
+  if (document.hidden) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
 });
 
 function showScreen(name){
   stopFlatlineSound();
+  if (name !== "game") stopIcuAmbience();
   if (name !== "game" && typeof stopVideo === "function") stopVideo();
   /* 教師開放題目時自動關閉短影片視窗，不擋住作答 */
   if (name === "game" && typeof closeVideoModal === "function") closeVideoModal(true);
@@ -9162,6 +9201,7 @@ function renderQuestion(){
   var already = state.myAnswers[state.qIndex] !== undefined;
   var revealed = cls && (phase === "revealed" || !!state.revealedQs[state.qIndex]);
   state.answered = already;
+  if (icuAmbienceWanted()) playIcuAmbience(); else stopIcuAmbience();
   state.timeLeft = TIME_PER_Q;
   buildPath(); renderHearts();
   $("hudStage").textContent = (state.qIndex + 1) + " / " + QUESTIONS.length;
@@ -10192,6 +10232,7 @@ function showHealthBureauFine(onDone){
   setTimeout(close, 6000);
 }
 function answer(choice){
+  stopIcuAmbience();
   if (state.answered && !(classCanChange() && choice >= 0)) return;
   if (state.answerLocked && choice >= 0) {
     toast("先看完情境影片，作答才會解鎖");
@@ -10444,6 +10485,7 @@ function recordClassAnswer(qi, choice){
   pushPlayer(false);
 }
 function answerClassroom(choice){
+  stopIcuAmbience();
   /* Only the teacher-opened question can be answered, exactly once.
      No correctness, score, hearts or percentages are shown until reveal. */
   if (!state.control || state.control.phase !== "open") return;
