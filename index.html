@@ -6970,11 +6970,11 @@ $("soundBtn").addEventListener("click", function(){
   soundOn = !soundOn;
   this.textContent = soundOn ? "音效：開" : "音效：關";
   this.setAttribute("aria-pressed", soundOn ? "true" : "false");
-  if (!soundOn) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
+  if (!soundOn) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); if (typeof stopFineMusic === "function") stopFineMusic(); }
   else playIcuAmbience();
 });
 document.addEventListener("visibilitychange", function(){
-  if (document.hidden) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); }
+  if (document.hidden) { stopFlatlineSound(); stopIcuAmbience(); if (typeof stopCorrectMusic === "function") stopCorrectMusic(); if (typeof stopFineMusic === "function") stopFineMusic(); }
 });
 
 function showScreen(name){
@@ -10549,6 +10549,7 @@ function renderQuestion(){
     }
     if (isDietitianLawQ(q)) {
       var preFine = new Image(); preFine.src = HEALTH_BUREAU_FINE_IMG;
+      preloadFineMusic(); /*20270101finesad1 進題預載罰鍰背景音*/
     }
     if (isLabelFineQ(q)) {
       var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
@@ -11499,6 +11500,39 @@ function isDietitianLawQ(q){
   return !!(q && ((q.topic || "").indexOf("營養師法") > -1 ||
     (q.q || "").indexOf("營養師執業之相關規範") > -1));
 }
+/* 公衛營養師法罰鍰背景音：教師上傳影片抽取的悲傷音效（9.5秒），
+   滿版跳出時播放、關閉即停、音效開關控制，進題懶載入預載。
+   Marker: 20270101finesad1 */
+function stopFineMusic(){
+  if (window.__fineMusic) { try { window.__fineMusic.pause(); window.__fineMusic.currentTime = 0; } catch (e) {} }
+}
+function preloadFineMusic(){
+  if (window.__fineMusic || window.__fineMusicLoading) return;
+  window.__fineMusicLoading = true;
+  fetch("assets/health-bureau-fine-sad.mp3.b64?v=20270101finesad1")
+    .then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__fineMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__fineMusic.preload = "auto";
+      window.__fineMusicLoading = false;
+      if (window.__fineMusicWanted) playFineMusic();
+    }).catch(function(){ window.__fineMusicLoading = false; });
+}
+function playFineMusic(){
+  if (!soundOn) return;
+  window.__fineMusicWanted = true;
+  if (!window.__fineMusic) { preloadFineMusic(); return; }
+  try {
+    window.__fineMusic.loop = false;
+    window.__fineMusic.volume = 0.8;
+    window.__fineMusic.currentTime = 0;
+    var pr = window.__fineMusic.play();
+    if (pr && pr.catch) pr.catch(function(){});
+  } catch (e) {}
+}
 function showHealthBureauFine(onDone){
   var ov = document.getElementById("fineFull");
   if (!ov) {
@@ -11513,15 +11547,18 @@ function showHealthBureauFine(onDone){
   }
   ov.querySelector("img").src = HEALTH_BUREAU_FINE_IMG;
   showFullOverlay(ov);
+  playFineMusic();
   var done = false;
   function close(){
     if (done) return; done = true;
+    window.__fineMusicWanted = false;
+    stopFineMusic();
     hideFullOverlay(ov);
     ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
-  setTimeout(close, 6000);
+  setTimeout(close, 9600); /* 背景音9.5秒播完才自動關，點按可提前 */
 }
 function answer(choice){
   stopIcuAmbience();
