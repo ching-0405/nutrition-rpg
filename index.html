@@ -2211,6 +2211,21 @@ var STAFF = [
   { name:"張美惠", role:"團膳營養師", img:"assets/img-58091b016f.b64?v=20261219vid2", alt:"團膳營養師端著餐盤站在前景" },
   { name:"謝承恩", role:"呼吸治療師", img:"assets/img-0e655de49b.b64?v=20261219vid2", alt:"呼吸治療師拿著霧化面罩站在前景" }
 ];
+/* 20270101genderbg1 前景指導人員依實習營養師選擇性別切換：
+   選男全男、選女全女（0=女、1=男，與 INTERN_IMGS 同編碼）。
+   STAFF 順序：陳小安女、王子豪男、高志明男、林小葵女、吳佳玲女、
+   鄭雅婷女、劉心怡女、周建宏男、蔡宜君女、許文傑男、張美惠女、謝承恩男。 */
+var STAFF_GENDER = [0,1,1,0,0,0,0,1,0,1,0,1];
+function staffFor(chapter, qIndex, q, gender){
+  var g = gender === 1 ? 1 : 0;
+  if (q && q.staff !== undefined && STAFF[q.staff] &&
+      STAFF_GENDER[q.staff] === g) return STAFF[q.staff];
+  var pool = [];
+  for (var i = 0; i < STAFF.length; i++)
+    if (STAFF_GENDER[i] === g) pool.push(STAFF[i]);
+  var idx = (chapter + qIndex) % pool.length;
+  return pool[idx < 0 ? idx + pool.length : idx];
+}
 /* 每關專屬場景：背景、病人與道具都不同 */
 /* 場景圖路徑逐一寫死（不要用字串拼接動態組路徑），
    這樣匯出成單一 HTML 時，每張場景圖都會被內嵌成 data URI，
@@ -2286,6 +2301,7 @@ var REFEEDING_IMG = "assets/refeeding-scene.jpg.b64?v=20261226refeed1";
 var EN_FORMULA_IMG = "assets/en-formula.jpg.b64?v=20261226ch2a";
 var TUBE_RESIDUAL_IMG = "assets/tube-residual.jpg.b64?v=20261226ch2a";
 var SWALLOW_IMG = "assets/swallow-train.jpg.b64?v=20261226ch2a";
+var SWALLOW_MAN_IMG = "assets/swallow-train-man.jpg.b64?v=20270101genderbg1"; /*20270101genderbg1 男性治療師版*/
 var TPN_IMG = "assets/tpn-prep.jpg.b64?v=20261226ch2a";
 var TPN_WARD_IMG = "assets/tpn-ward-scene.jpg.b64?v=20261227tpnward1";
 var HF_IMG = "assets/hf-symptoms.jpg.b64?v=20261225hf1";
@@ -2610,8 +2626,9 @@ function chapterObjOf(subj, n){
 function questionsOf(subj, n){ return (subj.questions && subj.questions[n-1]) || []; }
 /* 題目背景：偶數題用該章專屬圖，奇數題用相符的既有場景交替，
    避免整章同一張圖，也避免出現與章名不符的病床畫面。 */
-function chapterScene(chapter, qIndex, topic, subjectId){
+function chapterScene(chapter, qIndex, topic, subjectId, gender){
   var t = topic || "";
+  var g = gender === 1 ? 1 : 0; /*20270101genderbg1 背景人員依選擇性別*/
   /* 以下頂部規則是膳食療養學專屬場景（依章與平台題號／主題對題），
      只能套用在膳食療養學；其他科目同章同題號不得誤套（六科背景稽核 2026-12-27）。 */
   if (subjectId === "diet-therapy") {
@@ -2816,7 +2833,9 @@ function chapterScene(chapter, qIndex, topic, subjectId){
     return { src: TUBE_RESIDUAL_IMG, alt: "病房：護理師以針筒經鼻胃管抽查胃殘留量，病人床頭抬高，旁有腸道營養袋" };
   }
   if (chapter.n === 2 && t.indexOf("吞嚥") > -1) {
-    return { src: SWALLOW_IMG, alt: "復健室：語言治療師指導中風長者以增稠食物練習吞嚥" };
+    return g === 1
+      ? { src: SWALLOW_MAN_IMG, alt: "復健室：男性語言治療師指導中風長者以增稠食物練習吞嚥" }
+      : { src: SWALLOW_IMG, alt: "復健室：女性語言治療師指導中風長者以增稠食物練習吞嚥" };
   }
   if (chapter.n === 2 && /全靜脈營養輸液|全靜脈營養熱量/.test(t)) {
     return { src: TPN_IMG, alt: "藥局無菌調配室：藥師在層流櫃調配全靜脈營養輸液袋" };
@@ -9240,7 +9259,7 @@ function renderQuestion(){
   /* Neutral display topic where the real subtopic would name the
      answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
   var displayTopic = act.topicLabel || q.topic;
-  var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + state.qIndex) % STAFF.length];
+  var staff = staffFor(state.chapter, state.qIndex, q, state.gender);
   var cls = isClassroom();
   $("vnBox").classList.toggle("practice", !cls);
   /* 返回章節選擇只給自己練習；課堂模式由教師控場，不顯示 */
@@ -9268,7 +9287,7 @@ function renderQuestion(){
       : state.qIndex === QUESTIONS.length - 1
         ? "第 " + state.chapter + " 章最後一題，醫療團隊全員為你加油！"
         : (!cls && state.subject !== "diet-therapy" ? "營養師團隊正在出題，請協助完成判斷！" : "醫療團隊正在討論這個情境，請協助完成判斷！");
-  var bgScene = chapterScene(chapter, state.qIndex, q.topic, state.subject);
+  var bgScene = chapterScene(chapter, state.qIndex, q.topic, state.subject, state.gender);
   $("sceneTag").textContent = "第 " + state.chapter + " 章 " + chapter.short + " · " + displayTopic;
   var ward = $("wardImg");
   ward.setAttribute("data-src", bgScene.src);
@@ -9282,10 +9301,9 @@ function renderQuestion(){
   if (!cls && state.qIndex + 1 < QUESTIONS.length) {
     var nq = QUESTIONS[state.qIndex + 1];
     var preBg = new Image();
-    preBg.src = chapterScene(chapter, state.qIndex + 1, nq.topic, state.subject).src;
+    preBg.src = chapterScene(chapter, state.qIndex + 1, nq.topic, state.subject, state.gender).src;
     var preStaff = new Image();
-    preStaff.src = STAFF[nq.staff !== undefined ? nq.staff
-      : (state.chapter + state.qIndex + 1) % STAFF.length].img;
+    preStaff.src = staffFor(state.chapter, state.qIndex + 1, nq, state.gender).img;
   }
   var img = $("staffImg");
   img.setAttribute("data-src", staff.img);
@@ -10353,7 +10371,7 @@ function answer(choice){
   renderHearts(); buildPath();
   var fb = $("feedback");
   fb.className = "feedback " + (isCorrect ? "good" : "bad");
-  var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + state.qIndex) % STAFF.length];
+  var staff = staffFor(state.chapter, state.qIndex, q, state.gender);
   $("fbTitle").innerHTML = isCorrect
     ? "答對了！正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span> <span class='pts'>+" + gained + " 分</span>"
     : (choice === -1
@@ -10627,7 +10645,7 @@ function showClassReveal(){
   updateVoteUI();
   var fb = $("feedback");
   fb.className = "feedback " + (isCorrect ? "good" : "bad");
-  var staff = STAFF[q.staff !== undefined ? q.staff : (state.chapter + qi) % STAFF.length];
+  var staff = staffFor(state.chapter, qi, q, state.gender);
   $("fbTitle").innerHTML = choice === undefined
     ? "教師已公布：正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>" + "（你未作答這一題）"
     : isCorrect
@@ -11323,8 +11341,8 @@ function renderStudentPreview(control){
   } else if (hasQuestion) {
     var q = questions[qi];
     var act = activityFor(chapterNo, qi, subj.id);
-    var staff = STAFF[q.staff !== undefined ? q.staff : (chapterNo + qi) % STAFF.length];
-    var scene = chapterScene(chapter, qi, q.topic, subj.id);
+    var staff = staffFor(chapterNo, qi, q, state.gender);
+    var scene = chapterScene(chapter, qi, q.topic, subj.id, state.gender);
     var st = questionStats(qi, chapterNo);
     var phaseLabel = phase === "open" ? "作答開放中 · 第 " + (qi + 1) + " / " + questions.length + " 題"
       : phase === "revealed" ? "已公布答案 · 第 " + (qi + 1) + " / " + questions.length + " 題"
