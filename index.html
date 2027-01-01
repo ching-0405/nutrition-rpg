@@ -980,7 +980,7 @@
   .activity-title{font-weight:900;font-size:calc(16.5px * var(--qfs,1));color:#fff}
   .activity-hint{margin:8px 0 0;color:#a9bde0;font-weight:700;font-size:calc(13.5px * var(--qfs,1));line-height:1.65}
   .activity-body{margin-top:13px}
-  /* GI儀表題：題幹與活動區連成同一個框，刪提示行與說明文字 20270101gimerge1 */
+  /* GI儀表題：題目與活動區連成同一個框，刪提示行與說明文字 20270101gimerge1 */
   .vn.gi-merged .dialogue{border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:4px;box-shadow:none}
   .vn.gi-merged .activity.show{margin-top:0;border:3px solid #d9a92c;border-top:none;border-top-left-radius:0;border-top-right-radius:0;background:rgba(7,13,30,.98);padding-top:10px}
   .vn.gi-merged .speak-line,.vn.gi-merged .activity-hint{display:none}
@@ -2465,7 +2465,7 @@ var TIME_PER_Q = 60;
 
 /* 《膳食療養學》六版修訂版 14 章，第5章30題、第6章31題（含1題模擬情境題）、第7章30題、其餘每章20題，共 311 題。
    除第 6 章最後一題「抽血數據判讀」為教師指定的模擬情境題（畫面標示模擬、非國考真題）外，
-   其餘皆為考選部專門職業及技術人員高等考試營養師「膳食療養學」測驗題真題，題幹、選項順序與官方標準答案照原卷。
+   其餘皆為考選部專門職業及技術人員高等考試營養師「膳食療養學」測驗題真題，題目、選項順序與官方標準答案照原卷。
    場景、人物與對話僅為呈現外框，不改變題目內容。 */
 /* 說話人物稽核（2026-12-13，280 題擴充後沿用）：280 題全是膳食療養學營養治療／營養支持題，
    出題說話者一律是營養師團隊（營養師、營養師主廚；糖尿病章由糖尿病專科營養師
@@ -2491,7 +2491,7 @@ var CHAPTERS = [
    全部為考選部營養師國考「營養學」科目測驗題真題，不以其他科目補題
    （20270101nutrisourceaudit1 全章來源審核：原354題官方來源科目代碼皆為營養學，
    補題176題皆標示營養學；舊註解稱第1、3章以公衛／食安補足為殘留錯誤文字，已更正）。
-   題幹、選項順序與官方標準答案照原卷，遊戲風格與膳食療養學相同。 */
+   題目、選項順序與官方標準答案照原卷，遊戲風格與膳食療養學相同。 */
 var NUTRITION_CHAPTERS = [
   { n:1, title:"營養科學", short:"營養科學", color:"#3aa7e8", scenes:[0, 3], staffs:[0, 3], imgIdx:0, img:"assets/nutri-ch01.b64?v=20261224food1" },
   { n:2, title:"健康飲食的工具", short:"健康飲食工具", color:"#22a55b", scenes:[0, 10], staffs:[3, 10], imgIdx:0, img:"assets/nutri-ch02.b64?v=20261224food1" },
@@ -2976,7 +2976,7 @@ var NUTRITION_BG = {
   "7:蛋白質效率比": ["assets/nutri-ch07-g4.jpg.b64?v=20270101nutriallbg1", "營養師在診間拿空白紀錄板，旁有空白螢幕體重計與均衡餐盤"],
   "7:生物價定義": ["assets/nutri-ch07-g4.jpg.b64?v=20270101nutriallbg1", "營養師在診間拿空白紀錄板，旁有空白螢幕體重計與均衡餐盤"],
   "7:蛋白質品質評估": ["assets/nutri-ch07-g4.jpg.b64?v=20270101nutriallbg1", "營養師在診間拿空白紀錄板，旁有空白螢幕體重計與均衡餐盤"],
-  /* 第7章男性題專屬背景 20270101ch7male1：肌肉蛋白指標與蛋白質攝取量計算（題幹為男性）
+  /* 第7章男性題專屬背景 20270101ch7male1：肌肉蛋白指標與蛋白質攝取量計算（題目為男性）
      改用男性主題圖，不再共用 g4 女性診間圖；同組其餘三題維持 g4 不變。圖內無文字、不洩漏答案。 */
   "7:肌肉蛋白指標": ["assets/nutri-ch07-muscle-male.jpg.b64?v=20270101ch7male1", "健康成年男性站在營養評估室，牆上有肌肉解剖圖，桌上有無標籤尿液檢體杯與試管，旁有體組成分析儀"],
   "7:蛋白質攝取量計算": ["assets/nutri-ch07-protein-calc-male.jpg.b64?v=20270101ch7male1", "成年男性坐在餐桌前，桌上有雞胸肉、蛋、豆腐、牛奶與蔬菜，旁有空白計算機與筆記本"],
@@ -4032,7 +4032,7 @@ var CHAPTER_LINES = [
   "藥物與食物的交互作用，服藥衛教時最容易被忽略！"
 ];
 /* 灌食後果動畫僅作外框：只用在第 2 章管灌相關真題，答題後模擬灌食結果，
-   不改變原題題幹與選項。
+   不改變原題目與選項。
    心跳停止情境（心電圖平線＋平線音效）只在學生認同臨床上真的會致命的
    處置時觸發，一般答錯不觸發；危險敘述若是「錯誤／不適當」題型的正解，
    選到它代表判斷正確，也絕不觸發。課堂模式在教師公布答案時才播放，
@@ -5869,7 +5869,7 @@ SUBJECTS[4].chapters = FOODSAFETY_CHAPTERS;
 SUBJECTS[4].questions = FOODSAFETY_QUESTIONS;
 
 /* 公共衛生營養學：依《社區營養學》七版（華格那 IF10-7）18 章分類，共 360 題（每章20題）。
-   全部取自營養師國考「公共衛生營養學」考科真題，題幹、選項順序與官方標準答案照原卷。 */
+   全部取自營養師國考「公共衛生營養學」考科真題，題目、選項順序與官方標準答案照原卷。 */
 var PUBLICHEALTH_CHAPTERS = [
   { n:1, title:"社區營養概論", short:"社區營養概論", color:"#3aa7e8", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch01.jpg.b64?v=20261226pub1" },
   { n:2, title:"我國營養政策與執行", short:"營養政策執行", color:"#22a55b", scenes:[0, 3], staffs:[3, 0], imgIdx:0, img:"assets/public-ch02.jpg.b64?v=20261226pub1" },
@@ -8377,7 +8377,7 @@ var ACTIVITY_RULES = [
       {t:"蛋白質與營養狀態",d:"長期嚴格限制蛋白質會加重肌肉流失與營養不良，一般不常規限制。"} ],
     "益生菌調節腸道菌相可能有助降低血氨；肝性腦病變一般不常規限制蛋白質。") },
   { ch:5, match:/^胃切除與傾食症候群$/, act:realVidAct("胃切除術後進食情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     "assets/gastrectomy-question-v1.mp4.b64?parts=18&v=20261225gastq1",
     "assets/gastrectomy-question-poster.jpg.b64?v=20261225gastq1", 17,
     "預防傾食症候群：少量多餐、限制含糖飲料、飯後不要馬上喝湯，避免加速胃排空。") },
@@ -8392,7 +8392,7 @@ var ACTIVITY_RULES = [
     "carb", { answerSlider:true },
     "醣類總量除以 ICR 就是餐前胰島素單位；題目 41 公克 ÷ 5 g/U 約 8.2，取 8 單位。") },
   { ch:6, match:/^糖尿病低血糖$/, act:realVidAct("低血糖處理情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     "assets/hypoglycemia-question-v1.mp4.b64?parts=14&v=20270101hypoq1",
     "assets/hypoglycemia-question-poster.jpg.b64?v=20270101hypoq1", 14,
     "低血糖常見發抖、冒冷汗、心悸；應及早補充速效醣類並複測血糖，意識不清時不可經口餵食。") },
@@ -8401,7 +8401,7 @@ var ACTIVITY_RULES = [
     "lab-chart", {},
     "異常的是空腹血糖 186、HbA1c 8.6%、LDL-C 148、三酸甘油酯 268 與 ALT 58；其餘五項在正常範圍。") },
   { ch:7, match:/^血液透析與腹膜透析差異$/, act:realVidAct("兩種透析治療情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     "assets/dialysis-question-v1.mp4.b64?parts=27&v=20261222dialq1",
     "assets/dialysis-question-poster.jpg.b64?v=20261222dialq1", 26,
     "腹膜透析經透析液流失較多蛋白質，蛋白質需求需相應提高；清除速率較血液透析緩慢。") },
@@ -8415,7 +8415,7 @@ var ACTIVITY_RULES = [
       "一男一女坐在餐廳桌邊，桌上有葡萄酒杯與酒瓶" ],
     "美國癌症學會建議維持健康體位、避免體重過度增加，配合健康飲食型態與規律活動，限制加工肉與酒精；各選項的份量與上限須逐一核對。") },
   { ch:8, match:/^放射治療口腔黏膜炎照護$/, act:vidAct("放療後口腔照護情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     [ [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "{name}，康先生鼻咽癌接受放射線治療後，發生口腔黏膜炎（mucositis）和口乾（xerostomia）。", 5, "康先生坐在病床上摸著臉頰與嘴巴，營養師端著軟質食物餐盤，床邊有牙刷與口腔照護用品"],
       [SOFT_TRAY_IMG, "病人", "康先生", "嘴巴破、又乾，咀嚼和吞嚥都痛，我吃得越來越少，體重也一直掉……", 5, "軟質餐盤：碎肉粥、麥片粥、蒸蛋、豆腐、優格、布丁與營養補充飲"],
       [VIDEO_ORAL_IMG, "臨床營養師", "臨床營養師", "軟質高水分食物、少量多餐、營養支持與口腔衛生都要考慮。{name}，下列處置何者錯誤？", 6, "康先生摸著疼痛的嘴巴，營養師端著軟質餐盤站在床邊"] ],
@@ -8432,13 +8432,13 @@ var ACTIVITY_RULES = [
       {t:"意識狀態",d:"qSOFA：Glasgow Coma Scale <15。"} ],
     "qSOFA 三項是呼吸速率、收縮壓與意識狀態，不包含體溫。") },
   { ch:10, match:/^COPD營養照護目標$/, act:vidAct("COPD 進食情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     [ [VIDEO_COPD_IMG, "營養師", "營養師", "{name}，這位慢性阻塞性肺病（COPD）病人呼吸費力，連進食都增加呼吸負擔，體重也逐漸流失。", 5, "老年 COPD 病人戴鼻導管坐在病床上按著胸口喘氣，面前是小份餐盤，營養師拿著評估板"],
       [SMALL_MEAL_IMG, "病人", "COPD 病人", "我吃一點就喘，藥也很多，肌肉量和水分好像都要顧……", 5, "少量多餐的小份餐盤：白飯、清蒸魚、蔬菜與蒸蛋"],
       [CHAPTER_IMGS[9], "營養師", "營養師", "COPD 營養照護有幾個主要目標。{name}，下列何者與主要目標最不相關？", 6, "呼吸治療室裡病人做肺功能檢查，桌上有吸入器，牆上有肺部圖示"] ],
     "COPD 營養照護著重維持瘦體組織、水分平衡與減少藥物營養交互作用。") },
   { ch:10, match:/^COPD呼吸耗能$/, act:vidAct("COPD 呼吸耗能情境",
-    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也從那時開始。",
+    "先看完情境影片：病人的狀況與問題就藏在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也從那時開始。",
     [ [CHAPTER_IMGS[9], "臨床營養師", "臨床營養師", "{name}，正常肺部執行呼吸功能，每天約需消耗 36–72 大卡。", 5, "呼吸治療室裡病人做肺功能檢查吹氣，牆上有肺部圖示"],
       [VIDEO_COPD_IMG, "病人", "COPD 病人", "我連休息時呼吸都很費力，呼吸肌肉一直在做功，體重也一直掉……", 5, "老年 COPD 病人坐在病床上按著胸口喘氣，面前是小份餐盤"],
       [SCENE_IMGS[11], "臨床營養師", "臨床營養師", "COPD 病人執行呼吸消耗的熱量，是正常人的幾倍？{name}，請你判斷。", 6, "呼吸治療室裡病人坐在病床上使用霧化器"] ],
@@ -8849,7 +8849,7 @@ function renderVideoActivity(act, body){
     $("timerFill").style.width = "100%";
     $("timerFill").classList.remove("low");
     $("timerText").textContent = "影片";
-    setClassBanner("先看完情境影片：題目就在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也會從那時開始。");
+    setClassBanner("先看完情境影片：題目就在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也會從那時開始。");
   }
   $("videoPlayBtn").addEventListener("click", toggleVideo);
   $("videoNextBtn").addEventListener("click", nextVideoScene);
@@ -8867,7 +8867,7 @@ function renderVideoActivity(act, body){
     videoState.proceeded = true;
     /* Now the authentic stem + options appear and the clock starts. */
     $("vnBox").classList.remove("video-first");
-    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
+    $("activityHint").textContent = "情境影片可隨時重播回顧；題目與選項在上方與下方，倒數進行中。";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
@@ -8904,7 +8904,7 @@ function renderRealVideoActivity(act, body){
     $("timerFill").style.width = "100%";
     $("timerFill").classList.remove("low");
     $("timerText").textContent = "影片";
-    setClassBanner("先看完情境影片：題目就在對話裡。看完點「開始作答」，題幹與選項才會出現，倒數也會從那時開始。");
+    setClassBanner("先看完情境影片：題目就在對話裡。看完點「開始作答」，題目與選項才會出現，倒數也會從那時開始。");
   }
   var v = $("realVideoEl");
   window.__videoSoundOn = true;
@@ -8965,7 +8965,7 @@ function renderRealVideoActivity(act, body){
     this.style.display = "none";
     videoState.proceeded = true;
     $("vnBox").classList.remove("video-first");
-    $("activityHint").textContent = "情境影片可隨時重播回顧；題幹與選項在上方與下方，倒數進行中。";
+    $("activityHint").textContent = "情境影片可隨時重播回顧；題目與選項在上方與下方，倒數進行中。";
     setAnswerLocked(false);
     setClassBanner("");
     if (dlgCtx) typeQuestion(dlgCtx.q.q);
@@ -9054,14 +9054,14 @@ function paintVideo(){
       nameEl.className = "video-nameplate me";
       nameEl.innerHTML = "<span class=\"role\">實習營養師</span> " + esc(me) + "";
     }
-    if (sub) sub.textContent = "影片看完了——問題就在剛才的對話裡。點「看完了，開始作答」，題幹與選項就會出現。";
+    if (sub) sub.textContent = "影片看完了——問題就在剛才的對話裡。點「看完了，開始作答」，題目與選項就會出現。";
     if (hint) hint.style.display = "none";
   } else if (videoState.elapsed === 0 && !videoState.playing) {
     if (nameEl) {
       nameEl.className = "video-nameplate";
       nameEl.innerHTML = "<span class=\"role\">情境影片</span>";
     }
-    if (sub) sub.textContent = "按「播放影片」開始：先看完病人的情境對話，問題會在影片中提出，看完才顯示題幹與選項。";
+    if (sub) sub.textContent = "按「播放影片」開始：先看完病人的情境對話，問題會在影片中提出，看完才顯示題目與選項。";
     if (hint) hint.style.display = "none";
   } else {
     if (nameEl) {
@@ -10154,8 +10154,8 @@ function renderQuestion(){
   $("nameplate").innerHTML = "" + '<span class="role">' + esc(staffLabel(staff)) + "</span>";
   /* 人物對話（每章第 1、4、7、10、13、16、19 題）：營養師站在場景左側、學生實習
      營養師站在右側，對話逐句顯示在下方 RPG 對話框，點按推進；講完
-     才出現題幹、選項並開始計時。題幹、選項與答案不變，對話不暗示
-     正解。已作答／已公布／作答截止時直接顯示題幹，不重播對話。 */
+     才出現題目、選項並開始計時。題目、選項與答案不變，對話不暗示
+     正解。已作答／已公布／作答截止時直接顯示題目，不重播對話。 */
   /* Video questions go straight to the case video (its dialogue IS the
      question presentation); no generic pre-dialogue in front of it. */
   var talk = state.qIndex % 3 === 0 && !already && !revealed &&
@@ -10186,7 +10186,7 @@ function renderQuestion(){
     var subjFlavor = {"diet-therapy":"病人的狀況與營養處置","nutrition":"營養素原理與證據","group-meal":"供餐流程與管理條件","biochem":"分子機制與代謝路徑","food-safety":"危害來源與管制措施","public-health":"族群資料與政策條件","physiology":"器官功能與調控方向"}[state.subject] || "題目條件與本科原則";
     var npcLines = [
       me + "，這題談「" + displayTopic + "」。先抓" + subjFlavor + "，再逐一排除選項。",
-      me + "，輪到「" + displayTopic + "」了。注意題幹的限定詞，常常就是分水嶺。",
+      me + "，輪到「" + displayTopic + "」了。注意題目的限定詞，常常就是分水嶺。",
       me + "，「" + displayTopic + "」別急著選，先想它背後的原理，再對照每個選項。",
       me + "，這一題「" + displayTopic + "」，把數字、單位與對象看清楚，陷阱通常藏在那裡。",
       me + "，遇到「" + displayTopic + "」先問自己：這是在考定義、機制，還是臨床處置？",
@@ -10196,7 +10196,7 @@ function renderQuestion(){
     ];
     var meLines = [
       "老師，我先確認「" + displayTopic + "」的關鍵條件，再一步步推論，可以嗎？",
-      "收到！我先圈出題幹的限定詞，再逐項核對選項。",
+      "收到！我先圈出題目的限定詞，再逐項核對選項。",
       "我先想原理、再看選項，不憑第一印象作答。",
       "好的，我會特別檢查數字與單位，避免被相近選項騙到。",
       "我先判斷這題考的是哪一層，再決定怎麼排除。",
@@ -11281,7 +11281,7 @@ function answer(choice){
         : "可惜答錯了，正確答案是 <span class='ans-letter'>" + LETTERS[q.ans] + "</span>");
    $("fbLine").textContent = staffLabel(staff) + "：" + (isCorrect
     ? ["判斷很準，實習營養師！這一題的關鍵你抓到了。","很好，推理有條理，繼續保持這個節奏！","答對了！把這個觀念記牢，臨床上用得上。","漂亮！先想原理再選答案，果然有效。"][state.qIndex % 4]
-    : ["沒關係，這題的陷阱在解析裡，記起來下一題討回來！","別灰心，回頭看題幹的限定詞，你就知道差在哪了。","這題容易混淆，看完解析把觀念對照清楚。","錯一次學一次，把正確原則寫進你的筆記裡。"][state.qIndex % 4]);
+    : ["沒關係，這題的陷阱在解析裡，記起來下一題討回來！","別灰心，回頭看題目的限定詞，你就知道差在哪了。","這題容易混淆，看完解析把觀念對照清楚。","錯一次學一次，把正確原則寫進你的筆記裡。"][state.qIndex % 4]);
   if (q.consequence && choice === -1) {
      $("fbLine").textContent = staffLabel(staff) + (q.consequence === "feeding"
       ? "：時間到還沒做出判斷，我們先暫停灌食、重新確認，病人的安全最重要！"
@@ -12290,7 +12290,7 @@ function renderStudentPreview(control){
       html += '<p class="pm-msg">' + esc(act.label) + '：' + esc(act.hint) + '</p>';
     }
     if (act.type === "video" && phase === "open") {
-      html += '<p class="pm-msg">影片題：學生先看情境影片（對話中提出問題），看完點「開始作答」後題幹與選項才出現並開始倒數。</p>';
+      html += '<p class="pm-msg">影片題：學生先看情境影片（對話中提出問題），看完點「開始作答」後題目與選項才出現並開始倒數。</p>';
     } else if (qi % 3 === 0) {
       html += '<p class="pm-msg">對話場景：' + esc(staffLabel(staff)) +
         '稱呼學生姓名，學生實習營養師角色出現在場景中回應後作答。</p>';
