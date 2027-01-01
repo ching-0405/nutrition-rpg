@@ -10718,6 +10718,57 @@ function showHhsCorrect(onDone){
   ov.onclick = close;
   setTimeout(close, 9000);
 }
+var FOLATE_NTD_CORRECT_IMG = "assets/folate-ntd-correct.jpg.b64?v=20270101folatentd1"; /*20270101folatentd1 營養學13-17葉酸答對9:16滿版*/
+function showFolateNtdCorrect(onDone){
+  var ov = document.getElementById("folateNtdCorrectFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "folateNtdCorrectFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#fdf3e3";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答對了，孕前孕初補足葉酸，超音波檢查正常，準媽媽含淚道謝");
+    ov.innerHTML = '<img alt="準媽媽在超音波室含淚合掌道謝，醫師指著正常的超音波影像，桌上有綠葉蔬菜與柑橘" style="object-fit:cover;object-position:center;background:#fdf3e3">' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(90,45,0,.88) 45%)"><b>孕前與孕初期補足葉酸，<br>超音波檢查正常！<br>謝謝營養師！</b>' +
+      '<span style="background:#e8862e">點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = FOLATE_NTD_CORRECT_IMG;
+  showFullOverlay(ov);
+  playCorrectMusic();
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); stopCorrectMusic(); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 9000);
+}
+var FOLATE_NTD_WORSE_IMG = "assets/folate-ntd-worse.jpg.b64?v=20270101folatentd1"; /*20270101folatentd1 營養學13-17葉酸答錯9:16滿版*/
+function showFolateNtdWorse(onDone){
+  var ov = document.getElementById("folateNtdWorseFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = "folateNtdWorseFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#eef1f4";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label","答錯了，孕初期葉酸不足，超音波室氣氛凝重，醫師指著脊柱影像搖頭");
+    ov.innerHTML = '<img alt="準媽媽在超音波室含淚擔憂，營養師握著她的手，醫師神情凝重指著超音波影像" style="object-fit:cover;object-position:center;background:#eef1f4">' +
+      '<div class="afa-cap"><b>孕初期葉酸不足，<br>神經管缺陷風險增加……<br>孕前就要開始補充！</b>' +
+      '<span>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  ov.querySelector("img").src = FOLATE_NTD_WORSE_IMG;
+  showFullOverlay(ov);
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    if (onDone) onDone();
+  }
+  ov.onclick = close;
+  setTimeout(close, 7000);
+}
 var GOUT_WORSE_IMG = "assets/gout-worse.jpg.b64?v=20261227goutworse1";
 function showGoutWorse(onDone){
   var ov = document.getElementById("goutFull");
@@ -11207,6 +11258,13 @@ function answer(choice){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (!isCorrect && choice >= 0 && state.subject === "nutrition" &&
+      state.chapter === 13 && q.topic === "葉酸與神經管發育") {
+    /* 營養學第13章第17題答錯：全螢幕超音波室凝重圖，點按後看解析 */
+    showFolateNtdWorse(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else if (!isCorrect && choice >= 0 && state.chapter === 12 &&
       q.topic === "高尿酸血症與痛風") {
     showGoutWorse(function(){
@@ -11268,6 +11326,13 @@ function answer(choice){
   } else if (!isCorrect && choice >= 0 && isDietitianLawQ(q)) {
     /* 營養師法題答錯：滿版地方衛生局罰鍰圖，點按後才看解析 */
     showHealthBureauFine(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "nutrition" &&
+      state.chapter === 13 && q.topic === "葉酸與神經管發育") {
+    /* 營養學第13章第17題答對：全螢幕超音波正常準媽媽含淚道謝，點按後看解析 */
+    showFolateNtdCorrect(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -11486,6 +11551,13 @@ function showClassReveal(){
     state.hfShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showHfSymptoms(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "nutrition" && state.chapter === 13 &&
+      q.topic === "葉酸與神經管發育" &&
+      state.folateNtdShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 營養學13-17課堂公布後才出現答錯凝重圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.folateNtdShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showFolateNtdWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       state.chapter === 12 && q.topic === "高尿酸血症與痛風" &&
       state.goutShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     state.goutShownFor = state.subject + "-" + state.chapter + "-" + qi;
@@ -11562,6 +11634,14 @@ function showClassReveal(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "nutrition" && state.chapter === 13 &&
+      q.topic === "葉酸與神經管發育" &&
+      state.folateNtdCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /* 營養學13-17課堂公布後才出現答對好轉圖（公布前不洩漏對錯），同一題只跳一次 */
+    state.folateNtdCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showFolateNtdCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "diet-therapy" && state.chapter === 12 &&
       q.topic === "高尿酸血症與痛風" &&
