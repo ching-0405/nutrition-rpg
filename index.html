@@ -1458,7 +1458,12 @@
   window.__prefetchWrongVideo=function(u){var us=videoParts(u);if(!us)return;
     us.forEach(function(p){fetchPart(p,2).catch(function(){});});
     blobUrl(u).catch(function(){});};/*20261228wrongvid1*/
-  window.__prefetchChapterVideo=function(){}; /* no bulk warm-up: it starved the active video; next-slide prefetch covers swipe */
+  window.__prefetchChapterVideo=function(){};
+  /* Death/flatline scene: warm the .b64 image into blob cache + decode
+     while the student reads, so the fullscreen image shows instantly. */
+  window.__prefetchB64Image=function(u){if(!u)return;
+    blobUrl(u).then(function(b){var im=new Image();im.src=b;
+      if(im.decode)im.decode().catch(function(){});}).catch(function(){});};/*20270101flatpre1*/ /* no bulk warm-up: it starved the active video; next-slide prefetch covers swipe */
   function blobUrl(url){
     if(!cache[url]){
       var us=videoParts(url);
@@ -5812,7 +5817,27 @@ function stopFlatlineSound(){
     });
   } catch (e) {}
 }
+var FLATLINE_CLIP_MS = 9900; /* flatline.mp3 duration: beeps slowing -> flat tone */
+function preloadFlatlineClip(){
+  if (window.__flatlineAudio || window.__flatlineLoading) return;
+  window.__flatlineLoading = true;
+  fetch("assets/flatline.mp3.b64?v=20261226flat2").then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__flatlineAudio = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__flatlineAudio.preload = "auto";
+      window.__flatlineLoading = false;
+    }).catch(function(){ window.__flatlineLoading = false; });
+}
+function preloadDeathScene(imgUrl){
+  if (window.__prefetchB64Image) window.__prefetchB64Image(imgUrl);
+  preloadFlatlineClip();
+}
 function playFlatlineSound(){
+  /* Scene must stay until heartbeat fully stops, sound on or off. */
+  window.__flatlineEndsAt = Date.now() + FLATLINE_CLIP_MS;
   if (!soundOn) return;
   primeFlatlineAudio();
   if (!flatlineCtx) return;
@@ -5850,16 +5875,17 @@ function playFlatlineSound(){
   };
   if (window.__flatlineAudio) {
     playClip();
-  } else if (!window.__flatlineLoading) {
-    window.__flatlineLoading = true;
-    fetch("assets/flatline.mp3.b64?v=20261226flat2").then(function(r){ return r.text(); })
-      .then(function(b64){
-        var bin = atob(b64.trim());
-        var bytes = new Uint8Array(bin.length);
-        for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-        window.__flatlineAudio = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+  } else {
+    /* Not preloaded (rare now): load then play, push scene-end out. */
+    var waitClip = setInterval(function(){
+      if (window.__flatlineAudio) {
+        clearInterval(waitClip);
+        window.__flatlineEndsAt = Date.now() + FLATLINE_CLIP_MS;
         playClip();
-      }).catch(function(){ window.__flatlineLoading = false; });
+      }
+    }, 100);
+    setTimeout(function(){ clearInterval(waitClip); }, 8000);
+    preloadFlatlineClip();
   }
   /* Somber background music under the flatline: slow minor-key piano-like
      arpeggio (A minor -> F -> E), synthesized, no external audio. */
@@ -8505,7 +8531,7 @@ function renderMonitorOptions(act){
         flatlineMonitor();
         playMonitorAlarm();
         primeFlatlineAudio();
-        setTimeout(function(){ answer(i); }, 1500);
+        setTimeout(function(){ answer(i); }, 1200);
       } else {
         setTimeout(function(){ answer(i); }, 350);
       }
@@ -9119,6 +9145,11 @@ function renderQuestion(){
     if (_nq) prefetchWrongVideoFor(state.chapter, _nq.topic, state.qIndex + 1);
   }
   var act = activityFor(state.chapter, state.qIndex);
+  /* 進題預載死亡圖+平線音效：答錯觸發時立即顯示，不慢半拍 */
+  if (q.flat && q.flat.img) preloadDeathScene(q.flat.img);
+  else if (state.subject === "diet-therapy" && state.chapter === 9 &&
+      state.qIndex === 0 && q.topic === "SIRS判定")
+    preloadDeathScene("assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1");
   /* Neutral display topic where the real subtopic would name the
      answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
   var displayTopic = act.topicLabel || q.topic;
@@ -9447,7 +9478,7 @@ function hideFullOverlay(ov){
   ov.classList.remove("show");
   ov.style.display = "none";
 }
-function showDeathFull(out, opName){
+function showDeathFull(out, opName, onDone){
   var ov = document.getElementById("deathFull");
   if (!ov) {
     ov = document.createElement("div");
@@ -9467,16 +9498,28 @@ function showDeathFull(out, opName){
   ov.querySelector(".afa-cap b").textContent = out.title;
   ov.querySelector(".afa-cap p").textContent = "處置把病人害死了！" + out.line;
   showFullOverlay(ov);
+  /* 心跳還沒停止前不返回題目：自動關閉與點按都等平線音效播完
+     （9.9秒；灌食題音效在前導就開始，剩餘較短，至少停留7秒） */
+  var remain = Math.max(0, (window.__flatlineEndsAt || 0) - Date.now());
+  var holdMs = Math.max(7000, remain + 400);
+  var capBtn = ov.querySelector(".afa-cap span");
+  if (capBtn) capBtn.textContent = remain > 600 ? "監視器平線中…" : "點我看解析";
   var done = false;
   function close(){
     if (done) return; done = true;
     hideFullOverlay(ov);
     ov.onclick = null;
+    if (onDone) onDone();
   }
-  ov.onclick = close;
-  setTimeout(close, 7000);
+  ov.onclick = function(){
+    if (Date.now() < (window.__flatlineEndsAt || 0)) return; /* 心跳未停，不可跳過 */
+    close();
+  };
+  if (capBtn && remain > 600)
+    setTimeout(function(){ if (!done) capBtn.textContent = "點我看解析"; }, remain);
+  setTimeout(close, holdMs);
 }
-function showSepsisDeath(){
+function showSepsisDeath(onDone){
   /* 第9章Q1 SIRS判定答錯：全螢幕敗血症死亡（沿用死亡全螢幕機制），
      題目背景同步換成死亡圖，關閉全螢幕看解析時維持死亡背景 */
   var ward = document.getElementById("wardImg");
@@ -9490,7 +9533,7 @@ function showSepsisDeath(){
   showDeathFull({ img:"assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1",
     title:"敗血症，搶救無效",
     line:"病人進展為敗血症，搶救無效死亡！" },
-    state.name || "實習營養師");
+    state.name || "實習營養師", onDone);
   var ov = document.getElementById("deathFull");
   if (ov) ov.querySelector(".afa-cap p").textContent =
     "SIRS判定錯誤！病人進展為敗血症，搶救無效死亡！";
@@ -9594,15 +9637,20 @@ function runFeeding(choice, isCorrect, fb){
       opEl.innerHTML = '<img alt="操作人員頭像">操作人員：<b>' + esc(opName) + '</b>　病人死亡';
       opEl.querySelector("img").src = internCutImg(state.gender);
       opEl.style.display = "flex";
-      showDeathFull(out, opName);
+      showDeathFull(out, opName, function(){
+        fb.classList.add("show");
+        fb.scrollIntoView({ behavior:"smooth", block:"nearest" });
+      });
     } else if (!isCorrect) {
       showFeedBadFull(out, opName);
     }
     /* flatline clip started at lead-in */
     if (isCorrect) spawnSparks();
     else scene.classList.add("shake-scene");
-    fb.classList.add("show");
-    setTimeout(function(){ fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 1000);
+    if (!flat) {
+      fb.classList.add("show");
+      setTimeout(function(){ fb.scrollIntoView({ behavior:"smooth", block:"nearest" }); }, 1000);
+    } /* flat: 解析等死亡場景心跳停止後才顯示 */
   }, reduce ? 400 : (flat ? 4100 : 2350)); /* flat: death scene lands exactly when the clip flatlines */
 }
 function showHfSymptoms(onDone){
@@ -10234,10 +10282,11 @@ function answer(choice){
   if (feeding) runFeeding(choice, isCorrect, fb);
   else if (!isCorrect && choice >= 0 && state.chapter === 9 &&
       q.topic === "SIRS判定") {
-    /* SIRS判定答錯：監視器警報後全螢幕敗血症死亡，點按後看解析 */
-    showSepsisDeath();
-    fb.classList.add("show");
-    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    /* SIRS判定答錯：全螢幕敗血症死亡，心跳停止後才看解析 */
+    showSepsisDeath(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   }
   else if (!isCorrect && choice >= 0 && state.chapter === 4 &&
       q.topic === "心臟衰竭" && /stage C/.test(q.q || "")) {
@@ -10514,9 +10563,10 @@ function showClassReveal(){
       state.chapter === 9 && q.topic === "SIRS判定" &&
       state.sepsisShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
     state.sepsisShownFor = state.subject + "-" + state.chapter + "-" + qi;
-    showSepsisDeath();
-    fb.classList.add("show");
-    fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    showSepsisDeath(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       state.chapter === 4 && q.topic === "心臟衰竭" && /stage C/.test(q.q || "") &&
       state.hfShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
