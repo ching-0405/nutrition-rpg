@@ -2193,10 +2193,15 @@ var STAFF_GENDER = [0,1,1,0,0,0,0,1,0,1,0,1];
 function staffFor(chapter, qIndex, q, gender){
   var g = gender === 1 ? 1 : 0;
   if (q && q.staff !== undefined && STAFF[q.staff] &&
+      [0,1,3,6,10].indexOf(q.staff) > -1 &&
       STAFF_GENDER[q.staff] === g) return STAFF[q.staff];
+  /* 說話者一律營養師團隊（20270101nutri5bg1）：醫師/護理師/呼吸治療師
+     與營養題目無關，不再輪替擔任前景說話者；索引 0/1臨床營養師 3營養師
+     6糖尿病專科營養師 10團膳營養師，仍依選擇性別切換。 */
   var pool = [];
-  for (var i = 0; i < STAFF.length; i++)
-    if (STAFF_GENDER[i] === g) pool.push(STAFF[i]);
+  var DIETITIAN_STAFF = [0, 1, 3, 6, 10];
+  for (var i = 0; i < DIETITIAN_STAFF.length; i++)
+    if (STAFF_GENDER[DIETITIAN_STAFF[i]] === g) pool.push(STAFF[DIETITIAN_STAFF[i]]);
   var idx = (chapter + qIndex) % pool.length;
   return pool[idx < 0 ? idx + pool.length : idx];
 }
@@ -2317,6 +2322,10 @@ var BIOCH9_CHITIN_IMG = "assets/biochem-ch09-chitin.jpg.b64?v=20270101bioch9bg1"
 var BIOCH9_PEPTIDO_IMG = "assets/biochem-ch09-peptidoglycan.jpg.b64?v=20270101bioch9bg1";
 var BIOCH9_POLY_IMG = "assets/biochem-ch09-polysaccharide.jpg.b64?v=20270101bioch9bg1";
 var BIOCH9_GAG_IMG = "assets/biochem-ch09-gag.jpg.b64?v=20270101bioch9bg1";
+var NUTRI5_FIBER_IMG = "assets/nutri-ch05-fiber.jpg.b64?v=20270101nutri5bg1";
+var NUTRI5_GI_IMG = "assets/nutri-ch05-gi.jpg.b64?v=20270101nutri5bg1";
+var NUTRI5_GUT_IMG = "assets/nutri-ch05-gut.jpg.b64?v=20270101nutri5bg1";
+var NUTRI5_GALACTOSE_IMG = "assets/nutri-ch05-galactose.jpg.b64?v=20270101nutri5bg1";
 var GROUP3_METHODS_IMG = "assets/group3-methods.jpg.b64?v=20261230group3bg1";
 var GROUP3_EMERGENCY_IMG = "assets/group3-emergency.jpg.b64?v=20261230group3bg2";
 var GROUP3_BIDDING_IMG = "assets/group3-bidding.jpg.b64?v=20261230group3bg1";
@@ -2780,6 +2789,17 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
       if ([11,27].indexOf(qIndex) > -1) return { src: GROUP3_FLOW_IMG, alt: "驗收流程：核對送貨單、貼標籤、把食材箱推入庫房" };
       if ([8,32].indexOf(qIndex) > -1) return { src: GROUP3_FRESH_IMG, alt: "市場攤位：營養師挑選雞蛋、鮮魚、蝦、豬肉與當季蔬菜" };
       if ([12,25,31].indexOf(qIndex) > -1) return { src: GROUP3_COLDCHAIN_IMG, alt: "冷藏車卸貨鮮乳與冷凍箱，工作人員檢查溫度推入冷凍庫" };
+    }
+    /* 營養學第5章碳水化合物：依主題分組背景，不再整章同一張章節圖
+       （20270101nutri5bg1；以主題對題，補題重排不錯位；圖內無文字不洩題） */
+    if (subjectId === "nutrition" && chapter.n === 5) {
+      if (/升糖指數|抗性澱粉/.test(t)) return { src: NUTRI5_GI_IMG, alt: "升糖指數測定：桌上有鮮奶、葡萄糖飲、血糖機、全穀麵包與馬鈴薯，背景柔和上升曲線" };
+      if (/可溶性纖維種類|膳食纖維組成|膳食纖維分類/.test(t)) return { src: NUTRI5_FIBER_IMG, alt: "高纖食物：燕麥、全穀麵包、蘋果、草莓、花椰菜、豆類、蒟蒻與海藻" };
+      if (/纖維素化學鍵結|糖苷鍵|多醣分支|澱粉種類|雙糖組成/.test(t)) return { src: BIOCH9_POLY_IMG, alt: "多醣場景：直鏈與分支醣環長鏈，旁有馬鈴薯、稻米與植物葉" };
+      if (/可溶性纖維血糖|寡糖|纖維腸道發酵/.test(t)) return { src: NUTRI5_GUT_IMG, alt: "腸道發酵：豆類、全穀與蔬菜旁有可愛腸道與腸道菌" };
+      if (/相對甜度|高果糖玉米糖漿|糖醇/.test(t)) return { src: SWEETENER_IMG, alt: "甜味劑衛教：桌上有代糖包、無糖飲料、甜菊葉與糖醇糖果" };
+      if (/半乳糖/.test(t)) return { src: NUTRI5_GALACTOSE_IMG, alt: "嬰幼兒營養：母親抱著嬰兒，桌上有奶瓶與無標籤奶粉罐" };
+      return { src: chapter.img, alt: "碳水化合物食物：玉米、全穀麵包與糙米飯" };
     }
     /* 生化第9章醣類：20題依主題分8組背景，不再整章同一張章節圖
        （20270101bioch9bg1；圖內無文字、不標示答案） */
