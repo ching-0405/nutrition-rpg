@@ -8024,7 +8024,7 @@ function buildPath(){
       }
     }
     /* Neutral topic label where the subtopic would name the answer. */
-    var nodeTopic = activityFor(state.chapter, i).topicLabel || QUESTIONS[i].topic;
+    var nodeTopic = activityFor(state.chapter, i).topicLabel || neutralTopic(QUESTIONS[i].topic);
     if (isClassroom()) {
       html += '<span class="' + cls + '"><span class="n num">' + label + '</span>' +
         '<span class="t">' + esc(nodeTopic) + "</span></span>";
@@ -10111,6 +10111,21 @@ function paintAnswerSlider(){
   }
 }
 
+/* 子主題名稱直接寫出答案的題目，顯示時換中性名稱，避免洩題 20270101noleak1 */
+var NEUTRAL_TOPIC = {
+  "INH與維生素B6缺乏":"藥物與維生素交互作用",
+  "色胺酸負荷試驗評估維生素B6":"營養狀態評估試驗",
+  "葉酸與神經管發育":"孕期營養與胎兒發育",
+  "葉酸與神經管":"孕期飲食與胎兒發育",
+  "維生素A缺乏與乾眼症":"缺乏症與眼睛症狀",
+  "乾性腳氣病與維生素B1":"腳氣病與營養缺乏",
+  "轉酮酶與維生素B1輔酶":"酵素與輔酶形式",
+  "維生素A致畸性":"孕期營養素過量風險",
+  "素食哺乳與維生素B12":"素食哺乳營養風險",
+  "新生兒維生素K補充":"新生兒營養補充",
+  "慢性腎臟病與維生素D":"慢性腎臟病營養問題"
+};
+function neutralTopic(t){ return NEUTRAL_TOPIC[t] || t; }
 function renderQuestion(){
   stopFlatlineSound();
   $("adimeBox").className = "adime-box"; $("adimeBox").innerHTML = "";
@@ -10134,7 +10149,7 @@ function renderQuestion(){
     preloadDeathScene("assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1");
   /* Neutral display topic where the real subtopic would name the
      answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
-  var displayTopic = act.topicLabel || q.topic;
+  var displayTopic = act.topicLabel || neutralTopic(q.topic);
   var staff = staffFor(state.chapter, state.qIndex, q, state.gender);
   var cls = isClassroom();
   $("vnBox").classList.toggle("practice", !cls);
@@ -12316,12 +12331,12 @@ function renderStudentPreview(control){
       : phase === "revealed" ? "已公布答案 · 第 " + (qi + 1) + " / " + questions.length + " 題"
       : "作答已截止 · 第 " + (qi + 1) + " / " + questions.length + " 題";
     html = '<span class="pm-phase">' + esc(phaseLabel) + '</span>' +
-      '<span class="pm-meta"><span>' + esc(subj.name) + ' 第 ' + chapterNo + ' 章 ' + esc(chapter.short) + ' · ' + esc(q.topic) + '</span>' +
+      '<span class="pm-meta"><span>' + esc(subj.name) + ' 第 ' + chapterNo + ' 章 ' + esc(chapter.short) + ' · ' + esc(neutralTopic(q.topic)) + '</span>' +
       '<span>' + esc(act.label) + (act.title ? '：' + esc(act.title) : '') + '</span>' +
       (phase === "open" ? '<span>剩餘時間倒數中（每題 60 秒）</span>' : '') + '</span>' +
       '<div class="pm-scene"><img src="' + esc(scene.src) + '" alt="' + esc(scene.alt) + '"></div>' +
       '<p class="pm-staff">' + esc(staffLabel(staff)) + '</p>' +
-      '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(q.topic) + '</p>' +
+      '<p class="pm-src">' + esc(q.src) + '｜第 ' + chapterNo + ' 章 ' + esc(chapter.short) + '・' + esc(neutralTopic(q.topic)) + '</p>' +
       '<p class="pm-q">' + esc(q.q) + '</p>';
     if (act.type !== "dialogue" && act.hint) {
       html += '<p class="pm-msg">' + esc(act.label) + '：' + esc(act.hint) + '</p>';
