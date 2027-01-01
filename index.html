@@ -10187,6 +10187,8 @@ function renderQuestion(){
   /* Neutral display topic where the real subtopic would name the
      answer (e.g. warfarin與維生素K) — shown in tags/dialogue. */
   var displayTopic = act.topicLabel || neutralTopic(q.topic);
+  if (state.subject === "nutrition" && state.chapter === 13 && q.topic === "葉酸與神經管發育" &&
+      typeof preloadFolateSadMusic === "function") preloadFolateSadMusic();
   var staff = staffFor(state.chapter, state.qIndex, q, state.gender);
   var cls = isClassroom();
   $("vnBox").classList.toggle("practice", !cls);
@@ -10902,6 +10904,20 @@ function showFolateNtdCorrect(onDone){
   setTimeout(close, 9000);
 }
 /* 葉酸答錯憂傷音樂：Sad（AtlasAudio，Pixabay Content License）副歌12秒、不循環 20270101folatesad1 */
+function preloadFolateSadMusic(){
+  if (window.__folateSadMusic || window.__folateSadMusicLoading) return;
+  window.__folateSadMusicLoading = true;
+  fetch("assets/folate-sad.mp3.b64?v=20270101folatesad1")
+    .then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__folateSadMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__folateSadMusic.preload = "auto";
+      window.__folateSadMusicLoading = false;
+    }).catch(function(){ window.__folateSadMusicLoading = false; });
+}
 function playFolateSadMusic(){
   if (!soundOn) return;
   var start = function(){
@@ -10914,18 +10930,14 @@ function playFolateSadMusic(){
     } catch (e) {}
   };
   if (window.__folateSadMusic) { start(); return; }
-  if (window.__folateSadMusicLoading) return;
-  window.__folateSadMusicLoading = true;
-  fetch("assets/folate-sad.mp3.b64?v=20270101folatesad1")
-    .then(function(r){ return r.text(); })
-    .then(function(b64){
-      var bin = atob(b64.trim());
-      var bytes = new Uint8Array(bin.length);
-      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
-      window.__folateSadMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
-      window.__folateSadMusicLoading = false;
-      start();
-    }).catch(function(){ window.__folateSadMusicLoading = false; });
+  /* 未預載完成時等載入後再播（iOS 可能擋非手勢播放，預載是主要路徑）20270101folatesad2 */
+  var tries = 0;
+  preloadFolateSadMusic();
+  var iv = setInterval(function(){
+    tries++;
+    if (window.__folateSadMusic) { clearInterval(iv); start(); }
+    else if (tries > 40) clearInterval(iv);
+  }, 150);
 }
 var FOLATE_NTD_WORSE_IMG = "assets/folate-ntd-worse.jpg.b64?v=20270101folatentd2"; /*20270101folatentd1 營養學13-17葉酸答錯9:16滿版*/
 function showFolateNtdWorse(onDone){
