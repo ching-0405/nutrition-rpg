@@ -980,6 +980,11 @@
   .activity-title{font-weight:900;font-size:calc(16.5px * var(--qfs,1));color:#fff}
   .activity-hint{margin:8px 0 0;color:#a9bde0;font-weight:700;font-size:calc(13.5px * var(--qfs,1));line-height:1.65}
   .activity-body{margin-top:13px}
+  /* GI儀表題：題幹與活動區連成同一個框，刪提示行與說明文字 20270101gimerge1 */
+  .vn.gi-merged .dialogue{border-bottom:none;border-bottom-left-radius:0;border-bottom-right-radius:0;padding-bottom:4px;box-shadow:none}
+  .vn.gi-merged .activity.show{margin-top:0;border:3px solid #d9a92c;border-top:none;border-top-left-radius:0;border-top-right-radius:0;background:rgba(7,13,30,.98);padding-top:10px}
+  .vn.gi-merged .speak-line,.vn.gi-merged .activity-hint{display:none}
+  .vn.gi-merged.dlg-pending .dialogue{border-bottom:3px solid #d9a92c;border-bottom-left-radius:18px;border-bottom-right-radius:18px;padding-bottom:20px}
   .act-caption{margin:10px 0 0;color:#dbe7ff;font-weight:800;font-size:calc(14px * var(--qfs,1));line-height:1.65}
 
   .adime-box{display:none;margin:14px 0 4px}
@@ -8558,7 +8563,7 @@ function activityFor(ch, qi, subjectId){
       /* 營養學第5章第7題：GI儀表拉條，左熱食右冷藏情境圖 20270101gigauge1 */
       return { type:"interactive", kind:"gi-gauge", answerSlider:true,
         label:"GI 儀表", title:"拉動儀表預測冷藏後的 GI",
-        hint:"左邊是熱食水煮馬鈴薯（GI 80），右邊是同一碗冷藏後。拉動下方 GI 儀表，停在你預測的數值再送出答案。",
+        hint:"",
         reveal:"冷藏使部分澱粉回凝形成抗性澱粉，消化變慢，GI 由約 80 降至約 60；趁熱食用則較易快速升糖。",
         topicLabel:"抗性澱粉與升糖" };
     }
@@ -8626,7 +8631,7 @@ function activityFor(ch, qi, subjectId){
       /* 營養學第5章第7題：GI儀表拉條，左熱食右冷藏情境圖 20270101gigauge1 */
       return { type:"interactive", kind:"gi-gauge", answerSlider:true,
         label:"GI 儀表", title:"拉動儀表預測冷藏後的 GI",
-        hint:"左邊是熱食水煮馬鈴薯（GI 80），右邊是同一碗冷藏後。拉動下方 GI 儀表，停在你預測的數值再送出答案。",
+        hint:"",
         reveal:"冷藏使部分澱粉回凝形成抗性澱粉，消化變慢，GI 由約 80 降至約 60；趁熱食用則較易快速升糖。",
         topicLabel:"抗性澱粉與升糖" };
     }
@@ -8700,6 +8705,7 @@ function renderActivity(){
   state.answerLocked = false;
   var act = activityFor(state.chapter, state.qIndex);
   state.activity = act;
+  $("vnBox").classList.toggle("gi-merged", !!(act && act.kind === "gi-gauge"));
   var panel = $("activityPanel");
   $("activityReveal").className = "act-reveal";
   $("activityReveal").textContent = "";
