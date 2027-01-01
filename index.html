@@ -3546,6 +3546,17 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
       if ([0,5,7,13,16].indexOf(qIndex) > -1) return { src: BIOCH9_POLY_IMG, alt: "多醣場景：直鏈與分支醣環長鏈，旁有馬鈴薯、稻米與植物葉" };
       return { src: chapter.img, alt: "單醣場景：水果、蜂蜜與醣環分子模型" };
     }
+    /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
+       （20270101bioch13bg1；圖內無文字、不標示答案） */
+    if (subjectId === "biochem" && chapter.n === 13) {
+      if (/五碳糖磷酸途徑/.test(t)) return { src: "assets/biochem-ch13-ppp.jpg.b64?v=20270101bioch13bg1", alt: "紅血球場景：血管中紅血球舉著保護盾，旁有蠶豆與五碳糖分子" };
+      if (/半乳糖/.test(t)) return { src: NUTRI5_GALACTOSE_IMG, alt: "嬰幼兒營養：母親抱著嬰兒，桌上有奶瓶與無標籤奶粉罐" };
+      if (/山梨糖醇/.test(t)) return { src: SWEETENER_IMG, alt: "甜味劑衛教：桌上有代糖包、無糖飲料、甜菊葉與糖醇糖果" };
+      if (/丙酮酸去氫酶/.test(t)) return { src: "assets/biochem-ch13-mito.jpg.b64?v=20270101bioch13bg1", alt: "粒線體場景：丙酮酸分子進入粒線體內膜轉換" };
+      if (/糖質新生|Cori/.test(t)) return { src: "assets/biochem-ch13-cori.jpg.b64?v=20270101bioch13bg1", alt: "肝臟與肌肉循環場景：兩者之間有雙向箭頭運送糖分子與液滴" };
+      if (/糖解|葡萄糖磷酸化/.test(t)) return { src: "assets/biochem-ch13-glycolysis.jpg.b64?v=20270101bioch13bg1", alt: "細胞質場景：葡萄糖環沿酵素路徑逐步分解" };
+      return { src: chapter.img, alt: "肝醣場景：分支醣鏈與肝臟" };
+    }
     /* 全部題目用該章章節圖，不再奇偶輪替到通用場景圖
        （通用圖與多數科目主題不符，六科背景稽核 2026-12-27） */
     if (subjectId === "nutrition" && NUTRITION_BG[chapter.n + ":" + t]) { /*20270101nutriallbg1*/
@@ -10702,7 +10713,7 @@ function showHfSymptoms(onDone){
 /* 答對背景音樂：膳食療養學維持原溫馨音樂（15.6秒循環）；營養學葉酸題改輕快音樂
    Joyful Background（331music，Pixabay Content License）副歌10秒、不循環 20270101joyful2 */
 function stopCorrectMusic(){
-  ["__correctMusicWarm","__correctMusicJoyful"].forEach(function(k){
+  ["__correctMusicWarm","__correctMusicJoyful","__folateSadMusic"].forEach(function(k){
     if (window[k]) { try { window[k].pause(); window[k].currentTime = 0; } catch (e) {} }
   });
 }
@@ -10890,6 +10901,32 @@ function showFolateNtdCorrect(onDone){
   ov.onclick = close;
   setTimeout(close, 9000);
 }
+/* 葉酸答錯憂傷音樂：Sad（AtlasAudio，Pixabay Content License）副歌12秒、不循環 20270101folatesad1 */
+function playFolateSadMusic(){
+  if (!soundOn) return;
+  var start = function(){
+    try {
+      window.__folateSadMusic.loop = false;
+      window.__folateSadMusic.volume = 0.5;
+      window.__folateSadMusic.currentTime = 0;
+      var p = window.__folateSadMusic.play();
+      if (p && p.catch) p.catch(function(){});
+    } catch (e) {}
+  };
+  if (window.__folateSadMusic) { start(); return; }
+  if (window.__folateSadMusicLoading) return;
+  window.__folateSadMusicLoading = true;
+  fetch("assets/folate-sad.mp3.b64?v=20270101folatesad1")
+    .then(function(r){ return r.text(); })
+    .then(function(b64){
+      var bin = atob(b64.trim());
+      var bytes = new Uint8Array(bin.length);
+      for (var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      window.__folateSadMusic = new Audio(URL.createObjectURL(new Blob([bytes], { type:"audio/mpeg" })));
+      window.__folateSadMusicLoading = false;
+      start();
+    }).catch(function(){ window.__folateSadMusicLoading = false; });
+}
 var FOLATE_NTD_WORSE_IMG = "assets/folate-ntd-worse.jpg.b64?v=20270101folatentd2"; /*20270101folatentd1 營養學13-17葉酸答錯9:16滿版*/
 function showFolateNtdWorse(onDone){
   var ov = document.getElementById("folateNtdWorseFull");
@@ -10906,10 +10943,11 @@ function showFolateNtdWorse(onDone){
   }
   ov.querySelector("img").src = FOLATE_NTD_WORSE_IMG;
   showFullOverlay(ov);
+  playFolateSadMusic();
   var done = false;
   function close(){
     if (done) return; done = true;
-    hideFullOverlay(ov); ov.onclick = null;
+    hideFullOverlay(ov); stopCorrectMusic(); ov.onclick = null;
     if (onDone) onDone();
   }
   ov.onclick = close;
