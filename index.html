@@ -2311,7 +2311,7 @@ var BG_GALLBLADDER_IMG = "assets/bg-gallbladder.jpg.b64?v=20261227bg1";
 var BG_PANCREATITIS_IMG = "assets/bg-pancreatitis.jpg.b64?v=20261227bg1";
 var BG_TEEN_INSULIN_IMG = "assets/bg-teen-insulin.jpg.b64?v=20261227bg1";
 var BG_GDM_IMG = "assets/bg-gdm.jpg.b64?v=20261227bg1";
-var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1";
+var BG_DM_EXERCISE_IMG = "assets/bg-dm-exercise.jpg.b64?v=20261227bg1"; var BG_DM_NIGHT_HYPO_IMG = "assets/bg-dm-night-hypo.jpg.b64?v=20270101nightbg1"; /*20270101nightbg1*/
 var SWEETENER_IMG = "assets/sweetener-scene.jpg.b64?v=20261228sweet1";
 var EXERCISE_WEIGHT_IMG = "assets/exercise-weight-scene.jpg.b64?v=20261228exweight1";
 var STAPH_BG_IMG = "assets/staph-bg.jpg.b64?v=20261228staphbg2"; /* staph-bg-noleak-v20261228 */
@@ -2626,6 +2626,7 @@ function chapterScene(chapter, qIndex, topic, subjectId){
   if (chapter.n === 6 && t === "胰島素醣類比計算") return { src: BG_TEEN_INSULIN_IMG, alt: "餐桌：青少年拿胰島素筆，面前早餐，家長陪同" };
   if (chapter.n === 6 && /妊娠糖尿病/.test(t)) return { src: BG_GDM_IMG, alt: "產科門診：孕婦量血糖，營養師衛教餐盤" };
   if (chapter.n === 6 && /運動/.test(t)) return { src: BG_DM_EXERCISE_IMG, alt: "公園：病人在公園快走運動，腰包有糖果與血糖機" };
+  if (chapter.n === 6 && t === "併發症與血糖反彈現象") return { src: BG_DM_NIGHT_HYPO_IMG, alt: "夜間臥室：中年男子半夜冒汗驚醒扶額，床邊血糖機、果汁與鬧鐘，窗外月亮" };
   if (chapter.n === 6 && t === "飲食甜味劑") return { src: SWEETENER_IMG, alt: "門診：營養師與糖尿病病人看甜味劑產品，桌上有代糖包、無糖飲料、甜菊葉與糖醇糖果" };
   /* 宋先生（血液透析與腹膜透析差異）用男性病人對照圖，不共用女性病人圖 */
   if (chapter.n === 7 && t === "血液透析與腹膜透析差異") return { src: BG_DIALYSIS_COMPARE_MAN_IMG, alt: "對照：宋先生在透析室接受血液透析，與在家中接受腹膜透析" };
