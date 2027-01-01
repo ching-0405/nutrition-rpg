@@ -580,6 +580,8 @@
   .teacher-card{margin-top:18px;padding:22px}
   .teacher-head{display:flex;align-items:center;column-gap:24px;row-gap:14px;flex-wrap:wrap;margin-bottom:24px}
   .teacher-head h2{flex:1;min-width:200px}
+  .teacher-actions{display:flex;gap:10px;flex-wrap:nowrap;width:100%}
+  .teacher-actions .btn{flex:1;min-width:0;white-space:nowrap}
   .room-row{display:flex;gap:12px;flex-wrap:wrap;align-items:flex-end;margin-top:14px}
   .room-row label.f{flex:1;min-width:180px}
   details.setup{margin-top:18px;background:#fff;border:2.5px solid var(--line);border-radius:16px;padding:6px 18px 14px}
@@ -2001,9 +2003,11 @@
         <span class="pill" style="background:var(--sky-soft);color:#12567f;border-color:#9fd3f5">
           <span class="dot" id="tDot"></span><span id="tConnText">連線中…</span>
         </span>
-        <button class="btn btn-main" id="teacherReportBtn" type="button" style="min-height:44px;padding:8px 18px">數據分析</button><button class="btn btn-sub" id="changePwBtn" type="button" style="min-height:44px;padding:8px 18px">修改密碼</button>
-        <button class="btn btn-sub" id="lockTeacherBtn" type="button" style="min-height:44px;padding:8px 18px">鎖定控制台</button>
-        <button class="btn btn-sub" id="teacherBackBtn" type="button" style="min-height:44px;padding:8px 18px">回大廳</button>
+        <div class="teacher-actions">
+          <button class="btn btn-main" id="teacherReportBtn" type="button" style="min-height:44px;padding:8px 6px">數據分析</button>
+          <button class="btn btn-sub" id="changePwBtn" type="button" style="min-height:44px;padding:8px 6px">修改密碼</button>
+          <button class="btn btn-sub" id="teacherBackBtn" type="button" style="min-height:44px;padding:8px 6px">回大廳</button>
+        </div>
       </div>
       <p class="lead">你主控全班進度：選章節開始課堂，學生只要填姓名就會自動加入並在等待畫面聽你講簡報；講到哪個主題，就在下方開放那一題，學生才能作答。公布答案後，學生才看得到正解、解析與全班百分比。</p>
       <div class="pw-change" id="pwChangePanel">
@@ -2110,7 +2114,7 @@
           <li>選章節 → 按「開始／重置課堂」→ 學生填姓名自動加入等待畫面。</li>
           <li>依簡報進度在題目旁按「開放作答」（可跳題）→ 講解後按「公布答案」→ 最後按「結束本章」，學生看排行榜。</li>
           <li>同一時間只有一個課堂；換章節開始新課堂前，請先下載成績 CSV。</li>
-          <li>教師控制台密碼只保存在這台裝置：第一次進入時自行設定（至少 4 個字元），之後每次進入都要輸入。換一台電腦或平板時，在該裝置設定密碼後即可接手控制進行中的課堂。離開座位時按「鎖定控制台」，避免別人用你的裝置操控。</li>
+          <li>教師控制台密碼只保存在這台裝置：第一次進入時自行設定（至少 4 個字元），之後每次進入都要輸入。換一台電腦或平板時，在該裝置設定密碼後即可接手控制進行中的課堂。</li>
           <li>「學生畫面預覽（即時）」左邊是學生目前看到的畫面，右邊是教師專用的每位學生作答狀態與各選項百分比，學生看不到。</li>
           <li>若預覽視窗擋住外部連線、一直顯示連線失敗，按「開始／重置課堂」會自動切換本機課堂模式：教師與學生在同一台裝置開不同分頁即可同步；正式上課連結則使用全班即時同步。</li>
         </ol>
@@ -2169,7 +2173,7 @@
         <button class="btn btn-sub" type="button" data-gate-cancel>取消</button>
       </div>
     </form>
-    <p class="gate-note">密碼只以 SHA-256 雜湊值保存在這台裝置的瀏覽器，不會上傳。換一台新裝置第一次進入時，需在該裝置重新設定密碼。每次重新開啟瀏覽器進入控制台，都需要再輸入密碼；離開座位時請按「鎖定控制台」。</p>
+    <p class="gate-note">密碼只以 SHA-256 雜湊值保存在這台裝置的瀏覽器，不會上傳。換一台新裝置第一次進入時，需在該裝置重新設定密碼。每次重新開啟瀏覽器進入控制台，都需要再輸入密碼；</p>
   </div>
 </div>
 
@@ -12196,12 +12200,6 @@ $("gateLoginForm").addEventListener("submit", function(e){
       $("gateLoginPw").focus();
     }
   });
-});
-$("lockTeacherBtn").addEventListener("click", function(){
-  setTeacherSessionUnlocked(false);
-  $("pwChangePanel").classList.remove("show");
-  showScreen("lobby");
-  toast("教師控制台已鎖定，下次進入需輸入密碼");
 });
 $("changePwBtn").addEventListener("click", function(){
   var panel = $("pwChangePanel");
