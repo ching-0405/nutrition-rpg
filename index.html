@@ -2643,16 +2643,6 @@ var NUTRITION_VIDEO_ASSETS = {
       poster: "assets/nitrogen-balance-poster.jpg.b64?v=20261224nitro1" }
   ]
 };
-/* 生物化學影片專區：第 13 章「醣類代謝」Cori cycle。 */
-var BIOCHEM_VIDEO_ASSETS = {
-  13: [
-    { title: "Cori cycle 介紹",
-      desc: "劇烈運動時肌肉來不及用氧氣，先快速產生能量，同時產生乳酸；乳酸搭血液到肝臟，肝臟花力氣把乳酸重新做成葡萄糖，再送回肌肉，讓肌肉繼續有力氣。乳酸去肝臟，葡萄糖回肌肉，這就是 Cori cycle。",
-      duration: "約 40 秒",
-      src: "assets/cori-cycle-intro-v1.mp4.b64?parts=52&v=20270101cori1",
-      poster: "assets/cori-cycle-poster.jpg.b64?v=20270101cori1" }
-  ]
-};
 function chapterVideos(n, subj){
   var videos = (subj || currentSubject()).videos || {};
   return videos[n] || [];
@@ -3565,16 +3555,17 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
       if (/半乳糖/.test(t)) return { src: NUTRI5_GALACTOSE_IMG, alt: "嬰幼兒營養：母親抱著嬰兒，桌上有奶瓶與無標籤奶粉罐" };
       return { src: chapter.img, alt: "碳水化合物食物：玉米、全穀麵包與糙米飯" };
     }
-    /* 生化第9章醣類：20題依主題分8組背景，不再整章同一張章節圖
+    /* 生化第9章醣類：30題依主題分組背景（20270101bioch9q30），不再整章同一張章節圖
        （20270101bioch9bg1；圖內無文字、不標示答案） */
     if (subjectId === "biochem" && chapter.n === 9) {
       if ([1].indexOf(qIndex) > -1) return { src: BIOCH9_CHITIN_IMG, alt: "幾丁質場景：螃蟹、蝦與菇類，旁有甲殼層狀結構與醣環鏈放大圖" };
       if ([2].indexOf(qIndex) > -1) return { src: BIOCH9_PEPTIDO_IMG, alt: "細菌細胞壁場景：兩種桿菌與肽聚醣網狀結構放大圖" };
       if ([4,14].indexOf(qIndex) > -1 || t === "醣蛋白與醣脂質") return { src: "assets/biochem-ch10.b64?v=20261224biochem1", alt: "細胞膜場景：磷脂雙層與膜蛋白" };
       if ([6,10,19].indexOf(qIndex) > -1) return { src: BIOCH9_GAG_IMG, alt: "糖胺聚醣場景：膝關節軟骨與潤滑液、眼球玻璃體，醣環長鏈抱著水滴" };
-      if ([11].indexOf(qIndex) > -1) return { src: "assets/biochem-ch13.b64?v=20261224biochem1", alt: "肝醣場景：分支醣鏈與肝臟" };
+      if ([11,26].indexOf(qIndex) > -1) return { src: "assets/biochem-ch13.b64?v=20261224biochem1", alt: "肝醣場景：分支醣鏈與肝臟" };
       if ([17].indexOf(qIndex) > -1) return { src: "assets/biochem-ch11.b64?v=20261224biochem1", alt: "酵素場景：酵素活性部位與受質分子" };
-      if ([0,5,7,13,16].indexOf(qIndex) > -1) return { src: BIOCH9_POLY_IMG, alt: "多醣場景：直鏈與分支醣環長鏈，旁有馬鈴薯、稻米與植物葉" };
+      if ([29].indexOf(qIndex) > -1) return { src: "assets/biochem-ch04.b64?v=20261224biochem1", alt: "核酸場景：核苷酸與五碳醣環結構" };
+      if ([0,5,7,13,16,21,23,25,27].indexOf(qIndex) > -1) return { src: BIOCH9_POLY_IMG, alt: "多醣場景：直鏈與分支醣環長鏈，旁有馬鈴薯、稻米與植物葉" };
       return { src: chapter.img, alt: "單醣場景：水果、蜂蜜與醣環分子模型" };
     }
     /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
@@ -5081,7 +5072,7 @@ var GROUP_QUESTIONS = GROUP_CHAPTERS.map(function(ch){
 SUBJECTS[0].questions = NUTRITION_QUESTIONS;
 SUBJECTS[2].chapters = GROUP_CHAPTERS;
 
-/* 生物化學：依 Mathews Biochemistry 4th ed. 分類，共 28 章 500 題
+/* 生物化學：依 Mathews Biochemistry 4th ed. 分類，共 28 章 510 題（第9章醣類30題）
    （第16章光合作用無真題省略，保留原章號）。
    全部取自營養師國考「生理學與生物化學」考科之生物化學題。 */
 var BIOCHEM_CHAPTERS = [
@@ -5260,6 +5251,16 @@ var BIOCHEM_EXAM_BANK = [
 {"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "醣苷鍵水解", "examYearROC": 114, "session": "第一次", "questionNo": 28, "subjectName": "生理學與生物化學", "stem": "口腔唾液中的澱粉酶（amylase）可以催化下列何者的水解作用？", "options": ["α-1,4醣苷鍵結的amylose", "β-1,4醣苷鍵結的maltose", "β-1,4醣苷鍵結的sucrose", "α-1,6醣苷鍵結的amylopectin"], "answer": "A", "explanation": "唾液澱粉酶水解直鏈澱粉與支鏈澱粉的α(1→4)醣苷鍵；它不能水解β(1→4)鍵，也不能切斷α(1→6)分支鍵。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=114030&c=102&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=114030&c=102&s=0203&q=1"},
 {"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "醣蛋白與醣脂質", "examYearROC": 114, "session": "第一次", "questionNo": 29, "subjectName": "生理學與生物化學", "stem": "關於醣類及其相關衍生物的敘述，下列何者錯誤？", "options": ["菊糖（inulin）是一種果糖聚醣，溶於水，但無法被腸道酵素水解", "葡胺聚醣（glycosaminoglycans）是一種含有胺基糖及糖醛酸的多醣體", "玻尿酸（hyaluronic acid）是一種蛋白多醣（proteoglycans），具有緩衝或潤滑其他結構之作用", "醣蛋白（glycoprotein）及醣脂質（glycolipids）為細胞膜上重要的成分，其主要組成為葡萄糖"], "answer": "D", "explanation": "醣蛋白與醣脂質的醣鏈由多種單醣組成，如半乳糖、甘露糖、岩藻糖與唾液酸，並非主要由葡萄糖構成，故此敘述錯誤。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=114030&c=102&s=0203&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=114030&c=102&s=0203&q=1"},
 {"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "糖胺聚醣功能", "examYearROC": 115, "session": "第二次", "questionNo": 30, "subjectName": "生理學與生物化學", "stem": "下列多醣何者具有抗凝血之功能？", "options": ["chondroitin", "heparin", "keratan sulfate", "hyaluronic acid"], "answer": "B", "explanation": "肝素是高度硫酸化的糖胺聚醣，可活化抗凝血酶III、抑制凝血酶與第十因子，具有抗凝血功能，臨床用作抗凝血劑。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=115100&c=101&s=0103&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=115100&c=101&s=0103&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "酮醣", "examYearROC": 97, "session": "第二次", "questionNo": 34, "subjectName": "生理學與生物化學", "stem": "下列何者為酮醣（ketose）？", "options": ["果糖（Fructose）", "葡萄糖（Glucose）", "半乳糖（Galactose）", "甘露糖（Mannose）"], "answer": "A", "explanation": "果糖的羰基位於第2個碳，屬酮醣；葡萄糖、半乳糖與甘露糖的羰基都在第1個碳形成醛基，皆為醛醣。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=097140&c=113&s=1001&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=097140&c=113&s=1001&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "纖維素鍵結", "examYearROC": 97, "session": "第二次", "questionNo": 40, "subjectName": "生理學與生物化學", "stem": "纖維素（cellulose）是葡萄糖分子以下列何種化學鍵結而形成？", "options": ["α1→4 linkage", "β1→4 linkage", "α1→6 linkage", "β1→6 linkage"], "answer": "B", "explanation": "纖維素由β-D-葡萄糖以β(1→4)醣苷鍵連接成直鏈，人體缺乏分解此鍵的酵素；α(1→4)與α(1→6)鍵則見於澱粉與肝醣。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=097140&c=113&s=1001&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=097140&c=113&s=1001&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "醛醣", "examYearROC": 99, "session": "第一次", "questionNo": 3, "subjectName": "生理學與生物化學", "stem": "下列那一個醣不是醛醣（aldose）？", "options": ["葡萄糖（glucose）", "果糖（fructose）", "半乳糖（galactose）", "甘露糖（mannose）"], "answer": "B", "explanation": "果糖是酮醣，羰基在第2個碳；葡萄糖、半乳糖與甘露糖都是醛醣，羰基在第1個碳形成醛基。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=099010&c=109&s=100&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=099010&c=109&s=100&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "寡醣水蘇糖", "examYearROC": 99, "session": "第二次", "questionNo": 38, "subjectName": "生理學與生物化學", "stem": "在豆莢和麥麩等食物因含有特定大量寡醣類，不能被酵素分解，僅被腸內菌代謝利用，這些醣類是：", "options": ["melezitose", "amygdalin", "laetrile", "stachyose"], "answer": "D", "explanation": "水蘇糖（stachyose）是豆類常見的棉子糖族寡醣，人體缺乏α-半乳糖苷酶而無法消化，進入大腸後被腸道菌發酵產氣。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=099130&c=108&s=100&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=099130&c=108&s=100&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "果糖環狀結構", "examYearROC": 99, "session": "第二次", "questionNo": 40, "subjectName": "生理學與生物化學", "stem": "以 Haworth 系統分析果糖（fructose）形成環狀結構時，第幾個碳的氫氧基（hydroxyl group）會與第2個碳形成呋喃糖（furanose）結構？", "options": ["第3個", "第4個", "第5個", "第6個"], "answer": "C", "explanation": "果糖形成五員環呋喃糖時，是第5個碳的羥基攻擊第2個碳的酮基成環；若由第6個碳羥基成環則形成六員環吡喃糖。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=099130&c=108&s=100&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=099130&c=108&s=100&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "異質多醣", "examYearROC": 109, "session": "第一次", "questionNo": 21, "subjectName": "生理學與生物化學", "stem": "下列何者屬異質多醣（heteropolysaccharides）？", "options": ["纖維素（cellulose）", "幾丁質（chitin）", "澱粉（starch）", "透明質酸（hyaluronic acid）"], "answer": "D", "explanation": "透明質酸由葡萄糖醛酸與N-乙醯葡萄糖胺兩種單位交替組成，屬異質多醣；纖維素、幾丁質與澱粉皆只含一種單醣單位。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=109030&c=103&s=0201&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=109030&c=103&s=0201&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "肝醣敘述", "examYearROC": 112, "session": "第二次", "questionNo": 30, "subjectName": "生理學與生物化學", "stem": "關於肝醣的敘述，下列何者錯誤？", "options": ["von Gierke 氏症是一種肝醣儲存疾病，肝醣會聚集在肝細胞及腎小管", "cAMP 是主要調控或整合肝醣分解及肝醣合成的重要因子", "肌肉與肝臟中的肝醣，分解的最終產物均為葡萄糖，用以維持血糖濃度", "經 12~18 小時的禁食後，肝臟中的肝醣幾乎耗盡"], "answer": "C", "explanation": "肌肉缺乏葡萄糖-6-磷酸酶，肝醣分解只能供肌肉自身利用，無法釋出游離葡萄糖維持血糖；只有肝臟肝醣能分解成葡萄糖輸出至血液。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=112110&c=101&s=0101&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=112110&c=101&s=0101&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "水溶性纖維", "examYearROC": 115, "session": "第二次", "questionNo": 27, "subjectName": "生理學與生物化學", "stem": "下列何者為長鏈型水溶性纖維（longer-chain water-soluble fiber），並可被人體結腸內的腸道菌所發酵？", "options": ["cellulose 及 galactooligosaccharides", "hemicellulose 及 fructooligosaccharides", "pectin 及 inulin", "agar 及 lignin"], "answer": "C", "explanation": "果膠（pectin）與菊糖（inulin）屬水溶性纖維，可被結腸菌發酵產生短鏈脂肪酸；纖維素與木質素為不溶性纖維，發酵程度低。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=115100&c=101&s=0103&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=115100&c=101&s=0103&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "果糖結構物質", "examYearROC": 107, "session": "第二次", "questionNo": 3, "subjectName": "營養學", "stem": "下列何者不是以 fructose 為主要單醣結構之物質？", "options": ["high fructose corn syrup", "fructooligosaccharides", "dextrins", "inulin"], "answer": "C", "explanation": "糊精（dextrins）是澱粉水解產物，以葡萄糖為主要單醣；高果糖玉米糖漿、果寡糖與菊糖的主要單醣結構皆為果糖。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=107110&c=103&s=0202&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=107110&c=103&s=0202&q=1"},
+{"chapter": 9, "chapterTitle": "醣類：糖、醣與聚醣", "subtopic": "ATP的醣類", "examYearROC": 107, "session": "第二次", "questionNo": 4, "subjectName": "營養學", "stem": "關於構成 ATP 之主要醣類，下列敘述何者正確？", "options": ["雙醣類：麥芽糖", "五碳醣：核醣", "寡醣類：水蘇四糖", "五碳醣：甘露糖"], "answer": "B", "explanation": "ATP由腺嘌呤、核醣與三個磷酸基組成，核醣是五碳醣；甘露糖是六碳醣，麥芽糖與水蘇四糖也不構成ATP。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=107110&c=103&s=0202&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=107110&c=103&s=0202&q=1"},
 {"chapter": 10, "chapterTitle": "脂質、膜與細胞運輸", "subtopic": "膜運輸方式", "examYearROC": 100, "session": "第二次", "questionNo": 2, "subjectName": "生理學與生物化學", "stem": "下列何種運輸方式直接或間接都不需要消耗能量？", "options": ["初級主動運輸（primary active transport）", "次級主動運輸（secondary active transport）", "促進性擴散（facilitated diffusion）", "鈣離子幫浦（Ca2+ pump）之運作"], "answer": "C", "explanation": "促進性擴散藉載體或通道順濃度梯度運輸，不耗ATP，也不依賴離子梯度；初級與次級主動運輸及鈣幫浦皆直接或間接耗能。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=100140&c=107&s=0601&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=100140&c=107&s=0601&q=1"},
 {"chapter": 10, "chapterTitle": "脂質、膜與細胞運輸", "subtopic": "葡萄糖運輸蛋白", "examYearROC": 100, "session": "第二次", "questionNo": 21, "subjectName": "生理學與生物化學", "stem": "胰島素（insulin）的釋放，會加強血糖下降，刺激葡萄糖進入肌肉與脂肪組織，是經由下列那一種葡萄糖輸送載體（glucose transporter）來進行的？", "options": ["GLUT 1", "GLUT 2", "GLUT 3", "GLUT 4"], "answer": "D", "explanation": "胰島素促使肌肉與脂肪細胞內的GLUT4移至細胞膜，增加葡萄糖攝取以降低血糖；GLUT1、2、3不受胰島素如此調控。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=100140&c=107&s=0601&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=100140&c=107&s=0601&q=1"},
 {"chapter": 10, "chapterTitle": "脂質、膜與細胞運輸", "subtopic": "磷脂結構", "examYearROC": 100, "session": "第二次", "questionNo": 27, "subjectName": "生理學與生物化學", "stem": "卵磷脂（lecithin）經過完全水解後，可產生磷酸、脂肪酸、膽鹼（choline）以及下列何種產物？", "options": ["固醇（sterol）", "甘油（glycerol）", "乙醇胺（ethanolamine）", "絲胺酸（serine）"], "answer": "B", "explanation": "卵磷脂即磷脂醯膽鹼，骨架為甘油，接兩條脂肪酸、磷酸與膽鹼；完全水解因此產生甘油，乙醇胺則屬腦磷脂的頭基。", "sourceQuestionUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=Q&code=100140&c=107&s=0601&q=1", "sourceAnswerUrl": "https://wwwq.moex.gov.tw/exam/wHandExamQandA_File.ashx?t=S&code=100140&c=107&s=0601&q=1"},
@@ -5636,7 +5637,6 @@ BIOCHEM_CHAPTERS.forEach(function(ch){
 });
 SUBJECTS[2].questions = GROUP_QUESTIONS;
 SUBJECTS[6].chapters = BIOCHEM_CHAPTERS;
-SUBJECTS[6].videos = BIOCHEM_VIDEO_ASSETS; /*20270101corivid1*/
 SUBJECTS[6].questions = BIOCHEM_QUESTIONS;
 /* 食品衛生與安全：依《新編食品衛生與安全》八版分類，共 15 章 268 題。
    全部取自營養師國考「食品衛生與安全」考科真題，不足20題照實、沒題省略。 */
