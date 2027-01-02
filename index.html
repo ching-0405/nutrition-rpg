@@ -3622,6 +3622,29 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
        （20270101bioch13bg1；圖內無文字、不標示答案） */
     if (subjectId === "biochem" && chapter.n === 8 && qIndex === 1 && t === "屍僵") return { src: "assets/biochem-rigor-scene.jpg.b64?v=20270102rigor822", alt: "復健室：病人肌肉僵硬無法放鬆，營養師扶著他僵硬的前臂，牆上肌纖維橫橋海報" }; /*20270102rigor822 生化8-2復健室場景 人死後為什麼身體會變硬*/
     if (subjectId === "biochem" && chapter.n === 7 && qIndex === 9 && t === "一氧化碳中毒") return { src: "assets/biochem-co-scene.jpg.b64?v=20270102co7106", alt: "急診室：病人頭暈噁心躺床吸氧，床邊監視器顯示心電與血氧波形" }; /*20270102co7106 生化7-10急診場景不顯示數值不洩漏答案*/
+    /*20270102ch7bg1 生化第7章19題專屬背景，複合鍵qIndex:topic精確對應，第10題急診場景不動*/
+    var BIOCHEM_CH7_BG = {
+      "0:鐮刀型血紅蛋白": ["assets/biochem-ch07-q01.jpg.b64?v=20270102ch7bg1", "血紅蛋白聚合成纖維束"],
+      "1:氧解離曲線": ["assets/biochem-ch07-q02.jpg.b64?v=20270102ch7bg1", "肺泡與組織旁的氧解離曲線"],
+      "2:抗體結構": ["assets/biochem-ch07-q03.jpg.b64?v=20270102ch7bg1", "大型Y形IgG抗體"],
+      "3:協同結合": ["assets/biochem-ch07-q04.jpg.b64?v=20270102ch7bg1", "血紅蛋白四次單位逐一結合氧"],
+      "4:IgA": ["assets/biochem-ch07-q05.jpg.b64?v=20270102ch7bg1", "母親哺餵嬰兒與乳汁抗體"],
+      "5:2,3-BPG": ["assets/biochem-ch07-q06.jpg.b64?v=20270102ch7bg1", "紅血球糖解產生2,3-BPG"],
+      "6:IgG": ["assets/biochem-ch07-q07.jpg.b64?v=20270102ch7bg1", "IgG穿過胎盤"],
+      "7:氧親和力調節": ["assets/biochem-ch07-q08.jpg.b64?v=20270102ch7bg1", "溫度二氧化碳酸鹼與BPG調節氧親和力"],
+      "8:IgE": ["assets/biochem-ch07-q09.jpg.b64?v=20270102ch7bg1", "過敏原與IgE附著肥大細胞"],
+      "10:IgG": ["assets/biochem-ch07-q11.jpg.b64?v=20270102ch7bg1", "血清試管中多數IgG抗體"],
+      "11:鐮刀型貧血": ["assets/biochem-ch07-q12.jpg.b64?v=20270102ch7bg1", "鐮刀紅血球塞住血管"],
+      "12:免疫球蛋白": ["assets/biochem-ch07-q13.jpg.b64?v=20270102ch7bg1", "漿細胞分泌抗體"],
+      "13:肌紅蛋白": ["assets/biochem-ch07-q14.jpg.b64?v=20270102ch7bg1", "肌肉纖維肌紅蛋白儲氧"],
+      "14:地中海型貧血": ["assets/biochem-ch07-q15.jpg.b64?v=20270102ch7bg1", "小而蒼白紅血球與兒童診間"],
+      "15:IgE與過敏": ["assets/biochem-ch07-q16.jpg.b64?v=20270102ch7bg1", "肥大細胞釋放組織胺顆粒"],
+      "16:鐮刀型特徵": ["assets/biochem-ch07-q17.jpg.b64?v=20270102ch7bg1", "β鏈胺基酸不同紅血球大多正常"],
+      "17:血紅蛋白結構": ["assets/biochem-ch07-q18.jpg.b64?v=20270102ch7bg1", "血紅蛋白α2β2四聚體"],
+      "18:Bohr效應": ["assets/biochem-ch07-q19.jpg.b64?v=20270102ch7bg1", "運動肌肉釋放氧氣"],
+      "19:2,3-BPG調節": ["assets/biochem-ch07-q20.jpg.b64?v=20270102ch7bg1", "登山者紅血球2,3-BPG調節"]
+    };
+    if (subjectId === "biochem" && chapter.n === 7 && BIOCHEM_CH7_BG[qIndex + ":" + t]) { var cb7 = BIOCHEM_CH7_BG[qIndex + ":" + t]; return { src: cb7[0], alt: cb7[1] }; }
     if (subjectId === "biochem" && chapter.n === 22 && qIndex === 2 && t === "痛風治療機制") return { src: GOUT_IMG, alt: "門診：中年男子大腳趾紅腫痛風發作，醫師檢查腳部，營養師衛教，桌上有四瓶藥" }; /*20270101biochemgout1*/
     if (subjectId === "biochem" && chapter.n === 13) {
       if (/五碳糖磷酸途徑/.test(t)) return { src: "assets/biochem-ch13-ppp.jpg.b64?v=20270101bioch13bg1", alt: "紅血球場景：血管中紅血球舉著保護盾，旁有蠶豆與五碳糖分子" };
