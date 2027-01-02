@@ -431,6 +431,7 @@
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .opt.visual.cutout .img-wrap{background:radial-gradient(circle at 50% 42%,rgba(94,200,242,.20),rgba(8,18,38,.55) 72%)} /*20270101goutpill1 去背藥物深色卡底*/
   .opt.visual.cutout .opt-img{object-fit:contain}
+  .opt.visual.sel{border-color:#5ec8f2;box-shadow:0 0 0 3px #5ec8f2 inset,0 8px 22px rgba(94,200,242,.35)} /*20270102co7102 點選標亮可改選*/
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
     background:rgba(255,255,255,.75);filter:blur(7px);opacity:0;pointer-events:none;
     animation:steamUp 2.6s ease-in-out infinite}
@@ -3614,6 +3615,7 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
     }
     /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
        （20270101bioch13bg1；圖內無文字、不標示答案） */
+    if (subjectId === "biochem" && chapter.n === 7 && qIndex === 9 && t === "一氧化碳中毒") return { src: "assets/biochem-co-scene.jpg.b64?v=20270102co7102", alt: "急診室：病人頭暈噁心躺床吸氧，床邊監視器顯示心電與血氧波形" }; /*20270102co7102 生化7-10急診場景不顯示數值不洩漏答案*/
     if (subjectId === "biochem" && chapter.n === 22 && qIndex === 2 && t === "痛風治療機制") return { src: GOUT_IMG, alt: "門診：中年男子大腳趾紅腫痛風發作，醫師檢查腳部，營養師衛教，桌上有四瓶藥" }; /*20270101biochemgout1*/
     if (subjectId === "biochem" && chapter.n === 13) {
       if (/五碳糖磷酸途徑/.test(t)) return { src: "assets/biochem-ch13-ppp.jpg.b64?v=20270101bioch13bg1", alt: "紅血球場景：血管中紅血球舉著保護盾，旁有蠶豆與五碳糖分子" };
@@ -8385,7 +8387,7 @@ var OUTCOME_IMGS = [
   "assets/img-e66eadca70.b64?v=20261219vid2",
   "assets/img-a150148099.b64?v=20261219vid2"
 ];
-function imgOptAct(images, alts, reveal, topicLabel, cutout){
+function imgOptAct(images, alts, reveal, topicLabel, cutout, confirm){
   /* 圖片選項 (2026-12-14 redesign): the four options THEMSELVES are
      image answer cards in a 2x2 grid — tap the image to answer. There
      is NO auxiliary hint image, hotspot or explanatory caption before
@@ -8395,7 +8397,7 @@ function imgOptAct(images, alts, reveal, topicLabel, cutout){
      correct option. Stem, option text and answer are unchanged. */
   return { type:"image-options", label:"圖片選項", title:"點圖片作答",
     hint:"四張圖片分別是 A、B、C、D 四個選項，點圖片（或選項文字）作答。",
-    images:images, alts:alts, reveal:reveal, topicLabel:topicLabel || "", cutout:!!cutout };
+    images:images, alts:alts, reveal:reveal, topicLabel:topicLabel || "", cutout:!!cutout, confirm:!!confirm };
 }
 function diagramAct(title, hint, caption, cards, reveal){
   /* Concept-card diagram: used where a stock scene photo would not
@@ -8671,6 +8673,18 @@ function activityFor(ch, qi, subjectId){
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
   }
+  if ((subjectId || state.subject) === "biochem" && ch === 7) {
+    var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
+    if (cq && cq.topic === "一氧化碳中毒" && cq.opts[3].indexOf("血紅素") > -1) {
+      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7102 */
+      return imgOptAct(
+        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7102","assets/biochem-co-option-b.jpg.b64?v=20270102co7102",
+         "assets/biochem-co-option-c.jpg.b64?v=20270102co7102","assets/biochem-co-option-d.jpg.b64?v=20270102co7102"],
+        ["肺泡模型插圖","腦部模型插圖","胃模型插圖","血紅素模型插圖"],
+        "一氧化碳與血紅素鐵的親和力約為氧的兩百多倍，占據氧結合位使氧氣無法運輸，組織因而缺氧，故答案為 D。",
+        "一氧化碳中毒", false, true);
+    }
+  }
   if ((subjectId || state.subject) === "biochem" && ch === 22) {
     var gq22 = BIOCHEM_QUESTIONS[21] && BIOCHEM_QUESTIONS[21][qi];
     if (gq22 && gq22.topic === "痛風治療機制" && gq22.opts.join(",") === "xanthine oxidase,thymidylate synthase,ribonucleotide reductase,hypoxanthine monooxygenase") {
@@ -8771,6 +8785,18 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "group-meal" && ch === 2) {
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
+  if ((subjectId || state.subject) === "biochem" && ch === 7) {
+    var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
+    if (cq && cq.topic === "一氧化碳中毒" && cq.opts[3].indexOf("血紅素") > -1) {
+      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7102 */
+      return imgOptAct(
+        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7102","assets/biochem-co-option-b.jpg.b64?v=20270102co7102",
+         "assets/biochem-co-option-c.jpg.b64?v=20270102co7102","assets/biochem-co-option-d.jpg.b64?v=20270102co7102"],
+        ["肺泡模型插圖","腦部模型插圖","胃模型插圖","血紅素模型插圖"],
+        "一氧化碳與血紅素鐵的親和力約為氧的兩百多倍，占據氧結合位使氧氣無法運輸，組織因而缺氧，故答案為 D。",
+        "一氧化碳中毒", false, true);
+    }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 22) {
     var gq22 = BIOCHEM_QUESTIONS[21] && BIOCHEM_QUESTIONS[21][qi];
@@ -10518,8 +10544,11 @@ function renderQuestion(){
         ? (imgOpts.calendar
             ? (cls ? "在日曆上選擇天數作答（公布前看不到全班百分比）："
                    : "在日曆上選擇天數作答：")
-            : (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
-                   : "請點圖片選項作答："))
+            : imgOpts.confirm
+              ? (cls ? "點床邊的檢查模型作答，選好後按「送出答案」（公布前看不到全班百分比）："
+                     : "點床邊的檢查模型作答，選好後按「送出答案」：")
+              : (cls ? "請點圖片選項作答（公布前看不到全班百分比）："
+                     : "請點圖片選項作答："))
         : cls ? "請點選你的答案（公布前看不到全班百分比）："
               : "請點選你的答案：";
   /* Percentages stay hidden in class until the teacher reveals. */
@@ -10585,6 +10614,11 @@ function renderQuestion(){
     if (isLabelFineQ(q)) {
       var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
     }
+    if (state.subject === "biochem" && state.chapter === 7 && q.topic === "一氧化碳中毒") {
+      var preCoC = new Image(); preCoC.src = "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7102";
+      var preCoW = new Image(); preCoW.src = "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7102";
+      if (window.__prefetchWrongVideo) window.__prefetchWrongVideo("assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7102");
+    } /*20270102co7102*/
     if (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制") {
       var preGoutC = new Image(); preGoutC.src = isManHero() ? GOUT_CORRECT_MAN_IMG : GOUT_CORRECT_IMG; /*20270102thankman1*/
       var preGoutW = new Image(); preGoutW.src = GOUT_WORSE_IMG;
@@ -10592,6 +10626,11 @@ function renderQuestion(){
     if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
       optsHtml += '<button class="cal-submit" id="calSubmit" type="button" disabled>先選擇天數，再送出答案</button>';
     }
+    if (imgOpts && imgOpts.confirm && !revealed && (!already || (cls && phase === "open"))) {
+      state.coChoice = (cls && already && state.myAnswers[state.qIndex] >= 0) ? state.myAnswers[state.qIndex] : undefined;
+      optsHtml += '<button class="cal-submit co-submit" id="coSubmit" type="button"' +
+        (state.coChoice === undefined ? ' disabled>先點一個模型，再送出答案' : '>送出答案：' + LETTERS[state.coChoice]) + '</button>';
+    } /*20270102co7102 先選標亮可改選確認送出*/
     $("opts").innerHTML = optsHtml;
     document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
       btn.addEventListener("click", function(){
@@ -10603,9 +10642,27 @@ function renderQuestion(){
           if (sb) { sb.disabled = false; sb.textContent = "送出答案：" + LETTERS[i] + " " + q.opts[i]; }
           return;
         }
+        if (imgOpts && imgOpts.confirm && (!state.answered || classCanChange())) {
+          state.coChoice = i;
+          document.querySelectorAll(".opt").forEach(function(b){
+            b.classList.toggle("sel", parseInt(b.getAttribute("data-i"),10) === i);
+          });
+          var csb = document.getElementById("coSubmit");
+          if (csb) { csb.disabled = false; csb.textContent = "送出答案：" + LETTERS[i]; }
+          return;
+        }
         answer(i);
       });
     });
+    var coSubmitBtn = document.getElementById("coSubmit");
+    if (coSubmitBtn) coSubmitBtn.addEventListener("click", function(){
+      if (state.coChoice !== undefined) answer(state.coChoice);
+    });
+    if (imgOpts && imgOpts.confirm && state.coChoice !== undefined) {
+      document.querySelectorAll(".opt").forEach(function(b){
+        b.classList.toggle("sel", parseInt(b.getAttribute("data-i"),10) === state.coChoice);
+      });
+    }
     var calSubmitBtn = document.getElementById("calSubmit");
     if (calSubmitBtn) calSubmitBtn.addEventListener("click", function(){
       if (state.calChoice !== undefined) answer(state.calChoice);
@@ -11032,6 +11089,49 @@ function showTubeWeanCorrect(onDone){
   v.onended = close;
   setTimeout(close, 16000);
 }
+var CO_CORRECT_SRC = "assets/biochem-co-correct-v2.mp4.b64?parts=12&v=20270102co7102"; /*20270102co7102 生化7-10答對感謝影片9:16*/
+var CO_WRONG_SRC = "assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7102"; /*20270102co7102 生化7-10答錯死亡滿版9:16*/
+function showCoVideo(onDone, correct){
+  var ov = document.getElementById(correct ? "coCorrectFull" : "coWrongFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = correct ? "coCorrectFull" : "coWrongFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label", correct ? "答對了，高流量氧氣下病人坐起來道謝" : "答錯了，一氧化碳佔據血紅素，監視器平線");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(10,25,45,.85) 45%)"><b>' +
+      (correct ? '高流量氧氣把一氧化碳排出<br>紅血球重新攜氧了！' : 'CO 佔據血紅素<br>氧氣送不到了') + '</b>' +
+      '<span' + (correct ? ' style="background:#e8862e"' : '') + '>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var oldV = ov.querySelector("video");
+  var v = document.createElement("video");
+  v.setAttribute("playsinline","");
+  v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000";
+  if (oldV) { try{ oldV.pause(); }catch(e){} oldV.parentNode.replaceChild(v, oldV); }
+  else ov.insertBefore(v, ov.firstChild);
+  v.poster = correct ? "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7102" : "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7102";
+  v.src = correct ? CO_CORRECT_SRC : CO_WRONG_SRC;
+  showFullOverlay(ov);
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, correct ? 12000 : 10000);
+}
+function showCoCorrect(onDone){ showCoVideo(onDone, true); }
+function showCoWrong(onDone){ showCoVideo(onDone, false); }
 var GOUT_CORRECT_IMG = "assets/gout-correct.jpg.b64?v=20261230goutcorrect1"; /*20261230goutcorrect1*/
 var GOUT_CORRECT_MAN_IMG = "assets/gout-correct-man.jpg.b64?v=20270102thankman1"; /*20270102thankman1 生化22-3/膳療12-10男生實習營養師*/
 function showGoutCorrect(onDone){
@@ -11649,6 +11749,8 @@ function answer(choice){
     else btn.classList.add("dim");
   });
   if (document.getElementById("calSingle")) { paintCalendarDays([7,10,15,30][q.ans]); lockCalendarSubmit(); }
+  var coSb = document.getElementById("coSubmit");
+  if (coSb && !isClassroom()) { coSb.disabled = true; coSb.textContent = "已送出答案：" + LETTERS[choice]; }
   $("hudScore").textContent = state.score;
   $("hudCombo").style.display = state.combo >= 2 ? "" : "none";
   $("comboVal").textContent = state.combo;
@@ -11706,6 +11808,13 @@ function answer(choice){
       state.chapter === 13 && q.topic === "葉酸與神經管發育") {
     /* 營養學第13章第17題答錯：全螢幕超音波室凝重圖，點按後看解析 */
     showFolateNtdWorse(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.subject === "biochem" &&
+      state.chapter === 7 && q.topic === "一氧化碳中毒") {
+    /*20270102co7102 生化7-10答錯CO佔據血紅素監視器平線死亡滿版*/
+    showCoWrong(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -11779,6 +11888,13 @@ function answer(choice){
       state.chapter === 13 && q.topic === "葉酸與神經管發育") {
     /* 營養學第13章第17題答對：全螢幕超音波正常準媽媽含淚道謝，點按後看解析 */
     showFolateNtdCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "biochem" &&
+      state.chapter === 7 && q.topic === "一氧化碳中毒") {
+    /*20270102co7102 生化7-10答對病人坐起感謝營養師滿版*/
+    showCoCorrect(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -11944,6 +12060,8 @@ function showClassReveal(){
     else btn.classList.add("dim");
   });
   if (document.getElementById("calSingle")) { paintCalendarDays([7,10,15,30][q.ans]); lockCalendarSubmit(); }
+  var coSb2 = document.getElementById("coSubmit");
+  if (coSb2) { coSb2.disabled = true; coSb2.textContent = "教師已公布答案"; }
   $("opts").className = "opts" +
     (activityFor(state.chapter, qi).type === "image-options" ? " visual" : "");
   $("voteAsk").textContent = "全班作答分布（教師已公布）：";
@@ -12010,6 +12128,13 @@ function showClassReveal(){
     /* 營養學13-17課堂公布後才出現答錯凝重圖（公布前不洩漏對錯），同一題只跳一次 */
     state.folateNtdShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showFolateNtdWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "biochem" && state.chapter === 7 &&
+      q.topic === "一氧化碳中毒" &&
+      state.coWrongShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /*20270102co7102 課堂公布後才出現死亡滿版，同一題只跳一次*/
+    state.coWrongShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showCoWrong(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       ((state.chapter === 12 && q.topic === "高尿酸血症與痛風") ||
        (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制")) &&
@@ -12096,6 +12221,14 @@ function showClassReveal(){
     state.folateNtdCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
     spawnSparks();
     showFolateNtdCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "biochem" && state.chapter === 7 &&
+      q.topic === "一氧化碳中毒" &&
+      state.coCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /*20270102co7102 課堂公布後才出現感謝滿版，同一題只跳一次*/
+    state.coCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showCoCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "biochem" && state.chapter === 22 &&
       q.topic === "痛風治療機制" &&
