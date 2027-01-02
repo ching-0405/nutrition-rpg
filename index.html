@@ -7761,6 +7761,80 @@ function checkStudentId(entered){
     return hs.some(function(h){ return !!STUDENT_ID_HASHES[h]; });
   });
 }
+
+/*20270102loginstudent1 登入永久版＋個別學生分析修正（弱科依現有作答資料、studentDetail 依姓名查明細）*/
+/*20270102loginverify1 登入改查試算表名單：本機雜湊清單未命中時改向後台 verify 查詢，
+  新增學生只改試算表名單即可登入；後台只回是否存在＋姓名，不回全班名單。*/
+var studentIdVerifyInFlight = false;
+function studentIdFailState(){
+  try { return JSON.parse(sessionStorage.getItem("nrpgStudentIdFail") || "{}") || {}; }
+  catch (e) { return {}; }
+}
+function studentIdLockSeconds(){
+  var st = studentIdFailState();
+  var left = Math.ceil(((st.until || 0) - Date.now()) / 1000);
+  return left > 0 ? left : 0;
+}
+function registerStudentIdFailure(){
+  var st = studentIdFailState();
+  st.n = (st.n || 0) + 1;
+  if (st.n >= 5) { st.until = Date.now() + 60000; st.n = 0; }
+  try { sessionStorage.setItem("nrpgStudentIdFail", JSON.stringify(st)); } catch (e) {}
+  return studentIdLockSeconds();
+}
+function clearStudentIdFailures(){
+  try { sessionStorage.removeItem("nrpgStudentIdFail"); } catch (e) {}
+}
+function verifyStudentIdRemote(entered){
+  var variants = studentIdVariants(entered);
+  function ask(id){
+    var ctrl = (window.AbortController) ? new AbortController() : null;
+    var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, 8000) : null;
+    var req = fetch(RECORD_ENDPOINT, { method: "POST",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify({ action: "verify", studentId: id }),
+      signal: ctrl ? ctrl.signal : undefined })
+      .then(function(r){ return r.json(); })
+      .then(function(d){
+        if (timer) clearTimeout(timer);
+        if (!d || typeof d.ok !== "boolean") throw new Error("verify-bad-response");
+        return { ok: !!d.ok, name: d.name ? String(d.name) : "", id: id };
+      });
+    if (!ctrl) {
+      req = Promise.race([req, new Promise(function(_, rej){
+        setTimeout(function(){ rej(new Error("verify-timeout")); }, 8000);
+      })]);
+    }
+    return req;
+  }
+  return Promise.all(variants.map(function(id){
+    return ask(id).then(function(r){ return r; }, function(e){ return { error: e }; });
+  })).then(function(results){
+    for (var i = 0; i < results.length; i++)
+      if (results[i].ok) return results[i];
+    for (var j = 0; j < results.length; j++)
+      if (results[j].error) throw new Error("verify-unavailable");
+    return { ok: false, name: "", id: entered };
+  });
+}
+function acceptStudentId(entered, knownName){
+  clearStudentIdFailures();
+  studentIdVerified = true;
+  recordStudentId = entered;
+  if (knownName) {
+    recordStudentName = knownName;
+    try { sessionStorage.setItem("nrpgStudentName", recordStudentName); } catch (e) {}
+  }
+  try {
+    sessionStorage.setItem("nrpgStudentIdOk", "1");
+    sessionStorage.setItem("nrpgStudentId", entered);
+  } catch (e) {}
+  var cb = pendingPracticeStart;
+  closeStudentId();
+  if (knownName) logStudentLogin();
+  else fetchRecordStudentName(function(){ logStudentLogin(); });
+  if (cb) cb();
+}
 var pendingPracticeStart = null;
 function requireStudentId(onOk){
   if (studentIdVerified) { logStudentLogin(); onOk(); return; }
@@ -7778,30 +7852,37 @@ function closeStudentId(){
 }
 function submitStudentId(){
   var input = $("inStudentId"), err = $("studentIdErr"), btn = $("studentIdOk");
+  if (studentIdVerifyInFlight) return;
   var entered = normalizeStudentId(input.value);
   err.classList.remove("show");
   if (!entered) {
     err.textContent = "請輸入學號。"; err.classList.add("show"); input.focus(); return;
   }
+  var lockLeft = studentIdLockSeconds();
+  if (lockLeft > 0) {
+    err.textContent = "嘗試次數過多，請 " + lockLeft + " 秒後再試。";
+    err.classList.add("show"); return;
+  }
+  studentIdVerifyInFlight = true;
   btn.disabled = true; btn.textContent = "驗證中…";
-  checkStudentId(entered).then(function(ok){
-    btn.disabled = false; btn.textContent = "驗證並進入練習";
-    if (!ok) {
-      err.textContent = "查無此學號，請確認後重新輸入（需與班級名單一致）。";
-      err.classList.add("show"); input.select(); return;
-    }
-    studentIdVerified = true;
-    recordStudentId = entered;
-    try {
-      sessionStorage.setItem("nrpgStudentIdOk", "1");
-      sessionStorage.setItem("nrpgStudentId", entered);
-    } catch (e) {}
-    var cb = pendingPracticeStart;
-    closeStudentId();
-    fetchRecordStudentName(function(){ logStudentLogin(); });
-    if (cb) cb();
+  function done(){ studentIdVerifyInFlight = false; btn.disabled = false; btn.textContent = "驗證並進入練習"; }
+  checkStudentId(entered).then(function(localOk){
+    if (localOk) { done(); acceptStudentId(entered, ""); return null; }
+    return verifyStudentIdRemote(entered).then(function(remote){
+      done();
+      if (remote.ok) { acceptStudentId(remote.id, remote.name); return; }
+      var locked = registerStudentIdFailure();
+      err.textContent = locked > 0
+        ? "嘗試次數過多，請 " + locked + " 秒後再試。"
+        : "查無此學號，請確認後重新輸入（需與班級名單一致）。";
+      err.classList.add("show"); input.select();
+    }, function(){
+      done();
+      err.textContent = "驗證服務暫時無法連線，請稍後再試。";
+      err.classList.add("show");
+    });
   }).catch(function(){
-    btn.disabled = false; btn.textContent = "驗證並進入練習";
+    done();
     err.textContent = "學號驗證暫時無法進行，請重新整理頁面後再試。";
     err.classList.add("show");
   });
@@ -8036,7 +8117,12 @@ function queryMyRecords(entered){
   btn.disabled = true; btn.textContent = "查詢中…";
   mrStatus("正在查詢你的作答紀錄…", false);
   checkStudentId(entered).then(function(localOk){
-    if (!localOk) throw new Error("student-not-found");
+    if (localOk) return null;
+    return verifyStudentIdRemote(entered).then(function(remote){
+      if (!remote.ok) throw new Error("student-not-found");
+      entered = remote.id;
+    });
+  }).then(function(){
     return fetch(RECORD_ENDPOINT, { method:"POST",
       headers:{ "Content-Type":"text/plain;charset=utf-8" },
       body:JSON.stringify({ action:"history", studentId:entered }) });
@@ -14350,6 +14436,33 @@ var TR_WEAK_MIN=10,TR_WEAK_ACC=70,TR_CH_WEAK_MIN=3;
 var trView={mode:"list",student:null,detail:null,loading:false,error:""};
 var trCurrentStudents=[];
 function trStudentId(x){return String((x&&(x.studentId||x.id||x.sid||x["學號"]))||"");}
+/*20270102trstudent2 個別分析依現有作答資料計算：analysis 無學號時改用 studentDetail(姓名)，
+  並支援 analysis 內嵌 studentSubjects/studentChapters/studentWrong/studentVideos。
+  全班目前僅一科有作答且科目題數=總題數時，學生彙總可精確歸屬該科（非猜測）。*/
+function trRowsFor(rows,student){
+ return (rows||[]).filter(function(x){return x.name===student.name||(trStudentId(student)&&trStudentId(x)===trStudentId(student));});
+}
+function trDetailFromAnalysis(student){
+ if(!trData)return null;
+ var chapters=trRowsFor(trData.studentChapters,student);
+ var wrong=trRowsFor(trData.studentWrong,student);
+ var videos=trRowsFor(trData.studentVideos,student);
+ var subjects=trRowsFor(trData.studentSubjects,student);
+ if(!chapters.length&&!wrong.length&&!videos.length&&!subjects.length)return null;
+ return {ok:true,summary:{},subjects:subjects,chapters:chapters,wrongQuestions:wrong,videos:videos};
+}
+function trSoleSubject(student){
+ /* 精確歸屬條件：analysis.subjects 只有一科有作答，且該科題數等於全班總作答，
+    代表每位學生的作答必然全在該科；不符合就不歸屬，避免誤判。 */
+ if(!trData||!trData.subjects||!trData.overview)return null;
+ var active=trData.subjects.filter(function(x){return (x.attempts||0)>0;});
+ if(active.length!==1)return null;
+ if(active[0].attempts!==trData.overview.attempts)return null;
+ if(!(student.attempts>0))return null;
+ return {subject:active[0].subject,attempts:student.attempts,correct:student.correct||0,
+  uniqueQuestions:student.uniqueQuestions||0,lastAt:student.lastAt||null};
+}
+
 function trAcc(correct,attempts){return attempts?Math.round(correct/attempts*1000)/10:null;}
 function trSubjectRows(student,detail){
  var map={};
@@ -14360,6 +14473,19 @@ function trSubjectRows(student,detail){
   trData.studentSubjects.filter(function(x){return x.name===student.name||(trStudentId(student)&&trStudentId(x)===trStudentId(student));})
    .forEach(function(x){var r=ensure(x.subject);r.attempts=x.attempts||0;r.correct=x.correct!=null?x.correct:Math.round((x.accuracy||0)/100*r.attempts);r.last7=x.last7;r.last30=x.last30;r.lastAt=x.lastAt||null;});
  }
+ /* studentDetail 回傳的個人科目彙總 */
+ if(detail&&detail.subjects){
+  detail.subjects.forEach(function(x){var r=ensure(x.subject);
+   if(!r.attempts){r.attempts=x.attempts||0;r.correct=x.correct!=null?x.correct:Math.round((x.accuracy||0)/100*r.attempts);}
+   if(x.uniqueQuestions!=null){r.uniqueQuestions=x.uniqueQuestions;r.hasUnique=true;}
+   if(!r.lastAt)r.lastAt=x.lastAt||null;});
+ }
+ /* 全班僅一科有作答時，學生彙總精確歸屬該科（依目前作答資料） */
+ var sole=trSoleSubject(student);
+ if(sole){var sr=ensure(sole.subject);
+  if(!sr.attempts){sr.attempts=sole.attempts;sr.correct=sole.correct;}
+  if(!sr.hasUnique&&sole.uniqueQuestions){sr.uniqueQuestions=sole.uniqueQuestions;sr.hasUnique=true;}
+  if(!sr.lastAt)sr.lastAt=sole.lastAt;}
  /* history 章節明細彙總補齊（個人資料，非全班彙總） */
  if(detail&&detail.chapters){
   var fromCh={};
@@ -14396,7 +14522,7 @@ function renderStudent(){
  var s=(d&&d.summary)||{};
  var attempts=s.attempts!=null?s.attempts:(st.attempts||0);
  var videoMin=s.videoSeconds!=null?Math.round(s.videoSeconds/6)/10:(st.videoMinutes||0);
- var videoViews=s.videoViews!=null?s.videoViews:null;
+ var videoViews=s.videoViews!=null?s.videoViews:(st.videoViews!=null?st.videoViews:null);
  var h='<button type="button" class="tr-btn sub tr-back" id="trBackToList">← 返回學生列表</button>';
  h+='<div class="tr-student-head"><h3>'+esc(st.name)+'</h3>'+(trStudentId(st)?'<span class="tr-tag">學號 '+esc(trStudentId(st))+'</span>':"")+'</div>';
  if(trView.loading){h+='<p class="tr-note">載入個別分析中…</p>';g("trBody").innerHTML=h;return;}
@@ -14406,8 +14532,8 @@ function renderStudent(){
   g("trBody").innerHTML=h;return;
  }
  var cards=[["總作答",attempts],["整體正確率",pct(s.accuracy!=null?s.accuracy:st.accuracy)],
-  ["練過題數",s.uniqueQuestions!=null?s.uniqueQuestions:"—"],
-  ["已練章節",s.practicedChapters!=null?s.practicedChapters:((d&&d.chapters)?d.chapters.length:"—")],
+  ["練過題數",s.uniqueQuestions!=null?s.uniqueQuestions:(st.uniqueQuestions!=null?st.uniqueQuestions:"—")],
+  ["已練章節",s.practicedChapters!=null?s.practicedChapters:((d&&d.chapters&&d.chapters.length)?d.chapters.length:(st.chapters!=null?st.chapters:"—"))],
   ["近7天作答",st.last7!=null?st.last7:"—"],["近30天作答",st.last30!=null?st.last30:"—"],
   ["最後練習",fmtDate(s.lastPracticeAt||st.lastAt)],
   ["短影音分鐘",videoMin],["短影音次數",videoViews!=null?videoViews:"—"]];
@@ -14418,7 +14544,7 @@ function renderStudent(){
  h+='<div class="tr-sec"><h3>各科正確率與弱科</h3>';
  h+='<p class="tr-note">弱科判定：作答至少 '+TR_WEAK_MIN+' 題且正確率低於 '+TR_WEAK_ACC+'%。作答 1–'+(TR_WEAK_MIN-1)+' 題標「樣本不足」不判弱科；沒練的科目列「尚未練習」。</p>';
  if(!hasSubjectData){
-  h+='<p class="tr-note">後台目前沒有這位學生的科目明細，無法判定弱科（不用全班彙總冒充個人）。</p>';
+  h+='<p class="tr-note">目前作答資料尚無法拆分這位學生的科目（全班不只一科有作答），待後台 studentDetail 上線後自動顯示弱科。</p>';
  }else{
   h+=subs.map(function(r){
    var tag=r.status==="weak"?'<span class="tr-tag weak">弱科</span>':r.status==="insufficient"?'<span class="tr-tag insufficient">樣本不足</span>':r.status==="none"?'<span class="tr-tag none">尚未練習</span>':'<span class="tr-tag ok">正常</span>';
@@ -14433,7 +14559,7 @@ function renderStudent(){
  var groups=trChapterGroups(d);
  h+='<div class="tr-sec"><h3>科目章節</h3>';
  if(!groups.length){
-  h+='<p class="tr-note">後台目前沒有這位學生的章節明細。</p>';
+  h+='<p class="tr-note">章節明細需後台 studentDetail（依姓名回傳個人章節）；上線後會依目前作答紀錄自動計算顯示。</p>';
  }else{
   h+='<p class="tr-note">弱項章節判定：作答至少 '+TR_CH_WEAK_MIN+' 題次且正確率低於 '+TR_WEAK_ACC+'%（沿用個人紀錄門檻），弱項排在各科最前並以紅色標示。</p>';
   h+=groups.map(function(gr,gi){
@@ -14452,7 +14578,7 @@ function renderStudent(){
  /* 錯題 */
  var wrong=((d&&d.wrongQuestions)||[]).slice().sort(function(a,b){return (b.wrong||0)-(a.wrong||0)||new Date(b.lastAt||0)-new Date(a.lastAt||0);}).slice(0,10);
  h+='<div class="tr-sec"><h3>常錯題目 Top '+wrong.length+'</h3>';
- if(!d){h+='<p class="tr-note">後台目前沒有這位學生的錯題明細。</p>';}
+ if(!d){h+='<p class="tr-note">常錯題目需後台 studentDetail（依姓名回傳個人錯題）；上線後會依目前作答紀錄自動計算顯示。</p>';}
  else if(!wrong.length){h+='<p class="tr-note">目前沒有最新仍答錯的題目。</p>';}
  else{
   h+='<div class="tr-table-wrap"><table class="tr-table"><tr><th>科目</th><th>章節</th><th>題號</th><th>主題</th><th>作答</th><th>答錯</th></tr>'+
@@ -14461,32 +14587,31 @@ function renderStudent(){
  h+='</div>';
  /* 短影音 */
  h+='<div class="tr-sec"><h3>短影音</h3>';
- var vids=(trData&&trData.studentVideos)?trData.studentVideos.filter(function(x){return x.name===st.name||(trStudentId(st)&&trStudentId(x)===trStudentId(st));}):[];
+ var vids=(d&&d.videos&&d.videos.length)?d.videos:trRowsFor(trData&&trData.studentVideos,st);
  if(vids.length){
   h+='<div class="tr-table-wrap"><table class="tr-table"><tr><th>科目</th><th>章節</th><th>標題</th><th>分鐘</th><th>次數</th></tr>'+
    vids.map(function(v){return '<tr><td>'+esc(v.subject||"")+'</td><td>'+(v.chapter?"第"+esc(v.chapter)+"章 "+esc(v.chapterName||""):"")+'</td><td>'+esc(v.title||"")+'</td><td>'+esc(v.minutes)+'</td><td>'+esc(v.views!=null?v.views:"—")+'</td></tr>';}).join("")+'</table></div>';
  }else{
-  h+='<p class="tr-note">共 '+esc(videoMin)+' 分鐘'+(videoViews!=null?'・'+esc(videoViews)+' 次':"")+'。後台目前只提供個人總量，尚無依科目／章節／標題拆分的明細。</p>';
+  h+='<p class="tr-note">共 '+esc(videoMin)+' 分鐘'+(videoViews!=null?'・'+esc(videoViews)+' 次':"")+(videoMin>0?'。依科目／章節拆分需後台 studentDetail，上線後自動顯示。':'。目前尚無短影音觀看紀錄。')+'</p>';
  }
  h+='</div>';
  g("trBody").innerHTML=h;
 }
 function openStudent(st){
  trView={mode:"student",student:st,detail:null,loading:false,error:""};
+ var embedded=trDetailFromAnalysis(st);
+ if(embedded){trView.detail=embedded;renderStudent();return;}
  var sid=trStudentId(st);
- if(!sid){
-  trView.error="後台 analysis 的學生列尚未提供學號，無法查詢個人章節與錯題明細；以下僅顯示已有的個人彙總。需後台在 students 加 studentId，或新增學生分析 action。";
-  renderStudent();return;
- }
+ /* 有學號用 history；無學號用 studentDetail 依姓名查個人明細（不需把學號放進 analysis） */
+ var payload=sid?{action:"history",studentId:sid}:{action:"studentDetail",name:st.name};
  trView.loading=true;renderStudent();
- /* 獨立 history 查詢：不呼叫 queryMyRecords，不改 recordStudentId／sessionStorage */
  fetch(RECORD_ENDPOINT,{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},
-  body:JSON.stringify({action:"history",studentId:sid})})
+  body:JSON.stringify(payload)})
  .then(function(r){return r.json();}).then(function(d){
   trView.loading=false;
-  if(!d||!d.ok){trView.error="個人明細載入失敗，以下僅顯示學生彙總。";renderStudent();return;}
+  if(!d||!d.ok){trView.error="";renderStudent();return;}
   trView.detail=d;renderStudent();
- }).catch(function(){trView.loading=false;trView.error="個人明細載入失敗（網路），以下僅顯示學生彙總。";renderStudent();});
+ }).catch(function(){trView.loading=false;trView.error="";renderStudent();});
 }
 function backToList(){trView={mode:"list",student:null,detail:null,loading:false,error:""};if(trData)render(trData);}
 function render(d){
