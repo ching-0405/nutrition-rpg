@@ -1472,6 +1472,14 @@
 .tr-sort-btn{background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;text-align:left;white-space:nowrap}
 .tr-sort-arrow{font-size:11px;margin-left:2px}
 .tr-sort-hint{font-size:12.5px;color:#5b6b7d;margin:-6px 0 8px}
+/*20270102trsearch1 學生統整搜尋姓名或學號*/
+.tr-sec-head{display:flex;flex-wrap:nowrap;gap:10px;align-items:center;margin:0 0 12px}
+.tr-sec-head h3{margin:0;white-space:nowrap}
+.tr-search{display:flex;align-items:center;gap:6px;flex:1 1 auto;min-width:0;max-width:340px;margin-left:auto}
+.tr-search input{flex:1;min-width:0;padding:9px 12px;border:2px solid #b9cadd;border-radius:10px;font-size:15px;font-weight:700;color:#144a86;background:#f2f7fd}
+.tr-search-clear{border:0;background:#e6eef6;color:#144a86;border-radius:10px;padding:9px 12px;font-size:15px;font-weight:900;cursor:pointer;white-space:nowrap}
+.tr-search-count{font-size:12.5px;color:#5b6b7d;font-weight:700;white-space:nowrap}
+@media(max-width:640px){.tr-search{max-width:none}}
 .tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
 @media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-tools{gap:8px}.tr-btn{flex:1 1 0;padding:11px 6px;font-size:15px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
 /*20270102trfit1 表格在白卡內捲動不超出背景*/
@@ -1488,7 +1496,7 @@
 .tr-bar-row>div{min-width:0;overflow-wrap:anywhere}
 @media(max-width:640px){.tr-overlay{padding:12px 10px}.tr-bar-row{grid-template-columns:minmax(0,104px) minmax(0,1fr) 82px}.tr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media print{.tr-table-wrap{overflow:visible;border:0}.tr-table{min-width:0;width:100%}.tr-table-student td:first-child,.tr-table-student th:first-child{position:static}}
-@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint,.tr-sort-arrow,.tr-sort-hint{display:none!important}.tr-sort-btn{color:#fff;cursor:default}.tr-sec{page-break-inside:avoid}}
+@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint,.tr-sort-arrow,.tr-sort-hint,.tr-search{display:none!important}.tr-sort-btn{color:#fff;cursor:default}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -13978,7 +13986,7 @@ document.addEventListener("DOMContentLoaded",function(){
  </div>
 </div>
 <script>
-/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 20270102trsort1 20270102trfit1 學生統整可排序 表格卡內捲動 */
+/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 20270102trsort1 20270102trfit1 20270102trsearch1 學生統整可排序 表格卡內捲動 搜尋姓名學號 */
 (function(){
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -13991,6 +13999,9 @@ function bars(rows,labelFn,valFn,max,weak){
 }
 var trData=null;
 var trSort={key:"attempts",dir:-1};
+var trSearch="";
+function trStudentKey(x){return String(x.name||"")+" "+String(x.studentId||x.id||x.sid||x["學號"]||"");}
+function trMatch(x){var q=trSearch.trim().toLowerCase();return !q||trStudentKey(x).toLowerCase().indexOf(q)>=0;}
 var TR_COLS=[["name","姓名"],["attempts","作答"],["accuracy","正確率"],["last7","近7天"],["last30","近30天"],["lastAt","最後練習"],["videoMinutes","影片分鐘"]];
 function trSortStudents(rows){return rows.slice().sort(function(a,b){var k=trSort.key,va=a[k],vb=b[k];if(k==="name")return trSort.dir*String(va||"").localeCompare(String(vb||""),"zh-Hant");if(k==="lastAt"){va=va?new Date(va).getTime():null;vb=vb?new Date(vb).getTime():null;}if(va==null&&vb==null)return b.attempts-a.attempts;if(va==null)return 1;if(vb==null)return -1;if(va!==vb)return trSort.dir*(va-vb);return b.attempts-a.attempts||String(a.name||"").localeCompare(String(b.name||""),"zh-Hant");});}
 function render(d){
@@ -14046,8 +14057,9 @@ function render(d){
   weakQ.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table></div>':'<p class="tr-note">尚無資料</p>')+'</div>';
  if(students){
   var head=TR_COLS.map(function(c){var on=trSort.key===c[0];return '<th'+(on?' aria-sort="'+(trSort.dir<0?"descending":"ascending")+'"':'')+'><button type="button" class="tr-sort-btn" data-sort="'+c[0]+'" title="點按排序">'+c[1]+'<span class="tr-sort-arrow">'+(on?(trSort.dir<0?"▼":"▲"):"↕")+'</span></button></th>';}).join("");
-  h+='<div class="tr-sec"><h3>學生統整</h3><p class="tr-sort-hint">點欄位標題可排序，再點一次切換升冪／降冪；表格可左右滑動</p><div class="tr-table-wrap"><table class="tr-table tr-table-student"><tr>'+head+'</tr>'+
-   trSortStudents(students).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div></div>';
+  var shown=trSortStudents(students).filter(trMatch);
+  h+='<div class="tr-sec"><div class="tr-sec-head"><h3>學生統整</h3><div class="tr-search"><input id="trStudentSearch" type="search" placeholder="搜尋姓名或學號" aria-label="搜尋學生姓名或學號" value="'+esc(trSearch)+'"><button type="button" class="tr-search-clear" id="trStudentSearchClear"'+(trSearch?"":" hidden")+'>清除</button></div></div><p class="tr-sort-hint">點欄位標題可排序，再點一次切換升冪／降冪；表格可左右滑動 <span class="tr-search-count" id="trStudentSearchCount">'+(trSearch.trim()?("符合 "+shown.length+" / "+students.length+" 人"):"")+'</span></p><div class="tr-table-wrap"><table class="tr-table tr-table-student"><tr>'+head+'</tr>'+
+   trSortStudents(students).map(function(x){return '<tr data-q="'+esc(trStudentKey(x).toLowerCase())+'"'+(trMatch(x)?"":" hidden")+'><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div><p class="tr-note" id="trStudentNoResult"'+(shown.length?" hidden":"")+'>查無符合「'+esc(trSearch.trim())+'」的學生，請確認姓名或學號。</p></div>';
  }
  h+='<div class="tr-sec"><h3>章節統整</h3>'+(chapters.length?'<div class="tr-table-wrap"><table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
   chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table></div>':'<p class="tr-note">尚無資料</p>')+'</div>';
@@ -14066,7 +14078,17 @@ function load(){
  }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v15 已部署。";});
 }
 if(g("trSubject"))g("trSubject").addEventListener("change",function(){if(trData)render(trData);});
-g("trBody").addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".tr-sort-btn"):null;if(!b||!trData)return;var k=b.getAttribute("data-sort");if(trSort.key===k)trSort.dir*=-1;else trSort={key:k,dir:k==="name"?1:-1};render(trData);});
+function trApplySearch(){
+ var q=trSearch.trim().toLowerCase(),rows=g("trBody").querySelectorAll(".tr-table-student tr[data-q]"),n=0;
+ rows.forEach(function(r){var ok=!q||r.getAttribute("data-q").indexOf(q)>=0;r.hidden=!ok;if(ok)n++;});
+ var nr=g("trStudentNoResult");if(nr){nr.hidden=n>0;nr.textContent="查無符合「"+trSearch.trim()+"」的學生，請確認姓名或學號。";}
+ var c=g("trStudentSearchCount");if(c)c.textContent=q?("符合 "+n+" / "+rows.length+" 人"):"";
+ var cl=g("trStudentSearchClear");if(cl)cl.hidden=!trSearch;
+}
+g("trBody").addEventListener("input",function(e){if(e.target.id!=="trStudentSearch")return;trSearch=e.target.value;trApplySearch();});
+g("trBody").addEventListener("click",function(e){
+ if(e.target.id==="trStudentSearchClear"){trSearch="";var inp=g("trStudentSearch");if(inp){inp.value="";inp.focus();}trApplySearch();return;}
+ var b=e.target.closest?e.target.closest(".tr-sort-btn"):null;if(!b||!trData)return;var k=b.getAttribute("data-sort");if(trSort.key===k)trSort.dir*=-1;else trSort={key:k,dir:k==="name"?1:-1};render(trData);});
 var btn=g("teacherReportBtn");
 if(btn)btn.addEventListener("click",function(){
  g("teacherReport").classList.add("show");
