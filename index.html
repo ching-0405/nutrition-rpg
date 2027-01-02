@@ -1474,6 +1474,20 @@
 .tr-sort-hint{font-size:12.5px;color:#5b6b7d;margin:-6px 0 8px}
 .tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
 @media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-tools{gap:8px}.tr-btn{flex:1 1 0;padding:11px 6px;font-size:15px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
+/*20270102trfit1 表格在白卡內捲動不超出背景*/
+.tr-overlay{overflow-x:hidden}
+.tr-wrap{width:100%;overflow:hidden}
+.tr-sec,.tr-filter,.tr-tools{min-width:0}
+.tr-filter select{min-width:0}
+.tr-table-wrap{overflow-x:auto;overflow-y:hidden;max-width:100%;background:#fff;border:1px solid #dbe6f2;border-radius:10px;-webkit-overflow-scrolling:touch}
+.tr-table{min-width:600px}
+.tr-table th{white-space:nowrap}
+.tr-table-student td:first-child{white-space:nowrap;position:sticky;left:0;background:#fff;z-index:1}
+.tr-table-student th:first-child{position:sticky;left:0;z-index:2}
+.tr-table-student tr:nth-child(even) td:first-child{background:#f5f9fd}
+.tr-bar-row>div{min-width:0;overflow-wrap:anywhere}
+@media(max-width:640px){.tr-overlay{padding:12px 10px}.tr-bar-row{grid-template-columns:minmax(0,104px) minmax(0,1fr) 82px}.tr-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{.tr-table-wrap{overflow:visible;border:0}.tr-table{min-width:0;width:100%}.tr-table-student td:first-child,.tr-table-student th:first-child{position:static}}
 @media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint,.tr-sort-arrow,.tr-sort-hint{display:none!important}.tr-sort-btn{color:#fff;cursor:default}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
@@ -13964,7 +13978,7 @@ document.addEventListener("DOMContentLoaded",function(){
  </div>
 </div>
 <script>
-/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 20270102trsort1 學生統整可排序 */
+/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 20270102trsort1 20270102trfit1 學生統整可排序 表格卡內捲動 */
 (function(){
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -14028,15 +14042,15 @@ function render(d){
  }
  var vids=vidsAll.slice(0,10).map(function(x){x=Object.assign({},x);x._label=x.minutes+"分鐘 / "+x.students+"人";return x;});
  h+='<div class="tr-sec"><h3>短影音觀看分鐘前 10 支</h3>'+bars(vids,function(x){return x.title||x.chapterName;},function(x){return x.minutes;},vids.length?vids[0].minutes:0,false)+'</div>';
- h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3>'+(weakQ.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
-  weakQ.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
+ h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3>'+(weakQ.length?'<div class="tr-table-wrap"><table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
+  weakQ.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table></div>':'<p class="tr-note">尚無資料</p>')+'</div>';
  if(students){
   var head=TR_COLS.map(function(c){var on=trSort.key===c[0];return '<th'+(on?' aria-sort="'+(trSort.dir<0?"descending":"ascending")+'"':'')+'><button type="button" class="tr-sort-btn" data-sort="'+c[0]+'" title="點按排序">'+c[1]+'<span class="tr-sort-arrow">'+(on?(trSort.dir<0?"▼":"▲"):"↕")+'</span></button></th>';}).join("");
-  h+='<div class="tr-sec"><h3>學生統整</h3><p class="tr-sort-hint">點欄位標題可排序，再點一次切換升冪／降冪</p><table class="tr-table"><tr>'+head+'</tr>'+
-   trSortStudents(students).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
+  h+='<div class="tr-sec"><h3>學生統整</h3><p class="tr-sort-hint">點欄位標題可排序，再點一次切換升冪／降冪；表格可左右滑動</p><div class="tr-table-wrap"><table class="tr-table tr-table-student"><tr>'+head+'</tr>'+
+   trSortStudents(students).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div></div>';
  }
- h+='<div class="tr-sec"><h3>章節統整</h3>'+(chapters.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
-  chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
+ h+='<div class="tr-sec"><h3>章節統整</h3>'+(chapters.length?'<div class="tr-table-wrap"><table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
+  chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table></div>':'<p class="tr-note">尚無資料</p>')+'</div>';
  g("trBody").innerHTML=h;
  g("trUpdated").textContent="資料更新時間："+fmtDate(d.generatedAt)+" "+(d.generatedAt?new Date(d.generatedAt).toLocaleTimeString("zh-TW",{hour12:false}):"");
 }
