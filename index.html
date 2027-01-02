@@ -3620,6 +3620,7 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
     }
     /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
        （20270101bioch13bg1；圖內無文字、不標示答案） */
+    if (subjectId === "biochem" && chapter.n === 8 && qIndex === 1 && t === "屍僵") return { src: "assets/biochem-rigor-scene.jpg.b64?v=20270102rigor822", alt: "復健室：病人肌肉僵硬無法放鬆，營養師扶著他僵硬的前臂，牆上肌纖維橫橋海報" }; /*20270102rigor822 生化8-2復健室場景 人死後為什麼身體會變硬*/
     if (subjectId === "biochem" && chapter.n === 7 && qIndex === 9 && t === "一氧化碳中毒") return { src: "assets/biochem-co-scene.jpg.b64?v=20270102co7105", alt: "急診室：病人頭暈噁心躺床吸氧，床邊監視器顯示心電與血氧波形" }; /*20270102co7105 生化7-10急診場景不顯示數值不洩漏答案*/
     if (subjectId === "biochem" && chapter.n === 22 && qIndex === 2 && t === "痛風治療機制") return { src: GOUT_IMG, alt: "門診：中年男子大腳趾紅腫痛風發作，醫師檢查腳部，營養師衛教，桌上有四瓶藥" }; /*20270101biochemgout1*/
     if (subjectId === "biochem" && chapter.n === 13) {
@@ -8678,6 +8679,18 @@ function activityFor(ch, qi, subjectId){
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
   }
+  if ((subjectId || state.subject) === "biochem" && ch === 8) {
+    var rq = BIOCHEM_QUESTIONS[7] && BIOCHEM_QUESTIONS[7][qi];
+    if (rq && rq.topic === "屍僵" && rq.opts[2].indexOf("ATP") > -1) {
+      /* 生化8-2屍僵：四支補充試管點選倒入肌纖維，先選標亮可改選、確認後送出 20270102rigor822 */
+      return imgOptAct(
+        ["assets/biochem-rigor-option-a.jpg.b64?v=20270102rigor822","assets/biochem-rigor-option-b.jpg.b64?v=20270102rigor822",
+         "assets/biochem-rigor-option-c.jpg.b64?v=20270102rigor822","assets/biochem-rigor-option-d.jpg.b64?v=20270102rigor822"],
+        ["青藍鈣離子試管液面低，橫橋緊密扣住插圖","青藍鈣離子試管液面低，橫橋鬆開分離插圖","琥珀ATP試管液面低，橫橋緊密扣住插圖","琥珀ATP試管液面低，橫橋鬆開分離插圖"],
+        "人死後為什麼身體會變硬？ATP 是鬆開肌肉的鑰匙，沒 ATP 橫橋就鎖死，肌動蛋白與肌凝蛋白緊密接合，故答案為 C。",
+        "屍僵", false, true);
+    }
+  }
   if ((subjectId || state.subject) === "biochem" && ch === 7) {
     var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
     if (cq && cq.topic === "一氧化碳中毒" && cq.opts[3].indexOf("血紅素") > -1) {
@@ -8790,6 +8803,18 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "group-meal" && ch === 2) {
     var gq = GROUP_QUESTIONS[1] && GROUP_QUESTIONS[1][qi];
     if (gq && gq.topic === "循環菜單週期" && gq.opts.join(",") === "7天,10天,15天,30天") return calendarAct();
+  }
+  if ((subjectId || state.subject) === "biochem" && ch === 8) {
+    var rq = BIOCHEM_QUESTIONS[7] && BIOCHEM_QUESTIONS[7][qi];
+    if (rq && rq.topic === "屍僵" && rq.opts[2].indexOf("ATP") > -1) {
+      /* 生化8-2屍僵：四支補充試管點選倒入肌纖維，先選標亮可改選、確認後送出 20270102rigor822 */
+      return imgOptAct(
+        ["assets/biochem-rigor-option-a.jpg.b64?v=20270102rigor822","assets/biochem-rigor-option-b.jpg.b64?v=20270102rigor822",
+         "assets/biochem-rigor-option-c.jpg.b64?v=20270102rigor822","assets/biochem-rigor-option-d.jpg.b64?v=20270102rigor822"],
+        ["青藍鈣離子試管液面低，橫橋緊密扣住插圖","青藍鈣離子試管液面低，橫橋鬆開分離插圖","琥珀ATP試管液面低，橫橋緊密扣住插圖","琥珀ATP試管液面低，橫橋鬆開分離插圖"],
+        "人死後為什麼身體會變硬？ATP 是鬆開肌肉的鑰匙，沒 ATP 橫橋就鎖死，肌動蛋白與肌凝蛋白緊密接合，故答案為 C。",
+        "屍僵", false, true);
+    }
   }
   if ((subjectId || state.subject) === "biochem" && ch === 7) {
     var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
@@ -10632,6 +10657,11 @@ function renderQuestion(){
       preloadFlatlineClip(); /*20270102co7105 進題預載膳療心跳停止聲音，答錯死亡滿版同步播放*/
       var preCoDeath = new Image(); preCoDeath.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7105"; /*20270102co7105 預載答錯病人死亡背景圖*/
     } /*20270102co7105*/
+    if (state.subject === "biochem" && state.chapter === 8 && q.topic === "屍僵") {
+      var preRgC = new Image(); preRgC.src = "assets/biochem-rigor-correct-poster.jpg.b64?v=20270102rigor822";
+      var preRgW = new Image(); preRgW.src = "assets/biochem-rigor-wrong-poster.jpg.b64?v=20270102rigor822";
+      if (window.__prefetchWrongVideo) window.__prefetchWrongVideo("assets/biochem-rigor-wrong-v1.mp4.b64?parts=10&v=20270102rigor822");
+    } /*20270102rigor822*/
     if (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制") {
       var preGoutC = new Image(); preGoutC.src = isManHero() ? GOUT_CORRECT_MAN_IMG : GOUT_CORRECT_IMG; /*20270102thankman1*/
       var preGoutW = new Image(); preGoutW.src = GOUT_WORSE_IMG;
@@ -10642,8 +10672,8 @@ function renderQuestion(){
     if (imgOpts && imgOpts.confirm && !revealed && (!already || (cls && phase === "open"))) {
       state.coChoice = (cls && already && state.myAnswers[state.qIndex] >= 0) ? state.myAnswers[state.qIndex] : undefined;
       optsHtml += '<button class="cal-submit co-submit" id="coSubmit" type="button"' +
-        (state.coChoice === undefined ? ' disabled>先點一個模型，再送出答案' : '>送出答案：' + LETTERS[state.coChoice]) + '</button>';
-    } /*20270102co7105 先選標亮可改選確認送出*/
+        (state.coChoice === undefined ? ' disabled>先點' + (q.topic === "屍僵" ? '一支試管' : '一個模型') + '，再送出答案' : '>送出答案：' + LETTERS[state.coChoice]) + '</button>';
+    } /*20270102rigor822 先選標亮可改選確認送出*/
     $("opts").innerHTML = optsHtml;
     document.querySelectorAll(".opt,.cal-pick").forEach(function(btn){
       btn.addEventListener("click", function(){
@@ -11170,6 +11200,50 @@ function showCoVideo(onDone, correct){
 }
 function showCoCorrect(onDone){ showCoVideo(onDone, true); }
 function showCoWrong(onDone){ showCoVideo(onDone, false); }
+var RIGOR_CORRECT_SRC = "assets/biochem-rigor-correct-v1.mp4.b64?parts=13&v=20270102rigor822"; /*20270102rigor822 生化8-2答對橫橋鬆開感謝滿版9:16*/
+var RIGOR_WRONG_SRC = "assets/biochem-rigor-wrong-v1.mp4.b64?parts=10&v=20270102rigor822"; /*20270102rigor822 生化8-2答錯橫橋鎖死僵硬滿版9:16 不用死亡平線*/
+function showRigorVideo(onDone, correct){
+  var ov = document.getElementById(correct ? "rigorCorrectFull" : "rigorWrongFull");
+  if (!ov) {
+    ov = document.createElement("div");
+    ov.id = correct ? "rigorCorrectFull" : "rigorWrongFull"; ov.className = "adime-full-angry";
+    ov.style.background = "#000";
+    ov.setAttribute("role","alertdialog");
+    ov.setAttribute("aria-label", correct ? "答對了，橫橋鬆開，病人手臂放鬆道謝" : "答錯了，橫橋鎖死，病人全身僵硬");
+    ov.innerHTML = '<video playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000"></video>' +
+      '<div class="afa-cap" style="background:linear-gradient(transparent,rgba(10,25,45,.85) 45%)"><b>' +
+      (correct ? 'ATP 是鬆開肌肉的鑰匙<br>橫橋鬆開了！' : '橫橋鎖死了<br>肌肉僵硬了') + '</b>' +
+      '<span' + (correct ? ' style="background:#e8862e"' : '') + '>點我看解析</span></div>';
+    document.body.appendChild(ov);
+  }
+  var oldV = ov.querySelector("video");
+  var v = document.createElement("video");
+  v.setAttribute("playsinline","");
+  v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000";
+  if (oldV) { try{ oldV.pause(); }catch(e){} oldV.parentNode.replaceChild(v, oldV); }
+  else ov.insertBefore(v, ov.firstChild);
+  v.poster = correct ? "assets/biochem-rigor-correct-poster.jpg.b64?v=20270102rigor822" : "assets/biochem-rigor-wrong-poster.jpg.b64?v=20270102rigor822";
+  v.src = correct ? RIGOR_CORRECT_SRC : RIGOR_WRONG_SRC;
+  showFullOverlay(ov);
+  v.currentTime = 0;
+  window.__videoSoundOn = true;
+  v.muted = false; v.volume = 1;
+  var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
+  var done = false;
+  function close(){
+    if (done) return; done = true;
+    hideFullOverlay(ov); ov.onclick = null;
+    try{ v.pause(); }catch(e){}
+    if (onDone) onDone();
+  }
+  ov.querySelector(".afa-cap span").onclick = function(e){ e.stopPropagation(); close(); };
+  ov.onclick = function(){ v.muted = false; v.volume = 1; if (v.paused) v.play(); };
+  v.onended = close;
+  setTimeout(close, correct ? 12000 : 10000);
+}
+function showRigorCorrect(onDone){ showRigorVideo(onDone, true); }
+function showRigorWrong(onDone){ showRigorVideo(onDone, false); }
+
 var GOUT_CORRECT_IMG = "assets/gout-correct.jpg.b64?v=20261230goutcorrect1"; /*20261230goutcorrect1*/
 var GOUT_CORRECT_MAN_IMG = "assets/gout-correct-man.jpg.b64?v=20270102thankman1"; /*20270102thankman1 生化22-3/膳療12-10男生實習營養師*/
 function showGoutCorrect(onDone){
@@ -11850,6 +11924,13 @@ function answer(choice){
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
   } else if (!isCorrect && choice >= 0 && state.subject === "biochem" &&
+      state.chapter === 8 && q.topic === "屍僵") {
+    /*20270102rigor822 生化8-2答錯橫橋鎖死全身僵硬滿版*/
+    showRigorWrong(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (!isCorrect && choice >= 0 && state.subject === "biochem" &&
       state.chapter === 7 && q.topic === "一氧化碳中毒") {
     /*20270102co7105 生化7-10答錯CO佔據血紅素監視器平線死亡滿版*/
     showCoWrong(function(){
@@ -11926,6 +12007,13 @@ function answer(choice){
       state.chapter === 13 && q.topic === "葉酸與神經管發育") {
     /* 營養學第13章第17題答對：全螢幕超音波正常準媽媽含淚道謝，點按後看解析 */
     showFolateNtdCorrect(function(){
+      fb.classList.add("show");
+      fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  } else if (isCorrect && choice >= 0 && state.subject === "biochem" &&
+      state.chapter === 8 && q.topic === "屍僵") {
+    /*20270102rigor822 生化8-2答對橫橋鬆開手臂垂下感謝滿版*/
+    showRigorCorrect(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
@@ -12167,6 +12255,13 @@ function showClassReveal(){
     state.folateNtdShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showFolateNtdWorse(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "biochem" && state.chapter === 8 &&
+      q.topic === "屍僵" &&
+      state.rigorWrongShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /*20270102rigor822 課堂公布後才出現僵硬滿版，同一題只跳一次*/
+    state.rigorWrongShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    showRigorWrong(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (!isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "biochem" && state.chapter === 7 &&
       q.topic === "一氧化碳中毒" &&
       state.coWrongShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
@@ -12259,6 +12354,14 @@ function showClassReveal(){
     state.folateNtdCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
     spawnSparks();
     showFolateNtdCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
+  } else if (isCorrect && choice !== undefined && choice >= 0 &&
+      state.subject === "biochem" && state.chapter === 8 &&
+      q.topic === "屍僵" &&
+      state.rigorCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
+    /*20270102rigor822 課堂公布後才出現感謝滿版，同一題只跳一次*/
+    state.rigorCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
+    spawnSparks();
+    showRigorCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (isCorrect && choice !== undefined && choice >= 0 &&
       state.subject === "biochem" && state.chapter === 7 &&
       q.topic === "一氧化碳中毒" &&
