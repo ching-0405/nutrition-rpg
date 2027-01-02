@@ -3075,7 +3075,7 @@ var NUTRITION_BG = {
   "6:ω-6與ω-3比較": ["assets/nutri-ch06-g1.jpg.b64?v=20270101nutriallbg1", "女子餐桌上有鮭魚、鯖魚、核桃、亞麻籽與綠葉蔬菜"],
   "6:次亞麻油酸代謝衍生物": ["assets/nutri-ch06-g1.jpg.b64?v=20270101nutriallbg1", "女子餐桌上有鮭魚、鯖魚、核桃、亞麻籽與綠葉蔬菜"],
   "6:必需脂肪酸功能": ["assets/nutri-ch06-g1.jpg.b64?v=20270101nutriallbg1", "女子餐桌上有鮭魚、鯖魚、核桃、亞麻籽與綠葉蔬菜"],
-  "6:食用油脂肪酸組成": ["assets/nutri-ch06-g2.jpg.b64?v=20270101nutriallbg1", "廚房架上有不同色澤的無標籤油瓶，桌上有奶油、酪梨、堅果與蛋"],
+  "6:食用油脂肪酸組成": ["assets/nutri-ch06-oil.jpg.b64?v=20270102nutrioil1", "廚房檯面並列橄欖油、葵花油、椰子油、亞麻籽油與芥花油無標籤油瓶，旁有橄欖、葵花籽、椰子、亞麻籽、油菜花與奶油，上方有脂肪酸分子小圖示"],
   "6:食物脂質型態": ["assets/nutri-ch06-g2.jpg.b64?v=20270101nutriallbg1", "廚房架上有不同色澤的無標籤油瓶，桌上有奶油、酪梨、堅果與蛋"],
   "6:三酸甘油酯性質": ["assets/nutri-ch06-g2.jpg.b64?v=20270101nutriallbg1", "廚房架上有不同色澤的無標籤油瓶，桌上有奶油、酪梨、堅果與蛋"],
   "6:動物油脂質組成": ["assets/nutri-ch06-g2.jpg.b64?v=20270101nutriallbg1", "廚房架上有不同色澤的無標籤油瓶，桌上有奶油、酪梨、堅果與蛋"],
@@ -3519,6 +3519,8 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
   if (chapter.n === 13 && (qIndex === 17)) return { src: BG_KETO_CHILD_IMG, alt: "餐桌：兒童高脂生酮餐，家長陪同" };
   }
   if (chapter.imgIdx !== undefined) {
+    /*20270102nutrioil1 營養學6-4食用油脂肪酸組成專屬油瓶背景，須在通用脂肪酸鮭魚規則前精確命中*/
+    if (subjectId === "nutrition" && chapter.n === 6 && qIndex === 3 && t === "食用油脂肪酸組成") return { src: "assets/nutri-ch06-oil.jpg.b64?v=20270102nutrioil1", alt: "廚房檯面並列橄欖油、葵花油、椰子油、亞麻籽油與芥花油無標籤油瓶，旁有橄欖、葵花籽、椰子、亞麻籽、油菜花與奶油，上方有脂肪酸分子小圖示" };
     /* 脂質章的 ω-3／脂肪酸題用鮭魚、亞麻籽、核桃、魚油場景，不用量血壓圖 */
     if (chapter.n === 6 && chapter.img && chapter.img.indexOf("nutri-") > -1 && /ω-3|ω-6|脂肪酸|魚油/.test(t)) {
       return { src: OMEGA3_IMG, alt: "營養諮詢室：桌上有烤鮭魚、沙丁魚、亞麻籽、核桃與魚油膠囊，旁有心臟與血管模型" };
