@@ -1469,9 +1469,12 @@
 .tr-table th{background:#1f5fa8;color:#fff;padding:8px;text-align:left}
 .tr-table td{padding:7px 8px;border-bottom:1px solid #dbe6f2}
 .tr-table tr:nth-child(even) td{background:#f5f9fd}
+.tr-sort-btn{background:none;border:0;color:#fff;font:inherit;font-weight:700;cursor:pointer;padding:2px 0;text-align:left;white-space:nowrap}
+.tr-sort-arrow{font-size:11px;margin-left:2px}
+.tr-sort-hint{font-size:12.5px;color:#5b6b7d;margin:-6px 0 8px}
 .tr-note{color:#5a6b7c;font-weight:700;line-height:1.8}
 @media(max-width:640px){.tr-wrap{padding:18px 14px}.tr-tools{gap:8px}.tr-btn{flex:1 1 0;padding:11px 6px;font-size:15px}.tr-bar-row{grid-template-columns:110px 1fr 86px;font-size:13.5px}.tr-table{font-size:13px}}
-@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint{display:none!important}.tr-sec{page-break-inside:avoid}}
+@media print{body>*{display:none!important}body>.tr-overlay.show{display:block!important;position:static;overflow:visible;padding:0;background:#fff}.tr-wrap{box-shadow:none;border-radius:0;max-width:none}.tr-tools,.tr-filter,.tr-noprint,.tr-sort-arrow,.tr-sort-hint{display:none!important}.tr-sort-btn{color:#fff;cursor:default}.tr-sec{page-break-inside:avoid}}
 </style>
 <script>
 /* Fast-load: images/video externalized as cached .b64 text files (GitHub
@@ -13955,7 +13958,7 @@ document.addEventListener("DOMContentLoaded",function(){
  </div>
 </div>
 <script>
-/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 科目下拉篩選 */
+/* 20270101teacherreport1 20270101nokey1 20270101trsubj1 20270102trsort1 學生統整可排序 */
 (function(){
 function g(id){return document.getElementById(id);}
 function esc(v){return String(v==null?"":v).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
@@ -13967,6 +13970,9 @@ function bars(rows,labelFn,valFn,max,weak){
   return '<div class="tr-bar-row"><div>'+esc(labelFn(r))+'</div><div class="tr-bar'+(weak?" weak":"")+'"><i style="width:'+w+'%"></i></div><div>'+esc(r._label)+'</div></div>';}).join("");
 }
 var trData=null;
+var trSort={key:"attempts",dir:-1};
+var TR_COLS=[["name","姓名"],["attempts","作答"],["accuracy","正確率"],["last7","近7天"],["last30","近30天"],["lastAt","最後練習"],["videoMinutes","影片分鐘"]];
+function trSortStudents(rows){return rows.slice().sort(function(a,b){var k=trSort.key,va=a[k],vb=b[k];if(k==="name")return trSort.dir*String(va||"").localeCompare(String(vb||""),"zh-Hant");if(k==="lastAt"){va=va?new Date(va).getTime():null;vb=vb?new Date(vb).getTime():null;}if(va==null&&vb==null)return b.attempts-a.attempts;if(va==null)return 1;if(vb==null)return -1;if(va!==vb)return trSort.dir*(va-vb);return b.attempts-a.attempts||String(a.name||"").localeCompare(String(b.name||""),"zh-Hant");});}
 function render(d){
  trData=d;
  var sel=g("trSubject")?g("trSubject").value:"";
@@ -14019,8 +14025,9 @@ function render(d){
  h+='<div class="tr-sec"><h3>弱項題目 Top 20</h3>'+(weakQ.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>主題</th><th>國考出處</th><th>作答</th><th>正確率</th></tr>'+
   weakQ.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+'</td><td>'+esc(x.topic)+'</td><td>'+esc(x.source)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
  if(students){
-  h+='<div class="tr-sec"><h3>學生統整</h3><table class="tr-table"><tr><th>姓名</th><th>作答</th><th>正確率</th><th>近7天</th><th>近30天</th><th>最後練習</th><th>影片分鐘</th></tr>'+
-   students.map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
+  var head=TR_COLS.map(function(c){var on=trSort.key===c[0];return '<th'+(on?' aria-sort="'+(trSort.dir<0?"descending":"ascending")+'"':'')+'><button type="button" class="tr-sort-btn" data-sort="'+c[0]+'" title="點按排序">'+c[1]+'<span class="tr-sort-arrow">'+(on?(trSort.dir<0?"▼":"▲"):"↕")+'</span></button></th>';}).join("");
+  h+='<div class="tr-sec"><h3>學生統整</h3><p class="tr-sort-hint">點欄位標題可排序，再點一次切換升冪／降冪</p><table class="tr-table"><tr>'+head+'</tr>'+
+   trSortStudents(students).map(function(x){return '<tr><td>'+esc(x.name)+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.last7+'</td><td>'+x.last30+'</td><td>'+fmtDate(x.lastAt)+'</td><td>'+x.videoMinutes+'</td></tr>';}).join("")+'</table></div>';
  }
  h+='<div class="tr-sec"><h3>章節統整</h3>'+(chapters.length?'<table class="tr-table"><tr><th>科目</th><th>章節</th><th>作答</th><th>正確率</th><th>練習人數</th></tr>'+
   chapters.map(function(x){return '<tr><td>'+esc(x.subject)+'</td><td>第'+esc(x.chapter)+'章 '+esc(x.chapterName)+(x.weak?'（弱項）':'')+'</td><td>'+x.attempts+'</td><td>'+pct(x.accuracy)+'</td><td>'+x.students+'</td></tr>';}).join("")+'</table>':'<p class="tr-note">尚無資料</p>')+'</div>';
@@ -14039,6 +14046,7 @@ function load(){
  }).catch(function(){g("trStatus").textContent="載入失敗，請確認網路與 Apps Script v15 已部署。";});
 }
 if(g("trSubject"))g("trSubject").addEventListener("change",function(){if(trData)render(trData);});
+g("trBody").addEventListener("click",function(e){var b=e.target.closest?e.target.closest(".tr-sort-btn"):null;if(!b||!trData)return;var k=b.getAttribute("data-sort");if(trSort.key===k)trSort.dir*=-1;else trSort={key:k,dir:k==="name"?1:-1};render(trData);});
 var btn=g("teacherReportBtn");
 if(btn)btn.addEventListener("click",function(){
  g("teacherReport").classList.add("show");
