@@ -10559,7 +10559,7 @@ function renderQuestion(){
       var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
     }
     if (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制") {
-      var preGoutC = new Image(); preGoutC.src = GOUT_CORRECT_IMG;
+      var preGoutC = new Image(); preGoutC.src = isManHero() ? GOUT_CORRECT_MAN_IMG : GOUT_CORRECT_IMG; /*20270102thankman1*/
       var preGoutW = new Image(); preGoutW.src = GOUT_WORSE_IMG;
     } /*20270101biochemgout1*/
     if (imgOpts && imgOpts.calendar && !revealed && (!already || (cls && phase === "open"))) {
@@ -10924,7 +10924,10 @@ function playCorrectMusic(kind){
       start();
     }).catch(function(){ window[key + "Loading"] = false; });
 }
+/*20270102thankman1 感謝滿版實習營養師依學生選擇性別：state 與大廳性別按鈕任一為男即男生版*/
+function isManHero(){ return (typeof state!=="undefined"&&state.gender===1)||(typeof state!=="undefined"&&state.mode==="practice"&&!!document.querySelector('[data-gender="1"][aria-checked="true"]')); }
 var MUCOSITIS_CORRECT_IMG = "assets/mucositis-correct-v.jpg.b64?v=20270101mucov1"; /*20270101mucov1 9:16直式滿版*/
+var MUCOSITIS_CORRECT_MAN_IMG = "assets/mucositis-correct-man.jpg.b64?v=20270102thankman1";
 function showMucositisCorrect(onDone){
   var ov = document.getElementById("mucositisCorrectFull");
   if (!ov) {
@@ -10938,7 +10941,7 @@ function showMucositisCorrect(onDone){
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
   }
-  ov.querySelector("img").src = MUCOSITIS_CORRECT_IMG;
+  ov.querySelector("img").src = isManHero() ? MUCOSITIS_CORRECT_MAN_IMG : MUCOSITIS_CORRECT_IMG; /*20270102thankman1*/
   showFullOverlay(ov);
   playCorrectMusic();
   var done = false;
@@ -11003,6 +11006,7 @@ function showTubeWeanCorrect(onDone){
   setTimeout(close, 16000);
 }
 var GOUT_CORRECT_IMG = "assets/gout-correct.jpg.b64?v=20261230goutcorrect1"; /*20261230goutcorrect1*/
+var GOUT_CORRECT_MAN_IMG = "assets/gout-correct-man.jpg.b64?v=20270102thankman1"; /*20270102thankman1 生化22-3/膳療12-10男生實習營養師*/
 function showGoutCorrect(onDone){
   var oldOv = document.getElementById("goutCorrectFull"); if (oldOv) oldOv.remove(); /*20270101biochemgout1 字幕依科目重建*/
   var ov = null;
@@ -11017,7 +11021,7 @@ function showGoutCorrect(onDone){
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
   }
-  ov.querySelector("img").src = GOUT_CORRECT_IMG;
+  ov.querySelector("img").src = isManHero() ? GOUT_CORRECT_MAN_IMG : GOUT_CORRECT_IMG; /*20270102thankman1*/
   showFullOverlay(ov);
   playCorrectMusic();
   var done = false;
@@ -11030,6 +11034,7 @@ function showGoutCorrect(onDone){
   setTimeout(close, 9000);
 }
 var HHS_CORRECT_IMG = "assets/hhs-correct.jpg.b64?v=20261230hhscorrect1"; /*20261230hhscorrect1*/
+var HHS_CORRECT_MAN_IMG = "assets/hhs-correct-man.jpg.b64?v=20270102thankman1";
 function showHhsCorrect(onDone){
   var ov = document.getElementById("hhsCorrectFull");
   if (!ov) {
@@ -11043,7 +11048,7 @@ function showHhsCorrect(onDone){
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
   }
-  ov.querySelector("img").src = HHS_CORRECT_IMG;
+  ov.querySelector("img").src = isManHero() ? HHS_CORRECT_MAN_IMG : HHS_CORRECT_IMG; /*20270102thankman1*/
   showFullOverlay(ov);
   if (typeof playCorrectMusic === "function") playCorrectMusic();
   var done = false;
@@ -11056,6 +11061,7 @@ function showHhsCorrect(onDone){
   setTimeout(close, 9000);
 }
 var FOLATE_NTD_CORRECT_IMG = "assets/folate-ntd-correct.jpg.b64?v=20270101folatentd1"; /*20270101folatentd1 營養學13-17葉酸答對9:16滿版*/
+var FOLATE_NTD_CORRECT_MAN_IMG = "assets/folate-ntd-correct-man.jpg.b64?v=20270102thankman1";
 function showFolateNtdCorrect(onDone){
   var ov = document.getElementById("folateNtdCorrectFull");
   if (!ov) {
@@ -11069,7 +11075,7 @@ function showFolateNtdCorrect(onDone){
       '<span style="background:#e8862e">點我看解析</span></div>';
     document.body.appendChild(ov);
   }
-  ov.querySelector("img").src = FOLATE_NTD_CORRECT_IMG;
+  ov.querySelector("img").src = isManHero() ? FOLATE_NTD_CORRECT_MAN_IMG : FOLATE_NTD_CORRECT_IMG; /*20270102thankman1*/
   showFullOverlay(ov);
   playCorrectMusic("joyful");
   var done = false;
