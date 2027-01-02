@@ -2672,9 +2672,14 @@ var NUTRITION_VIDEO_ASSETS = {
       poster: "assets/nitrogen-balance-poster.jpg.b64?v=20261224nitro1" }
   ]
 };
-/* 生物化學影片專區：第 13 章「醣類代謝」Cori cycle。 */
+/* 生物化學影片專區：第 13 章「醣類代謝」糖解作用、Cori cycle。20270102glyco1 */
 var BIOCHEM_VIDEO_ASSETS = {
   13: [
+    { title: "糖解作用介紹",
+      desc: "葡萄糖在細胞質進行糖解作用：己糖激酶先把它變成 G-6-P，PFK-1 是速率限制步驟，接著六碳糖被切成兩個三碳分子，形成丙酮酸，並在細胞質產生 ATP 與 NADH；缺氧時丙酮酸會變成乳酸，搭血液離開肌肉，送到肝臟處理。",
+      duration: "約 40 秒",
+      src: "assets/glycolysis-intro-v1.mp4.b64?parts=61&v=20270102glyco1",
+      poster: "assets/glycolysis-intro-poster.jpg.b64?v=20270102glyco1" },
     { title: "Cori cycle 介紹",
       desc: "劇烈運動時肌肉來不及用氧氣，先快速產生能量，同時產生乳酸；乳酸搭血液到肝臟，肝臟花力氣把乳酸重新做成葡萄糖，再送回肌肉，讓肌肉繼續有力氣。乳酸去肝臟，葡萄糖回肌肉，這就是 Cori cycle。",
       duration: "約 40 秒",
@@ -5677,7 +5682,7 @@ BIOCHEM_CHAPTERS.forEach(function(ch){
 });
 SUBJECTS[2].questions = GROUP_QUESTIONS;
 SUBJECTS[6].chapters = BIOCHEM_CHAPTERS;
-SUBJECTS[6].videos = BIOCHEM_VIDEO_ASSETS; /*20270101corivid1*/
+SUBJECTS[6].videos = BIOCHEM_VIDEO_ASSETS; /*20270101corivid1 20270102glyco1*/
 SUBJECTS[6].questions = BIOCHEM_QUESTIONS;
 /* 食品衛生與安全：依《新編食品衛生與安全》八版分類，共 15 章 268 題。
    全部取自營養師國考「食品衛生與安全」考科真題，不足20題照實、沒題省略。 */
