@@ -10497,6 +10497,12 @@ function renderQuestion(){
     ward.src = "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1";
     ward.alt = "敗血症死亡：長捲髮粉色蝴蝶結女子躺在病床，監視器平線";
   }
+  /*20270102co7103 生化7-10已答錯回看背景維持病人死亡版，下一題/重新進入未答錯自動恢復原場景*/
+  if (state.subject === "biochem" && state.chapter === 7 && q.topic === "一氧化碳中毒" &&
+      already && state.myAnswers[state.qIndex] >= 0 &&
+      state.myAnswers[state.qIndex] !== q.ans && (!cls || revealed)) {
+    setCoDeathScene();
+  }
   if (talk) {
     var me = state.name || "實習營養師";
     var isNutri = !cls && state.subject !== "diet-therapy";
@@ -10624,6 +10630,7 @@ function renderQuestion(){
       var preCoW = new Image(); preCoW.src = "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7103";
       if (window.__prefetchWrongVideo) window.__prefetchWrongVideo("assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7103");
       preloadFlatlineClip(); /*20270102co7103 進題預載膳療心跳停止聲音，答錯死亡滿版同步播放*/
+      var preCoDeath = new Image(); preCoDeath.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7103"; /*20270102co7103 預載答錯病人死亡背景圖*/
     } /*20270102co7103*/
     if (state.subject === "biochem" && state.chapter === 22 && q.topic === "痛風治療機制") {
       var preGoutC = new Image(); preGoutC.src = isManHero() ? GOUT_CORRECT_MAN_IMG : GOUT_CORRECT_IMG; /*20270102thankman1*/
@@ -11096,6 +11103,14 @@ function showTubeWeanCorrect(onDone){
   v.onended = close;
   setTimeout(close, 16000);
 }
+function setCoDeathScene(){
+  /*20270102co7103 答錯後題目背景一併更正為病人死亡：同急診場景、監視器平線、色調轉暗、營養師低頭*/
+  var ward = $("wardImg");
+  if (!ward) return;
+  ward.setAttribute("data-src", "assets/biochem-co-scene-death.jpg.b64?v=20270102co7103");
+  ward.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7103";
+  ward.alt = "急診室：病人已死亡靜止躺床，床邊監視器心電圖平線，營養師低頭沉重";
+}
 var CO_CORRECT_SRC = "assets/biochem-co-correct-v2.mp4.b64?parts=12&v=20270102co7103"; /*20270102co7103 生化7-10答對感謝影片9:16*/
 var CO_WRONG_SRC = "assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7103"; /*20270102co7103 生化7-10答錯死亡滿版9:16*/
 function showCoVideo(onDone, correct){
@@ -11131,6 +11146,7 @@ function showCoVideo(onDone, correct){
       影片本身音軌靜音避免雙重平線音，字幕保留*/
     window.__videoSoundOn = false;
     v.muted = true; v.volume = 0;
+    setCoDeathScene(); /*20270102co7103 死亡滿版同步切換背景為病人死亡版，關閉回題目頁仍維持*/
     playFlatlineSound();
   }
   var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
