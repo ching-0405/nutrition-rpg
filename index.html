@@ -431,7 +431,7 @@
   .opt-img{display:block;width:100%;height:100%;object-fit:cover}
   .opt.visual.cutout .img-wrap{background:radial-gradient(circle at 50% 42%,rgba(94,200,242,.20),rgba(8,18,38,.55) 72%)} /*20270101goutpill1 去背藥物深色卡底*/
   .opt.visual.cutout .opt-img{object-fit:contain}
-  .opt.visual.sel{border-color:#5ec8f2;box-shadow:0 0 0 3px #5ec8f2 inset,0 8px 22px rgba(94,200,242,.35)} /*20270102co7105 點選標亮可改選*/
+  .opt.visual.sel{border-color:#5ec8f2;box-shadow:0 0 0 3px #5ec8f2 inset,0 8px 22px rgba(94,200,242,.35)} /*20270102co7106 點選標亮可改選*/
   .steam{position:absolute;bottom:14%;width:16px;height:44px;border-radius:50%;
     background:rgba(255,255,255,.75);filter:blur(7px);opacity:0;pointer-events:none;
     animation:steamUp 2.6s ease-in-out infinite}
@@ -3621,7 +3621,7 @@ function chapterScene(chapter, qIndex, topic, subjectId, gender){
     /* 生化第13章醣類代謝：20題依主題分7組背景，不再整章同一張肝醣圖
        （20270101bioch13bg1；圖內無文字、不標示答案） */
     if (subjectId === "biochem" && chapter.n === 8 && qIndex === 1 && t === "屍僵") return { src: "assets/biochem-rigor-scene.jpg.b64?v=20270102rigor822", alt: "復健室：病人肌肉僵硬無法放鬆，營養師扶著他僵硬的前臂，牆上肌纖維橫橋海報" }; /*20270102rigor822 生化8-2復健室場景 人死後為什麼身體會變硬*/
-    if (subjectId === "biochem" && chapter.n === 7 && qIndex === 9 && t === "一氧化碳中毒") return { src: "assets/biochem-co-scene.jpg.b64?v=20270102co7105", alt: "急診室：病人頭暈噁心躺床吸氧，床邊監視器顯示心電與血氧波形" }; /*20270102co7105 生化7-10急診場景不顯示數值不洩漏答案*/
+    if (subjectId === "biochem" && chapter.n === 7 && qIndex === 9 && t === "一氧化碳中毒") return { src: "assets/biochem-co-scene.jpg.b64?v=20270102co7106", alt: "急診室：病人頭暈噁心躺床吸氧，床邊監視器顯示心電與血氧波形" }; /*20270102co7106 生化7-10急診場景不顯示數值不洩漏答案*/
     if (subjectId === "biochem" && chapter.n === 22 && qIndex === 2 && t === "痛風治療機制") return { src: GOUT_IMG, alt: "門診：中年男子大腳趾紅腫痛風發作，醫師檢查腳部，營養師衛教，桌上有四瓶藥" }; /*20270101biochemgout1*/
     if (subjectId === "biochem" && chapter.n === 13) {
       if (/五碳糖磷酸途徑/.test(t)) return { src: "assets/biochem-ch13-ppp.jpg.b64?v=20270101bioch13bg1", alt: "紅血球場景：血管中紅血球舉著保護盾，旁有蠶豆與五碳糖分子" };
@@ -8694,10 +8694,10 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "biochem" && ch === 7) {
     var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
     if (cq && cq.topic === "一氧化碳中毒" && cq.opts[3].indexOf("血紅素") > -1) {
-      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7105 */
+      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7106 */
       return imgOptAct(
-        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7105","assets/biochem-co-option-b.jpg.b64?v=20270102co7105",
-         "assets/biochem-co-option-c.jpg.b64?v=20270102co7105","assets/biochem-co-option-d.jpg.b64?v=20270102co7105"],
+        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7106","assets/biochem-co-option-b.jpg.b64?v=20270102co7106",
+         "assets/biochem-co-option-c.jpg.b64?v=20270102co7106","assets/biochem-co-option-d.jpg.b64?v=20270102co7106"],
         ["肺泡模型插圖","腦部模型插圖","胃模型插圖","血紅素模型插圖"],
         "一氧化碳與血紅素鐵的親和力約為氧的兩百多倍，占據氧結合位使氧氣無法運輸，組織因而缺氧，故答案為 D。",
         "一氧化碳中毒", false, true);
@@ -8819,10 +8819,10 @@ function activityFor(ch, qi, subjectId){
   if ((subjectId || state.subject) === "biochem" && ch === 7) {
     var cq = BIOCHEM_QUESTIONS[6] && BIOCHEM_QUESTIONS[6][qi];
     if (cq && cq.topic === "一氧化碳中毒" && cq.opts[3].indexOf("血紅素") > -1) {
-      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7105 */
+      /* 生化7-10一氧化碳中毒：床邊四個檢查模型點選作答，先選標亮可改選、確認後送出 20270102co7106 */
       return imgOptAct(
-        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7105","assets/biochem-co-option-b.jpg.b64?v=20270102co7105",
-         "assets/biochem-co-option-c.jpg.b64?v=20270102co7105","assets/biochem-co-option-d.jpg.b64?v=20270102co7105"],
+        ["assets/biochem-co-option-a.jpg.b64?v=20270102co7106","assets/biochem-co-option-b.jpg.b64?v=20270102co7106",
+         "assets/biochem-co-option-c.jpg.b64?v=20270102co7106","assets/biochem-co-option-d.jpg.b64?v=20270102co7106"],
         ["肺泡模型插圖","腦部模型插圖","胃模型插圖","血紅素模型插圖"],
         "一氧化碳與血紅素鐵的親和力約為氧的兩百多倍，占據氧結合位使氧氣無法運輸，組織因而缺氧，故答案為 D。",
         "一氧化碳中毒", false, true);
@@ -10522,7 +10522,7 @@ function renderQuestion(){
     ward.src = "assets/sepsis-death.jpg.b64?v=20261227sepsisdeath1";
     ward.alt = "敗血症死亡：長捲髮粉色蝴蝶結女子躺在病床，監視器平線";
   }
-  /*20270102co7105 生化7-10已答錯回看背景維持病人死亡版，下一題/重新進入未答錯自動恢復原場景*/
+  /*20270102co7106 生化7-10已答錯回看背景維持病人死亡版，下一題/重新進入未答錯自動恢復原場景*/
   if (state.subject === "biochem" && state.chapter === 7 && q.topic === "一氧化碳中毒" &&
       already && state.myAnswers[state.qIndex] >= 0 &&
       state.myAnswers[state.qIndex] !== q.ans && (!cls || revealed)) {
@@ -10651,12 +10651,12 @@ function renderQuestion(){
       var preLabel = new Image(); preLabel.src = LABEL_FINE_IMG;
     }
     if (state.subject === "biochem" && state.chapter === 7 && q.topic === "一氧化碳中毒") {
-      var preCoC = new Image(); preCoC.src = "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7105";
-      var preCoW = new Image(); preCoW.src = "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7105";
-      if (window.__prefetchWrongVideo) window.__prefetchWrongVideo("assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7105");
-      preloadFlatlineClip(); /*20270102co7105 進題預載膳療心跳停止聲音，答錯死亡滿版同步播放*/
-      var preCoDeath = new Image(); preCoDeath.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7105"; /*20270102co7105 預載答錯病人死亡背景圖*/
-    } /*20270102co7105*/
+      var preCoC = new Image(); preCoC.src = "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7106";
+      var preCoW = new Image(); preCoW.src = "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7106";
+      if (window.__prefetchWrongVideo) window.__prefetchWrongVideo("assets/biochem-co-wrong-v3.mp4.b64?parts=8&v=20270102co7106");
+      preloadFlatlineClip(); /*20270102co7106 進題預載膳療心跳停止聲音，答錯死亡滿版同步播放*/
+      var preCoDeath = new Image(); preCoDeath.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7106"; /*20270102co7106 預載答錯病人死亡背景圖*/
+    } /*20270102co7106*/
     if (state.subject === "biochem" && state.chapter === 8 && q.topic === "屍僵") {
       var preRgC = new Image(); preRgC.src = "assets/biochem-rigor-correct-poster.jpg.b64?v=20270102rigor822";
       var preRgW = new Image(); preRgW.src = "assets/biochem-rigor-wrong-poster.jpg.b64?v=20270102rigor822";
@@ -10699,7 +10699,7 @@ function renderQuestion(){
     });
     var coSubmitBtn = document.getElementById("coSubmit");
     if (coSubmitBtn) coSubmitBtn.addEventListener("click", function(){
-      primeFlatlineAudio(); /*20270102co7105 送出點擊內解鎖音訊，課堂公布死亡滿版也能播心跳停止聲*/
+      primeFlatlineAudio(); /*20270102co7106 送出點擊內解鎖音訊，課堂公布死亡滿版也能播心跳停止聲*/
       if (state.coChoice !== undefined) answer(state.coChoice);
     });
     if (imgOpts && imgOpts.confirm && state.coChoice !== undefined) {
@@ -11134,15 +11134,15 @@ function showTubeWeanCorrect(onDone){
   setTimeout(close, 16000);
 }
 function setCoDeathScene(){
-  /*20270102co7105 答錯後題目背景一併更正為病人死亡：同急診場景、監視器平線、色調轉暗、營養師低頭*/
+  /*20270102co7106 答錯後題目背景一併更正為病人死亡：同急診場景、監視器平線、色調轉暗、營養師低頭*/
   var ward = $("wardImg");
   if (!ward) return;
-  ward.setAttribute("data-src", "assets/biochem-co-scene-death.jpg.b64?v=20270102co7105");
-  ward.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7105";
+  ward.setAttribute("data-src", "assets/biochem-co-scene-death.jpg.b64?v=20270102co7106");
+  ward.src = "assets/biochem-co-scene-death.jpg.b64?v=20270102co7106";
   ward.alt = "急診室：病人已死亡靜止躺床，床邊監視器心電圖平線，營養師低頭沉重";
 }
-var CO_CORRECT_SRC = "assets/biochem-co-correct-v3.mp4.b64?parts=12&v=20270102co7105"; /*20270102co7105 生化7-10答對感謝影片9:16*/
-var CO_WRONG_SRC = "assets/biochem-co-wrong-v2.mp4.b64?parts=8&v=20270102co7105"; /*20270102co7105 生化7-10答錯死亡滿版9:16*/
+var CO_CORRECT_SRC = "assets/biochem-co-correct-v3.mp4.b64?parts=12&v=20270102co7106"; /*20270102co7106 生化7-10答對感謝影片9:16*/
+var CO_WRONG_SRC = "assets/biochem-co-wrong-v3.mp4.b64?parts=8&v=20270102co7106"; /*20270102co7106 生化7-10答錯死亡滿版9:16*/
 function showCoVideo(onDone, correct){
   var ov = document.getElementById(correct ? "coCorrectFull" : "coWrongFull");
   if (!ov) {
@@ -11163,27 +11163,27 @@ function showCoVideo(onDone, correct){
   v.style.cssText = "position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#000";
   if (oldV) { try{ oldV.pause(); }catch(e){} oldV.parentNode.replaceChild(v, oldV); }
   else ov.insertBefore(v, ov.firstChild);
-  v.poster = correct ? "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7105" : "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7105";
+  v.poster = correct ? "assets/biochem-co-correct-poster.jpg.b64?v=20270102co7106" : "assets/biochem-co-wrong-poster.jpg.b64?v=20270102co7106";
   v.src = correct ? CO_CORRECT_SRC : CO_WRONG_SRC;
   showFullOverlay(ov);
   v.currentTime = 0;
   if (correct) {
-    stopFlatlineSound(); /*20270102co7105 答對感謝不觸發心跳停止聲*/
+    stopFlatlineSound(); /*20270102co7106 答對感謝不觸發心跳停止聲*/
     window.__videoSoundOn = true;
     v.muted = false; v.volume = 1;
   } else {
-    /*20270102co7105 答錯死亡滿版改播膳療心跳停止聲（flatline.mp3 beep變慢→平線長音＋低沉背景音樂），
+    /*20270102co7106 答錯死亡滿版改播膳療心跳停止聲（flatline.mp3 beep變慢→平線長音＋低沉背景音樂），
       影片本身音軌靜音避免雙重平線音，字幕保留*/
     window.__videoSoundOn = false;
     v.muted = true; v.volume = 0;
-    setCoDeathScene(); /*20270102co7105 死亡滿版同步切換背景為病人死亡版，關閉回題目頁仍維持*/
+    setCoDeathScene(); /*20270102co7106 死亡滿版同步切換背景為病人死亡版，關閉回題目頁仍維持*/
     playFlatlineSound();
   }
   var p = v.play(); if (p && p.catch) p.catch(function(){ v.muted = true; v.play(); });
   var done = false;
   function close(){
     if (done) return; done = true;
-    stopFlatlineSound(); /*20270102co7105 關閉滿版/進解析停止心跳停止聲，不殘響到下一題*/
+    stopFlatlineSound(); /*20270102co7106 關閉滿版/進解析停止心跳停止聲，不殘響到下一題*/
     hideFullOverlay(ov); ov.onclick = null;
     try{ v.pause(); }catch(e){}
     if (onDone) onDone();
@@ -11932,7 +11932,7 @@ function answer(choice){
     });
   } else if (!isCorrect && choice >= 0 && state.subject === "biochem" &&
       state.chapter === 7 && q.topic === "一氧化碳中毒") {
-    /*20270102co7105 生化7-10答錯CO佔據血紅素監視器平線死亡滿版*/
+    /*20270102co7106 生化7-10答錯CO佔據血紅素監視器平線死亡滿版*/
     showCoWrong(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -12019,7 +12019,7 @@ function answer(choice){
     });
   } else if (isCorrect && choice >= 0 && state.subject === "biochem" &&
       state.chapter === 7 && q.topic === "一氧化碳中毒") {
-    /*20270102co7105 生化7-10答對病人坐起感謝營養師滿版*/
+    /*20270102co7106 生化7-10答對病人坐起感謝營養師滿版*/
     showCoCorrect(function(){
       fb.classList.add("show");
       fb.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -12265,7 +12265,7 @@ function showClassReveal(){
       state.subject === "biochem" && state.chapter === 7 &&
       q.topic === "一氧化碳中毒" &&
       state.coWrongShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
-    /*20270102co7105 課堂公布後才出現死亡滿版，同一題只跳一次*/
+    /*20270102co7106 課堂公布後才出現死亡滿版，同一題只跳一次*/
     state.coWrongShownFor = state.subject + "-" + state.chapter + "-" + qi;
     showCoWrong(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
   } else if (!isCorrect && choice !== undefined && choice >= 0 &&
@@ -12366,7 +12366,7 @@ function showClassReveal(){
       state.subject === "biochem" && state.chapter === 7 &&
       q.topic === "一氧化碳中毒" &&
       state.coCorrectShownFor !== state.subject + "-" + state.chapter + "-" + qi) {
-    /*20270102co7105 課堂公布後才出現感謝滿版，同一題只跳一次*/
+    /*20270102co7106 課堂公布後才出現感謝滿版，同一題只跳一次*/
     state.coCorrectShownFor = state.subject + "-" + state.chapter + "-" + qi;
     spawnSparks();
     showCoCorrect(function(){ fb.classList.add("show"); fb.scrollIntoView({ behavior: "smooth", block: "nearest" }); });
